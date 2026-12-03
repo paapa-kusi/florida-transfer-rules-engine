@@ -9,6 +9,7 @@ from fixtures import CAMPUS, CASES, COLLEGE, EDGES, ORIGIN, QUESTIONS
 from historical import historical_demo
 from florida import PROGRAMS as FL_PROGRAMS, SNAPSHOT as FL_SNAPSHOT, custom_audit
 from florida import demo as florida_demo
+import versions
 
 
 NOTICE = (
@@ -59,6 +60,15 @@ def main(argv=None):
     florida_custom.add_argument("--as-of", type=parse_date, default=date.fromisoformat(FL_SNAPSHOT))
     florida_custom.add_argument("--course", metavar="CODE=GRADE", action="append", default=[],
                                 help="repeat as needed; use a letter grade, not-completed, or unknown")
+    commands.add_parser("florida-versions", help="compare version-qualified and latest-only policy checks")
+    clas = commands.add_parser("florida-clas-cs", help="audit UF CLAS CS Physics II staging")
+    clas.add_argument("--term", choices=versions.CLAS_TERMS, required=True)
+    clas.add_argument("--physics-ii", choices=("complete", "missing", "unknown"), default="unknown")
+    clas.add_argument("--other-prereqs", choices=("complete", "missing", "unknown"), default="unknown")
+    route = commands.add_parser("florida-directconnect", help="audit the scoped UCF institution route")
+    route.add_argument("--term", choices=versions.ROUTE_TERMS, required=True)
+    route.add_argument("--origin", choices=("irsc", "valencia"), required=True)
+    route.add_argument("--credential", choices=("aa", "as-articulated", "as-other", "none", "unknown"), default="unknown")
     commands.add_parser("historical", help="evaluate a synthetic course under official Cal-GETC §10.2(1)")
     single = commands.add_parser("audit", help="audit one case against the synthetic graph")
     single.add_argument("--date", type=parse_date, required=True)
@@ -69,6 +79,18 @@ def main(argv=None):
     single.add_argument("--continuity", choices=("yes", "no", "unknown"), default="unknown")
     args = parser.parse_args(argv)
 
+    if args.command in {"florida-versions", "florida-clas-cs", "florida-directconnect"}:
+        if args.command == "florida-versions":
+            payload = versions.demo()
+        else:
+            inputs = (versions.clas(args.term, args.physics_ii, args.other_prereqs)
+                      if args.command == "florida-clas-cs"
+                      else versions.ucf(args.term, args.origin, args.credential))
+            output = versions.audit(inputs)
+            ids = {source_id for key in ("route", "screen") for source_id in output[key]["sources"]}
+            payload = {"inputs": inputs, **output, "evidence": {key: versions.SOURCES[key] for key in ids}}
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0
     if args.command == "florida-audit":
         awarded = {"yes": True, "no": False, "unknown": None}[args.aa]
         try:

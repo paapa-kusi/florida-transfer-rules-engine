@@ -39,9 +39,12 @@
     <p class="section-intro">Change one input and see exactly why the result changes.</p>
     <form id="controls" class="control-card">
       <div class="control-lead"><label for="mode">Choose an example</label>
-        <select id="mode"><option value="florida">Florida · Santa Fe to UF</option><option value="audit">Fictional date and college example</option><option value="historical">Historical Cal-GETC course</option></select>
+        <select id="mode"><option value="versions">Florida · Policy change explorer</option><option value="florida">Florida · Santa Fe to UF</option><option value="audit">Fictional date and college example</option><option value="historical">Historical Cal-GETC course</option></select>
       </div>
-      <div id="florida-controls" class="control-grid">
+      <div id="version-controls" class="control-grid">
+        <label for="version-case">Hypothetical policy case<select id="version-case"></select></label>
+      </div>
+      <div id="florida-controls" class="control-grid" hidden>
         <label for="florida-case">Hypothetical applicant<select id="florida-case"></select></label>
         <p class="control-help">Compare course evidence and the A.A. status independently. Snapshot: December 3, 2026.</p>
       </div>

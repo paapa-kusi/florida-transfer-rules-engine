@@ -34,6 +34,11 @@ function update() {
   $("audit-controls").hidden = mode !== "audit";
   $("historical-controls").hidden = !historical;
   $("florida-controls").hidden = mode !== "florida";
+  $("version-controls").hidden = mode !== "versions";
+  if (mode === "versions") {
+    showVersions();
+    return;
+  }
   if (mode === "florida") {
     showFlorida();
     return;
@@ -84,6 +89,53 @@ function linkedSource(source) {
   const link = el("a", source.label);
   link.href = source.url;
   return link;
+}
+
+function showVersions() {
+  const record = data.versions.cases[$("version-case").value];
+  const inputLabels = {term:"Term or snapshot", origin:"Origin college", credential:"Awarded credential",
+    physics_ii:"Physics II + lab", other_prereqs:"Other prerequisites"};
+  const inputs = el("dl");
+  for (const [key, value] of Object.entries(record.inputs)) {
+    if (key !== "lane") inputs.append(pair(inputLabels[key], {irsc:"Indian River State College",
+      valencia:"Valencia College", aa:"A.A.", "as-articulated":"Statewide-articulated A.S.",
+      "as-other":"Other A.S."}[value] || value.replaceAll("-", " ")));
+  }
+  const main = record.inputs.lane === "uf-clas-cs" ? "screen" : "route";
+  const panels = Object.entries(record.outputs).reverse().map(([method, output]) => {
+    const panel = el("section", undefined, "florida-level");
+    const title = method === "qualified" ? "Term and institution matched" : "Latest-only comparator · not guidance";
+    const decision = output[main];
+    panel.append(el("h3", title), badge(decision.status), el("p", decision.reason, "fine"));
+    return panel;
+  });
+  $("verdict").replaceChildren(inputs, ...panels, el("p", "Actual admission: Not determined. " + data.versions.scope, "fine"));
+  const sourceNodes = [];
+  for (const id of record.outputs.qualified[main].sources) {
+    const source = data.versions.sources[id];
+    const rule = el("div", undefined, "rule");
+    rule.append(linkedSource({label: source.section, url: source.url}),
+      el("p", id + " · " + source.date, "fine"), el("p", source.summary, "rule-summary"));
+    sourceNodes.push(rule);
+  }
+  if (!sourceNodes.length) sourceNodes.push(el("p", "No verified operative rule for this term.", "reason"));
+  for (const [method, scores] of Object.entries(data.versions.evaluation)) {
+    const label = method === "qualified" ? "Term-qualified" : "Latest-only";
+    sourceNodes.push(el("p", label + ": " + scores.exact + "/" + Object.keys(data.versions.cases).length +
+      " exact status and citation matches; " + scores.wrong_route_claims + " unsupported institution-route claims; " +
+      scores.version_leaks + " wrong-version applications.", "fine"));
+  }
+  sourceNodes.push(el("p", "Curated regression cases, not independently labeled or actual admissions.", "fine"));
+  $("evidence").replaceChildren(...sourceNodes);
+}
+
+function versionContext() {
+  for (const [id, record] of Object.entries(data.versions.cases)) {
+    const item = el("option", record.label);
+    item.value = id;
+    $("version-case").append(item);
+  }
+  $("version-case").value = "clas-fall";
 }
 
 function showFlorida() {
@@ -180,6 +232,7 @@ function compare() {
 
 if (data) {
   floridaContext();
+  versionContext();
   $("controls").addEventListener("change", update);
   $("controls").addEventListener("submit", (event) => event.preventDefault());
   update();
