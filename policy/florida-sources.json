@@ -1,0 +1,37 @@
+{
+  "fl-statute-1007-23": {
+    "label": "Florida Senate · §1007.23(2)",
+    "url": "https://flsenate.gov/Laws/Statutes/2026/1007.23",
+    "version": "2026 Florida Statutes",
+    "observed_on": "2026-12-03",
+    "summary": "The statewide articulation statute defines the Florida College System A.A. upper-division path, with exceptions for limited-access, teacher-certification, and audition programs."
+  },
+  "fldoe-2plus2": {
+    "label": "Florida Department of Education · 2+2 transfer",
+    "url": "https://www.fldoe.org/schools/higher-ed/fl-college-system/dual-enroll-transfer/postsecondary-articulation",
+    "version": "Public guidance snapshot",
+    "observed_on": "2026-12-03",
+    "summary": "The A.A. pathway guarantees admission to one state university, not a university or program picked by the student."
+  },
+  "santa-fe-articulation": {
+    "label": "Santa Fe College · Articulation Agreement",
+    "url": "https://www.sfcollege.edu/transfer/guaranteed/articulation.html",
+    "version": "Public guidance snapshot",
+    "observed_on": "2026-12-03",
+    "summary": "Santa Fe describes the public A.A. transfer pathway and distinguishes it from prerequisites for a specific university program."
+  },
+  "uf-clas-economics": {
+    "label": "UF CLAS · Economics transfer criteria",
+    "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+    "version": "Public guidance snapshot · Economics",
+    "observed_on": "2026-12-03",
+    "summary": "Economics lists macroeconomics, microeconomics, statistics and either of two calculus courses. The page describes 3.0 overall and prerequisite GPAs as typical competitive benchmarks, not an admission promise."
+  },
+  "uf-cise-cps": {
+    "label": "UF CISE · Engineering Computer Science",
+    "url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+    "version": "Public guidance snapshot · CPS",
+    "observed_on": "2026-12-03",
+    "summary": "At application, CISE calls for at least three critical-tracking courses at C or better, including Physics I with lab. The department has separate matriculation, GPA, and repeat-attempt criteria and does not make the final decision."
+  }
+}

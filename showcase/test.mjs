@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createContext, runInContext } from "node:vm";
+
+class Node {
+  constructor() { this.children = []; this.listeners = {}; }
+  append(...children) { this.children.push(...children); }
+  replaceChildren(...children) { this.children = children; }
+  addEventListener(name, callback) { this.listeners[name] = callback; }
+  text() { return [this.textContent, ...this.children.map((child) => child.text())].filter(Boolean).join(" "); }
+}
+const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+const ids = new Map([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => [match[1], new Node()]));
+assert.equal(ids.size, [...html.matchAll(/\sid="/g)].length, "IDs must be unique");
+const set = (name, value) => { ids.get(name).value = value; };
+const get = (name) => ids.get(name).text();
+set("mode", "audit");
+set("audit-date", "2025-09-01");
+set("college", "Letters-and-Science");
+set("continuity", "unknown");
+set("historical-case", "matching");
+const context = createContext({
+  document: { createElement: () => new Node(), getElementById: (id) => ids.get(id) },
+});
+for (const name of ["data.js", "app.js"]) {
+  runInContext(readFileSync(new URL(name, import.meta.url), "utf8"), context, {filename: name});
+}
+const update = ids.get("controls").listeners.change;
+assert.match(get("verdict"), /Insufficient evidence.*continuity is unknown/);
+assert.match(get("evidence"), /breadth-new/);
+set("college", "Legacy-college");
+update();
+assert.match(get("verdict"), /^Satisfied/);
+assert.match(get("evidence"), /breadth-legacy-college/);
+assert.doesNotMatch(get("evidence"), /breadth-new/);
+set("audit-date", "2025-08-31");
+update();
+assert.match(get("verdict"), /Insufficient evidence/);
+assert.match(get("evidence"), /No applicable evidence/);
+set("mode", "historical");
+update();
+assert.equal(ids.get("audit-controls").hidden, true);
+assert.equal(ids.get("historical-controls").hidden, false);
+assert.match(get("verdict"), /^Contributes/);
+assert.match(get("evidence"), /Intersegmental.*10\.2/);
+assert.match(ids.get("evidence").children[1].href, /^https:\/\/icas-ca\.org\//);
+set("historical-case", "missing");
+update();
+assert.match(get("verdict"), /Insufficient evidence/);
+set("historical-case", "mismatched");
+update();
+assert.match(get("verdict"), /^Does not establish area/);
+assert.match(get("scores"), /Temporal graph 5 \/ 5/);
+assert.match(get("scores"), /Keyword baseline 1 \/ 5/);
+assert.equal(ids.get("questions").children.length, 5);
+set("mode", "florida");
+update();
+assert.match(get("verdict"), /Santa Fe College.*Statewide A.A. route Applies.*Selected check met.*Actual admission Not determined/);
+assert.match(get("evidence"), /Florida Senate.*UF CLAS/);
+set("florida-case", "cps-lab-failed");
+update();
+assert.match(get("verdict"), /Statewide A.A. route Applies.*Selected check not met.*PHY 2048L/);
+assert.match(get("evidence"), /UF CISE/);
+assert.doesNotMatch(get("evidence"), /UF CLAS/);
+set("florida-case", "other-date");
+update();
+assert.match(get("verdict"), /Outside verified snapshot/);
+assert.match(get("uf-outcome-metrics"), /5,870.*2,633.*2,124/);
+assert.match(get("uf-outcome-source"), /Not a Santa Fe cohort/);
+assert.match(get("florida-scores"), /10 \/ 10.*4 \/ 10/);
+console.log("UI state smoke passed: dates, colleges, evidence IDs, official source and retrieval comparison.");

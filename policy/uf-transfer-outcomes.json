@@ -1,0 +1,13 @@
+{
+  "term": "Fall 2024",
+  "cohort": "All degree-seeking transfer applicants, UF Main Campus",
+  "applicants": 5870,
+  "admitted": 2633,
+  "enrolled": 2124,
+  "source": {
+    "label": "UF Institutional Planning and Research · Common Data Set 2024–25, D2",
+    "url": "https://data-apps.ir.aa.ufl.edu/public/cds/CDS_2024-2025_UFMAIN_Post_v1.pdf#page=19",
+    "observed_on": "2026-12-03"
+  },
+  "limit": "Campus-wide counts only. Not a Santa Fe cohort, a program-level rate, a label set for these fixtures, or a prediction for any applicant."
+}

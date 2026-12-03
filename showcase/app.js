@@ -1,0 +1,189 @@
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const data = globalThis.transferDemo;
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+function pair(key, value) {
+  const row = el("div", undefined, "detail-row");
+  row.append(el("dt", key), el("dd", value));
+  return row;
+}
+
+function badge(status) {
+  const tone = {
+    "Satisfied": "positive",
+    "Contributes": "positive",
+    "Not satisfied": "negative",
+    "Does not establish area": "negative",
+    "Applies": "positive",
+    "Selected check met": "positive",
+    "Selected check not met": "negative",
+  }[status] || "caution";
+  return el("span", status, "badge " + tone);
+}
+
+function update() {
+  const mode = $("mode").value;
+  const historical = mode === "historical";
+  $("audit-controls").hidden = mode !== "audit";
+  $("historical-controls").hidden = !historical;
+  $("florida-controls").hidden = mode !== "florida";
+  if (mode === "florida") {
+    showFlorida();
+    return;
+  }
+  const key = [$("audit-date").value, $("college").value, $("continuity").value].join("|");
+  const record = historical ? data.historical.cases[$("historical-case").value] : data.audits[key];
+  if (!record) {
+    $("verdict").replaceChildren(el("p", "No result is available for these inputs."));
+    $("evidence").replaceChildren();
+    return;
+  }
+  const inputs = el("dl");
+  if (historical) {
+    inputs.append(pair("Course", record.course.id), pair("Completed", record.course.term),
+      pair("Current listing", record.course.currently_active_in_assist ? "Active" : "Inactive (fixture)"),
+      pair("Target", "Area " + record.target_area));
+  } else {
+    inputs.append(pair("Policy date", record.date),
+      pair("College", record.college.replaceAll("-", " ")),
+      pair("Certification", "Legacy (fixture)"),
+      pair("Continuity", {yes: "Continuous", no: "Not continuous", unknown: "Unknown"}[record.continuity]));
+  }
+  $("verdict").replaceChildren(badge(record.status), el("p", record.reason, "reason"), inputs,
+    el("p", historical ? data.historical.scope : "Fictional rules; outcome applies to this one breadth route.", "fine"));
+  if (historical) {
+    const p = record.policy;
+    const source = el("a", p.publisher + " · " + p.section);
+    source.href = p.url;
+    const approval = record.approval.approved_areas;
+    $("evidence").replaceChildren(
+      el("p", "Official rule · v" + p.version, "rule-label"),
+      source, el("p", p.summary, "rule-summary"),
+      pairList("Synthetic IGETC approval", approval ? approval.map((area) => "Area " + area).join(", ") : "Missing")
+    );
+    return;
+  }
+  const matches = record.evidence.map((edge) => {
+    const rule = el("div", undefined, "rule");
+    rule.append(el("p", edge.id, "rule-label"),
+      el("p", edge.subject.join(" / ") + " · v" + edge.version),
+      el("p", edge.effective_from + " → " + (edge.effective_until || "open-ended"), "fine"));
+    return rule;
+  });
+  $("evidence").replaceChildren(...(matches.length ? matches : [el("p", "No applicable evidence is available for this college and date.", "reason")]));
+}
+
+function linkedSource(source) {
+  const link = el("a", source.label);
+  link.href = source.url;
+  return link;
+}
+
+function showFlorida() {
+  const record = data.florida.cases[$("florida-case").value] || data.florida.cases["econ-complete"];
+  const levels = [["Statewide A.A. route", record.statewide],
+    ["Selected UF program check", record.screen], ["Actual admission", record.admission]];
+  const inputs = el("dl");
+  inputs.append(pair("Origin", record.origin), pair("Destination", record.destination),
+    pair("Policy date", record.as_of));
+  const sections = levels.map(([title, outcome]) => {
+    const block = el("section", undefined, "florida-level");
+    block.append(el("h3", title), badge(outcome.status), el("p", outcome.reason, "fine"));
+    if (outcome.checks?.length) {
+      const checklist = el("dl");
+      for (const check of outcome.checks) {
+        checklist.append(pair(check.label, check.status + (check.detail ? " · " + check.detail : "")));
+      }
+      block.append(checklist);
+    }
+    return block;
+  });
+  $("verdict").replaceChildren(inputs, ...sections, el("p", data.florida.scope, "fine"));
+  const sourceNodes = [];
+  const unique = new Set([...record.statewide.sources, ...record.screen.sources]);
+  for (const id of unique) {
+    const source = data.florida.sources[id];
+    const rule = el("div", undefined, "rule florida-sources");
+    rule.append(linkedSource(source), el("p", source.version + " · verified " + source.observed_on, "fine"),
+      el("p", source.summary, "rule-summary"));
+    sourceNodes.push(rule);
+  }
+  const fixture = el("details", undefined, "rule");
+  fixture.append(el("summary", "Open hypothetical evidence"));
+  const facts = el("dl");
+  const aa = record.input.aa_awarded;
+  facts.append(pair("Santa Fe A.A.", aa === true ? "Awarded" : (aa === false ? "Not awarded" : "Unknown")));
+  for (const [course, grade] of Object.entries(record.input.courses)) {
+    facts.append(pair(course, grade === "not-completed" ? "Not completed" : (grade || "Unknown")));
+  }
+  fixture.append(facts);
+  $("evidence").replaceChildren(...sourceNodes, fixture);
+}
+
+function floridaContext() {
+  const options = $("florida-case");
+  for (const [id, record] of Object.entries(data.florida.cases)) {
+    const item = el("option", record.label);
+    item.value = id;
+    options.append(item);
+  }
+  options.value = "econ-complete";
+  const report = data.florida.public_outcomes;
+  for (const [name, count] of [["Applied", report.applicants], ["Admitted", report.admitted], ["Enrolled", report.enrolled]]) {
+    const card = el("article", undefined, "score");
+    card.append(el("p", name, "eyebrow"), el("strong", count.toLocaleString("en-US")),
+      el("p", report.term + " · UF Main Campus", "fine"));
+    $("uf-outcome-metrics").append(card);
+  }
+  $("uf-outcome-source").append(linkedSource(report.source), el("p", report.limit, "fine"));
+  const evalResult = data.florida.evaluation;
+  for (const [label, matches] of [["Scope-separated checks", evalResult.scope_separated_matches], ["A.A.-only baseline", evalResult.aa_only_matches]]) {
+    const card = el("article", undefined, "score");
+    card.append(el("p", label, "eyebrow"), el("strong", matches + " / " + evalResult.cases),
+      el("p", "exact paired matches", "fine"));
+    $("florida-scores").append(card);
+  }
+  $("florida-metric").textContent = evalResult.metric + " These are not admissions outcomes. " + evalResult.baseline;
+}
+
+function pairList(k, v) {
+  const list = el("dl");
+  list.append(pair(k, v));
+  return list;
+}
+
+function compare() {
+  const metrics = data.comparison.exact_matches;
+  const entries = Object.entries(data.comparison.questions);
+  for (const [label, metric] of [["Temporal graph", metrics.graph], ["Keyword baseline", metrics.keyword]]) {
+    const card = el("article", undefined, "score");
+    card.append(el("p", label, "eyebrow"), el("strong", metric + " / " + entries.length), el("p", "exact evidence-set matches", "fine"));
+    $("scores").append(card);
+  }
+  for (const [question, result] of entries) {
+    const item = el("article", undefined, "question");
+    const detail = el("dl");
+    for (const [label, ids] of [["Expected", result.expected], ["Temporal graph", result.graph], ["Keywords", result.keyword]]) {
+      detail.append(pair(label, ids.join(", ") || "No evidence"));
+    }
+    item.append(el("h3", question), detail);
+    $("questions").append(item);
+  }
+}
+
+if (data) {
+  floridaContext();
+  $("controls").addEventListener("change", update);
+  $("controls").addEventListener("submit", (event) => event.preventDefault());
+  update();
+  compare();
+} else {
+  $("verdict").replaceChildren(el("p", "Local data could not load. Regenerate it with python3 showcase/export.py."));
+}

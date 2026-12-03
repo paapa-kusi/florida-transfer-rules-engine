@@ -1,0 +1,86 @@
+# Transfer Pathway Auditor handoff
+
+## August 31 college isolation
+
+Measured locally on Python 3.11.0 with `PYTHONDONTWRITEBYTECODE=1`. The demo pairs `before` with `legacy-college-before`. Both use August 31, 2025, SMC, Berkeley, legacy certification and continuity set to `no`. Only the receiving college changes.
+
+| Command | Expected and observed result |
+| --- | --- |
+| `python3 -m unittest discover -s tests -v -k test_demo` before implementation | Both tests failed, one for the missing demo case and one for the missing notice wording. |
+| `python3 -m unittest discover -s tests -v` | Seven tests passed at baseline and eight after the change, including all eleven demo cases. |
+| `python3 app.py audit --date 2025-08-31 --certification legacy --continuity no --college Letters-and-Science` | Satisfied. The sole edge is `breadth-old`, subject `[Berkeley, Letters-and-Science]`, source `synthetic:fixtures.py`, version 1. |
+| `python3 app.py audit --date 2025-08-31 --certification legacy --continuity no --college Legacy-college` | Insufficient evidence. The reason is “Receiving breadth policy is missing.” The evidence list is empty. |
+| `python3 app.py compare` | Graph 5/5 and keyword 1/5 on five hand-labeled fixture questions. |
+
+The new paired test failed under an in-memory campus-only lookup. Legacy-college borrowed `breadth-old` and returned Satisfied. The experiment made no source edits.
+
+### Reviewer findings checked against current code
+
+- **Opus test-scout.** Confirmed exact matching by subject and predicate in [audit.py](audit.py), and confirmed the missing-rule result. The existing legacy pair in [tests/test_app.py](tests/test_app.py) exercised September 1. August 31 was already covered for Letters-and-Science alone. The new pair covers the active rule alongside the named college whose rule begins the next day.
+- **Opus evidence-scout.** All five edges in [fixtures.py](fixtures.py) share `synthetic:fixtures.py`. The audit serializes the source field without registry validation. The exact evidence assertion checks the source alongside the edge ID, subject and version. [app.py](app.py) puts its notice in all successful JSON responses. The prior notice called the fixtures synthetic but omitted the explicit distinction from actual institutional policy. The CLI and README now state that distinction.
+- **Opus independent check.** The shared source marker alone cannot establish college isolation. The campus-only experiment showed that the new test detects the borrowed rule. The standard-library suite reproduced the prior seven-test result. Pytest availability was not checked.
+- **Neon.** The supplied review contained only a heading.
+
+### Uncertainties and next step
+
+The source marker identifies a local fixture file. Actual institutional policy, its effective dates, and source reuse terms remain unverified. For a separately authorized source-validation pass, record the exact clause, effective term, publication or archive date, and reuse terms for one origin rule and one receiving rule before adding a real-policy case.
+
+## Earlier pass record
+
+## Local evidence
+
+Verified with Python 3.11.0. The original workbench baseline passed one smoke test. Before this pass, the audit suite passed six tests. The new regression requires identical date, origin, campus, certification and continuity inputs to yield college-specific results and exact evidence on both sides. Commands in the table ran with `PYTHONDONTWRITEBYTECODE=1`.
+
+| Command | Observed result |
+| --- | --- |
+| `python3 -m unittest discover -s tests -v -k test_legacy_audit_uses_only` (before adding the rule) | Exit 1. Legacy-college returned Insufficient evidence instead of the expected Satisfied. |
+| `python3 -m unittest discover -s tests -v` | Exit 0. Seven tests passed, covering all ten demo cases and exact evidence IDs, subjects, sources and versions for the paired audits. |
+| `python3 app.py demo` | Exit 0. The pair appears as `unknown-continuity` and `legacy-college`. The original `other-college` case still returns Insufficient evidence with an empty evidence list. |
+| `python3 app.py audit --date 2025-09-01 --certification legacy --continuity unknown --college Letters-and-Science` | Exit 0. Insufficient evidence, as expected. Evidence is `breadth-new` v2 and `origin-scheme` v1. |
+| `python3 app.py audit --date 2025-09-01 --certification legacy --continuity unknown --college Legacy-college` | Exit 0. Satisfied, as expected. Evidence is exclusively `breadth-legacy-college` v1. Both audits report `synthetic:fixtures.py` for every returned edge. |
+| `python3 app.py compare` | Exit 0. Graph 5/5 and keyword 1/5 exact evidence-set matches on the five fixture questions. |
+| `python3 app.py audit --date 2025-09-01 --certification legacy --continuity yes` | Exit 0. Satisfied with `breadth-new` version 2 and `origin-scheme` version 1. |
+| `python3 app.py audit --date 2025-02-30 --certification legacy` | Exit 2, empty stdout, and stderr containing `invalid date, expected YYYY-MM-DD`. |
+| `git diff --check` | Exit 0. |
+
+## Review findings verified locally
+
+- **Opus and test-scout.** The previous CLI tests omitted `--college` and the legacy cases had no second college. In [audit.py](audit.py), breadth retrieval uses the exact campus and college tuple. The origin lookup uses the origin alone and runs only when the resolved receiving rule accepts eligible legacy certification and the case asserts legacy certification. The claim that removing the guard would pass every test does not hold. An unconditional lookup adds `origin-scheme` to the conflict case, whose test expects only the two receiving IDs. It also adds origin evidence to the Cal-GETC case. The new test exercises both the guarded origin lookup and its omission.
+- **Opus.** The original Cal-GETC pair only demonstrated a missing rule. Before this pass, all receiving edges had the Letters-and-Science subject. The original test expected Satisfied with `breadth-new` for `new-certification` and Insufficient evidence with empty evidence for `other-college`. All CLI evidence records are serialized from retrieved edges and all fixture edges use the same synthetic source marker. The added legacy pair exercises two active receiving rules and checks the complete evidence lists.
+- **Opus and evidence-scout.** The previous README named the real transition context beside an invented date, and its “Rule Verification” title could imply policy verification. The prior résumé bullet called the route synthetic but was ambiguous about the policy inputs. The earlier tests checked IDs across cases and asserted full provenance only for `breadth-new`. The updated wording identifies the rules as synthetic and the paired test checks provenance on both sides.
+- **Neon.** The supplied review ended at the Neon heading, with no claims to verify.
+
+## Uncertainties
+
+Official policy, whether origin rules should vary by receiving college in real use, and general retrieval quality remain unverified. The fixture comparison is measured on five hand-labeled questions.
+
+## Artifacts and provenance
+
+- [fixtures.py](fixtures.py) contains five synthetic edges, ten cases and five hand-labeled retrieval questions. The effective dates, rule values and case inputs are invented. The source marker `synthetic:fixtures.py` identifies the local fixture.
+- [audit.py](audit.py) contains the graph lookup and evaluator. [app.py](app.py) exposes the three CLI commands. [tests/test_app.py](tests/test_app.py) exercises the CLI.
+- The supplied reference URLs are leads for validation. Their policy contents, publication and availability dates, and reuse terms are pending review. [SMC 2025–26 transfer catalog](https://catalog.smc.edu/25-26/academics/transferring-from-smc.php), [Berkeley Letters & Science transfer policies](https://ls.berkeley.edu/prospective-students/new-policies-transfer-student-applicants).
+
+## Smallest next step
+
+Manually check the two official references for one origin continuity clause and one receiving breadth certification clause. Record the URL, section title, stated effective term, publication or archive date, and reuse status for each. Look for an official prior-period version before asserting a real transition boundary. Then add a labeled case for the verified route once the relevant clauses and versions are documented. Verify any receiving language rule separately.
+
+## Interview walkthrough
+
+“I built a CLI that demonstrates a transfer certification audit with synthetic rules. In the demo, August 31 selects the old breadth rule and September 1 selects its replacement. On September 1, I can hold the learner facts fixed and change the college. The Letters-and-Science fixture requires continuity evidence for a legacy certification and returns Insufficient evidence when continuity is unknown. The Legacy-college fixture accepts the same certification directly and returns only its own rule. The conflict demo shows how two contradictory rules for the same college yield Insufficient evidence with both versions. The keyword comparison uses the same labeled questions and illustrates what happens when dates are ignored.”
+
+**Résumé bullet** — Built a Python CLI that audits synthetic transfer certification rules by date and receiving college, with eight passing tests covering college isolation and evidence provenance.
+
+## Portfolio showcase slice
+
+- Added a locally openable [interactive demo](showcase/index.html) driven by exported CLI output. It shows the original synthetic scope, interval and evidence behavior and a separate, explicitly source-backed historical course exception. The UI UX Pro Max design direction is Product Demo + Features, flat academic/editorial, paper and jade, serif typography and high-contrast controls. The front end is hand-built with system fonts and no remote dependencies.
+- New `python3 -B app.py historical` is scoped to one historically approved course under [ICAS Cal-GETC v1.4 §10.2(1)](https://icas-ca.org/wp-content/uploads/2026/07/Cal-GETC_Standards_1v4_Final_r.pdf#page=32). The policy is official; grade, course, inactive status, and approval fixtures are synthetic. No catalog imported and no real student records used.
+- The initial focused historical tests failed because the module did not exist. The local suite then passed 12 tests, including the earlier 8. The static export check matched the CLI. The Node UI state smoke exercises verdict, scope and comparison changes. These checks do not assert broad advising correctness or browser accessibility conformance.
+- Remaining before production use: validate a real course and historical approval chain from authorized evidence, verify with an advising expert, broaden rule semantics and coverage, and run an independent interaction/accessibility review. This repo currently has a portfolio-ready local demo, not a deployed advising service.
+
+## Florida source-backed snapshot
+
+- Florida leads the local browser demo. The same Python engine exposes `python3 -B app.py florida` for the 10 curated cases and `python3 -B app.py florida-audit` for custom hypothetical course facts and A.A. status. No records are saved. CLI validation rejects duplicate facts, unsupported codes/grades, and malformed entries.
+- Five public policy documents were checked Dec 3, 2026. Evidence entries carry publisher or scope, source, version, and observed date. No different effective dates are inferred from current documents. No program admission is determined.
+- The Fall 2024 UF Common Data Set D2 reports 5,870 applied, 2,633 admitted, 2,124 enrolled across all UF Main Campus degree-seeking transfer students. These aggregates are separate from the hypothetical regression set, not Santa Fe- or program-level results.
+- On the curated set, exact statewide and major-check outcomes were 10/10 against source-derived expectations, versus 4/10 for a deliberately naive A.A.-only baseline. No held-out or individual admissions-performance claim.
+- Current limits: no individual course equivalencies, GPA/attempts rules, separate CISE matriculation criteria, or official review. Custom CLI and the static demo are local only.

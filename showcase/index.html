@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Interactive portfolio demo of time-aware transfer policy verification with inspectable evidence.">
+<title>Transfer Pathway Auditor</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to demo</a>
+<header class="mast"><div class="wrap mast-inner">
+  <div class="identity"><span class="seal" aria-hidden="true">TP</span><span>Transfer Pathway Auditor</span></div>
+  <nav aria-label="Page sections"><a href="#lab">Decision lab</a><a href="#comparison">Retrieval</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy"><p class="eyebrow">Applied AI · Policy verification</p>
+    <h1 id="title">When the rules change, <em>the date matters.</em></h1>
+    <p class="lead">Start with Santa Fe College → UF. See where Florida’s statewide A.A. route ends, where each major’s published criteria start, and what the available evidence cannot decide.</p>
+    <a class="cta" href="#lab">Run an example <span aria-hidden="true">↓</span></a></div>
+    <aside class="hero-note">
+      <p class="eyebrow">What the system verifies</p>
+      <ol>
+        <li><span class="step">01</span><div><strong>Scope the question</strong><small>Institution, college and date</small></div></li>
+        <li><span class="step">02</span><div><strong>Find applicable rules</strong><small>Effective intervals and versions</small></div></li>
+        <li><span class="step">03</span><div><strong>Explain the outcome</strong><small>Evidence, conflicts or an explicit gap</small></div></li>
+      </ol>
+    </aside>
+  </section>
+  <aside class="notice" aria-label="Demo scope"><strong>Research prototype, not advising.</strong> Florida uses five official sources and published UF aggregate outcomes. Applicant records are hypothetical. The legacy lab uses fictional policies; the Cal-GETC lab models one real exception.</aside>
+
+  <section id="lab" class="lab" aria-labelledby="lab-title">
+    <p class="eyebrow">Interactive demonstration</p>
+    <h2 id="lab-title">Inspect a decision</h2>
+    <p class="section-intro">Change one input and see exactly why the result changes.</p>
+    <form id="controls" class="control-card">
+      <div class="control-lead"><label for="mode">Choose an example</label>
+        <select id="mode"><option value="florida">Florida · Santa Fe to UF</option><option value="audit">Fictional date and college example</option><option value="historical">Historical Cal-GETC course</option></select>
+      </div>
+      <div id="florida-controls" class="control-grid">
+        <label for="florida-case">Hypothetical applicant<select id="florida-case"></select></label>
+        <p class="control-help">Compare course evidence and the A.A. status independently. Snapshot: December 3, 2026.</p>
+      </div>
+      <div id="audit-controls" class="control-grid" hidden>
+        <label for="audit-date">Policy date<select id="audit-date"><option value="2025-08-31">Aug 31, 2025 · before</option><option selected value="2025-09-01">Sep 1, 2025 · boundary</option><option value="2025-10-01">Oct 1, 2025 · conflict</option><option value="2025-10-02">Oct 2, 2025 · conflict ends</option></select></label>
+        <label for="college">Receiving college<select id="college"><option value="Letters-and-Science">Letters &amp; Science</option><option value="Legacy-college">Legacy college (fictional)</option><option value="Other-college">No matched policy</option></select></label>
+        <label for="continuity">Enrollment continuity<select id="continuity"><option value="no">Not continuous</option><option value="yes">Continuous</option><option selected value="unknown">Unknown</option></select></label>
+      </div>
+      <div id="historical-controls" class="control-grid" hidden>
+        <label for="historical-case">Historical approval<select id="historical-case"><option value="matching">Area 4 approval</option><option value="missing">Approval missing</option><option value="mismatched">Area 3 approval</option></select></label>
+        <p class="control-help">The course is a fictional Spring 2024 course and is marked inactive in the demo. Only the historical approval changes.</p>
+      </div>
+    </form>
+    <noscript><p class="notice">JavaScript is needed for the local interactive demo. The same rules run in the Python CLI.</p></noscript>
+    <div class="result-grid">
+      <article class="card verdict" aria-labelledby="verdict-heading">
+        <p id="verdict-heading" class="eyebrow">Determination</p>
+        <div id="verdict" role="status" aria-live="polite"><p class="placeholder">Loading local fixture…</p></div>
+      </article>
+      <article class="card evidence" aria-labelledby="evidence-heading">
+        <p class="eyebrow">Provenance</p><h3 id="evidence-heading">Evidence used</h3>
+        <div id="evidence"></div>
+      </article>
+    </div>
+  </section>
+  <section id="public-outcomes" class="comparison" aria-labelledby="public-outcomes-title">
+    <p class="eyebrow">Published outcomes · UF Main Campus</p>
+    <h2 id="public-outcomes-title">What happened across UF?</h2>
+    <div id="uf-outcome-metrics" class="scores outcome-scores" aria-label="Published transfer counts"></div>
+    <div id="uf-outcome-source"></div>
+  </section>
+  <section id="florida-check" class="comparison" aria-labelledby="florida-check-title">
+    <p class="eyebrow">Florida · narrow policy regression</p>
+    <h2 id="florida-check-title">Does an A.A. answer both questions?</h2>
+    <div id="florida-scores" class="scores" aria-label="Exact paired outcomes on hypothetical cases"></div>
+    <p id="florida-metric" class="fine"></p>
+  </section>
+  <section id="comparison" class="comparison" aria-labelledby="compare-title">
+    <p class="eyebrow">Retrieval check · synthetic benchmark</p>
+    <h2 id="compare-title">Does the right evidence surface?</h2>
+    <p class="section-intro">Both methods get the same policy scope. Only the temporal graph reads the effective dates.</p>
+    <div id="scores" class="scores" aria-label="Exact evidence set matches"></div>
+    <details class="card"><summary>Inspect question-level evidence sets</summary><div id="questions"></div></details>
+    <p class="fine">Five hand-labeled synthetic questions; not a real-world accuracy claim or evaluation of natural-language search.</p>
+  </section>
+</main>
+<footer class="wrap foot"><span>Transfer Pathway Auditor</span><span>Local demo · Python decision logic · No student records</span></footer>
+</body>
+</html>
