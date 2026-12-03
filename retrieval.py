@@ -53,13 +53,23 @@ def scoped(question):
                   if tuple(scope) == key and (campus is None or campus == origin)]
     context = CONTEXT.get(key[:2], ())
     if isinstance(context, dict):
-        context = context.get(origin, ())
+        if "ucf-guarantee" in applicable and origin not in context:
+            applicable.remove("ucf-guarantee")
+            context = ("ucf-guarantee",)
+        else:
+            context = context.get(origin, ())
     elif origin != "irsc":
         context = ()
     if applicable and key[2] == "limited-access":
         explanation = "UCF's published institutional route does not answer admission to a limited-access program."
     elif applicable:
         explanation = "Program and target term match the published prerequisite clause. This is not an admission decision."
+    elif "ucf-guarantee" in context:
+        explanation = (
+            "Origin is missing or outside this retrieval slice's supported origin scope. "
+            "UCF's published limited-access caveat is context only. No controlling clause applied; "
+            "institutional route eligibility and program admission are not determined."
+        )
     elif context:
         explanation = "The board decision and launch give rollout context, not a verified operative cutoff. No controlling clause applied."
     else:

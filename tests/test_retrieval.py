@@ -1,6 +1,6 @@
 import unittest
 
-from retrieval import demo, lexical_rank
+from retrieval import demo, lexical_rank, scoped
 
 
 class RetrievalBoundaries(unittest.TestCase):
@@ -17,3 +17,28 @@ class RetrievalBoundaries(unittest.TestCase):
         self.assertEqual(by_id["rollout-unknown"]["applicable"], [])
         self.assertEqual(by_id["rollout-unknown"]["context_only"], ["ucf-board-2025", "irsc-launch"])
         self.assertEqual(by_id["engineering-mismatch"]["applicable"], [])
+
+    def test_current_limited_access_missing_origin_is_context_only(self):
+        for origin_fields in ({}, {"origin": None}, {"origin": ""}):
+            with self.subTest(origin_fields=origin_fields):
+                result = scoped({
+                    "lane": "directconnect", "term": "dec-2026",
+                    "stage": "limited-access", **origin_fields,
+                })
+                self.assertEqual(result["applicable"], [])
+                self.assertEqual(result["context_only"], ["ucf-guarantee"])
+                self.assertIn("context only", result["explanation"])
+                self.assertIn("route eligibility and program admission are not determined", result["explanation"])
+                self.assertNotIn("board decision and launch", result["explanation"])
+
+    def test_current_limited_access_unsupported_origin_is_context_only(self):
+        result = scoped({
+            "lane": "directconnect", "term": "dec-2026",
+            "stage": "limited-access", "origin": "unsupported-college",
+        })
+        self.assertEqual(result["applicable"], [])
+        self.assertEqual(result["context_only"], ["ucf-guarantee"])
+        self.assertIn("context only", result["explanation"])
+        self.assertIn("outside this retrieval slice's supported origin scope", result["explanation"])
+        self.assertIn("route eligibility and program admission are not determined", result["explanation"])
+        self.assertNotIn("board decision and launch", result["explanation"])
