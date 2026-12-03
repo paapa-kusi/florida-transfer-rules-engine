@@ -1,0 +1,8 @@
+{
+  "fall-complete": ["uf-clas-cs-transition"],
+  "spring-complete": ["uf-clas-cs-required"],
+  "irsc-limited": ["ucf-guarantee"],
+  "valencia-limited": ["ucf-guarantee"],
+  "rollout-unknown": [],
+  "engineering-mismatch": []
+}

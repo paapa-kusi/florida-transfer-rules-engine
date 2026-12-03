@@ -9,6 +9,7 @@ from fixtures import CAMPUS, CASES, COLLEGE, EDGES, ORIGIN, QUESTIONS
 from historical import historical_demo
 from florida import PROGRAMS as FL_PROGRAMS, SNAPSHOT as FL_SNAPSHOT, custom_audit
 from florida import demo as florida_demo
+import retrieval
 import versions
 
 
@@ -60,6 +61,7 @@ def main(argv=None):
     florida_custom.add_argument("--as-of", type=parse_date, default=date.fromisoformat(FL_SNAPSHOT))
     florida_custom.add_argument("--course", metavar="CODE=GRADE", action="append", default=[],
                                 help="repeat as needed; use a letter grade, not-completed, or unknown")
+    commands.add_parser("florida-retrieval", help="audit boundary cases with scoped retrieval versus BM25")
     commands.add_parser("florida-versions", help="compare version-qualified and latest-only policy checks")
     clas = commands.add_parser("florida-clas-cs", help="audit UF CLAS CS Physics II staging")
     clas.add_argument("--term", choices=versions.CLAS_TERMS, required=True)
@@ -79,6 +81,9 @@ def main(argv=None):
     single.add_argument("--continuity", choices=("yes", "no", "unknown"), default="unknown")
     args = parser.parse_args(argv)
 
+    if args.command == "florida-retrieval":
+        print(json.dumps(retrieval.demo(), indent=2, sort_keys=True))
+        return 0
     if args.command in {"florida-versions", "florida-clas-cs", "florida-directconnect"}:
         if args.command == "florida-versions":
             payload = versions.demo()

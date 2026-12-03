@@ -1,0 +1,8 @@
+[
+  {"id":"fall-complete","query":"UF CLAS Computer Science Physics II lab present Fall 2026 transition requirement","lane":"uf-clas-cs","term":"fall-2026","stage":"program"},
+  {"id":"spring-complete","query":"UF CLAS Computer Science Physics II lab present Spring 2027 transition requirement","lane":"uf-clas-cs","term":"spring-2027","stage":"program"},
+  {"id":"irsc-limited","query":"Indian River State College DirectConnect UCF current awarded AA admitted to limited-access program","lane":"directconnect","origin":"irsc","term":"dec-2026","stage":"limited-access"},
+  {"id":"valencia-limited","query":"Valencia College DirectConnect UCF current awarded AA admitted to limited-access program","lane":"directconnect","origin":"valencia","term":"dec-2026","stage":"limited-access"},
+  {"id":"rollout-unknown","query":"Indian River State College DirectConnect UCF awarded AA Fall 2025 rollout effective date unknown","lane":"directconnect","origin":"irsc","term":"fall-2025","stage":"institution"},
+  {"id":"engineering-mismatch","query":"UF Engineering Computer Science Physics II lab Fall 2026 transfer requirement","lane":"uf-engineering-cs","term":"fall-2026","stage":"program"}
+]

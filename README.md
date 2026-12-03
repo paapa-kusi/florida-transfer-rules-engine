@@ -9,6 +9,7 @@ Change a term, not the applicant. See the same hypothetical record move from UF 
 If you're viewing this repository online, choose **Code → Download ZIP** and unzip it. If you already have the project folder, skip that step. Open **`showcase/index.html`** in your browser. No Python, account, or server is required.
 
 - **Start with the Florida policy change explorer.** Switch between the otherwise-identical Fall 2026 and Spring 2027 UF **CLAS** CS cases. One can go to transition review; the other misses the published Physics II + lab requirement. Try the IRSC cases: before the expansion, uncertain Fall 2025 cutoff, current A.A., and current A.S. Valencia is a separate named route.
+- **Inspect evidence precedence.** Choose Florida · Evidence audit vs search. Compare matching clauses, context-only evidence, and the top text-search result. The limited-access cases show why a real award does not answer a different application stage.
 - **Explore the Santa Fe snapshot.** Compare UF Economics and Engineering Computer Science examples under a December 3, 2026 policy snapshot. Try the Engineering CS case with a missing or below-C Physics I lab: the statewide A.A. route may apply even when a selected UF check is unknown or not met. No scenario confirms admission.
 - **Change the date or college in the fictional lab.** Start on September 1 with continuity set to **Unknown**. Switch from Letters & Science to the fictional Legacy college and compare the outcomes and evidence IDs. Try October 1 and October 2 to see how a conflicting rule expires.
 - **Inspect a historical exception.** Select **Historical Cal-GETC course** and compare matching, missing, and mismatched Area 4 evidence for the same fictional course. The exception comes from the official Cal-GETC standard.
@@ -17,6 +18,8 @@ If you're viewing this repository online, choose **Code → Download ZIP** and u
 **Version regression:** the scoped evaluator matched **13/13** exact status-and-citation pairs; the same evaluator using only the latest version matched **7/13**. Wrong-version applications: **0 vs 6**. Unsupported positive named-route decisions: **0 vs 2**. Eight exact-match status labels were independently corroborated by an internal reviewer before they saw the implementation. The cases remain curated and hypothetical; no independent citation grading, student decisions, or external advisor validation.
 
 The IRSC board vote and launch dates are evidence events, not an exact effective date. The 2025 launch material uses broad A.S. language; the current operational note says there are no eligible IRSC A.S. programs. The explorer shows the scope and competing evidence without backdating the current rule. A named institution route is conditional, not a guarantee of the preferred term, major or limited-access program.
+
+**Evidence retrieval regression:** on six curated boundary questions, the explicit stage/term/campus gate found **6/6** exact applicable-clause sets versus **2/6** for unfielded BM25 top one over the same seven public snippets. It surfaced **0** noncontrolling clauses versus **4**, and incorrectly returned evidence on **0/2** required abstentions versus **2/2**. BM25 is a search-only comparator, not an admissions system; the gate receives manually supplied scope metadata and depends on an audited, narrow clause registry. The parent reviewer independently derived the authority boundaries from the policy inputs before inspecting the implementation; this is not general retrieval accuracy or external student validation.
 
 **Florida snapshot regression:** the scope-separated checks matched **10/10** source-derived pairs of outcomes versus **4/10** for a deliberately naive A.A.-only baseline. These curated cases are hypothetical, not actual decisions or a held-out validation set.
 
@@ -32,6 +35,7 @@ The Python engine matches rules by exact institution or receiving college, filte
 <summary>Run or verify the Python CLI (Python 3.11+)</summary>
 
 ```sh
+python3 -B app.py florida-retrieval
 python3 -B app.py florida-versions
 python3 -B app.py florida-clas-cs --term fall-2026 --physics-ii missing --other-prereqs complete
 python3 -B app.py florida-directconnect --origin irsc --term dec-2026 --credential as-other

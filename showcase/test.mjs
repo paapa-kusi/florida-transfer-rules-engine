@@ -82,3 +82,11 @@ assert.match(get("verdict"), /Unknown policy version.*Institution route document
 set("version-case", "irsc-current-as");
 update();
 assert.match(get("verdict"), /Credential outside documented route/);
+set("mode", "retrieval");
+update();
+assert.match(get("verdict"), /6\/6 exact.*2\/6 exact/);
+assert.match(get("evidence"), /Controlling scope.*ucf-guarantee.*Context only.*irsc-current/);
+set("retrieval-case", "rollout-unknown");
+update();
+assert.match(get("verdict"), /No applicable rule/);
+assert.match(get("evidence"), /explicit boundary None.*Context only.*ucf-board-2025/);

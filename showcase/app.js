@@ -35,6 +35,11 @@ function update() {
   $("historical-controls").hidden = !historical;
   $("florida-controls").hidden = mode !== "florida";
   $("version-controls").hidden = mode !== "versions";
+  $("retrieval-controls").hidden = mode !== "retrieval";
+  if (mode === "retrieval") {
+    showRetrieval();
+    return;
+  }
   if (mode === "versions") {
     showVersions();
     return;
@@ -129,7 +134,42 @@ function showVersions() {
   $("evidence").replaceChildren(...sourceNodes);
 }
 
+function showRetrieval() {
+  const bench = data.retrieval;
+  const selected = bench.cases.find(({id}) => id === $("retrieval-case").value);
+  const left = el("section", undefined, "florida-level");
+  left.append(el("h3", "Scope-aware evidence"), badge(selected.scoped.applicable.length ? "Matched scope" : "No applicable rule"),
+    el("p", selected.scoped.explanation, "fine"));
+  const readout = el("dl");
+  for (const [title, method] of [["Scope and stage", "scoped"], ["BM25 search-only", "bm25"]]) {
+    const score = bench.scores[method];
+    readout.append(pair(title, score.exact + "/" + bench.cases.length + " exact; " +
+      score.nonauthoritative_promotions + " noncontrolling clauses surfaced"));
+  }
+  $("verdict").replaceChildren(left, readout, el("p", bench.scope, "fine"));
+  const proof = [];
+  for (const [title, list] of [["Controlling scope or explicit boundary", selected.scoped.applicable],
+    ["Context only", selected.scoped.context_only], ["Top search result · not an authority determination", selected.bm25_top1]]) {
+    const group = el("div", undefined, "rule");
+    group.append(el("h3", title));
+    if (!list.length) group.append(el("p", "None", "fine"));
+    for (const id of list) {
+      const source = bench.sources[id];
+      group.append(linkedSource({label: source.section, url:source.url}),
+        el("p", id + " · " + source.date, "fine"), el("p", source.summary, "rule-summary"));
+    }
+    proof.push(group);
+  }
+  $("evidence").replaceChildren(...proof);
+}
+
 function versionContext() {
+  for (const item of data.retrieval.cases) {
+    const option = el("option", item.query);
+    option.value = item.id;
+    $("retrieval-case").append(option);
+  }
+  $("retrieval-case").value = "irsc-limited";
   for (const [id, record] of Object.entries(data.versions.cases)) {
     const item = el("option", record.label);
     item.value = id;
