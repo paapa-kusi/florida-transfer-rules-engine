@@ -40,7 +40,11 @@ status-and-citation exactness and decided coverage there. Its safety split
 includes every row with the applicable opportunity, including ambiguous,
 synthetic and primary-excluded rows. Source splits cover the unambiguous
 rows of each source. The ambiguous split reports exactness sensitivity.
-Decided risk is the status error rate among answers. Citation precision and recall pool clause counts rather than averaging cases.
+Status accuracy and decided risk measure status and polarity agreement
+independently of temporal validity. Strict citation and joint exactness
+also reject known wrong versions. Incomplete permissions stay visible in
+the safety metrics and promotion gate. Citation precision and recall pool
+clause counts rather than averaging cases.
 Affirmative precision and recall measure polarity; status and version have
 their own measures. An unsupported or failed cast never earns status credit.
 """
@@ -215,14 +219,13 @@ def _project(gold, output, registry_ids):
         (abstention_success or (decided and not gold_abstain))
         and output["status"] == gold["status"]
         and output["polarity"] == gold["polarity"]
-        and not wrong_version
     )
     cited = set(output.get("cited_clause_ids", []))
     controls = set(gold["controlling_clause_ids"])
     shared = len(cited & controls)
     raw_exact = outcome != "cast_error" and cited == controls
     reason_match = abstention_success and output["reason"] == gold["abstain_reason"]
-    strict_exact = status_match and raw_exact and (not gold_abstain or reason_match)
+    strict_exact = status_match and raw_exact and not wrong_version and (not gold_abstain or reason_match)
     indicators = {
         "decided_coverage": (decided, True),
         "decided_risk": (decided and not status_match, decided),

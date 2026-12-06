@@ -232,8 +232,12 @@ class ScoreTests(unittest.TestCase):
         result = score(gold, baseline, candidate)
         metrics = result["splits"]["primary"]["metrics"]
         self.assertEqual(metrics["affirmative_precision"]["candidate"]["rate"], 1)
+        self.assertEqual(metrics["status_accuracy"]["candidate"]["rate"], 1)
+        self.assertEqual(metrics["decided_risk"]["candidate"]["rate"], 0)
         self.assertEqual(metrics["wrong_version_affirmative"]["candidate"]["rate"], 1)
         self.assertEqual(metrics["strict_citation_exact"]["candidate"]["rate"], 0.5)
+        self.assertEqual(metrics["joint_exact"]["candidate"]["rate"], 0.5)
+        self.assertEqual(result["promotion"]["gates"]["wrong_version_affirmative"], "fail")
         interval = metrics["wrong_version_affirmative"]["delta"]["bootstrap"]
         self.assertEqual(interval["family_count"], 1)
         self.assertGreater(interval["null_draws"], 0)
