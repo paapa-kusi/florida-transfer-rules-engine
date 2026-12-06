@@ -414,19 +414,14 @@ class Checklist:
     def from_json(row):
         _exact_keys(row, ("checklist_id", "scope", "subject", "course_list_clause_id", "term_clause_id", "list_complete",
                           "requirements", "source_span"), "checklist", optional=("list_only_requirements", "incomplete_alternatives"))
-        if not isinstance(row["list_complete"], bool) or not isinstance(row["requirements"], list) or not row["requirements"]:
-            raise ValueError("checklist needs a boolean list_complete and a non-empty requirements list")
+        if not isinstance(row["requirements"], list):
+            raise ValueError("checklist requirements must be a list")
         requirements = []
         for item in row["requirements"]:
             _exact_keys(item, ("requirement_id", "alternatives"), "requirement")
             if not isinstance(item["alternatives"], list) or any(not isinstance(alt, list) for alt in item["alternatives"]):
                 raise ValueError("alternatives must be a list of lists of course codes")
-            alternatives = tuple(tuple(_course_code(code) for code in alt) for alt in item["alternatives"])
-            if not alternatives or any(not alt for alt in alternatives):
-                raise ValueError("requirement needs at least one non-empty alternative")
-            requirements.append((item["requirement_id"], alternatives))
-        if len({name for name, _ in requirements}) != len(requirements):
-            raise ValueError("Duplicate requirement_id in checklist")
+            requirements.append((item["requirement_id"], tuple(map(tuple, item["alternatives"]))))
         extra = {}
         for key in ("list_only_requirements", "incomplete_alternatives"):
             if key in row and (not isinstance(row[key], list) or any(not isinstance(i, str) for i in row[key])):
@@ -657,6 +652,19 @@ class _Run:
                             text="The question or its required facts are outside this evaluator's modeled input.")
 
 
+def evidence_any(values):
+    return True if True in values else (None if None in values else False)
+
+
+def evidence_all(values):
+    return False if False in values else (None if None in values else True)
+
+
+def _course_completion(statuses):
+    evidence = {CourseStatus.COMPLETE: True, CourseStatus.MISSING: False}
+    return evidence_all([evidence.get(status) for status in statuses])
+
+
 def _restricted_major(run):
     fact = run.fact
     redirect, notes = run.clause("MODALITY_REDIRECT")
@@ -692,23 +700,16 @@ def _restricted_major(run):
         notes += ("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED",)
     if fact.question is Question.REQUIRED_COURSE_CHECKLIST:
         return _checklist(run, courses, rule, cited, notes)
-    statuses = (fact.physics_ii_lecture, fact.physics_ii_lab)
-    if CourseStatus.MISSING in statuses:
+    completed = _course_completion((fact.physics_ii_lecture, fact.physics_ii_lab))
+    if completed is False:
         return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule", qualifiers=("APPLICATION_TERM_RULE",) + notes,
                        text="A required Physics II lecture or lab is missing; this is decisive without the unmodeled criteria.")
-    if any(status is not CourseStatus.COMPLETE for status in statuses):
+    if completed is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",), text="Physics II lecture and lab completion is not established.")
     if fact.question is Question.SELECTED_PHYSICS_II_LAB:
         return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=("SELECTED_CHECK_ONLY", "APPLICATION_TERM_RULE") + notes,
                        text="Only the selected Physics II lecture and lab check is met.")
     return run.unsupported_question()
-
-
-def _alternative_state(fact, alternative):
-    statuses = [fact.course_status(code) for code in alternative]
-    if CourseStatus.MISSING in statuses:
-        return "RULED_OUT"
-    return "COMPLETE" if all(status is CourseStatus.COMPLETE for status in statuses) else "OPEN"
 
 
 def _checklist(run, courses, rule, cited, notes):
@@ -720,8 +721,9 @@ def _checklist(run, courses, rule, cited, notes):
     if checklist is None or (checklist.course_list_clause_id, checklist.term_clause_id) != (courses.clause_id, rule.clause_id):
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("CHECKLIST_NOT_REGISTERED",),
                            text="No registered checklist is bound to the visible course-list and term clauses.")
-    states = {name: [_alternative_state(fact, alt) for alt in alternatives] for name, alternatives in checklist.requirements}
-    ruled_out = [name for name, found in states.items() if all(state == "RULED_OUT" for state in found)]
+    states = {name: evidence_any([_course_completion(fact.course_status(code) for code in alt) for alt in alternatives])
+              for name, alternatives in checklist.requirements}
+    ruled_out = [name for name, completed in states.items() if completed is False]
     # Ruled out is only decisive when the listed alternatives are known to be all of them.
     unmet = [name for name in ruled_out if name not in checklist.incomplete_alternatives]
     base = ("SELECTED_CHECK_ONLY", "COURSE_CHECKLIST_ONLY", "APPLICATION_TERM_RULE")
@@ -745,7 +747,7 @@ def _checklist(run, courses, rule, cited, notes):
     if ruled_out:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("ALTERNATIVES_NOT_KNOWN_COMPLETE",) + tuple(f"OPEN:{name}" for name in ruled_out),
                            text="Every listed alternative is ruled out, but the alternatives are not known to be all of them, so this is not a negative.")
-    if any("COMPLETE" not in found for found in states.values()):
+    if None in states.values():
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",),
                            text="At least one required course has no wholly complete listed alternative and none is ruled out.")
     if not checklist.list_complete:

@@ -4,6 +4,8 @@ from datetime import date
 import json
 from pathlib import Path
 
+from typed_policy import evidence_all as _all, evidence_any as _any
+
 SNAPSHOT = "2026-12-03"
 SCOPE = (
     "Official Florida and UF rules, verified in a 2026-12-03 snapshot. Hypothetical "
@@ -36,14 +38,6 @@ def _fact(records, code, good):
     if grade is None or (grade not in LETTER_GRADES and grade != "not-completed"):
         return None
     return grade in good
-
-
-def _any(values):
-    return True if True in values else (None if None in values else False)
-
-
-def _all(values):
-    return False if False in values else (None if None in values else True)
 
 
 def _check(label, outcome, detail=""):
