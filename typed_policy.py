@@ -4,10 +4,9 @@ Scopes: UF CLAS residential Computer Science (Physics II with lab) and the IRSC 
 DirectConnect institution route. Every date and term is explicit. There is no parameter that
 chooses a policy version. Hypothetical facts only; no credit, eligibility or admission decision.
 """
-import hashlib
+import _thread
 import json
 import os
-import threading
 from collections import OrderedDict
 from dataclasses import dataclass, field, replace
 from datetime import date
@@ -384,8 +383,13 @@ class Checklist:
     def __post_init__(self):
         # Directly constructed checklists get the same checks as JSON ones. An empty requirement or alternative
         # would otherwise read as vacuously ruled out (all([]) is true) or vacuously complete.
-        if not self.requirements:
-            raise ValueError("checklist needs at least one requirement")
+        if not isinstance(self.list_complete, bool):
+            raise ValueError("list_complete must be true or false")
+        if not isinstance(self.scope, Scope) or any(not isinstance(v, str) or not v for v in (
+                self.checklist_id, self.subject, self.course_list_clause_id, self.term_clause_id)) or not isinstance(self.source_span, str):
+            raise ValueError("checklist identity fields must be a Scope and non-empty strings")
+        if not isinstance(self.requirements, tuple) or not self.requirements:
+            raise ValueError("checklist needs a tuple of at least one requirement")
         names = []
         for item in self.requirements:
             if not isinstance(item, tuple) or len(item) != 2 or not isinstance(item[0], str) or not item[0]:
@@ -447,6 +451,7 @@ class Artifact:
 
     @property
     def sha256(self):
+        import hashlib  # deferred: only authenticating real artifact bytes needs it, and no production row carries one
         return hashlib.sha256(self.content).hexdigest()
 
 
@@ -495,7 +500,7 @@ class Registry:
 # frozen dataclasses, so a caller who rebinds an attribute on its copy cannot change what the next call sees.
 _CACHE_SIZE = 8
 _cache = OrderedDict()
-_cache_lock = threading.Lock()
+_cache_lock = _thread.allocate_lock()  # same acquire/release semantics as threading.Lock without importing threading
 
 
 def _parse_registry(raw):
@@ -526,7 +531,9 @@ def default_registry():
         registry = Registry(*_parse_registry(raw))  # raises before anything is stored
         parsed = (registry.clauses, registry.checklists)
         with _cache_lock:
-            _cache[raw] = parsed
+            # Another thread may have stored the same bytes while this one parsed. Keep that entry, refresh it as most recent.
+            parsed = _cache.setdefault(raw, parsed)
+            _cache.move_to_end(raw)
             while len(_cache) > _CACHE_SIZE:
                 _cache.popitem(last=False)
     return Registry(*parsed)
@@ -723,8 +730,12 @@ def _checklist(run, courses, rule, cited, notes):
         # checklist does not say which requirements are list-only, both clauses control.
         alone = [name for name in unmet if name in checklist.list_only_requirements]
         if alone:
+            # Only the course list is controlling, so only its own notes are unprefixed. The term clause's notes and the
+            # application-term gate it enforced are reported as that context clause's, never as controlling.
+            rule_notes = _stamp(rule, fact) + (["FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"] if "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED" in notes else [])
             return run.out(Status.NOT_MET, cited=(courses.clause_id,), context=(rule,), temporal="application_term_rule",
-                           qualifiers=base + tuple(f"UNMET:{name}" for name in unmet) + notes,
+                           qualifiers=base[:2] + tuple(f"UNMET:{name}" for name in unmet) + tuple(_stamp(courses, fact))
+                           + (f"CONTEXT:{rule.clause_id}:APPLICATION_TERM_RULE",) + tuple(f"CONTEXT:{rule.clause_id}:{n}" for n in rule_notes),
                            text="Every listed alternative for at least one required course has a missing component; the course list alone settles this "
                                 "negative, and the term clause is context. This is decisive for the course list only.")
         return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule",

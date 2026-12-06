@@ -137,6 +137,24 @@ class RegistryReuseTests(RegistryFileFixture):
         with self.assertRaises(FileNotFoundError):
             tp.default_registry()
 
+    def test_a_concurrent_miss_for_the_same_bytes_refreshes_that_entry_as_most_recent(self):
+        raw = tp._read_bytes(self.path)
+        real = tp._parse_registry
+
+        def racing(data):
+            parsed = real(data)
+            with tp._cache_lock:  # another thread stores the same bytes first, then eight other registries follow
+                tp._cache[data] = parsed
+                for index in range(tp._CACHE_SIZE - 1):
+                    tp._cache[b"other-%d" % index] = parsed
+            return parsed
+
+        with mock.patch.object(tp, "_parse_registry", side_effect=racing):
+            first = tp.default_registry()
+        self.assertEqual(list(tp._cache)[-1], raw)
+        self.assertEqual(len(tp._cache), tp._CACHE_SIZE)
+        self.assertEqual(first.clauses, tp.default_registry().clauses)
+
     def test_a_failed_load_stores_nothing(self):
         self.path.write_text("{")
         for _ in range(3):
@@ -330,6 +348,17 @@ class ChecklistCitationTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=bad):
                 dataclasses.replace(row, **bad)
 
+    def test_direct_construction_enforces_types_and_immutability(self):
+        row = tp.default_registry().checklists[0]
+        for bad in ({"list_complete": "yes"}, {"list_complete": 1}, {"list_complete": None}, {"requirements": list(row.requirements)},
+                    {"requirements": ["MAC2311"]}, {"requirements": (("A", (["MAC2311"],)),)}, {"requirements": (["A", (("MAC2311",),)],)},
+                    {"requirements": (("A", (("MAC2311",),)), "B")}, {"scope": "RESTRICTED_MAJOR"}, {"subject": ""}, {"checklist_id": None},
+                    {"course_list_clause_id": 3}, {"source_span": None}, {"list_only_requirements": ["PHYSICS_I"]}):
+            with self.assertRaises(ValueError, msg=bad):
+                dataclasses.replace(row, **bad)
+        with self.assertRaises(dataclasses.FrozenInstanceError):
+            row.list_complete = False
+
     def test_json_metadata_is_validated(self):
         row = json.loads(registry_text())["checklists"][0]
         self.assertEqual(tp.Checklist.from_json(row).list_only_requirements, ("MAC2311", "MAC2312", "MAC2313", "PHYSICS_I"))
@@ -340,6 +369,43 @@ class ChecklistCitationTests(unittest.TestCase):
         bad["requirements"][3]["alternatives"] = "PHY2053"
         with self.assertRaises(ValueError):
             tp.Checklist.from_json(bad)
+
+
+class ListOnlyContextQualifierTests(unittest.TestCase):
+    """On a list-only NOT_MET the term clause is context. Its notes must not read as the controlling clause's."""
+    def undated(self, **changes):
+        base = tp.default_registry()
+        rule = next(c for c in base.clauses if c.clause_id == TERM_RULE)
+        flagged = dataclasses.replace(rule, tense=tp.Tense.PRESENT_TENSE, publication_date=None)
+        course = next(c for c in base.clauses if c.clause_id == LIST_ONLY)
+        return tp.Registry([flagged if c is rule else dataclasses.replace(course, publication_date=date(2026, 12, 1)) if c is course else c
+                            for c in base.clauses], checklists=base.checklists)
+
+    def test_term_clause_notes_are_prefixed_as_context_and_never_unprefixed(self):
+        registry = self.undated()
+        out = tp.evaluate(clas(TRACK_A[:2] + TRACK_A[3:], MAC2313="MISSING"), registry)
+        self.assertEqual((out.status, out.cited_clause_ids, out.context_clause_ids), (tp.Status.NOT_MET, (LIST_ONLY,), (TERM_RULE,)))
+        for note in ("PUBLICATION_DATE_UNKNOWN", "PRESENT_TENSE_SOURCE", "APPLICATION_TERM_RULE"):
+            self.assertNotIn(note, out.qualifiers)
+            self.assertIn(f"CONTEXT:{TERM_RULE}:{note}", out.qualifiers)
+        # The same notes on the course list itself remain controlling and unprefixed.
+        base = tp.default_registry()
+        course = next(c for c in base.clauses if c.clause_id == LIST_ONLY)
+        flagged = dataclasses.replace(course, tense=tp.Tense.PRESENT_TENSE)
+        controlling = tp.evaluate(clas(TRACK_A[:2] + TRACK_A[3:], MAC2313="MISSING"), tp.Registry(
+            [flagged if c is course else c for c in base.clauses], checklists=base.checklists))
+        self.assertIn("PRESENT_TENSE_SOURCE", controlling.qualifiers)
+        self.assertNotIn(f"CONTEXT:{LIST_ONLY}:PRESENT_TENSE_SOURCE", controlling.qualifiers)
+
+    def test_future_term_note_belongs_to_the_term_clause_and_both_clause_outputs_are_unchanged(self):
+        out = tp.evaluate(clas(TRACK_A[:2] + TRACK_A[3:], MAC2313="MISSING", changes={"target_term": tp.Term(2028, "FALL")}))
+        self.assertNotIn("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED", out.qualifiers)
+        self.assertIn(f"CONTEXT:{TERM_RULE}:FUTURE_TERM_ONWARD_RULE_AS_OBSERVED", out.qualifiers)
+        both = tp.evaluate(clas(TRACK_A[:5], PHY2054L="MISSING", PHY2049="MISSING", changes={"target_term": tp.Term(2028, "FALL")}))
+        self.assertEqual(both.cited_clause_ids, (TERM_RULE, LIST_ONLY))
+        self.assertIn("APPLICATION_TERM_RULE", both.qualifiers)
+        self.assertIn("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED", both.qualifiers)
+        self.assertFalse([q for q in both.qualifiers if q.startswith("CONTEXT:")])
 
 
 class DuplicateContextTests(unittest.TestCase):
@@ -437,7 +503,7 @@ class DifferentialAgainstBaselineTests(unittest.TestCase):
         self.assertTrue(differing, "the grid must exercise the duplicated-qualifier path")
 
     def test_checklist_citations_follow_an_independent_oracle_on_every_status_combination(self):
-        """The baseline has no checklist question, so the oracle is written out here from the rule itself: a
+        """The baseline cites both clauses on every checklist NOT_MET by design, so the oracle for the new rule is written out here: a
         requirement is ruled out when every alternative has a MISSING course, and the course list alone controls
         whenever a ruled-out requirement is not Physics II."""
         statuses = ("COMPLETE", "MISSING", "UNKNOWN")
