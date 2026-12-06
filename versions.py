@@ -10,6 +10,24 @@ SOURCES = json.loads((Path(__file__).parent / "policy/florida-versions.json").re
 CLAS_TERM_SOURCES = {"fall-2026": "uf-clas-cs-transition", "spring-2027": "uf-clas-cs-required"}
 CLAS_TERMS = (*CLAS_TERM_SOURCES, "unknown")
 ROUTE_TERMS = ("spring-2025", "fall-2025", "dec-2026", "unknown")
+ROUTE_GUARANTEE = "ucf-guarantee"
+ROUTE_SNAPSHOTS = {"irsc": ("irsc-current", ROUTE_GUARANTEE), "valencia": ("valencia-current", ROUTE_GUARANTEE)}
+IRSC_ROLLOUT = ("ucf-board-2025", "irsc-launch")
+
+
+def directconnect_scope(term, origin):
+    """Select the legacy route's role-qualified evidence for a supported origin and period."""
+    if origin not in ("irsc", "valencia"):
+        return "unsupported", ()
+    if term == "dec-2026":
+        return "snapshot", ROUTE_SNAPSHOTS[origin]
+    if origin == "irsc":
+        if term == "spring-2025":
+            return "pre-partner", IRSC_ROLLOUT[:1]
+        if term == "fall-2025":
+            return "rollout-context", IRSC_ROLLOUT
+    return "unknown", ()
+
 
 
 def result(status, reason, *sources):
@@ -82,23 +100,24 @@ def audit(case, latest=False):
         origin = case.get("origin")
         version = "dec-2026" if latest else term
         screen = result("Not evaluated", "DirectConnect is an institutional route, not admission to a specific program.")
-        if origin not in ("irsc", "valencia"):
+        evidence_kind, evidence = directconnect_scope(version, origin)
+        if evidence_kind == "unsupported":
             route = result("Unsupported policy scope", "No local DirectConnect rule matches this origin; another institution's rule cannot establish this route.")
-        elif origin == "irsc" and version == "spring-2025":
-            route = result("Not in documented partner scope", "The subsequent membership amendment identifies IRSC as a new partner. Other transfer routes are not evaluated.", "ucf-board-2025")
-        elif version != "dec-2026":
+        elif evidence_kind == "pre-partner":
+            route = result("Not in documented partner scope", "The subsequent membership amendment identifies IRSC as a new partner. Other transfer routes are not evaluated.", *evidence)
+        elif evidence_kind != "snapshot":
             route = result("Unknown policy version", "No verified operative membership and credential snapshot for this period; a board or announcement date is not an effective date.")
         elif origin == "irsc" and case["credential"] in {"as-articulated", "as-other"}:
-            route = result("Credential outside documented route", "Current IRSC criteria say no IRSC A.S. programs qualify. The launch notice used broader wording.", "irsc-current", "irsc-launch", "ucf-guarantee")
+            current, guarantee = evidence
+            route = result("Credential outside documented route", "Current IRSC criteria say no IRSC A.S. programs qualify. The launch notice used broader wording.", current, IRSC_ROLLOUT[1], guarantee)
         else:
             credential = case["credential"]
-            source = "irsc-current" if origin == "irsc" else "valencia-current"
             if credential in {"aa", "as-articulated"}:
-                route = result("Institution route documented", "The supplied hypothetical awarded credential supports the named UCF route, subject to university policy. Neither term nor major is guaranteed.", source, "ucf-guarantee")
+                route = result("Institution route documented", "The supplied hypothetical awarded credential supports the named UCF route, subject to university policy. Neither term nor major is guaranteed.", *evidence)
             elif credential == "unknown":
-                route = result("Insufficient evidence", "A qualifying awarded credential is not established.", source, "ucf-guarantee")
+                route = result("Insufficient evidence", "A qualifying awarded credential is not established.", *evidence)
             else:
-                route = result("Credential outside documented route", "The documented route requires a qualifying awarded credential; other transfer routes are not evaluated.", source, "ucf-guarantee")
+                route = result("Credential outside documented route", "The documented route requires a qualifying awarded credential; other transfer routes are not evaluated.", *evidence)
     else:
         version = term
         route = result("Unsupported policy scope", "No local rule matches the supplied pathway or receiving program.")

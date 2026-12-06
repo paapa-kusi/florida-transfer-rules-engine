@@ -6,18 +6,19 @@ import math
 from pathlib import Path
 import re
 
-from versions import CLAS_TERM_SOURCES, SOURCES
+from versions import CLAS_TERM_SOURCES, IRSC_ROLLOUT, ROUTE_GUARANTEE, ROUTE_SNAPSHOTS, SOURCES, directconnect_scope
 
 # Each rule is keyed by named pathway/program, target term, and student question.
 # Historical and explanatory documents are deliberately not operative rules.
 RULE_SCOPES = {
     **{source: ("uf-clas-cs", term, "program", None) for term, source in CLAS_TERM_SOURCES.items()},
-    "ucf-guarantee": ("directconnect", "dec-2026", "limited-access", None),
+    ROUTE_GUARANTEE: ("directconnect", "dec-2026", "limited-access", None),
 }
 
+# Compatibility view of the legacy context table.
 CONTEXT = {
-    ("directconnect", "fall-2025"): ("ucf-board-2025", "irsc-launch"),
-    ("directconnect", "dec-2026"): {"irsc": ("irsc-current",), "valencia": ("valencia-current",)},
+    ("directconnect", "fall-2025"): IRSC_ROLLOUT,
+    ("directconnect", "dec-2026"): {origin: sources[:1] for origin, sources in ROUTE_SNAPSHOTS.items()},
 }
 
 
@@ -50,20 +51,21 @@ def scoped(question):
     origin = question.get("origin")
     applicable = [source for source, (*scope, campus) in RULE_SCOPES.items()
                   if tuple(scope) == key and (campus is None or campus == origin)]
-    context = CONTEXT.get(key[:2], ())
-    if isinstance(context, dict):
-        if "ucf-guarantee" in applicable and origin not in context:
-            applicable.remove("ucf-guarantee")
-            context = ("ucf-guarantee",)
-        else:
-            context = context.get(origin, ())
-    elif origin != "irsc":
+    evidence_kind, evidence = directconnect_scope(key[1], origin) if key[0] == "directconnect" else ("unknown", ())
+    if evidence_kind == "snapshot":
+        context = evidence[:1]
+    elif evidence_kind == "rollout-context":
+        context = evidence
+    elif ROUTE_GUARANTEE in applicable:
+        applicable.remove(ROUTE_GUARANTEE)
+        context = (ROUTE_GUARANTEE,)
+    else:
         context = ()
     if applicable and key[2] == "limited-access":
         explanation = "UCF's published institutional route does not answer admission to a limited-access program."
     elif applicable:
         explanation = "Program and target term match the published prerequisite clause. This is not an admission decision."
-    elif "ucf-guarantee" in context:
+    elif ROUTE_GUARANTEE in context:
         explanation = (
             "Origin is missing or outside this retrieval slice's supported origin scope. "
             "UCF's published limited-access caveat is context only. No controlling clause applied; "
