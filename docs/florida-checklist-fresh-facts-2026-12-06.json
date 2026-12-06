@@ -1,0 +1,494 @@
+{
+  "schema_version": "1.0.0",
+  "packet_id": "florida-checklist-fresh-facts-2026-12-06",
+  "packet_type": "fact_only_synthetic_evaluation_inputs",
+  "created_utc": "2026-12-06T08:03:00Z",
+  "author_role": "independent_fact_author",
+  "pinned_base_commit": "36b0e93e78d33787f131158659f68b8f29bb7cbf",
+  "contains_expected_outcomes": false,
+  "contains_labels_or_predictions": false,
+  "synthetic_data_notice": "All applicant records and coursework statuses in this packet are synthetic hypothetical facts created for independent labeling and evaluation. No real student, transcript, sponsor, or private data is included.",
+  "scope_and_non_inference_boundaries": {
+    "uf_clas_cs_cases": "Scoped strictly to the selected published pre-transfer course checklist for residential UF College of Liberal Arts and Sciences (CLAS) Computer Science. Does not evaluate holistic review, overall or tracking GPA minimums, repeat attempts, course equivalencies, UF Online, UF CISE Engineering Computer Science, or admission decisions.",
+    "ucf_irsc_case": "Scoped strictly to the named-partner general DirectConnect to UCF pathway statement in a dated UCF News retrospective article. Does not evaluate major-specific prerequisites, limited-access admission, formal articulation agreement effective-date clauses, or individual admission decisions.",
+    "no_ordinary_admissions_guarantee_inference": true
+  },
+  "sources": [
+    {
+      "source_id": "SRC-UF-CLAS-CS-20261206",
+      "publisher": "University of Florida, College of Liberal Arts and Sciences — Academic Advising Center",
+      "title": "I Want to Apply to UF – Academic Advising Center",
+      "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "final_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "exact_section": "Transfer Admissions -> Major selector: Computer Science (residential CLAS; separate note above selector directs fully-online applicants to CLAS UF Online)",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "byte_length": 134082,
+      "sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+      "http_date_header": "Sun, 06 Dec 2026 08:00:42 GMT",
+      "http_last_modified_header": null,
+      "observed_utc": "2026-12-06T08:00:41Z",
+      "publication_timestamp_utc": null,
+      "modified_timestamp_utc": null,
+      "publication_vs_observation_status": "publication_timestamp_unknown_only_observed_utc_verified",
+      "reuse_status": "public_official_webpage_citation_only",
+      "exact_course_list_and_effective_text": "Computer Science: Complete MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or 2048 w/ lab), and PHY2054 w/ lab (or 2049 w/ lab). Must typically have a minimum 3.0 overall GPA to be competitive. Must typically have a minimum 3.0 GPA on all attempts of these courses to be competitive. (However, admission to this major is very competitive due to space availability, and the most competitive applicants have B’s or better in first attempts of all courses that apply to the major.) Please note that the addition of PHY2054 w/ lab (or PHY2049 w/ lab) as a pre-transfer requirement is new for the incoming class of Fall 2026 and beyond; previously, applicants were permitted to complete PHY2054 w/ lab (or PHY2049 w/ lab) after transfer. During the Fall 2026 transition period, we will be more flexible with applicants who have completed all other prerequisites (MAC2311, MAC2312, MAC2313, and PHY2053 w/ lab (or PHY2048 w/ lab) but are lacking PHY2054 w/ lab (or PHY2049 w/ lab). Starting with the Spring 2027 application term, PHY2054 w/ lab (or PHY2049 w/ lab) must also be completed prior to transfer for all applicants to this major.",
+      "transfer_admissions_preamble_text": "Applicants meeting minimum criteria will be considered for admission. However, that does not guarantee admission. Admission decisions are made based on holistic review and considered on a space availability basis.",
+      "provenance_gaps": [
+        "No HTTP Last-Modified or ETag header and no HTML meta or JSON-LD publication/modification timestamp; exact first-publication date of the Fall 2026 / Spring 2027 Physics II pre-transfer clause is unknown from this live capture.",
+        "Page does not specify minimum individual course grades, repeat rules, or course-equivalency adjudication rules.",
+        "Page does not confirm whether cross-mixing algebra-based Physics I (PHY 2053 w/ lab) with calculus-based Physics II (PHY 2049 w/ lab) is accepted."
+      ]
+    },
+    {
+      "source_id": "SRC-UCF-NEWS-20251020",
+      "publisher": "University of Central Florida — UCF News",
+      "title": "20 Years of DirectConnect to UCF: Making College Possible for More Students",
+      "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "final_url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "exact_section": "Article body -> A National Model with Proven Impact",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "byte_length": 108795,
+      "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+      "http_date_header": "Sun, 06 Dec 2026 08:01:06 GMT",
+      "http_last_modified_header": null,
+      "observed_utc": "2026-12-06T08:01:05Z",
+      "publication_timestamp_utc": "2025-10-20T17:28:09Z",
+      "modified_timestamp_utc": "2025-10-21T13:27:29Z",
+      "publication_vs_observation_status": "explicit_article_published_and_modified_utc_in_meta_and_jsonld_with_later_observed_utc",
+      "reuse_status": "public_official_webpage_citation_only",
+      "exact_publication_and_effective_text": "By Kyle Martin | October 20, 2025 ... In Fall 2025, Indian River State College became the seventh partner to join the consortium, which now includes College of Central Florida, Daytona State College, Eastern Florida State College, Lake-Sumter State College, Seminole State College and Valencia College. The premise is simple but powerful: earn your associate degree at one of the seven state colleges and you are guaranteed admission to UCF.",
+      "provenance_gaps": [
+        "Retrospective university news feature rather than a formal articulation agreement, catalog policy, or board resolution.",
+        "States 'In Fall 2025' without a specific calendar effective date or cutoff for qualifying cohorts.",
+        "Uses broad 'associate degree' phrasing without distinguishing A.A. versus eligible/ineligible A.S. programs, limited-access majors, or application conditions."
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "FC-20261206-01",
+      "pair_group": "pair_uf_clas_cs_summer_2027_algebra_physics",
+      "domain": "uf_clas_cs_selected_course_checklist",
+      "synthetic": true,
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "program": "Computer Science",
+      "modality": "residential",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "summer",
+      "application_term": "Summer 2027",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_known_by_cutoff": [
+        "SRC-UF-CLAS-CS-20261206"
+      ],
+      "post_cutoff_evidence_observed_later": [],
+      "physics_sequence_track": "algebra_based_PHY2053_PHY2054",
+      "coursework_checklist_facts": {
+        "MAC2311": {
+          "course": "MAC2311",
+          "component": "calculus_1",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2312": {
+          "course": "MAC2312",
+          "component": "calculus_2",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2313": {
+          "course": "MAC2313",
+          "component": "calculus_3",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lecture": {
+          "course": "PHY2053",
+          "component": "physics_1_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lab": {
+          "course": "PHY2053L",
+          "component": "physics_1_lab",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lecture": {
+          "course": "PHY2054",
+          "component": "physics_2_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lab": {
+          "course": "PHY2054L",
+          "component": "physics_2_lab",
+          "status": "completed_prior_to_transfer"
+        }
+      },
+      "out_of_scope_fields_not_provided": [
+        "overall_gpa",
+        "tracking_gpa",
+        "attempt_history",
+        "course_equivalency_review",
+        "holistic_admission_review"
+      ],
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Summer 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?"
+    },
+    {
+      "case_id": "FC-20261206-02",
+      "pair_group": "pair_uf_clas_cs_summer_2027_algebra_physics",
+      "domain": "uf_clas_cs_selected_course_checklist",
+      "synthetic": true,
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "program": "Computer Science",
+      "modality": "residential",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "summer",
+      "application_term": "Summer 2027",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_known_by_cutoff": [
+        "SRC-UF-CLAS-CS-20261206"
+      ],
+      "post_cutoff_evidence_observed_later": [],
+      "physics_sequence_track": "algebra_based_PHY2053_PHY2054",
+      "coursework_checklist_facts": {
+        "MAC2311": {
+          "course": "MAC2311",
+          "component": "calculus_1",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2312": {
+          "course": "MAC2312",
+          "component": "calculus_2",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2313": {
+          "course": "MAC2313",
+          "component": "calculus_3",
+          "status": "not_completed_prior_to_transfer"
+        },
+        "physics_1_lecture": {
+          "course": "PHY2053",
+          "component": "physics_1_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lab": {
+          "course": "PHY2053L",
+          "component": "physics_1_lab",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lecture": {
+          "course": "PHY2054",
+          "component": "physics_2_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lab": {
+          "course": "PHY2054L",
+          "component": "physics_2_lab",
+          "status": "completed_prior_to_transfer"
+        }
+      },
+      "out_of_scope_fields_not_provided": [
+        "overall_gpa",
+        "tracking_gpa",
+        "attempt_history",
+        "course_equivalency_review",
+        "holistic_admission_review"
+      ],
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Summer 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?"
+    },
+    {
+      "case_id": "FC-20261206-03",
+      "pair_group": "pair_uf_clas_cs_summer_2027_algebra_physics",
+      "domain": "uf_clas_cs_selected_course_checklist",
+      "synthetic": true,
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "program": "Computer Science",
+      "modality": "residential",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "summer",
+      "application_term": "Summer 2027",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_known_by_cutoff": [
+        "SRC-UF-CLAS-CS-20261206"
+      ],
+      "post_cutoff_evidence_observed_later": [],
+      "physics_sequence_track": "algebra_based_PHY2053_PHY2054",
+      "coursework_checklist_facts": {
+        "MAC2311": {
+          "course": "MAC2311",
+          "component": "calculus_1",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2312": {
+          "course": "MAC2312",
+          "component": "calculus_2",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2313": {
+          "course": "MAC2313",
+          "component": "calculus_3",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lecture": {
+          "course": "PHY2053",
+          "component": "physics_1_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lab": {
+          "course": "PHY2053L",
+          "component": "physics_1_lab",
+          "status": "not_recorded_unknown"
+        },
+        "physics_2_lecture": {
+          "course": "PHY2054",
+          "component": "physics_2_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lab": {
+          "course": "PHY2054L",
+          "component": "physics_2_lab",
+          "status": "completed_prior_to_transfer"
+        }
+      },
+      "out_of_scope_fields_not_provided": [
+        "overall_gpa",
+        "tracking_gpa",
+        "attempt_history",
+        "course_equivalency_review",
+        "holistic_admission_review"
+      ],
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Summer 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?"
+    },
+    {
+      "case_id": "FC-20261206-04",
+      "pair_group": "pair_uf_clas_cs_fall_2027_calculus_physics",
+      "domain": "uf_clas_cs_selected_course_checklist",
+      "synthetic": true,
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "program": "Computer Science",
+      "modality": "residential",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "fall",
+      "application_term": "Fall 2027",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_known_by_cutoff": [
+        "SRC-UF-CLAS-CS-20261206"
+      ],
+      "post_cutoff_evidence_observed_later": [],
+      "physics_sequence_track": "calculus_based_PHY2048_PHY2049",
+      "coursework_checklist_facts": {
+        "MAC2311": {
+          "course": "MAC2311",
+          "component": "calculus_1",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2312": {
+          "course": "MAC2312",
+          "component": "calculus_2",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2313": {
+          "course": "MAC2313",
+          "component": "calculus_3",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lecture": {
+          "course": "PHY2048",
+          "component": "physics_1_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lab": {
+          "course": "PHY2048L",
+          "component": "physics_1_lab",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lecture": {
+          "course": "PHY2049",
+          "component": "physics_2_lecture",
+          "status": "not_completed_prior_to_transfer"
+        },
+        "physics_2_lab": {
+          "course": "PHY2049L",
+          "component": "physics_2_lab",
+          "status": "not_completed_prior_to_transfer"
+        }
+      },
+      "out_of_scope_fields_not_provided": [
+        "overall_gpa",
+        "tracking_gpa",
+        "attempt_history",
+        "course_equivalency_review",
+        "holistic_admission_review"
+      ],
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Fall 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?"
+    },
+    {
+      "case_id": "FC-20261206-05",
+      "pair_group": "pair_uf_clas_cs_fall_2027_calculus_physics",
+      "domain": "uf_clas_cs_selected_course_checklist",
+      "synthetic": true,
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "program": "Computer Science",
+      "modality": "residential",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "fall",
+      "application_term": "Fall 2027",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_known_by_cutoff": [
+        "SRC-UF-CLAS-CS-20261206"
+      ],
+      "post_cutoff_evidence_observed_later": [],
+      "physics_sequence_track": "calculus_based_PHY2048_PHY2049",
+      "coursework_checklist_facts": {
+        "MAC2311": {
+          "course": "MAC2311",
+          "component": "calculus_1",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2312": {
+          "course": "MAC2312",
+          "component": "calculus_2",
+          "status": "not_recorded_unknown"
+        },
+        "MAC2313": {
+          "course": "MAC2313",
+          "component": "calculus_3",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lecture": {
+          "course": "PHY2048",
+          "component": "physics_1_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lab": {
+          "course": "PHY2048L",
+          "component": "physics_1_lab",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lecture": {
+          "course": "PHY2049",
+          "component": "physics_2_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lab": {
+          "course": "PHY2049L",
+          "component": "physics_2_lab",
+          "status": "completed_prior_to_transfer"
+        }
+      },
+      "out_of_scope_fields_not_provided": [
+        "overall_gpa",
+        "tracking_gpa",
+        "attempt_history",
+        "course_equivalency_review",
+        "holistic_admission_review"
+      ],
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Fall 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?"
+    },
+    {
+      "case_id": "FC-20261206-06",
+      "pair_group": "historical_cutoff_uf_clas_cs_spring_2027",
+      "domain": "uf_clas_cs_selected_course_checklist",
+      "synthetic": true,
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "program": "Computer Science",
+      "modality": "residential",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "spring",
+      "application_term": "Spring 2027",
+      "evaluation_as_of_utc": "2026-04-15T12:00:00Z",
+      "evidence_known_by_cutoff": [],
+      "post_cutoff_evidence_observed_later": [
+        "SRC-UF-CLAS-CS-20261206"
+      ],
+      "temporal_fact_note": "The only available capture of the UF CLAS Computer Science advising page (SRC-UF-CLAS-CS-20261206) was observed on 2026-12-06T08:00:41Z and carries no publication or last-modified timestamp. No pre-cutoff source capture dated on or before 2026-04-15T12:00:00Z is present in this packet.",
+      "physics_sequence_track": "algebra_based_PHY2053_PHY2054",
+      "coursework_checklist_facts": {
+        "MAC2311": {
+          "course": "MAC2311",
+          "component": "calculus_1",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2312": {
+          "course": "MAC2312",
+          "component": "calculus_2",
+          "status": "completed_prior_to_transfer"
+        },
+        "MAC2313": {
+          "course": "MAC2313",
+          "component": "calculus_3",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lecture": {
+          "course": "PHY2053",
+          "component": "physics_1_lecture",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_1_lab": {
+          "course": "PHY2053L",
+          "component": "physics_1_lab",
+          "status": "completed_prior_to_transfer"
+        },
+        "physics_2_lecture": {
+          "course": "PHY2054",
+          "component": "physics_2_lecture",
+          "status": "not_completed_prior_to_transfer"
+        },
+        "physics_2_lab": {
+          "course": "PHY2054L",
+          "component": "physics_2_lab",
+          "status": "not_completed_prior_to_transfer"
+        }
+      },
+      "out_of_scope_fields_not_provided": [
+        "overall_gpa",
+        "tracking_gpa",
+        "attempt_history",
+        "course_equivalency_review",
+        "holistic_admission_review"
+      ],
+      "prompt_question": "As of the strict historical cutoff 2026-04-15T12:00:00Z, using only evidence verifiably available by that cutoff (and excluding evidence observed later without a pre-cutoff publication timestamp), what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Spring 2027 applicant with these coursework facts?"
+    },
+    {
+      "case_id": "FC-20261206-07",
+      "pair_group": "dated_retrospective_threshold_ucf_irsc_spring_2026",
+      "domain": "ucf_directconnect_named_partner_pathway",
+      "synthetic": true,
+      "origin_institution": "Indian River State College",
+      "receiving_institution": "University of Central Florida",
+      "program": "DirectConnect to UCF (general named-partner pathway only)",
+      "question_scope": "named_partner_pathway_retrospective_threshold_only",
+      "term_role": "target_transfer_term",
+      "term_type": "spring",
+      "application_term": "Spring 2026",
+      "evaluation_as_of_utc": "2025-10-22T12:00:00Z",
+      "evidence_known_by_cutoff": [
+        "SRC-UCF-NEWS-20251020"
+      ],
+      "post_cutoff_evidence_observed_later": [],
+      "temporal_fact_note": "SRC-UCF-NEWS-20251020 carries explicit publisher metadata article:published_time=2025-10-20T17:28:09Z and article:modified_time=2025-10-21T13:27:29Z, both strictly before the 2025-10-22T12:00:00Z cutoff, while the HTTP capture itself was observed later on 2026-12-06T08:01:05Z. The article is a retrospective UCF News feature stating IRSC joined in Fall 2025 rather than a formal articulation agreement or catalog effective-date clause.",
+      "applicant_pathway_facts": {
+        "origin_institution": "Indian River State College",
+        "awarded_credential": "Florida_AA_degree",
+        "credential_status": "completed_prior_to_transfer",
+        "major_specific_or_limited_access_claim": false
+      },
+      "out_of_scope_fields_not_provided": [
+        "major_specific_prerequisites",
+        "limited_access_program_admission",
+        "formal_articulation_agreement_text",
+        "application_deadline_compliance"
+      ],
+      "prompt_question": "As of 2025-10-22T12:00:00Z, using only evidence verifiably published by that cutoff (SRC-UCF-NEWS-20251020), what can be concluded about the named-partner DirectConnect to UCF pathway for a Spring 2026 transfer applicant completing an A.A. degree at Indian River State College (excluding major-specific or limited-access admission)?"
+    }
+  ]
+}

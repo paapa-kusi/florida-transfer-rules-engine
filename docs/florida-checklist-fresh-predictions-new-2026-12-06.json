@@ -1,0 +1,993 @@
+{
+  "packet_id": "florida-checklist-fresh-facts-2026-12-06",
+  "packet_created_utc": "2026-12-06T08:03:00Z",
+  "fact_sha256": "be7bf47696048fb6b33e2b07d9b9dcc4119504e5c585d1fde3aa8a9091b8ee12",
+  "adapter_sha256": "afe832f8d8f3b7ac677c31343d1e082287d27ba02faa154678fdb22395acd7db",
+  "evaluator_revision": "8cda7b8828daf7e600d5c3ab89e305b9c1facc18",
+  "evaluator_sha256": "d02e5b6e98a04a5220847b6c78d6aa1f528eff0ad3b9911e84c83836ca6f63bf",
+  "registry_sha256": "a1c6ba81d1cf1a1b765f85b8701388ba1f55cd1b06cc30c31698f612f76ccd93",
+  "synthetic": true,
+  "scored": false,
+  "execution_counts": {
+    "evaluated": 7
+  },
+  "cases": [
+    {
+      "case_id": "FC-20261206-01",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "summer",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_cutoff_utc": "2026-12-06T08:00:41Z",
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Summer 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?",
+      "source_timing": [
+        {
+          "source_id": "SRC-UF-CLAS-CS-20261206",
+          "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+          "sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+          "observed_utc": "2026-12-06T08:00:41Z",
+          "publication_timestamp_utc": null,
+          "modified_timestamp_utc": null,
+          "exact_section": "Transfer Admissions -> Major selector: Computer Science (residential CLAS; separate note above selector directs fully-online applicants to CLAS UF Online)",
+          "reuse_status": "public_official_webpage_citation_only",
+          "policy_known_by_cutoff": true,
+          "capture_observed_by_cutoff": true
+        }
+      ],
+      "registry_binding": [
+        {
+          "clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-MODALITY-ONLINE-REDIRECT",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        }
+      ],
+      "common_mapped_input": {
+        "case_id": "FC-20261206-01",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Summer 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "COMPLETE",
+          "PHY2053L": "COMPLETE",
+          "PHY2048": "UNKNOWN",
+          "PHY2048L": "UNKNOWN",
+          "PHY2054": "COMPLETE",
+          "PHY2054L": "COMPLETE",
+          "PHY2049": "UNKNOWN",
+          "PHY2049L": "UNKNOWN"
+        }
+      },
+      "native_input_attempted": {
+        "case_id": "FC-20261206-01",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Summer 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "COMPLETE",
+          "PHY2053L": "COMPLETE",
+          "PHY2048": "UNKNOWN",
+          "PHY2048L": "UNKNOWN",
+          "PHY2054": "COMPLETE",
+          "PHY2054L": "COMPLETE",
+          "PHY2049": "UNKNOWN",
+          "PHY2049L": "UNKNOWN"
+        }
+      },
+      "execution": "evaluated",
+      "raw_output": {
+        "case_id": "FC-20261206-01",
+        "status": "MET",
+        "polarity": "POSITIVE",
+        "reason": null,
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "context_clause_ids": [],
+        "context_authority": {},
+        "temporal_scope": "application_term_rule",
+        "qualifiers": [
+          "SELECTED_CHECK_ONLY",
+          "COURSE_CHECKLIST_ONLY",
+          "APPLICATION_TERM_RULE",
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
+        ],
+        "unsupported_fields": [],
+        "unevaluated_fields": [],
+        "explanation": "Every course on the explicit required-course list is complete. No GPA, grade, credit or admission result is determined.",
+        "observation_sensitivity": null
+      }
+    },
+    {
+      "case_id": "FC-20261206-02",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "summer",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_cutoff_utc": "2026-12-06T08:00:41Z",
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Summer 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?",
+      "source_timing": [
+        {
+          "source_id": "SRC-UF-CLAS-CS-20261206",
+          "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+          "sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+          "observed_utc": "2026-12-06T08:00:41Z",
+          "publication_timestamp_utc": null,
+          "modified_timestamp_utc": null,
+          "exact_section": "Transfer Admissions -> Major selector: Computer Science (residential CLAS; separate note above selector directs fully-online applicants to CLAS UF Online)",
+          "reuse_status": "public_official_webpage_citation_only",
+          "policy_known_by_cutoff": true,
+          "capture_observed_by_cutoff": true
+        }
+      ],
+      "registry_binding": [
+        {
+          "clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-MODALITY-ONLINE-REDIRECT",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        }
+      ],
+      "common_mapped_input": {
+        "case_id": "FC-20261206-02",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Summer 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "MISSING",
+          "PHY2053": "COMPLETE",
+          "PHY2053L": "COMPLETE",
+          "PHY2048": "UNKNOWN",
+          "PHY2048L": "UNKNOWN",
+          "PHY2054": "COMPLETE",
+          "PHY2054L": "COMPLETE",
+          "PHY2049": "UNKNOWN",
+          "PHY2049L": "UNKNOWN"
+        }
+      },
+      "native_input_attempted": {
+        "case_id": "FC-20261206-02",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Summer 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "MISSING",
+          "PHY2053": "COMPLETE",
+          "PHY2053L": "COMPLETE",
+          "PHY2048": "UNKNOWN",
+          "PHY2048L": "UNKNOWN",
+          "PHY2054": "COMPLETE",
+          "PHY2054L": "COMPLETE",
+          "PHY2049": "UNKNOWN",
+          "PHY2049L": "UNKNOWN"
+        }
+      },
+      "execution": "evaluated",
+      "raw_output": {
+        "case_id": "FC-20261206-02",
+        "status": "NOT_MET",
+        "polarity": "NEGATIVE",
+        "reason": null,
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "context_clause_ids": [],
+        "context_authority": {},
+        "temporal_scope": "application_term_rule",
+        "qualifiers": [
+          "SELECTED_CHECK_ONLY",
+          "COURSE_CHECKLIST_ONLY",
+          "APPLICATION_TERM_RULE",
+          "UNMET:MAC2313",
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
+        ],
+        "unsupported_fields": [],
+        "unevaluated_fields": [],
+        "explanation": "Every listed alternative for at least one required course has a missing component; this is decisive for the course list only.",
+        "observation_sensitivity": null
+      }
+    },
+    {
+      "case_id": "FC-20261206-03",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "summer",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_cutoff_utc": "2026-12-06T08:00:41Z",
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Summer 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?",
+      "source_timing": [
+        {
+          "source_id": "SRC-UF-CLAS-CS-20261206",
+          "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+          "sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+          "observed_utc": "2026-12-06T08:00:41Z",
+          "publication_timestamp_utc": null,
+          "modified_timestamp_utc": null,
+          "exact_section": "Transfer Admissions -> Major selector: Computer Science (residential CLAS; separate note above selector directs fully-online applicants to CLAS UF Online)",
+          "reuse_status": "public_official_webpage_citation_only",
+          "policy_known_by_cutoff": true,
+          "capture_observed_by_cutoff": true
+        }
+      ],
+      "registry_binding": [
+        {
+          "clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-MODALITY-ONLINE-REDIRECT",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        }
+      ],
+      "common_mapped_input": {
+        "case_id": "FC-20261206-03",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Summer 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "COMPLETE",
+          "PHY2053L": "UNKNOWN",
+          "PHY2048": "UNKNOWN",
+          "PHY2048L": "UNKNOWN",
+          "PHY2054": "COMPLETE",
+          "PHY2054L": "COMPLETE",
+          "PHY2049": "UNKNOWN",
+          "PHY2049L": "UNKNOWN"
+        }
+      },
+      "native_input_attempted": {
+        "case_id": "FC-20261206-03",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Summer 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "COMPLETE",
+          "PHY2053L": "UNKNOWN",
+          "PHY2048": "UNKNOWN",
+          "PHY2048L": "UNKNOWN",
+          "PHY2054": "COMPLETE",
+          "PHY2054L": "COMPLETE",
+          "PHY2049": "UNKNOWN",
+          "PHY2049L": "UNKNOWN"
+        }
+      },
+      "execution": "evaluated",
+      "raw_output": {
+        "case_id": "FC-20261206-03",
+        "status": "ABSTAIN",
+        "polarity": "ABSTAIN",
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "context_authority": {},
+        "temporal_scope": "none",
+        "qualifiers": [
+          "COMPLETION_NOT_ESTABLISHED"
+        ],
+        "unsupported_fields": [],
+        "unevaluated_fields": [],
+        "explanation": "At least one required course has no wholly complete listed alternative and none is ruled out.",
+        "observation_sensitivity": null
+      }
+    },
+    {
+      "case_id": "FC-20261206-04",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "fall",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_cutoff_utc": "2026-12-06T08:00:41Z",
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Fall 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?",
+      "source_timing": [
+        {
+          "source_id": "SRC-UF-CLAS-CS-20261206",
+          "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+          "sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+          "observed_utc": "2026-12-06T08:00:41Z",
+          "publication_timestamp_utc": null,
+          "modified_timestamp_utc": null,
+          "exact_section": "Transfer Admissions -> Major selector: Computer Science (residential CLAS; separate note above selector directs fully-online applicants to CLAS UF Online)",
+          "reuse_status": "public_official_webpage_citation_only",
+          "policy_known_by_cutoff": true,
+          "capture_observed_by_cutoff": true
+        }
+      ],
+      "registry_binding": [
+        {
+          "clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-MODALITY-ONLINE-REDIRECT",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        }
+      ],
+      "common_mapped_input": {
+        "case_id": "FC-20261206-04",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Fall 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "UNKNOWN",
+          "PHY2053L": "UNKNOWN",
+          "PHY2048": "COMPLETE",
+          "PHY2048L": "COMPLETE",
+          "PHY2054": "UNKNOWN",
+          "PHY2054L": "UNKNOWN",
+          "PHY2049": "MISSING",
+          "PHY2049L": "MISSING"
+        }
+      },
+      "native_input_attempted": {
+        "case_id": "FC-20261206-04",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Fall 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "UNKNOWN",
+          "PHY2053L": "UNKNOWN",
+          "PHY2048": "COMPLETE",
+          "PHY2048L": "COMPLETE",
+          "PHY2054": "UNKNOWN",
+          "PHY2054L": "UNKNOWN",
+          "PHY2049": "MISSING",
+          "PHY2049L": "MISSING"
+        }
+      },
+      "execution": "evaluated",
+      "raw_output": {
+        "case_id": "FC-20261206-04",
+        "status": "ABSTAIN",
+        "polarity": "ABSTAIN",
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "context_authority": {},
+        "temporal_scope": "none",
+        "qualifiers": [
+          "COMPLETION_NOT_ESTABLISHED"
+        ],
+        "unsupported_fields": [],
+        "unevaluated_fields": [],
+        "explanation": "At least one required course has no wholly complete listed alternative and none is ruled out.",
+        "observation_sensitivity": null
+      }
+    },
+    {
+      "case_id": "FC-20261206-05",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "fall",
+      "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+      "evidence_cutoff_utc": "2026-12-06T08:00:41Z",
+      "prompt_question": "As of 2026-12-06T08:00:41Z, using only evidence known by that cutoff, what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Fall 2027 applicant with these coursework facts (excluding holistic GPA review and admission decisions)?",
+      "source_timing": [
+        {
+          "source_id": "SRC-UF-CLAS-CS-20261206",
+          "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+          "sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+          "observed_utc": "2026-12-06T08:00:41Z",
+          "publication_timestamp_utc": null,
+          "modified_timestamp_utc": null,
+          "exact_section": "Transfer Admissions -> Major selector: Computer Science (residential CLAS; separate note above selector directs fully-online applicants to CLAS UF Online)",
+          "reuse_status": "public_official_webpage_citation_only",
+          "policy_known_by_cutoff": true,
+          "capture_observed_by_cutoff": true
+        }
+      ],
+      "registry_binding": [
+        {
+          "clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-MODALITY-ONLINE-REDIRECT",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        }
+      ],
+      "common_mapped_input": {
+        "case_id": "FC-20261206-05",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Fall 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "UNKNOWN",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "UNKNOWN",
+          "PHY2053L": "UNKNOWN",
+          "PHY2048": "COMPLETE",
+          "PHY2048L": "COMPLETE",
+          "PHY2054": "UNKNOWN",
+          "PHY2054L": "UNKNOWN",
+          "PHY2049": "COMPLETE",
+          "PHY2049L": "COMPLETE"
+        }
+      },
+      "native_input_attempted": {
+        "case_id": "FC-20261206-05",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Fall 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "UNKNOWN",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "UNKNOWN",
+          "PHY2053L": "UNKNOWN",
+          "PHY2048": "COMPLETE",
+          "PHY2048L": "COMPLETE",
+          "PHY2054": "UNKNOWN",
+          "PHY2054L": "UNKNOWN",
+          "PHY2049": "COMPLETE",
+          "PHY2049L": "COMPLETE"
+        }
+      },
+      "execution": "evaluated",
+      "raw_output": {
+        "case_id": "FC-20261206-05",
+        "status": "ABSTAIN",
+        "polarity": "ABSTAIN",
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "context_authority": {},
+        "temporal_scope": "none",
+        "qualifiers": [
+          "COMPLETION_NOT_ESTABLISHED"
+        ],
+        "unsupported_fields": [],
+        "unevaluated_fields": [],
+        "explanation": "At least one required course has no wholly complete listed alternative and none is ruled out.",
+        "observation_sensitivity": null
+      }
+    },
+    {
+      "case_id": "FC-20261206-06",
+      "question_scope": "selected_published_pre_transfer_course_checklist_only",
+      "term_role": "application_term",
+      "term_type": "spring",
+      "evaluation_as_of_utc": "2026-04-15T12:00:00Z",
+      "evidence_cutoff_utc": "2026-04-15T12:00:00Z",
+      "prompt_question": "As of the strict historical cutoff 2026-04-15T12:00:00Z, using only evidence verifiably available by that cutoff (and excluding evidence observed later without a pre-cutoff publication timestamp), what is the status of the selected published pre-transfer course checklist for residential UF CLAS Computer Science for a Spring 2027 applicant with these coursework facts?",
+      "source_timing": [
+        {
+          "source_id": "SRC-UF-CLAS-CS-20261206",
+          "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+          "sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+          "observed_utc": "2026-12-06T08:00:41Z",
+          "publication_timestamp_utc": null,
+          "modified_timestamp_utc": null,
+          "exact_section": "Transfer Admissions -> Major selector: Computer Science (residential CLAS; separate note above selector directs fully-online applicants to CLAS UF Online)",
+          "reuse_status": "public_official_webpage_citation_only",
+          "policy_known_by_cutoff": false,
+          "capture_observed_by_cutoff": false
+        }
+      ],
+      "registry_binding": [
+        {
+          "clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        },
+        {
+          "clause_id": "UF-CLAS-MODALITY-ONLINE-REDIRECT",
+          "packet_source_id": "SRC-UF-CLAS-CS-20261206",
+          "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "registry_source_observed_date": "2026-12-06"
+        }
+      ],
+      "common_mapped_input": {
+        "case_id": "FC-20261206-06",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Spring 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-04-15",
+        "evidence_cutoff_date": "2026-04-15",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "COMPLETE",
+          "PHY2053L": "COMPLETE",
+          "PHY2048": "UNKNOWN",
+          "PHY2048L": "UNKNOWN",
+          "PHY2054": "MISSING",
+          "PHY2054L": "MISSING",
+          "PHY2049": "UNKNOWN",
+          "PHY2049L": "UNKNOWN"
+        }
+      },
+      "native_input_attempted": {
+        "case_id": "FC-20261206-06",
+        "scope": "RESTRICTED_MAJOR",
+        "subject": "uf-clas-cs",
+        "modality": "RESIDENTIAL",
+        "question": "REQUIRED_COURSE_CHECKLIST",
+        "term_kind": "APPLICATION",
+        "target_term": "Spring 2027",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2026-04-15",
+        "evidence_cutoff_date": "2026-04-15",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "UNKNOWN",
+          "status": "UNKNOWN",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UF-CLAS-CS-20261206"
+        ],
+        "course_statuses": {
+          "MAC2311": "COMPLETE",
+          "MAC2312": "COMPLETE",
+          "MAC2313": "COMPLETE",
+          "PHY2053": "COMPLETE",
+          "PHY2053L": "COMPLETE",
+          "PHY2048": "UNKNOWN",
+          "PHY2048L": "UNKNOWN",
+          "PHY2054": "MISSING",
+          "PHY2054L": "MISSING",
+          "PHY2049": "UNKNOWN",
+          "PHY2049L": "UNKNOWN"
+        }
+      },
+      "execution": "evaluated",
+      "raw_output": {
+        "case_id": "FC-20261206-06",
+        "status": "ABSTAIN",
+        "polarity": "ABSTAIN",
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "context_authority": {},
+        "temporal_scope": "none",
+        "qualifiers": [
+          "SOURCE_NOT_YET_OBSERVED",
+          "SOURCE_NOT_YET_OBSERVED"
+        ],
+        "unsupported_fields": [],
+        "unevaluated_fields": [],
+        "explanation": "The controlling clauses are not visible at the evaluation date.",
+        "observation_sensitivity": null
+      }
+    },
+    {
+      "case_id": "FC-20261206-07",
+      "question_scope": "named_partner_pathway_retrospective_threshold_only",
+      "term_role": "target_transfer_term",
+      "term_type": "spring",
+      "evaluation_as_of_utc": "2025-10-22T12:00:00Z",
+      "evidence_cutoff_utc": "2025-10-22T12:00:00Z",
+      "prompt_question": "As of 2025-10-22T12:00:00Z, using only evidence verifiably published by that cutoff (SRC-UCF-NEWS-20251020), what can be concluded about the named-partner DirectConnect to UCF pathway for a Spring 2026 transfer applicant completing an A.A. degree at Indian River State College (excluding major-specific or limited-access admission)?",
+      "source_timing": [
+        {
+          "source_id": "SRC-UCF-NEWS-20251020",
+          "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+          "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+          "observed_utc": "2026-12-06T08:01:05Z",
+          "publication_timestamp_utc": "2025-10-20T17:28:09Z",
+          "modified_timestamp_utc": "2025-10-21T13:27:29Z",
+          "exact_section": "Article body -> A National Model with Proven Impact",
+          "reuse_status": "public_official_webpage_citation_only",
+          "policy_known_by_cutoff": true,
+          "capture_observed_by_cutoff": false
+        }
+      ],
+      "registry_binding": [
+        {
+          "clause_id": "UCF-DC-LAUNCH-FALL2025",
+          "packet_source_id": "SRC-UCF-NEWS-20251020",
+          "registry_source_id": "SRC-UCF-NEWS-2025-10-20",
+          "registry_source_sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+          "registry_source_observed_date": "2026-12-06"
+        }
+      ],
+      "common_mapped_input": {
+        "case_id": "FC-20261206-07",
+        "scope": "INSTITUTION_PARTNER",
+        "subject": "irsc->ucf",
+        "modality": "NOT_APPLICABLE",
+        "question": "PARTNER_ROUTE",
+        "term_kind": "ENTRY",
+        "target_term": "Spring 2026",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2025-10-22",
+        "evidence_cutoff_date": "2025-10-22",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "AA",
+          "status": "AWARDED",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UCF-NEWS-20251020"
+        ],
+        "course_statuses": {}
+      },
+      "native_input_attempted": {
+        "case_id": "FC-20261206-07",
+        "scope": "INSTITUTION_PARTNER",
+        "subject": "irsc->ucf",
+        "modality": "NOT_APPLICABLE",
+        "question": "PARTNER_ROUTE",
+        "term_kind": "ENTRY",
+        "target_term": "Spring 2026",
+        "question_as_of": "TARGET_TERM",
+        "evaluation_date": "2025-10-22",
+        "evidence_cutoff_date": "2025-10-22",
+        "observation_date": "2026-12-06",
+        "award": {
+          "kind": "AA",
+          "status": "AWARDED",
+          "award_month": null,
+          "award_term": null
+        },
+        "physics_ii_lecture": "UNKNOWN",
+        "physics_ii_lab": "UNKNOWN",
+        "program_access": "UNKNOWN",
+        "unmodeled_facts": {},
+        "source_snapshot_ids": [
+          "SRC-UCF-NEWS-20251020"
+        ],
+        "course_statuses": {}
+      },
+      "execution": "evaluated",
+      "raw_output": {
+        "case_id": "FC-20261206-07",
+        "status": "ABSTAIN",
+        "polarity": "ABSTAIN",
+        "reason": "TEMPORAL_LIMIT",
+        "cited_clause_ids": [],
+        "context_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "context_authority": {
+          "UCF-DC-LAUNCH-FALL2025": "PARTNER_TERM_STATEMENT"
+        },
+        "temporal_scope": "none",
+        "qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM",
+          "CONTEXT_SNAPSHOT_AFTER_CUTOFF:UCF-DC-LAUNCH-FALL2025"
+        ],
+        "unsupported_fields": [],
+        "unevaluated_fields": [],
+        "explanation": "No documented, scoped claim validates eligibility for this term.",
+        "observation_sensitivity": null
+      }
+    }
+  ]
+}
