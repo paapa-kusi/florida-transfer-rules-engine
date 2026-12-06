@@ -1,11 +1,15 @@
 """Synthetic evidence tests. No real capture, benchmark label or holdout fixture is read."""
 
 from dataclasses import replace
+from datetime import date
 from hashlib import sha256
 import json
 import unittest
+from unittest.mock import patch
 
-from dev_adapter import ClaimSpans, evaluate_packet
+import dev_adapter
+
+from dev_adapter import ClaimSpans, clause_fingerprint, evaluate_packet
 import typed_policy as tp
 
 
@@ -46,7 +50,7 @@ class ExactClauseEvidenceTests(unittest.TestCase):
         clause = next(c for c in base.clauses if c.role == "AS_NONE")
         self.clause = replace(clause, source_sha256=digest(BODY))
         self.registry = tp.Registry([self.clause, *(c for c in base.clauses if c.role == "PARTNER_TERM")])
-        self.review = ClaimSpans("AS_NONE", "Reviewed section", ((3, 3 + len(SPAN), digest(SPAN)),))
+        self.review = ClaimSpans(clause_fingerprint(self.clause), "Reviewed section", ((3, 3 + len(SPAN), digest(SPAN)),))
         self.source = dict(
             source_id=SOURCE, url=self.clause.source_url, sha256=digest(BODY), bytes=len(BODY),
             http_status=200, is_official_source=True, section=self.review.section, source_origin="official_verified",
@@ -95,10 +99,52 @@ class ExactClauseEvidenceTests(unittest.TestCase):
 
     def test_claim_span_must_match_bytes_and_clause_role(self):
         for review in (replace(self.review, spans=((3, 5, digest(SPAN)),)),
-                       replace(self.review, role="GUARANTEE_AND_PROGRAM_SCOPE")):
+                       replace(self.review, clause_sha256="0" * 64)):
             result = self.run_case(review=review)
             self.assertEqual(result["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
             self.assertEqual(result["source_issues"], {SOURCE: "CLAIM_SPAN_NOT_VERIFIED"})
+
+    def test_review_cannot_be_rebound_to_a_different_clause_or_capture(self):
+        for fields, contact, body in (
+            ({"source_id": "OTHER"}, {"source_id": "OTHER"}, BODY),
+            ({"source_url": "https://example.invalid"}, {"url": "https://example.invalid"}, BODY),
+            ({"source_sha256": digest(BODY + b" ")}, {"sha256": digest(BODY + b" "), "bytes": len(BODY) + 1}, BODY + b" "),
+            ({"scope": tp.Scope.RESTRICTED_MAJOR}, {}, BODY),
+            ({"subject": "valencia->ucf"}, {}, BODY),
+            ({"tense": tp.Tense.DATED_STATEMENT}, {}, BODY),
+            ({"publication_date": date(2026, 5, 1)}, {"publication_date": "2026-05-01"}, BODY),
+            ({"last_modified_date": None}, {"last_modified_date": None}, BODY),
+            ({"source_observed_date": date(2026, 6, 1)}, {"source_observed_date": "2026-06-01"}, BODY),
+            ({"provenance_status": "UNVERIFIED"}, {}, BODY),
+        ):
+            with self.subTest(fields=fields):
+                rebound = replace(self.clause, **fields)
+                self.registry = tp.Registry([rebound])
+                row = self.run_case(changes={"source_tags": [rebound.source_id]},
+                                    sources=[{**self.source, **contact}], captures={rebound.source_id: body})
+                self.assertEqual(row["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+                self.assertEqual(row["source_issues"], {rebound.source_id: "CLAIM_SPAN_NOT_VERIFIED"})
+        unverified = replace(self.clause, provenance_status="UNVERIFIED")
+        self.registry = tp.Registry([unverified])
+        row = self.run_case(review=replace(self.review, clause_sha256=clause_fingerprint(unverified)))
+        self.assertEqual(row["bound_clause_ids"], [])
+
+    def test_call_uses_snapshots_of_inputs_even_if_caller_rebinds_them(self):
+        reviews = {self.clause.clause_id: self.review}
+        captures = {SOURCE: BODY}
+        raw = packet(sources=[self.source])
+        original = dev_adapter._claims
+
+        def rebind(*args):
+            self.registry.clauses = ()
+            self.registry.checklists = ()
+            reviews.clear()
+            captures.clear()
+            return original(*args)
+
+        with patch.object(dev_adapter, "_claims", side_effect=rebind):
+            receipt = evaluate_packet(raw, captures, registry=self.registry, reviewed_claims=reviews, expected_sha256=digest(raw))
+        self.assertEqual(receipt["rows"][0]["status"], "CREDENTIAL_OUTSIDE_ROUTE")
 
     def test_cutoff_and_forged_artifact_do_not_admit_evidence(self):
         early = {"evidence_cutoff_date": "2026-06-30"}
@@ -114,7 +160,7 @@ class ExactClauseEvidenceTests(unittest.TestCase):
         partner = replace(partner, source_sha256=digest(BODY))
         contact = {**self.source, "source_id": OPTIONAL, "url": partner.source_url,
                    "publication_date": "2025-10-20", "last_modified_date": "2025-10-21"}
-        spans = replace(self.review, role=partner.role)
+        spans = replace(self.review, clause_sha256=clause_fingerprint(partner))
         for cutoff, status in (("2025-10-19", "ABSTAIN"), ("2025-10-20", "ABSTAIN"),
                                ("2025-10-21", "PRELAUNCH_NOT_AVAILABLE")):
             with self.subTest(cutoff=cutoff):

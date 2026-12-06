@@ -2,43 +2,49 @@
 
 import argparse
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+from enum import Enum
 from hashlib import sha256
 import json
 from pathlib import Path
+from types import MappingProxyType
 
 import typed_policy as tp
 
 
 @dataclass(frozen=True)
 class ClaimSpans:
-    role: str
+    clause_sha256: str
     section: str
     # Zero-based half-open byte intervals and their digests in the registered response.
     spans: tuple[tuple[int, int, str], ...]
 
+    def __post_init__(self):
+        object.__setattr__(self, "spans", tuple(tuple(span) for span in self.spans))
+
     def matches(self, clause, section, content):
-        return (self.role, self.section) == (clause.role, section) and bool(self.spans) and all(
+        return clause.provenance_status == "FROZEN_PACKET" and self.section == section \
+            and self.clause_sha256 == clause_fingerprint(clause) and bool(self.spans) and all(
             0 <= start < end <= len(content) and digest(content[start:end]) == expected
             for start, end, expected in self.spans
         )
 
 
 IRSC_PAGE_SECTION = "DirectConnect to UCF program overview, footnote, and A.S. eligibility note"
-# The original response digests, scope and dates come from the typed registry.
+# Independently pin the complete reviewed clause, including its scope, authority and dates.
 # These spans were reviewed against the surviving exact bytes in the local reconciliation vault.
-REVIEWED_CLAIMS = {
-    "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE": ClaimSpans("GUARANTEE_AND_PROGRAM_SCOPE", IRSC_PAGE_SECTION, (
+REVIEWED_CLAIMS = MappingProxyType({
+    "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE": ClaimSpans("631bf1d807c11f6ec82a0c54e716c56a76f88b62d43aafef644e8eee9e9f589b", IRSC_PAGE_SECTION, (
         (301960, 302069, "da97160bbf282da7668eb93d9b773b9693136a80f125997b25b1e53c771d4fbf"),
         (311867, 312072, "b60a019492da5019eaa7d31f7f70cbef38ef373a1a324c27f41e07bed821d1b7"),
     )),
-    "IRSC-DC-LEGAL-AS-NONE-CURRENTLY": ClaimSpans("AS_NONE", IRSC_PAGE_SECTION, (
+    "IRSC-DC-LEGAL-AS-NONE-CURRENTLY": ClaimSpans("2e910c918155aab9103607c63e69d447fb0b9acc6d419b22011aaff8786ed8af", IRSC_PAGE_SECTION, (
         (312153, 312294, "c1abe35f7337ad58e1b379186c1f2ce6b5cb6bd2d15c1052b9620a9fb0e502e7"),
     )),
-    "IRSC-DC-ALUMNI-HISTORICAL-AA": ClaimSpans("ALUMNI_AA", "Partnership announcement body", (
+    "IRSC-DC-ALUMNI-HISTORICAL-AA": ClaimSpans("473037506d7054c068e68a2fac3e4680ad33ba5334077a3b28bbdc0e0cbf43c2", "Partnership announcement body", (
         (265983, 266175, "2218c6e6a274d8ef854146ed42274ab4a304d7c33d43ddb9a55d9d4d90252426"),
     )),
-}
+})
 
 FACT_KEYS = ("scope", "subject", "modality", "term_kind", "target_term", "question_as_of",
              "evaluation_date", "observation_date", "program_access")
@@ -58,6 +64,13 @@ COURSE_STATES = {"COMPLETED": "COMPLETE", "NOT_COMPLETED": "MISSING", "UNKNOWN":
 
 def digest(raw):
     return sha256(raw).hexdigest()
+
+
+def clause_fingerprint(clause):
+    """Canonical digest of the entire reviewed clause and its provenance."""
+    payload = json.dumps(asdict(clause), sort_keys=True, separators=(",", ":"),
+                         default=lambda value: value.name if isinstance(value, Enum) else value.isoformat())
+    return digest(payload.encode())
 
 
 def _claims(registry, contacts, captures, reviewed_claims):
@@ -180,8 +193,8 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
                                  "is_official_source", "publication_date", "last_modified_date", "source_observed_date"), "source contact",
                        optional=("observed_utc", "page_created_meta_utc", "provenance_limits",
                                  "publisher", "reuse_status", "verified_fact_summary"))
-    registry = tp.default_registry() if registry is None else registry
-    admitted, issues = _claims(registry, contacts, captures, reviewed_claims)
+    registry = tp.default_registry() if registry is None else tp.Registry(registry.clauses, registry.checklists)
+    admitted, issues = _claims(registry, contacts, dict(captures), dict(reviewed_claims))
     rows, ids = [], set()
     if not isinstance(packet["cases"], list) or len(packet["cases"]) != packet["case_count"]:
         raise ValueError("Development case count does not match")
