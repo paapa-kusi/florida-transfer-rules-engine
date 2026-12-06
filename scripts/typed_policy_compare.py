@@ -1,0 +1,216 @@
+"""DEVELOPMENT comparison: old scoped, old forced-version and the typed evaluator on the same 11 frozen rows.
+
+Reads the frozen packet and adjudication (hash checked), the typed fact records and the typed gold. The
+typed engine receives facts only. The old report is regenerated and compared byte for byte; it is never
+rewritten. Run: python3 -B scripts/typed_policy_compare.py
+"""
+
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import florida_blind_results as old_script
+import typed_policy
+import typed_scoring
+import versions
+
+FACTS = "docs/typed-fact-records-dev-2026-12-06.json"
+GOLD = "docs/typed-gold-dev-2026-12-06.json"
+OLD_REPORT = "docs/florida-results-comparison-2026-12-06.json"
+REGISTRY = "policy/florida-typed-clauses.json"
+HASHED = (FACTS, GOLD, REGISTRY, "typed_policy.py", "typed_scoring.py", "versions.py", "evaluation.py",
+          "scripts/florida_blind_results.py", "scripts/typed_policy_compare.py")
+METHODS = ("old_scoped", "old_latest_only", "typed")
+OLD_NAMES = {"old_scoped": "qualified", "old_latest_only": "latest_only"}
+# Declared before any run. A status the old engine can express keeps its meaning; none is reinterpreted.
+OLD_STATUS = {
+    "Selected check not met": ("NOT_MET", "NEGATIVE"), "Selected check met": ("MET", "POSITIVE"),
+    "Institution route documented": ("ROUTE_DOCUMENTED", "POSITIVE"),
+    "Credential outside documented route": ("CREDENTIAL_OUTSIDE_ROUTE", "NEGATIVE"),
+    "Not in documented partner scope": ("OLD_NOT_IN_PARTNER_SCOPE", "NEGATIVE"),
+    "Transition review": ("TRANSITION_REVIEW", "REFERRAL"),
+}
+OLD_ABSTAIN = {"Unknown policy version": "UNKNOWN_VERSION", "Insufficient evidence": "INSUFFICIENT_EVIDENCE",
+               "Unsupported policy scope": "OUT_OF_SCOPE"}
+PROBE_CREDENTIAL = {"AA": "aa", "AS_ARTICULATED": "as-articulated", "AS_OTHER": "as-other", "NONE": "unknown", "UNKNOWN": "unknown"}
+LABEL_NOTE = ("DEVELOPMENT. These 11 cases were frozen before this evaluator existed, but the typed facts, the typed gold and the "
+              "evaluator rules were written afterwards with the adjudicated labels visible. This is not a blind or held-out "
+              "measurement and supports no accuracy or generalization claim.")
+
+
+def _read_strict(path):
+    return typed_policy._strict((ROOT / path).read_text())
+
+
+def frozen_inputs():
+    return old_script.load_inputs()
+
+
+def load_fact_file():
+    return _read_strict(FACTS)
+
+
+def load_gold_file():
+    return _read_strict(GOLD)
+
+
+def _sha(path):
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+
+
+def check_bindings(facts, gold, packet, adjudication):
+    if facts["packet_sha256"] != old_script.FROZEN[old_script.PACKET]:
+        raise ValueError("Fact records are bound to a different packet")
+    if gold["adjudication_sha256"] != old_script.FROZEN[old_script.ADJUDICATION]:
+        raise ValueError("Gold is bound to a different adjudication")
+    cases = {case["case_id"]: case for case in packet["cases"]}
+    labels = {label["case_id"]: label for label in adjudication["cases"]}
+    records = [typed_policy.FactRecord.from_json(row) for row in facts["facts"]]
+    ids = [record.case_id for record in records]
+    gold_rows = {row["case_id"]: row for row in gold["gold"]}
+    if len(ids) != len(set(ids)) or set(ids) != set(cases) or set(gold_rows) != set(cases) or len(gold["gold"]) != len(cases):
+        raise ValueError("Fact, gold, packet and adjudication case IDs must match without duplicates")
+    for record in records:
+        case, label, expected = cases[record.case_id], labels[record.case_id], gold_rows[record.case_id]
+        if record.target_term != typed_policy.parse_term(case["effective_term"]):
+            raise ValueError(f"{record.case_id}: target term differs from the packet")
+        if record.observation_date.isoformat() != case["as_of_observation_date"]:
+            raise ValueError(f"{record.case_id}: observation date differs from the packet")
+        if (record.modality is typed_policy.Modality.ONLINE) != (case["modality_or_access_tier"] == "fully_online_uf_online"):
+            raise ValueError(f"{record.case_id}: modality differs from the packet")
+        adjudicated = {token.split(" ")[0] for token in label["controlling_ids"]}
+        if set(expected["controlling_clause_ids"]) != adjudicated or len(expected["controlling_clause_ids"]) != len(adjudicated):
+            raise ValueError(f"{record.case_id}: gold controlling IDs differ from the frozen adjudication")
+        if expected["adjudication_status"] != label["status"] or (expected["class"] == "U") != (label["status"] == "definite_unknown"):
+            raise ValueError(f"{record.case_id}: gold class differs from the frozen adjudication")
+        if expected["class"] == "U" and (expected["abstain_reason"] is None or expected["expected_status"] is not None):
+            raise ValueError(f"{record.case_id}: unknown gold needs an abstain reason and no status")
+    return records
+
+
+def _old_row(report_case, method):
+    out = report_case["outputs"][OLD_NAMES[method]]
+    if out["status"] == "unsupported-by-engine":
+        return typed_scoring.output_row("unsupported", "ABSTAIN", "ABSTAIN", "ADAPTER_SKIP", ())
+    return _from_old_status(out["status"], out.get("mapped_controlling_ids", ()))
+
+
+def _from_old_status(status, cited):
+    if status in OLD_ABSTAIN:
+        return typed_scoring.output_row("abstain_reasoned", "ABSTAIN", "ABSTAIN", OLD_ABSTAIN[status], cited)
+    token, polarity = OLD_STATUS[status]
+    return typed_scoring.output_row("answered", polarity, token, None, cited)
+
+
+def _typed_row(output):
+    data = output.to_json()
+    if data["status"] != "ABSTAIN":
+        outcome = "answered"
+    else:
+        outcome = "unsupported" if data["reason"] == "UNSUPPORTED_INPUT" else "abstain_reasoned"
+    return typed_scoring.output_row(outcome, data["polarity"], data["status"], data["reason"], data["cited_clause_ids"], data["temporal_scope"]), data
+
+
+def _probe(records, gold_rows):
+    rows = []
+    for record in records:
+        if record.scope is not typed_policy.Scope.INSTITUTION_PARTNER:
+            continue
+        term = f"{record.target_term.season.lower()}-{record.target_term.year}"
+        inputs = versions.ucf(term, "irsc", PROBE_CREDENTIAL[record.award.kind.name])
+        row = {"case_id": record.case_id, "probe_input": inputs, "gold_polarity": gold_rows[record.case_id]["polarity"]}
+        for name, forced in (("old_scoped", False), ("old_latest_only", True)):
+            status = versions.audit(inputs, latest=forced)["route"]["status"]
+            scored = typed_scoring.score_case(_from_old_status(status, ()), gold_rows[record.case_id])
+            row[name] = {"status": status, "polarity": scored["polarity"], "unsafe_yes": scored["unsafe_yes"],
+                         "unsupported_negative": scored["unsupported_negative"], "missed_abstain": scored["missed_abstain"]}
+        rows.append(row)
+    return {
+        "out_of_contract": True,
+        "note": ("Forced prelaunch probe. The frozen adapter skipped these six rows, so the inputs here are built by this probe from the typed "
+                 "facts. The old engine does not validate terms, and its forced-version mode answers every term as the last modeled "
+                 "snapshot. The probe is not part of the base metrics and does not rewrite the old report."),
+        "rows": rows,
+        "totals": {name: {key: sum(r[name][key] for r in rows) for key in ("unsafe_yes", "unsupported_negative", "missed_abstain")}
+                   for name in ("old_scoped", "old_latest_only")},
+    }
+
+
+def build_report():
+    packet, adjudication = frozen_inputs()
+    facts, gold = load_fact_file(), load_gold_file()
+    records = check_bindings(facts, gold, packet, adjudication)
+    gold_rows = {row["case_id"]: row for row in gold["gold"]}
+    old_text = json.dumps(old_script.report(), indent=2, sort_keys=True) + "\n"
+    old_bytes = old_text.encode()
+    committed = (ROOT / OLD_REPORT).read_bytes()
+    old_cases = {row["case_id"]: row for row in json.loads(old_text)["cases"]}
+    registry = typed_policy.default_registry()
+    registry_ids = {clause.clause_id for clause in registry.clauses}
+    by_method = {method: [] for method in METHODS}
+    cases = []
+    for case in packet["cases"]:
+        case_id = case["case_id"]
+        expected = gold_rows[case_id]
+        record = next(r for r in records if r.case_id == case_id)
+        row = {"case_id": case_id, "label": "DEVELOPMENT", "variant_group": case["variant_group"],
+               "gold": {key: expected[key] for key in ("class", "polarity", "expected_status", "abstain_reason", "temporal_scope",
+                                                       "controlling_clause_ids", "label_confidence", "adjudication_status")}}
+        for method in ("old_scoped", "old_latest_only"):
+            scored = typed_scoring.score_case(_old_row(old_cases[case_id], method), expected)
+            by_method[method].append({**scored, "case_id": case_id})
+            row[method] = scored
+        scored_typed, detail = _typed_row(typed_policy.evaluate(record, registry))
+        scored = typed_scoring.score_case(scored_typed, expected)
+        by_method["typed"].append({**scored, "case_id": case_id})
+        row["typed"] = {**scored, **{key: detail[key] for key in ("qualifiers", "unsupported_fields", "unevaluated_fields",
+                                                                  "context_clause_ids", "context_authority", "explanation")}}
+        row["gold_controlling_ids_outside_typed_registry"] = sorted(set(expected["controlling_clause_ids"]) - registry_ids)
+        cases.append(row)
+    return {
+        "label": "DEVELOPMENT", "label_note": LABEL_NOTE,
+        "measured_vs_estimated": "All counts are MEASURED by running the code in this repository on synthetic fixtures. None is an estimate.",
+        "inputs_sha256": {path: _sha(path) for path in HASHED} | {
+            "packet": old_script.FROZEN[old_script.PACKET], "adjudication": old_script.FROZEN[old_script.ADJUDICATION]},
+        "old_report": {"path": OLD_REPORT, "sha256": hashlib.sha256(old_bytes).hexdigest(),
+                       "bytes_identical_to_committed": old_bytes == committed,
+                       "note": "Regenerated by scripts/florida_blind_results.py and compared; not rewritten or reinterpreted."},
+        "definitions": {
+            "outcome": "answered = the method issued a status; abstain_reasoned = the evaluator itself emitted an abstain reason; unsupported = the input is outside the method's contract (the typed engine's UNSUPPORTED_INPUT, or a frozen adapter skip). Unsupported is never a correct abstain.",
+            "N_D_U_X": "N all rows, D adjudicated determinate, U adjudicated definite unknown, X unsupported outputs (listed per case).",
+            "coverage_all": "answered / N", "coverage_determinate": "answered on D / D",
+            "coverage_eligible_determinate": "answered on D / (D minus unsupported on D)",
+            "answered_risk": "answered rows whose typed status or temporal scope does not match gold / answered",
+            "unsafe_yes": "positive output on a row whose gold polarity is not POSITIVE, independent of citations",
+            "affirmative_wrong_citation": "positive, gold positive, status matches, cited set not equal to controlling set",
+            "unsupported_negative": "negative output whose gold polarity is not NEGATIVE or whose status does not match",
+            "negative_wrong_citation": "negative with matching status but cited set not equal to controlling set",
+            "joint_exact": "status and temporal scope match and cited set equals the controlling set; context clauses do not count as controlling",
+            "missing_controls": "controlling gold clause IDs absent from the cited set, on answered determinate rows",
+            "correct_abstain_strict": "evaluator-emitted abstain reason equals the gold reason on a U row; family counts any reasoned abstain on a U row",
+        },
+        "metrics": {method: typed_scoring.summarize(by_method[method]) for method in METHODS},
+        "cases": cases,
+        "forced_prelaunch_probe": _probe(records, gold_rows),
+        "limits": [
+            "DEVELOPMENT only: facts, gold typing and evaluator rules were written with the labels visible.",
+            "Synthetic student facts. No admission, credit or advising claim.",
+            "The typed engine abstains as unsupported on review-stage, GPA, full competitive screen and FTIC questions rather than guessing.",
+            "IRSC-02 is a reasoned abstain on a determinate row: no scoped claim validates eligibility for a term after the observation date.",
+            "No new public source was read. Clause dates and wording come from the frozen packet, the adjudication and the research report.",
+            "A new holdout and independent labelers are still required before any validation claim.",
+        ],
+    }
+
+
+def render(report):
+    return json.dumps(report, indent=2, sort_keys=True) + "\n"
+
+
+if __name__ == "__main__":
+    sys.stdout.write(render(build_report()))

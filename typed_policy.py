@@ -1,0 +1,574 @@
+"""Small typed public evaluator for two Florida transfer scopes.
+
+Scopes: UF CLAS residential Computer Science (Physics II with lab) and the IRSC to UCF
+DirectConnect institution route. Every date and term is explicit. There is no parameter that
+chooses a policy version. Hypothetical facts only; no credit, eligibility or admission decision.
+"""
+import json
+from dataclasses import dataclass, field
+from datetime import date
+from enum import Enum
+from pathlib import Path
+
+REGISTRY_PATH = Path(__file__).parent / "policy/florida-typed-clauses.json"
+SEASONS = {"SPRING": 1, "SUMMER": 2, "FALL": 3}
+
+
+class Scope(Enum):
+    STATEWIDE_2PLUS2 = "STATEWIDE_2PLUS2"
+    INSTITUTION_PARTNER = "INSTITUTION_PARTNER"
+    RESTRICTED_MAJOR = "RESTRICTED_MAJOR"
+
+
+class Modality(Enum):
+    RESIDENTIAL = "RESIDENTIAL"
+    ONLINE = "ONLINE"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+    UNKNOWN = "UNKNOWN"
+
+
+class TermKind(Enum):
+    APPLICATION = "APPLICATION"
+    ENTRY = "ENTRY"
+    UNKNOWN = "UNKNOWN"
+
+
+class Question(Enum):
+    MINIMUM_CRITERIA = "MINIMUM_CRITERIA"
+    SELECTED_PHYSICS_II_LAB = "SELECTED_PHYSICS_II_LAB"
+    REVIEW_STAGE_GATE = "REVIEW_STAGE_GATE"
+    PARTNER_ROUTE = "PARTNER_ROUTE"
+    CREDENTIAL_QUALIFIES = "CREDENTIAL_QUALIFIES"
+    LIMITED_ACCESS_ADMISSION = "LIMITED_ACCESS_ADMISSION"
+    APPLICANT_CLASSIFICATION = "APPLICANT_CLASSIFICATION"
+
+
+class AsOf(Enum):
+    OBSERVATION_DATE = "OBSERVATION_DATE"
+    TARGET_TERM = "TARGET_TERM"
+
+
+class CourseStatus(Enum):
+    COMPLETE = "COMPLETE"
+    MISSING = "MISSING"
+    IN_PROGRESS = "IN_PROGRESS"
+    UNKNOWN = "UNKNOWN"
+
+
+class ProgramAccess(Enum):
+    LIMITED_ACCESS = "LIMITED_ACCESS"
+    NOT_LIMITED_ACCESS = "NOT_LIMITED_ACCESS"
+    UNKNOWN = "UNKNOWN"
+
+
+class AwardKind(Enum):
+    AA = "AA"
+    AS_ARTICULATED = "AS_ARTICULATED"
+    AS_OTHER = "AS_OTHER"
+    NONE = "NONE"
+    UNKNOWN = "UNKNOWN"
+
+
+class AwardStatus(Enum):
+    AWARDED = "AWARDED"
+    PLANNED = "PLANNED"
+    UNKNOWN = "UNKNOWN"
+
+
+class EventKind(Enum):
+    STANDING_PAGE = "STANDING_PAGE"
+    PROPOSAL = "PROPOSAL"
+    COMMITTEE_RECOMMENDATION = "COMMITTEE_RECOMMENDATION"
+    ISSUER_ANNOUNCEMENT = "ISSUER_ANNOUNCEMENT"
+    PARTNER_TERM_STATEMENT = "PARTNER_TERM_STATEMENT"
+    RESCISSION = "RESCISSION"
+
+
+class Tense(Enum):
+    TERM_RULE = "TERM_RULE"
+    PRESENT_TENSE = "PRESENT_TENSE"
+    DATED_STATEMENT = "DATED_STATEMENT"
+
+
+class Status(Enum):
+    MET = "MET"
+    ROUTE_DOCUMENTED = "ROUTE_DOCUMENTED"
+    NOT_MET = "NOT_MET"
+    NOT_IN_SCOPE_OF_ROUTE = "NOT_IN_SCOPE_OF_ROUTE"
+    PRELAUNCH_NOT_AVAILABLE = "PRELAUNCH_NOT_AVAILABLE"
+    CREDENTIAL_OUTSIDE_ROUTE = "CREDENTIAL_OUTSIDE_ROUTE"
+    ABSTAIN = "ABSTAIN"
+
+
+class Reason(Enum):
+    UNKNOWN_VERSION = "UNKNOWN_VERSION"
+    INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
+    OUT_OF_SCOPE = "OUT_OF_SCOPE"
+    TEMPORAL_LIMIT = "TEMPORAL_LIMIT"
+    UNSUPPORTED_INPUT = "UNSUPPORTED_INPUT"
+    SOURCE_CONFLICT = "SOURCE_CONFLICT"
+    TERM_KIND_MISMATCH = "TERM_KIND_MISMATCH"
+
+
+POSITIVE = {Status.MET, Status.ROUTE_DOCUMENTED}
+NEGATIVE = {Status.NOT_MET, Status.NOT_IN_SCOPE_OF_ROUTE, Status.PRELAUNCH_NOT_AVAILABLE, Status.CREDENTIAL_OUTSIDE_ROUTE}
+# Which kind of authority each clause role may carry. A recommendation can never pose as a partner term.
+ROLE_KINDS = {
+    "UF_COURSE_LIST": EventKind.STANDING_PAGE, "UF_PHY2_TERM_RULE": EventKind.STANDING_PAGE,
+    "MODALITY_REDIRECT": EventKind.STANDING_PAGE, "GUARANTEE_AND_PROGRAM_SCOPE": EventKind.STANDING_PAGE,
+    "AS_NONE": EventKind.STANDING_PAGE, "PARTNER_TERM": EventKind.PARTNER_TERM_STATEMENT,
+    "ALUMNI_AA": EventKind.ISSUER_ANNOUNCEMENT, "PROPOSAL": EventKind.PROPOSAL,
+    "COMMITTEE_RECOMMENDATION": EventKind.COMMITTEE_RECOMMENDATION, "RESCISSION": EventKind.RESCISSION,
+}
+CONTEXT_ROLES = ("PARTNER_TERM", "ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION")
+SUPPORTED_QUESTIONS = {
+    Scope.RESTRICTED_MAJOR: {Question.MINIMUM_CRITERIA, Question.SELECTED_PHYSICS_II_LAB},
+    Scope.INSTITUTION_PARTNER: {Question.PARTNER_ROUTE, Question.CREDENTIAL_QUALIFIES, Question.LIMITED_ACCESS_ADMISSION},
+}
+
+
+@dataclass(frozen=True)
+class Term:
+    year: int
+    season: str
+
+    def __post_init__(self):
+        if self.season not in SEASONS or not isinstance(self.year, int) or not 1990 <= self.year <= 2100:
+            raise ValueError(f"Invalid term: {self.year!r} {self.season!r}")
+
+    @property
+    def order(self):
+        return (self.year, SEASONS[self.season])
+
+    def __lt__(self, other):
+        return self.order < other.order
+
+    def __le__(self, other):
+        return self.order <= other.order
+
+    def __gt__(self, other):
+        return self.order > other.order
+
+    def __ge__(self, other):
+        return self.order >= other.order
+
+    def label(self):
+        return f"{self.season.title()} {self.year}"
+
+
+def parse_term(text):
+    parts = text.split(" ") if isinstance(text, str) else []
+    if len(parts) != 2 or not parts[1].isdigit() or parts[0].upper() not in SEASONS or parts[0] != parts[0].title():
+        raise ValueError(f"Term must look like 'Spring 2027': {text!r}")
+    return Term(int(parts[1]), parts[0].upper())
+
+
+def parse_date(text):
+    try:
+        value = date.fromisoformat(text)
+    except (TypeError, ValueError):
+        raise ValueError(f"Date must be ISO YYYY-MM-DD: {text!r}") from None
+    if value.isoformat() != text:
+        raise ValueError(f"Date must be ISO YYYY-MM-DD: {text!r}")
+    return value
+
+
+def parse_month(text):
+    if text is None:
+        return None
+    if not isinstance(text, str) or len(text) != 7 or text[4] != "-" or not (text[:4] + text[5:]).isdigit() or not 1 <= int(text[5:]) <= 12:
+        raise ValueError(f"Month must be YYYY-MM: {text!r}")
+    return (int(text[:4]), int(text[5:]))
+
+
+def _enum(kind, value):
+    try:
+        return kind[value]
+    except (KeyError, TypeError):
+        raise ValueError(f"{value!r} is not a {kind.__name__}") from None
+
+
+def _strict(text):
+    def check(pairs):
+        keys = [key for key, _ in pairs]
+        duplicates = sorted({key for key in keys if keys.count(key) > 1})
+        if duplicates:
+            raise ValueError(f"Duplicate JSON key: {', '.join(duplicates)}")
+        return dict(pairs)
+    return json.loads(text, object_pairs_hook=check)
+
+
+def _exact_keys(data, expected, label):
+    if not isinstance(data, dict) or set(data) != set(expected):
+        raise ValueError(f"{label} keys must be exactly {sorted(expected)}")
+
+
+@dataclass(frozen=True)
+class Award:
+    kind: AwardKind
+    status: AwardStatus
+    award_month: str = None
+    award_term: Term = None
+
+    def __post_init__(self):
+        parse_month(self.award_month)
+
+    @staticmethod
+    def from_json(data):
+        _exact_keys(data, ("kind", "status", "award_month", "award_term"), "award")
+        term = data["award_term"]
+        return Award(_enum(AwardKind, data["kind"]), _enum(AwardStatus, data["status"]), data["award_month"],
+                     parse_term(term) if term is not None else None)
+
+
+@dataclass(frozen=True, kw_only=True)
+class FactRecord:
+    case_id: str
+    scope: Scope
+    subject: str
+    modality: Modality
+    question: Question
+    term_kind: TermKind
+    target_term: Term = None
+    question_as_of: AsOf
+    evaluation_date: date
+    observation_date: date
+    award: Award = field(default_factory=lambda: Award(AwardKind.NONE, AwardStatus.UNKNOWN))
+    physics_ii_lecture: CourseStatus = CourseStatus.UNKNOWN
+    physics_ii_lab: CourseStatus = CourseStatus.UNKNOWN
+    program_access: ProgramAccess = ProgramAccess.UNKNOWN
+    unmodeled_facts: tuple = ()
+    source_snapshot_ids: tuple = ()
+
+    def __post_init__(self):
+        if self.observation_date > self.evaluation_date:
+            raise ValueError("observation_date cannot follow evaluation_date")
+        if not isinstance(self.case_id, str) or not self.case_id.strip():
+            raise ValueError("case_id is required")
+
+    @staticmethod
+    def from_json(data):
+        fields = ("case_id", "scope", "subject", "modality", "question", "term_kind", "target_term", "question_as_of",
+                  "evaluation_date", "observation_date", "award", "physics_ii_lecture", "physics_ii_lab",
+                  "program_access", "unmodeled_facts", "source_snapshot_ids")
+        _exact_keys(data, fields, "fact")
+        if not isinstance(data["unmodeled_facts"], dict) or not isinstance(data["source_snapshot_ids"], list):
+            raise ValueError("unmodeled_facts must be an object and source_snapshot_ids a list")
+        target = data["target_term"]
+        return FactRecord(
+            case_id=data["case_id"], scope=_enum(Scope, data["scope"]), subject=data["subject"],
+            modality=_enum(Modality, data["modality"]), question=_enum(Question, data["question"]),
+            term_kind=_enum(TermKind, data["term_kind"]), target_term=parse_term(target) if target is not None else None,
+            question_as_of=_enum(AsOf, data["question_as_of"]), evaluation_date=parse_date(data["evaluation_date"]),
+            observation_date=parse_date(data["observation_date"]), award=Award.from_json(data["award"]),
+            physics_ii_lecture=_enum(CourseStatus, data["physics_ii_lecture"]),
+            physics_ii_lab=_enum(CourseStatus, data["physics_ii_lab"]),
+            program_access=_enum(ProgramAccess, data["program_access"]),
+            unmodeled_facts=tuple(sorted(data["unmodeled_facts"].items())),
+            source_snapshot_ids=tuple(data["source_snapshot_ids"]))
+
+
+def load_facts(text):
+    data = _strict(text)
+    if not isinstance(data, dict) or not isinstance(data.get("facts"), list):
+        raise ValueError("Expected an object with a facts list")
+    return [FactRecord.from_json(row) for row in data["facts"]]
+
+
+@dataclass(frozen=True)
+class Clause:
+    clause_id: str
+    source_id: str
+    source_url: str
+    source_sha256: str
+    scope: Scope
+    subject: str
+    role: str
+    event_kind: EventKind
+    tense: Tense
+    term_kind: TermKind
+    from_term: Term
+    publication_date: date
+    last_modified_date: date
+    source_observed_date: date
+    provenance_status: str
+    summary: str
+
+    @staticmethod
+    def from_json(row):
+        def optional(parser, key):
+            return parser(row[key]) if row[key] is not None else None
+        return Clause(
+            row["clause_id"], row["source_id"], row["source_url"], row["source_sha256"], _enum(Scope, row["scope"]),
+            row["subject"], row["role"], _enum(EventKind, row["event_kind"]), _enum(Tense, row["tense"]),
+            optional(lambda v: _enum(TermKind, v), "term_kind"), optional(parse_term, "from_term"),
+            optional(parse_date, "publication_date"), optional(parse_date, "last_modified_date"),
+            parse_date(row["source_observed_date"]), row["provenance_status"], row["summary"])
+
+
+class Registry:
+    def __init__(self, clauses):
+        self.clauses = tuple(clauses)
+        ids = [clause.clause_id for clause in self.clauses]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Duplicate clause_id in registry")
+        for clause in self.clauses:
+            if ROLE_KINDS.get(clause.role) != clause.event_kind:
+                raise ValueError(f"{clause.clause_id}: role {clause.role} cannot carry authority {clause.event_kind.name}")
+
+    def find(self, scope, subject, role):
+        return [c for c in self.clauses if (c.scope, c.subject, c.role) == (scope, subject, role)]
+
+    def knows(self, scope, subject):
+        return any((c.scope, c.subject) == (scope, subject) for c in self.clauses)
+
+
+def default_registry():
+    data = _strict(REGISTRY_PATH.read_text())
+    return Registry(Clause.from_json(row) for row in data["clauses"])
+
+
+@dataclass(frozen=True)
+class Output:
+    case_id: str
+    status: Status
+    reason: Reason = None
+    cited_clause_ids: tuple = ()
+    context_clause_ids: tuple = ()
+    context_authority: tuple = ()
+    temporal_scope: str = "none"
+    qualifiers: tuple = ()
+    unsupported_fields: tuple = ()
+    unevaluated_fields: tuple = ()
+    explanation: str = ""
+
+    @property
+    def polarity(self):
+        return "POSITIVE" if self.status in POSITIVE else "NEGATIVE" if self.status in NEGATIVE else "ABSTAIN"
+
+    def to_json(self):
+        return {
+            "case_id": self.case_id, "status": self.status.name, "polarity": self.polarity,
+            "reason": self.reason.name if self.reason else None, "cited_clause_ids": list(self.cited_clause_ids),
+            "context_clause_ids": list(self.context_clause_ids), "context_authority": dict(self.context_authority),
+            "temporal_scope": self.temporal_scope, "qualifiers": list(self.qualifiers),
+            "unsupported_fields": list(self.unsupported_fields), "unevaluated_fields": list(self.unevaluated_fields),
+            "explanation": self.explanation,
+        }
+
+
+def _visible(clause, evaluation_date):
+    """A clause is usable at the cutoff once published, or, if undated, once the page was observed."""
+    anchor = clause.publication_date or clause.source_observed_date
+    return anchor <= evaluation_date
+
+
+def _after_date(term, when):
+    """True only when the whole term is certainly later than the date; terms carry no calendar dates here."""
+    return term.year > when.year
+
+
+def _stamp(clause, fact):
+    notes = []
+    if clause.publication_date is None:
+        notes.append("PUBLICATION_DATE_UNKNOWN")
+    if clause.last_modified_date and clause.last_modified_date > fact.evaluation_date:
+        notes.append("MODIFIED_AFTER_CUTOFF")
+    if clause.tense is Tense.PRESENT_TENSE:
+        notes.append("PRESENT_TENSE_SOURCE")
+    return notes
+
+
+class _Run:
+    def __init__(self, fact, registry):
+        self.fact, self.registry = fact, registry
+        self.unevaluated = tuple(sorted(name for name, _ in fact.unmodeled_facts))
+
+    def out(self, status, reason=None, cited=(), context=(), temporal="none", qualifiers=(), unsupported=(), text=""):
+        context = [c for c in context if c.clause_id not in cited]
+        return Output(
+            self.fact.case_id, status, reason, tuple(sorted(cited)), tuple(sorted(c.clause_id for c in context)),
+            tuple(sorted((c.clause_id, c.event_kind.name) for c in context)), temporal, tuple(qualifiers),
+            tuple(unsupported), self.unevaluated, text)
+
+    def abstain(self, reason, qualifiers=(), unsupported=(), context=(), text=""):
+        return self.out(Status.ABSTAIN, reason, qualifiers=qualifiers, unsupported=unsupported, context=context, text=text)
+
+    def clause(self, role):
+        """Return (visible clause, qualifiers). A role missing from the registry is not evidence."""
+        found = self.registry.find(self.fact.scope, self.fact.subject, role)
+        visible = [c for c in found if _visible(c, self.fact.evaluation_date)]
+        if visible:
+            return visible[0], ()
+        if found:
+            late = "SOURCE_NOT_YET_PUBLISHED" if found[0].publication_date else "SOURCE_NOT_YET_OBSERVED"
+            return None, (late,)
+        return None, ("SOURCE_MISSING:" + role,)
+
+    def context(self):
+        return [c for role in CONTEXT_ROLES for c in self.registry.find(self.fact.scope, self.fact.subject, role)
+                if _visible(c, self.fact.evaluation_date)]
+
+    def aligned(self, clause):
+        return clause.source_observed_date == self.fact.observation_date
+
+    def unsupported_question(self):
+        names = (f"question:{self.fact.question.name}",) + self.unevaluated
+        return self.abstain(Reason.UNSUPPORTED_INPUT, unsupported=names,
+                            text="The question or its required facts are outside this evaluator's modeled input.")
+
+
+def _restricted_major(run):
+    fact = run.fact
+    redirect, notes = run.clause("MODALITY_REDIRECT")
+    if fact.modality is Modality.ONLINE:
+        if redirect is None:
+            return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, text="Online modality is stated but its redirect clause is not visible.")
+        return run.out(Status.ABSTAIN, Reason.OUT_OF_SCOPE, cited=(redirect.clause_id,), temporal="term_rule",
+                       qualifiers=_stamp(redirect, fact), text="The residential rule does not establish online criteria.")
+    if fact.modality is not Modality.RESIDENTIAL:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("MODALITY_NOT_ESTABLISHED",), text="Residential modality is not established.")
+    if fact.question not in SUPPORTED_QUESTIONS[Scope.RESTRICTED_MAJOR]:
+        return run.unsupported_question()
+    courses, notes_a = run.clause("UF_COURSE_LIST")
+    rule, notes_b = run.clause("UF_PHY2_TERM_RULE")
+    if courses is None or rule is None:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes_a + notes_b, text="The controlling clauses are not visible at the evaluation date.")
+    if fact.term_kind is not rule.term_kind:
+        return run.abstain(Reason.TERM_KIND_MISMATCH, (f"RULE_KEYED_TO_{rule.term_kind.name}_TERM",),
+                           text="The rule is keyed to a different kind of term; the kind is not inferred.")
+    if fact.target_term is None:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("TARGET_TERM_MISSING",))
+    if fact.target_term < rule.from_term:
+        return run.abstain(Reason.UNKNOWN_VERSION, (f"BEFORE_{rule.from_term.label().replace(' ', '_').upper()}",),
+                           text="The modeled rule starts at a later term; earlier terms are outside this slice.")
+    cited = (courses.clause_id, rule.clause_id)
+    notes = tuple(dict.fromkeys(_stamp(courses, fact) + _stamp(rule, fact)))
+    statuses = (fact.physics_ii_lecture, fact.physics_ii_lab)
+    if CourseStatus.MISSING in statuses:
+        return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule", qualifiers=("APPLICATION_TERM_RULE",) + notes,
+                       text="A required Physics II lecture or lab is missing; this is decisive without the unmodeled criteria.")
+    if any(status is not CourseStatus.COMPLETE for status in statuses):
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",), text="Physics II lecture and lab completion is not established.")
+    if fact.question is Question.SELECTED_PHYSICS_II_LAB:
+        return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=("SELECTED_CHECK_ONLY", "APPLICATION_TERM_RULE") + notes,
+                       text="Only the selected Physics II lecture and lab check is met.")
+    return run.unsupported_question()
+
+
+def _present_tense(run, role):
+    clause, notes = run.clause(role)
+    if clause is None:
+        return None, run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, context=run.context())
+    if not run.aligned(clause):
+        return None, run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("OBSERVATION_DATE_MISMATCH",), context=run.context(),
+                                 text="A present-tense page supports only the date it was observed.")
+    return clause, None
+
+
+def _later_term_limit(run):
+    fact = run.fact
+    after = fact.target_term is not None and _after_date(fact.target_term, fact.observation_date)
+    reason = Reason.TEMPORAL_LIMIT if after else Reason.INSUFFICIENT_EVIDENCE
+    return run.abstain(reason, ("NO_SCOPED_CLAIM_FOR_TARGET_TERM",), context=run.context(),
+                       text="No documented, scoped claim validates eligibility for this term.")
+
+
+def _award_state(fact):
+    """AWARDED_BY_OBSERVATION, FUTURE or UNKNOWN, without inventing term calendar dates."""
+    award = fact.award
+    if award.status is AwardStatus.PLANNED:
+        return "FUTURE"
+    if award.status is not AwardStatus.AWARDED:
+        return "UNKNOWN"
+    month = parse_month(award.award_month)
+    if month is not None:
+        return "AWARDED_BY_OBSERVATION" if month < (fact.observation_date.year, fact.observation_date.month) else "UNKNOWN"
+    if award.award_term is not None and _after_date(award.award_term, fact.observation_date):
+        return "FUTURE"
+    return "UNKNOWN"
+
+
+def _institution_partner(run):
+    fact = run.fact
+    if fact.question not in SUPPORTED_QUESTIONS[Scope.INSTITUTION_PARTNER]:
+        return run.unsupported_question()
+    rescission, _ = run.clause("RESCISSION")
+    if rescission is not None:
+        return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + [rescission],
+                           text="A visible rescission conflicts with the partner claims; none is inferred when absent.")
+    limited = fact.program_access is ProgramAccess.LIMITED_ACCESS
+    if fact.question is Question.LIMITED_ACCESS_ADMISSION or (fact.question is Question.CREDENTIAL_QUALIFIES and limited):
+        if not limited:
+            return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("PROGRAM_ACCESS_NOT_ESTABLISHED",), context=run.context())
+        clause, blocked = _present_tense(run, "GUARANTEE_AND_PROGRAM_SCOPE")
+        if blocked:
+            return blocked
+        return run.out(Status.NOT_IN_SCOPE_OF_ROUTE, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
+                       qualifiers=("LIMITED_ACCESS_BOUNDARY", "PROGRAM_OUTCOME_UNKNOWN") + tuple(_stamp(clause, fact)),
+                       text="The route guarantee does not establish admission to a limited-access program; the program outcome is unknown.")
+    if fact.question is Question.CREDENTIAL_QUALIFIES:
+        return _credential(run)
+    return _partner_route(run)
+
+
+def _credential(run):
+    fact = run.fact
+    kind = fact.award.kind
+    if fact.question_as_of is not AsOf.OBSERVATION_DATE:
+        return _later_term_limit(run)
+    if kind in (AwardKind.AS_ARTICULATED, AwardKind.AS_OTHER):
+        clause, blocked = _present_tense(run, "AS_NONE")
+        if blocked:
+            return blocked
+        notes = ["FUTURE_AWARD_CLAIM"] if _award_state(fact) == "FUTURE" or (
+            fact.award.award_term is not None and _after_date(fact.award.award_term, fact.observation_date)) else []
+        return run.out(Status.CREDENTIAL_OUTSIDE_ROUTE, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
+                       qualifiers=tuple(notes) + tuple(_stamp(clause, fact)),
+                       text="As of the observation date no IRSC A.S. program qualifies. Nothing is said about a later award or application.")
+    if kind is AwardKind.AA:
+        state = _award_state(fact)
+        if state == "FUTURE":
+            return run.abstain(Reason.TEMPORAL_LIMIT, ("FUTURE_AWARD_CLAIM",), context=run.context(),
+                               text="A credential not yet awarded cannot qualify at the observation date.")
+        if state != "AWARDED_BY_OBSERVATION":
+            return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("AWARD_NOT_ESTABLISHED",), context=run.context())
+        clause, blocked = _present_tense(run, "GUARANTEE_AND_PROGRAM_SCOPE")
+        if blocked:
+            return blocked
+        return run.out(Status.ROUTE_DOCUMENTED, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
+                       qualifiers=("LIMITED_ACCESS_BOUNDARY", "CONSISTENT_WITH_UNIVERSITY_POLICY") + tuple(_stamp(clause, fact)),
+                       text="The A.A. falls within the stated route scope as of the observation date. This is not admission.")
+    return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("CREDENTIAL_NOT_ESTABLISHED",), context=run.context())
+
+
+def _partner_route(run):
+    fact = run.fact
+    if fact.term_kind is not TermKind.ENTRY:
+        return run.abstain(Reason.TERM_KIND_MISMATCH, ("RULE_KEYED_TO_ENTRY_TERM",), context=run.context(),
+                           text="The partner term is an entry term; the kind of the supplied term is not inferred.")
+    if fact.target_term is None:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("TARGET_TERM_MISSING",), context=run.context())
+    partner, notes = run.clause("PARTNER_TERM")
+    if partner is None:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, context=run.context(),
+                           text="No visible partner-term statement; proposals and recommendations do not establish one.")
+    if fact.target_term < partner.from_term:
+        return run.out(Status.PRELAUNCH_NOT_AVAILABLE, cited=(partner.clause_id,), context=run.context(),
+                       temporal="entry_term_before_partner_term",
+                       qualifiers=("RETROSPECTIVE_PARTNER_STATEMENT", "NO_EXACT_EFFECTIVE_DATE") + tuple(_stamp(partner, fact)),
+                       text="The issuer states the partner term; earlier entry terms were not partner terms. No effective date is asserted.")
+    if fact.target_term == partner.from_term:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("ACTIVATION_DATE_UNKNOWN",), context=run.context() + [partner],
+                           text="Activation inside the partner term is not documented.")
+    return _later_term_limit(run)
+
+
+def evaluate(fact, registry=None):
+    """Evaluate one typed fact record against the clause registry. No policy-version override exists."""
+    run = _Run(fact, registry or default_registry())
+    if fact.scope not in SUPPORTED_QUESTIONS or not run.registry.knows(fact.scope, fact.subject):
+        return run.abstain(Reason.OUT_OF_SCOPE, ("SCOPE_OR_SUBJECT_NOT_MODELED",), text="No modeled rule covers this scope and subject.")
+    if fact.scope is Scope.RESTRICTED_MAJOR:
+        return _restricted_major(run)
+    return _institution_partner(run)

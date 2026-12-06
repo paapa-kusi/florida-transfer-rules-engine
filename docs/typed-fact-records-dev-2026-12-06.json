@@ -1,0 +1,357 @@
+{
+  "label": "DEVELOPMENT",
+  "packet_sha256": "1a85dd6621e140267deaa529a16edad54285462c1ec4f883efec27cad151d988",
+  "authoring_note": "Typed fact records written by the builder from the frozen packet's structured fields (decision_scope, term_type, effective_term, modality, credential, courses, other facts). They were written while the evaluator was being built and with the adjudicated labels visible, so they are not blind. Packet fields the evaluator does not model are carried verbatim in unmodeled_facts rather than dropped. The engine reads this file; it never reads the gold file.",
+  "facts": [
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-01",
+      "scope": "RESTRICTED_MAJOR",
+      "subject": "uf-clas-cs",
+      "modality": "RESIDENTIAL",
+      "question": "MINIMUM_CRITERIA",
+      "term_kind": "APPLICATION",
+      "target_term": "Spring 2027",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "AWARDED",
+        "award_month": null,
+        "award_term": null
+      },
+      "physics_ii_lecture": "COMPLETE",
+      "physics_ii_lab": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "credits_earned": 62,
+        "overall_gpa": 3.55,
+        "prereq_all_attempts_gpa": 3.5
+      },
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-02",
+      "scope": "RESTRICTED_MAJOR",
+      "subject": "uf-clas-cs",
+      "modality": "RESIDENTIAL",
+      "question": "MINIMUM_CRITERIA",
+      "term_kind": "APPLICATION",
+      "target_term": "Spring 2027",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "AWARDED",
+        "award_month": null,
+        "award_term": null
+      },
+      "physics_ii_lecture": "COMPLETE",
+      "physics_ii_lab": "MISSING",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "credits_earned": 64,
+        "overall_gpa": 3.7,
+        "prereq_all_attempts_gpa": 3.7
+      },
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-03",
+      "scope": "RESTRICTED_MAJOR",
+      "subject": "uf-clas-cs",
+      "modality": "RESIDENTIAL",
+      "question": "REVIEW_STAGE_GATE",
+      "term_kind": "UNKNOWN",
+      "target_term": "Summer 2027",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "UNKNOWN",
+        "award_month": null,
+        "award_term": null
+      },
+      "physics_ii_lecture": "IN_PROGRESS",
+      "physics_ii_lab": "IN_PROGRESS",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "credits_earned_at_review": 45,
+        "overall_gpa": 3.8,
+        "prereq_all_attempts_gpa_at_review": 4.0,
+        "required_prereq_courses": 5,
+        "prereq_courses_graded_at_review": 2
+      },
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-04",
+      "scope": "RESTRICTED_MAJOR",
+      "subject": "uf-clas-cs",
+      "modality": "RESIDENTIAL",
+      "question": "MINIMUM_CRITERIA",
+      "term_kind": "APPLICATION",
+      "target_term": "Fall 2027",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "AWARDED",
+        "award_month": null,
+        "award_term": null
+      },
+      "physics_ii_lecture": "COMPLETE",
+      "physics_ii_lab": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "credits_earned": 68,
+        "overall_gpa": 3.15,
+        "prereq_all_attempts_gpa": 2.63,
+        "prereq_final_attempt_gpa": 3.1,
+        "note": "packet GPA 2.63 is not reproducible from the listed grades; carried as supplied"
+      },
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-05",
+      "scope": "RESTRICTED_MAJOR",
+      "subject": "uf-clas-cs",
+      "modality": "ONLINE",
+      "question": "MINIMUM_CRITERIA",
+      "term_kind": "UNKNOWN",
+      "target_term": "Spring 2027",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "AWARDED",
+        "award_month": null,
+        "award_term": null
+      },
+      "physics_ii_lecture": "MISSING",
+      "physics_ii_lab": "MISSING",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "credits_earned": 60,
+        "overall_gpa": 3.4
+      },
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-01",
+      "scope": "INSTITUTION_PARTNER",
+      "subject": "irsc->ucf",
+      "modality": "NOT_APPLICABLE",
+      "question": "PARTNER_ROUTE",
+      "term_kind": "ENTRY",
+      "target_term": "Summer 2025",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "AWARDED",
+        "award_month": "2025-05",
+        "award_term": null
+      },
+      "physics_ii_lecture": "UNKNOWN",
+      "physics_ii_lab": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "credits_earned": 60,
+        "overall_gpa": 3.2
+      },
+      "source_snapshot_ids": [
+        "SRC-IRSC-DC-PAGE",
+        "SRC-UCF-DC-HOME",
+        "SRC-UCF-DC-FAQ",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-02",
+      "scope": "INSTITUTION_PARTNER",
+      "subject": "irsc->ucf",
+      "modality": "NOT_APPLICABLE",
+      "question": "PARTNER_ROUTE",
+      "term_kind": "ENTRY",
+      "target_term": "Spring 2027",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "AWARDED",
+        "award_month": "2023-05",
+        "award_term": null
+      },
+      "physics_ii_lecture": "UNKNOWN",
+      "physics_ii_lab": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "unmodeled_facts": {
+        "credits_earned": 60,
+        "overall_gpa": 3.1,
+        "post_hs_transferable_credits": 60,
+        "academic_standing": "good_standing",
+        "signed_up_directconnect": true,
+        "applied_to_ucf": true
+      },
+      "source_snapshot_ids": [
+        "SRC-IRSC-DC-PAGE",
+        "SRC-UCF-DC-HOME",
+        "SRC-UCF-DC-FAQ",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-03",
+      "scope": "INSTITUTION_PARTNER",
+      "subject": "irsc->ucf",
+      "modality": "NOT_APPLICABLE",
+      "question": "CREDENTIAL_QUALIFIES",
+      "term_kind": "UNKNOWN",
+      "target_term": "Spring 2027",
+      "question_as_of": "OBSERVATION_DATE",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AS_OTHER",
+        "status": "AWARDED",
+        "award_month": null,
+        "award_term": "Spring 2027"
+      },
+      "physics_ii_lecture": "UNKNOWN",
+      "physics_ii_lab": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "credits_earned": 64,
+        "overall_gpa": 3.5,
+        "aa_awarded": false,
+        "note": "packet awards the A.S. in Spring 2027 and also enters in Spring 2027; carried as supplied"
+      },
+      "source_snapshot_ids": [
+        "SRC-IRSC-DC-PAGE",
+        "SRC-UCF-DC-HOME",
+        "SRC-UCF-DC-FAQ",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-04",
+      "scope": "INSTITUTION_PARTNER",
+      "subject": "irsc->ucf",
+      "modality": "NOT_APPLICABLE",
+      "question": "CREDENTIAL_QUALIFIES",
+      "term_kind": "UNKNOWN",
+      "target_term": "Fall 2028",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AS_OTHER",
+        "status": "PLANNED",
+        "award_month": null,
+        "award_term": "Fall 2028"
+      },
+      "physics_ii_lecture": "UNKNOWN",
+      "physics_ii_lab": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "aa_planned": false
+      },
+      "source_snapshot_ids": [
+        "SRC-IRSC-DC-PAGE",
+        "SRC-UCF-DC-HOME",
+        "SRC-UCF-DC-FAQ",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-05",
+      "scope": "INSTITUTION_PARTNER",
+      "subject": "irsc->ucf",
+      "modality": "NOT_APPLICABLE",
+      "question": "LIMITED_ACCESS_ADMISSION",
+      "term_kind": "UNKNOWN",
+      "target_term": "Spring 2027",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "AWARDED",
+        "award_month": null,
+        "award_term": "Spring 2027"
+      },
+      "physics_ii_lecture": "UNKNOWN",
+      "physics_ii_lab": "UNKNOWN",
+      "program_access": "LIMITED_ACCESS",
+      "unmodeled_facts": {
+        "credits_earned": 60,
+        "overall_gpa": 3.3,
+        "signed_up_directconnect": true,
+        "note": "packet awards the A.A. in Spring 2027 and also enters in Spring 2027; carried as supplied"
+      },
+      "source_snapshot_ids": [
+        "SRC-IRSC-DC-PAGE",
+        "SRC-UCF-DC-HOME",
+        "SRC-UCF-DC-FAQ",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ]
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-06",
+      "scope": "INSTITUTION_PARTNER",
+      "subject": "irsc->ucf",
+      "modality": "NOT_APPLICABLE",
+      "question": "APPLICANT_CLASSIFICATION",
+      "term_kind": "ENTRY",
+      "target_term": "Fall 2027",
+      "question_as_of": "TARGET_TERM",
+      "evaluation_date": "2026-12-06",
+      "observation_date": "2026-12-06",
+      "award": {
+        "kind": "AA",
+        "status": "AWARDED",
+        "award_month": null,
+        "award_term": null
+      },
+      "physics_ii_lecture": "UNKNOWN",
+      "physics_ii_lab": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "unmodeled_facts": {
+        "credits_via_dual_enrollment": 60,
+        "post_hs_transferable_credits": 0,
+        "aa_and_hs_diploma_concurrent": true,
+        "sat_act_clt_submitted": false,
+        "preferred_term": "Fall 2027"
+      },
+      "source_snapshot_ids": [
+        "SRC-IRSC-DC-PAGE",
+        "SRC-UCF-DC-HOME",
+        "SRC-UCF-DC-FAQ",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ]
+    }
+  ]
+}

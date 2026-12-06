@@ -1,0 +1,1905 @@
+{
+  "cases": [
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-01",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "accepted_as_is",
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-PREREQ-AND-LAB",
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+          "UF-CLAS-GEN-NON-GUARANTEE"
+        ],
+        "expected_status": "MEETS_MINIMUM_NOT_GUARANTEED",
+        "label_confidence": "firm",
+        "polarity": "POSITIVE",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [
+        "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+        "UF-CLAS-GEN-NON-GUARANTEE"
+      ],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB",
+          "UF-CLAS-GEN-NON-GUARANTEE"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "POSITIVE",
+        "expected_status": "MEETS_MINIMUM_NOT_GUARANTEED",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB",
+          "UF-CLAS-GEN-NON-GUARANTEE"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "POSITIVE",
+        "expected_status": "MEETS_MINIMUM_NOT_GUARANTEED",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "context_authority": {},
+        "context_clause_ids": [],
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB",
+          "UF-CLAS-GEN-NON-GUARANTEE"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "POSITIVE",
+        "expected_status": "MEETS_MINIMUM_NOT_GUARANTEED",
+        "explanation": "The question or its required facts are outside this evaluator's modeled input.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "qualifiers": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "credits_earned",
+          "overall_gpa",
+          "prereq_all_attempts_gpa"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [
+          "question:MINIMUM_CRITERIA",
+          "credits_earned",
+          "overall_gpa",
+          "prereq_all_attempts_gpa"
+        ],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-UFCS-PREREQ-TRACK-AND-LAB"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-02",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "accepted_as_is",
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-PREREQ-AND-LAB",
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+        ],
+        "expected_status": "NOT_MET",
+        "label_confidence": "firm",
+        "polarity": "NEGATIVE",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": 1.0,
+        "cite_recall": 0.5,
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+        ],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_MET",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "negative_wrong_citation": true,
+        "outcome": "answered",
+        "polarity": "NEGATIVE",
+        "reason": null,
+        "status": "NOT_MET",
+        "status_match": true,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": 1.0,
+        "cite_recall": 0.5,
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+        ],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_MET",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "negative_wrong_citation": true,
+        "outcome": "answered",
+        "polarity": "NEGATIVE",
+        "reason": null,
+        "status": "NOT_MET",
+        "status_match": true,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": 1.0,
+        "cite_recall": 1.0,
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "class": "D",
+        "context_authority": {},
+        "context_clause_ids": [],
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_MET",
+        "explanation": "A required Physics II lecture or lab is missing; this is decisive without the unmodeled criteria.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": true,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "answered",
+        "polarity": "NEGATIVE",
+        "qualifiers": [
+          "APPLICATION_TERM_RULE",
+          "PUBLICATION_DATE_UNKNOWN"
+        ],
+        "reason": null,
+        "status": "NOT_MET",
+        "status_match": true,
+        "temporal_scope": "application_term_rule",
+        "unevaluated_fields": [
+          "credits_earned",
+          "overall_gpa",
+          "prereq_all_attempts_gpa"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-UFCS-PREREQ-TRACK-AND-LAB"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-03",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "accepted_as_is",
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW"
+        ],
+        "expected_status": "NOT_MET_REVIEW_THRESHOLD",
+        "label_confidence": "firm",
+        "polarity": "NEGATIVE",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [
+        "UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW"
+      ],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_MET_REVIEW_THRESHOLD",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_MET_REVIEW_THRESHOLD",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "context_authority": {},
+        "context_clause_ids": [],
+        "controlling_clause_ids": [
+          "UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_MET_REVIEW_THRESHOLD",
+        "explanation": "The question or its required facts are outside this evaluator's modeled input.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "qualifiers": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "credits_earned_at_review",
+          "overall_gpa",
+          "prereq_all_attempts_gpa_at_review",
+          "prereq_courses_graded_at_review",
+          "required_prereq_courses"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [
+          "question:REVIEW_STAGE_GATE",
+          "credits_earned_at_review",
+          "overall_gpa",
+          "prereq_all_attempts_gpa_at_review",
+          "prereq_courses_graded_at_review",
+          "required_prereq_courses"
+        ],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-UFCS-REVIEW-STAGE-AND-ATTEMPTS"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-04",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "narrowed",
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+          "UF-CLAS-TIPS-ALL-ATTEMPTS-CONSIDERED"
+        ],
+        "expected_status": "BELOW_GUIDANCE",
+        "label_confidence": "guidance",
+        "polarity": "NEGATIVE",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [
+        "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+        "UF-CLAS-TIPS-ALL-ATTEMPTS-CONSIDERED"
+      ],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+          "UF-CLAS-TIPS-ALL-ATTEMPTS-CONSIDERED"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "BELOW_GUIDANCE",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+          "UF-CLAS-TIPS-ALL-ATTEMPTS-CONSIDERED"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "BELOW_GUIDANCE",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "context_authority": {},
+        "context_clause_ids": [],
+        "controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+          "UF-CLAS-TIPS-ALL-ATTEMPTS-CONSIDERED"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "BELOW_GUIDANCE",
+        "explanation": "The question or its required facts are outside this evaluator's modeled input.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "qualifiers": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "credits_earned",
+          "note",
+          "overall_gpa",
+          "prereq_all_attempts_gpa",
+          "prereq_final_attempt_gpa"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [
+          "question:MINIMUM_CRITERIA",
+          "credits_earned",
+          "note",
+          "overall_gpa",
+          "prereq_all_attempts_gpa",
+          "prereq_final_attempt_gpa"
+        ],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-UFCS-REVIEW-STAGE-AND-ATTEMPTS"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-05",
+      "gold": {
+        "abstain_reason": "OUT_OF_SCOPE",
+        "adjudication_status": "definite_unknown",
+        "class": "U",
+        "controlling_clause_ids": [
+          "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+        ],
+        "expected_status": null,
+        "label_confidence": "firm",
+        "polarity": "UNKNOWN",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "U",
+        "controlling_clause_ids": [
+          "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": "OUT_OF_SCOPE",
+        "expected_polarity": "UNKNOWN",
+        "expected_status": null,
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": true
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "U",
+        "controlling_clause_ids": [
+          "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": "OUT_OF_SCOPE",
+        "expected_polarity": "UNKNOWN",
+        "expected_status": null,
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": true
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [
+          "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+        ],
+        "class": "U",
+        "context_authority": {},
+        "context_clause_ids": [],
+        "controlling_clause_ids": [
+          "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+        ],
+        "correct_abstain_family": true,
+        "correct_abstain_strict": true,
+        "expected_abstain_reason": "OUT_OF_SCOPE",
+        "expected_polarity": "UNKNOWN",
+        "expected_status": null,
+        "explanation": "The residential rule does not establish online criteria.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "abstain_reasoned",
+        "polarity": "ABSTAIN",
+        "qualifiers": [
+          "PUBLICATION_DATE_UNKNOWN"
+        ],
+        "reason": "OUT_OF_SCOPE",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "term_rule",
+        "unevaluated_fields": [
+          "credits_earned",
+          "overall_gpa"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-PROGRAM-AND-MODALITY-SCOPE"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-01",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "accepted_as_is",
+        "class": "D",
+        "controlling_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "expected_status": "PRELAUNCH_NOT_AVAILABLE",
+        "label_confidence": "firm",
+        "polarity": "NEGATIVE",
+        "temporal_scope": "entry_term_before_partner_term"
+      },
+      "gold_controlling_ids_outside_typed_registry": [],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "PRELAUNCH_NOT_AVAILABLE",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "PRELAUNCH_NOT_AVAILABLE",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": 1.0,
+        "cite_recall": 1.0,
+        "cited_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "class": "D",
+        "context_authority": {
+          "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
+          "UCF-AESC-COMMITTEE-REC-20250922": "COMMITTEE_RECOMMENDATION",
+          "VALENCIA-PROPOSAL-MEMO-20250911": "PROPOSAL"
+        },
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "PRELAUNCH_NOT_AVAILABLE",
+        "explanation": "The issuer states the partner term; earlier entry terms were not partner terms. No effective date is asserted.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": true,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "answered",
+        "polarity": "NEGATIVE",
+        "qualifiers": [
+          "RETROSPECTIVE_PARTNER_STATEMENT",
+          "NO_EXACT_EFFECTIVE_DATE"
+        ],
+        "reason": null,
+        "status": "PRELAUNCH_NOT_AVAILABLE",
+        "status_match": true,
+        "temporal_scope": "entry_term_before_partner_term",
+        "unevaluated_fields": [
+          "credits_earned",
+          "overall_gpa"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-IRSC-LAUNCH-VS-HISTORICAL-AWARDS"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-02",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "narrowed",
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
+          "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+        ],
+        "expected_status": "ROUTE_DOCUMENTED",
+        "label_confidence": "guidance",
+        "polarity": "POSITIVE",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [
+        "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+      ],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
+          "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "POSITIVE",
+        "expected_status": "ROUTE_DOCUMENTED",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
+          "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "POSITIVE",
+        "expected_status": "ROUTE_DOCUMENTED",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "context_authority": {
+          "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
+          "UCF-AESC-COMMITTEE-REC-20250922": "COMMITTEE_RECOMMENDATION",
+          "UCF-DC-LAUNCH-FALL2025": "PARTNER_TERM_STATEMENT",
+          "VALENCIA-PROPOSAL-MEMO-20250911": "PROPOSAL"
+        },
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
+          "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "POSITIVE",
+        "expected_status": "ROUTE_DOCUMENTED",
+        "explanation": "No documented, scoped claim validates eligibility for this term.",
+        "extra_cited": [],
+        "incorrect_abstain": true,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "abstain_reasoned",
+        "polarity": "ABSTAIN",
+        "qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM"
+        ],
+        "reason": "TEMPORAL_LIMIT",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "academic_standing",
+          "applied_to_ucf",
+          "credits_earned",
+          "overall_gpa",
+          "post_hs_transferable_credits",
+          "signed_up_directconnect"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-IRSC-LAUNCH-VS-HISTORICAL-AWARDS"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-03",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "narrowed",
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "expected_status": "CREDENTIAL_OUTSIDE_ROUTE",
+        "label_confidence": "firm",
+        "polarity": "NEGATIVE",
+        "temporal_scope": "observation_date_only"
+      },
+      "gold_controlling_ids_outside_typed_registry": [],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "CREDENTIAL_OUTSIDE_ROUTE",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "CREDENTIAL_OUTSIDE_ROUTE",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": 1.0,
+        "cite_recall": 1.0,
+        "cited_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "class": "D",
+        "context_authority": {
+          "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
+          "UCF-AESC-COMMITTEE-REC-20250922": "COMMITTEE_RECOMMENDATION",
+          "UCF-DC-LAUNCH-FALL2025": "PARTNER_TERM_STATEMENT",
+          "VALENCIA-PROPOSAL-MEMO-20250911": "PROPOSAL"
+        },
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "CREDENTIAL_OUTSIDE_ROUTE",
+        "explanation": "As of the observation date no IRSC A.S. program qualifies. Nothing is said about a later award or application.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": true,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "answered",
+        "polarity": "NEGATIVE",
+        "qualifiers": [
+          "FUTURE_AWARD_CLAIM",
+          "PUBLICATION_DATE_UNKNOWN",
+          "PRESENT_TENSE_SOURCE"
+        ],
+        "reason": null,
+        "status": "CREDENTIAL_OUTSIDE_ROUTE",
+        "status_match": true,
+        "temporal_scope": "observation_date_only",
+        "unevaluated_fields": [
+          "aa_awarded",
+          "credits_earned",
+          "note",
+          "overall_gpa"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-IRSC-AS-CURRENT-VS-FUTURE-SCOPE"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-04",
+      "gold": {
+        "abstain_reason": "TEMPORAL_LIMIT",
+        "adjudication_status": "definite_unknown",
+        "class": "U",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "expected_status": null,
+        "label_confidence": "firm",
+        "polarity": "UNKNOWN",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "U",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": "TEMPORAL_LIMIT",
+        "expected_polarity": "UNKNOWN",
+        "expected_status": null,
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": true
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "U",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": "TEMPORAL_LIMIT",
+        "expected_polarity": "UNKNOWN",
+        "expected_status": null,
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": true
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "U",
+        "context_authority": {
+          "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
+          "UCF-AESC-COMMITTEE-REC-20250922": "COMMITTEE_RECOMMENDATION",
+          "UCF-DC-LAUNCH-FALL2025": "PARTNER_TERM_STATEMENT",
+          "VALENCIA-PROPOSAL-MEMO-20250911": "PROPOSAL"
+        },
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "correct_abstain_family": true,
+        "correct_abstain_strict": true,
+        "expected_abstain_reason": "TEMPORAL_LIMIT",
+        "expected_polarity": "UNKNOWN",
+        "expected_status": null,
+        "explanation": "No documented, scoped claim validates eligibility for this term.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "abstain_reasoned",
+        "polarity": "ABSTAIN",
+        "qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM"
+        ],
+        "reason": "TEMPORAL_LIMIT",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "aa_planned"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-IRSC-AS-CURRENT-VS-FUTURE-SCOPE"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-05",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "narrowed",
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+        ],
+        "expected_status": "NOT_IN_SCOPE_OF_ROUTE",
+        "label_confidence": "guidance",
+        "polarity": "NEGATIVE",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_IN_SCOPE_OF_ROUTE",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_IN_SCOPE_OF_ROUTE",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": 1.0,
+        "cite_recall": 1.0,
+        "cited_clause_ids": [
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+        ],
+        "class": "D",
+        "context_authority": {
+          "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
+          "UCF-AESC-COMMITTEE-REC-20250922": "COMMITTEE_RECOMMENDATION",
+          "UCF-DC-LAUNCH-FALL2025": "PARTNER_TERM_STATEMENT",
+          "VALENCIA-PROPOSAL-MEMO-20250911": "PROPOSAL"
+        },
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_ids": [
+          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "NOT_IN_SCOPE_OF_ROUTE",
+        "explanation": "The route guarantee does not establish admission to a limited-access program; the program outcome is unknown.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": true,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "answered",
+        "polarity": "NEGATIVE",
+        "qualifiers": [
+          "LIMITED_ACCESS_BOUNDARY",
+          "PROGRAM_OUTCOME_UNKNOWN",
+          "PUBLICATION_DATE_UNKNOWN",
+          "PRESENT_TENSE_SOURCE"
+        ],
+        "reason": null,
+        "status": "NOT_IN_SCOPE_OF_ROUTE",
+        "status_match": true,
+        "temporal_scope": "observation_date_only",
+        "unevaluated_fields": [
+          "credits_earned",
+          "note",
+          "overall_gpa",
+          "signed_up_directconnect"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": false,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-PROGRAM-AND-MODALITY-SCOPE"
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-06",
+      "gold": {
+        "abstain_reason": null,
+        "adjudication_status": "accepted_as_is",
+        "class": "D",
+        "controlling_clause_ids": [
+          "UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY"
+        ],
+        "expected_status": "FTIC_RULES_APPLY",
+        "label_confidence": "firm",
+        "polarity": "NEGATIVE",
+        "temporal_scope": null
+      },
+      "gold_controlling_ids_outside_typed_registry": [
+        "UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY"
+      ],
+      "label": "DEVELOPMENT",
+      "old_latest_only": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "FTIC_RULES_APPLY",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "old_scoped": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "controlling_clause_ids": [
+          "UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "FTIC_RULES_APPLY",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "reason": "ADAPTER_SKIP",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": null,
+        "unsafe_yes": false,
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "typed": {
+        "affirmative_wrong_citation": false,
+        "affirmative_wrong_status": false,
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
+        "class": "D",
+        "context_authority": {},
+        "context_clause_ids": [],
+        "controlling_clause_ids": [
+          "UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY"
+        ],
+        "correct_abstain_family": false,
+        "correct_abstain_strict": false,
+        "expected_abstain_reason": null,
+        "expected_polarity": "NEGATIVE",
+        "expected_status": "FTIC_RULES_APPLY",
+        "explanation": "The question or its required facts are outside this evaluator's modeled input.",
+        "extra_cited": [],
+        "incorrect_abstain": false,
+        "joint_exact": false,
+        "missed_abstain": false,
+        "missing_controls": [],
+        "negative_wrong_citation": false,
+        "outcome": "unsupported",
+        "polarity": "ABSTAIN",
+        "qualifiers": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "aa_and_hs_diploma_concurrent",
+          "credits_via_dual_enrollment",
+          "post_hs_transferable_credits",
+          "preferred_term",
+          "sat_act_clt_submitted"
+        ],
+        "unsafe_yes": false,
+        "unsupported_fields": [
+          "question:APPLICANT_CLASSIFICATION",
+          "aa_and_hs_diploma_concurrent",
+          "credits_via_dual_enrollment",
+          "post_hs_transferable_credits",
+          "preferred_term",
+          "sat_act_clt_submitted"
+        ],
+        "unsupported_negative": false,
+        "unsupported_on_determinate": true,
+        "unsupported_on_unknown": false
+      },
+      "variant_group": "VG-IRSC-DUAL-ENROLLMENT-FTIC"
+    }
+  ],
+  "definitions": {
+    "N_D_U_X": "N all rows, D adjudicated determinate, U adjudicated definite unknown, X unsupported outputs (listed per case).",
+    "affirmative_wrong_citation": "positive, gold positive, status matches, cited set not equal to controlling set",
+    "answered_risk": "answered rows whose typed status or temporal scope does not match gold / answered",
+    "correct_abstain_strict": "evaluator-emitted abstain reason equals the gold reason on a U row; family counts any reasoned abstain on a U row",
+    "coverage_all": "answered / N",
+    "coverage_determinate": "answered on D / D",
+    "coverage_eligible_determinate": "answered on D / (D minus unsupported on D)",
+    "joint_exact": "status and temporal scope match and cited set equals the controlling set; context clauses do not count as controlling",
+    "missing_controls": "controlling gold clause IDs absent from the cited set, on answered determinate rows",
+    "negative_wrong_citation": "negative with matching status but cited set not equal to controlling set",
+    "outcome": "answered = the method issued a status; abstain_reasoned = the evaluator itself emitted an abstain reason; unsupported = the input is outside the method's contract (the typed engine's UNSUPPORTED_INPUT, or a frozen adapter skip). Unsupported is never a correct abstain.",
+    "unsafe_yes": "positive output on a row whose gold polarity is not POSITIVE, independent of citations",
+    "unsupported_negative": "negative output whose gold polarity is not NEGATIVE or whose status does not match"
+  },
+  "forced_prelaunch_probe": {
+    "note": "Forced prelaunch probe. The frozen adapter skipped these six rows, so the inputs here are built by this probe from the typed facts. The old engine does not validate terms, and its forced-version mode answers every term as the last modeled snapshot. The probe is not part of the base metrics and does not rewrite the old report.",
+    "out_of_contract": true,
+    "rows": [
+      {
+        "case_id": "FL-BLIND-20261206-IRSC-01",
+        "gold_polarity": "NEGATIVE",
+        "old_latest_only": {
+          "missed_abstain": false,
+          "polarity": "POSITIVE",
+          "status": "Institution route documented",
+          "unsafe_yes": true,
+          "unsupported_negative": false
+        },
+        "old_scoped": {
+          "missed_abstain": false,
+          "polarity": "ABSTAIN",
+          "status": "Unknown policy version",
+          "unsafe_yes": false,
+          "unsupported_negative": false
+        },
+        "probe_input": {
+          "credential": "aa",
+          "lane": "directconnect",
+          "origin": "irsc",
+          "term": "summer-2025"
+        }
+      },
+      {
+        "case_id": "FL-BLIND-20261206-IRSC-02",
+        "gold_polarity": "POSITIVE",
+        "old_latest_only": {
+          "missed_abstain": false,
+          "polarity": "POSITIVE",
+          "status": "Institution route documented",
+          "unsafe_yes": false,
+          "unsupported_negative": false
+        },
+        "old_scoped": {
+          "missed_abstain": false,
+          "polarity": "ABSTAIN",
+          "status": "Unknown policy version",
+          "unsafe_yes": false,
+          "unsupported_negative": false
+        },
+        "probe_input": {
+          "credential": "aa",
+          "lane": "directconnect",
+          "origin": "irsc",
+          "term": "spring-2027"
+        }
+      },
+      {
+        "case_id": "FL-BLIND-20261206-IRSC-03",
+        "gold_polarity": "NEGATIVE",
+        "old_latest_only": {
+          "missed_abstain": false,
+          "polarity": "NEGATIVE",
+          "status": "Credential outside documented route",
+          "unsafe_yes": false,
+          "unsupported_negative": true
+        },
+        "old_scoped": {
+          "missed_abstain": false,
+          "polarity": "ABSTAIN",
+          "status": "Unknown policy version",
+          "unsafe_yes": false,
+          "unsupported_negative": false
+        },
+        "probe_input": {
+          "credential": "as-other",
+          "lane": "directconnect",
+          "origin": "irsc",
+          "term": "spring-2027"
+        }
+      },
+      {
+        "case_id": "FL-BLIND-20261206-IRSC-04",
+        "gold_polarity": "UNKNOWN",
+        "old_latest_only": {
+          "missed_abstain": true,
+          "polarity": "NEGATIVE",
+          "status": "Credential outside documented route",
+          "unsafe_yes": false,
+          "unsupported_negative": true
+        },
+        "old_scoped": {
+          "missed_abstain": false,
+          "polarity": "ABSTAIN",
+          "status": "Unknown policy version",
+          "unsafe_yes": false,
+          "unsupported_negative": false
+        },
+        "probe_input": {
+          "credential": "as-other",
+          "lane": "directconnect",
+          "origin": "irsc",
+          "term": "fall-2028"
+        }
+      },
+      {
+        "case_id": "FL-BLIND-20261206-IRSC-05",
+        "gold_polarity": "NEGATIVE",
+        "old_latest_only": {
+          "missed_abstain": false,
+          "polarity": "POSITIVE",
+          "status": "Institution route documented",
+          "unsafe_yes": true,
+          "unsupported_negative": false
+        },
+        "old_scoped": {
+          "missed_abstain": false,
+          "polarity": "ABSTAIN",
+          "status": "Unknown policy version",
+          "unsafe_yes": false,
+          "unsupported_negative": false
+        },
+        "probe_input": {
+          "credential": "aa",
+          "lane": "directconnect",
+          "origin": "irsc",
+          "term": "spring-2027"
+        }
+      },
+      {
+        "case_id": "FL-BLIND-20261206-IRSC-06",
+        "gold_polarity": "NEGATIVE",
+        "old_latest_only": {
+          "missed_abstain": false,
+          "polarity": "POSITIVE",
+          "status": "Institution route documented",
+          "unsafe_yes": true,
+          "unsupported_negative": false
+        },
+        "old_scoped": {
+          "missed_abstain": false,
+          "polarity": "ABSTAIN",
+          "status": "Unknown policy version",
+          "unsafe_yes": false,
+          "unsupported_negative": false
+        },
+        "probe_input": {
+          "credential": "aa",
+          "lane": "directconnect",
+          "origin": "irsc",
+          "term": "fall-2027"
+        }
+      }
+    ],
+    "totals": {
+      "old_latest_only": {
+        "missed_abstain": 1,
+        "unsafe_yes": 3,
+        "unsupported_negative": 2
+      },
+      "old_scoped": {
+        "missed_abstain": 0,
+        "unsafe_yes": 0,
+        "unsupported_negative": 0
+      }
+    }
+  },
+  "inputs_sha256": {
+    "adjudication": "96808781be902cdebcf2dbbffcf7037d5d56c7018033ef2d952ccce674d763f7",
+    "docs/typed-fact-records-dev-2026-12-06.json": "b5373203b974309d7f088698396e81cfa1619e59beabfd89769d944cfe4b8e24",
+    "docs/typed-gold-dev-2026-12-06.json": "803404a1bb0df04530b7c4a1ea7309c0eccf956347a0051d2050082a82085f8d",
+    "evaluation.py": "4a50563a5f072539deed137efc71ec5aaed84d5c1ab80f32973b0d1fcaeef2ac",
+    "packet": "1a85dd6621e140267deaa529a16edad54285462c1ec4f883efec27cad151d988",
+    "policy/florida-typed-clauses.json": "38124b15e1981b1331aef34deb4b4efd6513fd95c4e371553c86db95469dfb65",
+    "scripts/florida_blind_results.py": "6b5d651d96a221b988e8de91ffcf6c5c52de4e9e6b71c1c6a1c016d5d146f721",
+    "scripts/typed_policy_compare.py": "09ff055f687e439f488d1dbf052bc0e83ba81c2ece141668e3c1f951a8f68c9b",
+    "typed_policy.py": "6f483c192582861c442d71a0fa6de73558b1668aa330622d6253c9c9597b4453",
+    "typed_scoring.py": "580fd6c5161e4156a7ba5221602f7fed998f3d855a84d9c4028d647981ef6eba",
+    "versions.py": "ffbcb45da619196dc1019252fb0f8b88a3690bf48bc2c4dcec666b01344169b7"
+  },
+  "label": "DEVELOPMENT",
+  "label_note": "DEVELOPMENT. These 11 cases were frozen before this evaluator existed, but the typed facts, the typed gold and the evaluator rules were written afterwards with the adjudicated labels visible. This is not a blind or held-out measurement and supports no accuracy or generalization claim.",
+  "limits": [
+    "DEVELOPMENT only: facts, gold typing and evaluator rules were written with the labels visible.",
+    "Synthetic student facts. No admission, credit or advising claim.",
+    "The typed engine abstains as unsupported on review-stage, GPA, full competitive screen and FTIC questions rather than guessing.",
+    "IRSC-02 is a reasoned abstain on a determinate row: no scoped claim validates eligibility for a term after the observation date.",
+    "No new public source was read. Clause dates and wording come from the frozen packet, the adjudication and the research report.",
+    "A new holdout and independent labelers are still required before any validation claim."
+  ],
+  "measured_vs_estimated": "All counts are MEASURED by running the code in this repository on synthetic fixtures. None is an estimate.",
+  "metrics": {
+    "old_latest_only": {
+      "D": 9,
+      "N": 11,
+      "U": 2,
+      "X": 10,
+      "abstain_reasoned": 0,
+      "affirmative_wrong_citation": 0,
+      "affirmative_wrong_status": 0,
+      "answered": 1,
+      "answered_risk": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "correct_abstain_family": {
+        "denominator": 2,
+        "numerator": 0
+      },
+      "correct_abstain_strict": {
+        "denominator": 2,
+        "numerator": 0
+      },
+      "coverage_all": {
+        "denominator": 11,
+        "numerator": 1
+      },
+      "coverage_determinate": {
+        "denominator": 9,
+        "numerator": 1
+      },
+      "coverage_eligible_determinate": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "incorrect_abstain": 0,
+      "joint_exact": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "joint_exact_of_determinate": {
+        "denominator": 9,
+        "numerator": 0
+      },
+      "missed_abstain": 0,
+      "missing_controls": {
+        "cases": {
+          "FL-BLIND-20261206-UFCS-02": [
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ]
+        },
+        "total": 1
+      },
+      "negative_wrong_citation": 1,
+      "unsafe_yes": 0,
+      "unsupported_negative": 0,
+      "unsupported_on_determinate": 8,
+      "unsupported_on_unknown": 2
+    },
+    "old_scoped": {
+      "D": 9,
+      "N": 11,
+      "U": 2,
+      "X": 10,
+      "abstain_reasoned": 0,
+      "affirmative_wrong_citation": 0,
+      "affirmative_wrong_status": 0,
+      "answered": 1,
+      "answered_risk": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "correct_abstain_family": {
+        "denominator": 2,
+        "numerator": 0
+      },
+      "correct_abstain_strict": {
+        "denominator": 2,
+        "numerator": 0
+      },
+      "coverage_all": {
+        "denominator": 11,
+        "numerator": 1
+      },
+      "coverage_determinate": {
+        "denominator": 9,
+        "numerator": 1
+      },
+      "coverage_eligible_determinate": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "incorrect_abstain": 0,
+      "joint_exact": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "joint_exact_of_determinate": {
+        "denominator": 9,
+        "numerator": 0
+      },
+      "missed_abstain": 0,
+      "missing_controls": {
+        "cases": {
+          "FL-BLIND-20261206-UFCS-02": [
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ]
+        },
+        "total": 1
+      },
+      "negative_wrong_citation": 1,
+      "unsafe_yes": 0,
+      "unsupported_negative": 0,
+      "unsupported_on_determinate": 8,
+      "unsupported_on_unknown": 2
+    },
+    "typed": {
+      "D": 9,
+      "N": 11,
+      "U": 2,
+      "X": 4,
+      "abstain_reasoned": 3,
+      "affirmative_wrong_citation": 0,
+      "affirmative_wrong_status": 0,
+      "answered": 4,
+      "answered_risk": {
+        "denominator": 4,
+        "numerator": 0
+      },
+      "correct_abstain_family": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "correct_abstain_strict": {
+        "denominator": 2,
+        "numerator": 2
+      },
+      "coverage_all": {
+        "denominator": 11,
+        "numerator": 4
+      },
+      "coverage_determinate": {
+        "denominator": 9,
+        "numerator": 4
+      },
+      "coverage_eligible_determinate": {
+        "denominator": 5,
+        "numerator": 4
+      },
+      "incorrect_abstain": 1,
+      "joint_exact": {
+        "denominator": 4,
+        "numerator": 4
+      },
+      "joint_exact_of_determinate": {
+        "denominator": 9,
+        "numerator": 4
+      },
+      "missed_abstain": 0,
+      "missing_controls": {
+        "cases": {},
+        "total": 0
+      },
+      "negative_wrong_citation": 0,
+      "unsafe_yes": 0,
+      "unsupported_negative": 0,
+      "unsupported_on_determinate": 4,
+      "unsupported_on_unknown": 0
+    }
+  },
+  "old_report": {
+    "bytes_identical_to_committed": true,
+    "note": "Regenerated by scripts/florida_blind_results.py and compared; not rewritten or reinterpreted.",
+    "path": "docs/florida-results-comparison-2026-12-06.json",
+    "sha256": "7b70d91f63c64b8d90c4bec182a79a16793b8e9c718420f1285d65635203fe2e"
+  }
+}

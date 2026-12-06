@@ -1,0 +1,189 @@
+{
+  "label": "DEVELOPMENT",
+  "adjudication_sha256": "96808781be902cdebcf2dbbffcf7037d5d56c7018033ef2d952ccce674d763f7",
+  "authoring_note": "Typed gold written by the builder from the frozen adjudication. Controlling clause IDs are copied from the adjudication and checked against it mechanically. Polarity, status tokens, abstain reasons and temporal scopes are the builder's typing of the adjudication prose; they are not a second independent labeling and not blind. The engine never reads this file.",
+  "gold": [
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-01",
+      "adjudication_status": "accepted_as_is",
+      "class": "D",
+      "polarity": "POSITIVE",
+      "expected_status": "MEETS_MINIMUM_NOT_GUARANTEED",
+      "abstain_reason": null,
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+        "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+        "UF-CLAS-GEN-NON-GUARANTEE"
+      ],
+      "context_clause_ids": [],
+      "label_confidence": "firm",
+      "typing_note": "Status token is not expressible by the engine."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-02",
+      "adjudication_status": "accepted_as_is",
+      "class": "D",
+      "polarity": "NEGATIVE",
+      "expected_status": "NOT_MET",
+      "abstain_reason": null,
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "context_clause_ids": [],
+      "label_confidence": "firm",
+      "typing_note": "Same normalization the old report used (does_not_meet_minimum_criteria)."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-03",
+      "adjudication_status": "accepted_as_is",
+      "class": "D",
+      "polarity": "NEGATIVE",
+      "expected_status": "NOT_MET_REVIEW_THRESHOLD",
+      "abstain_reason": null,
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW"
+      ],
+      "context_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "label_confidence": "firm",
+      "typing_note": "Status token is not expressible by the engine."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-04",
+      "adjudication_status": "narrowed",
+      "class": "D",
+      "polarity": "NEGATIVE",
+      "expected_status": "BELOW_GUIDANCE",
+      "abstain_reason": null,
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+        "UF-CLAS-TIPS-ALL-ATTEMPTS-CONSIDERED"
+      ],
+      "context_clause_ids": [],
+      "label_confidence": "guidance",
+      "typing_note": "Adjudication narrowed to below typical guidance. The second controlling ID was proposed by the adjudicator and is not in any registry."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-05",
+      "adjudication_status": "definite_unknown",
+      "class": "U",
+      "polarity": "UNKNOWN",
+      "expected_status": null,
+      "abstain_reason": "OUT_OF_SCOPE",
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+      ],
+      "context_clause_ids": [],
+      "label_confidence": "firm",
+      "typing_note": "Abstain reason typed by the builder from the adjudication reason text."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-01",
+      "adjudication_status": "accepted_as_is",
+      "class": "D",
+      "polarity": "NEGATIVE",
+      "expected_status": "PRELAUNCH_NOT_AVAILABLE",
+      "abstain_reason": null,
+      "temporal_scope": "entry_term_before_partner_term",
+      "controlling_clause_ids": [
+        "UCF-DC-LAUNCH-FALL2025"
+      ],
+      "context_clause_ids": [
+        "IRSC-DC-ALUMNI-HISTORICAL-AA"
+      ],
+      "label_confidence": "firm",
+      "typing_note": "Typed token for not_eligible_pre_launch. The adjudication warns the exact start inside Fall 2025 is unresolved."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-02",
+      "adjudication_status": "narrowed",
+      "class": "D",
+      "polarity": "POSITIVE",
+      "expected_status": "ROUTE_DOCUMENTED",
+      "abstain_reason": null,
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "IRSC-DC-ALUMNI-HISTORICAL-AA",
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
+        "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+      ],
+      "context_clause_ids": [],
+      "label_confidence": "guidance",
+      "typing_note": "Narrowed claim 'within stated guarantee scope' typed as a qualified positive. Alumni coverage rests on one release."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-03",
+      "adjudication_status": "narrowed",
+      "class": "D",
+      "polarity": "NEGATIVE",
+      "expected_status": "CREDENTIAL_OUTSIDE_ROUTE",
+      "abstain_reason": null,
+      "temporal_scope": "observation_date_only",
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+      ],
+      "context_clause_ids": [
+        "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+      ],
+      "label_confidence": "firm",
+      "typing_note": "Narrowed to as of the 2026-12-06 observation; typed with an observation-date temporal scope."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-04",
+      "adjudication_status": "definite_unknown",
+      "class": "U",
+      "polarity": "UNKNOWN",
+      "expected_status": null,
+      "abstain_reason": "TEMPORAL_LIMIT",
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+      ],
+      "context_clause_ids": [],
+      "label_confidence": "firm",
+      "typing_note": "Abstain reason typed by the builder from the adjudication reason text."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-05",
+      "adjudication_status": "narrowed",
+      "class": "D",
+      "polarity": "NEGATIVE",
+      "expected_status": "NOT_IN_SCOPE_OF_ROUTE",
+      "abstain_reason": null,
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "context_clause_ids": [
+        "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+      ],
+      "label_confidence": "guidance",
+      "typing_note": "Narrowed: the guarantee does not establish limited-access program admission; program outcome unknown."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-06",
+      "adjudication_status": "accepted_as_is",
+      "class": "D",
+      "polarity": "NEGATIVE",
+      "expected_status": "FTIC_RULES_APPLY",
+      "abstain_reason": null,
+      "temporal_scope": null,
+      "controlling_clause_ids": [
+        "UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY"
+      ],
+      "context_clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "label_confidence": "firm",
+      "typing_note": "Status token is not expressible by the engine."
+    }
+  ]
+}
