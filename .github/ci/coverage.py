@@ -20,7 +20,6 @@ PRODUCT_PATHS = (
     "retrieval.py",
     "score_release.py",
     "score_typed.py",
-    "scripts/probe_task4_dev_schema.py",
     "showcase/export.py",
     "typed_policy.py",
     "typed_scoring.py",

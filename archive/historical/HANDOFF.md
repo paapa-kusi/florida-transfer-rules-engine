@@ -43,3 +43,5 @@ Physical lines are LF counts from committed UTF-8 blobs, like `wc -l`. Logical b
 Product source grew from **2,769 to 3,333 physical lines** (+564). Under the existing benchmark's executable-line method, Python grew from 1,883 to 2,337 lines (+454) and JavaScript measured 327 lines in each revision. A 50% physical reduction against the reviewed baseline requires at most 1,384 lines. The candidate measured here predates adapter integration. The historical timings stay in the original benchmark artifacts.
 
 After adapter integration, rerun the command against the exact integrated commit. Review the per-file inventory against its live entry points and data consumers before reporting the reduction target or proceeding to the coordinator's final evaluation.
+
+The one-off development schema probe is preserved at `a20b9aa:scripts/probe_task4_dev_schema.py`. It requires the two exact local projections from that experiment. Current evaluations use the [synthetic benchmark replay](../../benchmarks/synthetic/RUN.md).
