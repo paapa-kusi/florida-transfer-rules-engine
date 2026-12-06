@@ -1,5 +1,6 @@
 """Term and scope qualified Florida policy checks; no personal data or admission prediction."""
 from datetime import date
+import hashlib
 import json
 from pathlib import Path
 
@@ -134,6 +135,54 @@ SYNTHETIC_EVENTS = (
 )
 
 
+ROOT = Path(__file__).parent
+PAIR_CASES = {"fall-2026": "p01", "spring-2027": "p02"}
+TERM_BASES = {
+    "fall-2026": ("Fall 2026 incoming-class transition", "Applies to the Fall 2026 incoming-class transition period."),
+    "spring-2027": ("Spring 2027 application term", "Applies to the Spring 2027 application term onward."),
+}
+ADVISOR_QUESTION = ("Before relying on either result, ask a UF CLAS advisor: for my intended application term, "
+                    "does the Physics II with lab requirement apply as written, or does a transition exception cover my record?")
+DECISION_LIMITS = {
+    "credit": "Course equivalency is a separate unknown. Neither term result transfers or denies credit.",
+    "pathway": "A statewide A.A. or DirectConnect-style route is a different question and is not evaluated by this pair.",
+    "admission": "Neither result predicts or confirms admission, a term offer or a transition-flexibility decision.",
+}
+
+
+def retrospective_evidence():
+    """Checked December 6 provenance for the two scored cases, read from the committed reconciliation."""
+    docs = ROOT / "docs"
+    manifest = (docs / "florida-blind-review-input-2026-12-03.json").read_bytes()
+    reconciliation_bytes = (docs / "florida-reconciliation-2026-12-06.json").read_bytes()
+    reconciliation = json.loads(reconciliation_bytes)
+    labels = json.loads((docs / "florida-verified-labels-2026-12-06.json").read_text())
+    manifest_sha256 = hashlib.sha256(manifest).hexdigest()
+    if not manifest_sha256 == reconciliation["manifest_sha256"] == labels["manifest_sha256"]:
+        raise ValueError("Pair evidence does not match the frozen manifest hash")
+    rows = {row["id"]: row for row in reconciliation["cases"]}
+    capture = reconciliation["sources"]["uf-clas-cs"]
+    cases = {}
+    for term, case_id in PAIR_CASES.items():
+        row, label = rows[case_id], labels["verified_cases"][case_id]
+        if (row["scored"] is not True or row["evidence_gate"] != "verified_retrospective"
+                or row["reconciled_label"] != label["expected_status"]
+                or label["controlling_sources"] != [{"fall-2026": "uf-clas-cs-transition",
+                                                      "spring-2027": "uf-clas-cs-required"}[term]]):
+            raise ValueError(f"{case_id}: reconciliation row does not support the pair")
+        cases[term] = {"case_id": case_id, "reconciled_label": row["reconciled_label"],
+                       "controlling_sources": label["controlling_sources"],
+                       "evidence_ref": f"docs/florida-reconciliation-2026-12-06.json#{case_id}",
+                       "term_scope": row["blind_observation_vs_term"].split("; ", 1)[1]}
+    return {
+        "observed_on": "2026-12-06", "kind": "retrospective observation",
+        "note": "A later observation of a page that states both term clauses. It shows what the page said on that day, not what a student saw at an earlier date.",
+        "manifest_sha256": manifest_sha256, "reconciliation_sha256": hashlib.sha256(reconciliation_bytes).hexdigest(),
+        "artifact_sha256": capture["local_capture"]["sha256"], "artifact_url": capture["local_capture"]["url"],
+        "cases": cases,
+    }
+
+
 def pair(equivalence="unknown"):
     """Same fictitious facts under two UF CLAS CS terms; only the term changes."""
     facts = {"physics_ii": "missing", "other_prereqs": "complete"}
@@ -142,6 +191,14 @@ def pair(equivalence="unknown"):
     return {
         "scope": "UF CLAS Computer Science only. Santa Fe College origin is hypothetical; facts are fictitious. Engineering CS is a separate lane.",
         "facts": facts, "terms": terms, "sources": {i: SOURCES[i] for i in sorted(ids)}, "limits": list(LIMITS),
+        "structured_scope": {"institution": "University of Florida", "college": "College of Liberal Arts and Sciences",
+                             "program": "Computer Science", "check": "Physics II with lab prerequisite only",
+                             "origin": "Santa Fe College (hypothetical)", "facts_are": "fictitious"},
+        "term_bases": {term: {"label": label, "scope": scope} for term, (label, scope) in TERM_BASES.items()},
+        "retrospective_observation": retrospective_evidence(),
+        "publication_date": {"status": "unknown",
+                             "note": "No publication or last-updated date is recorded for the advising page. Observation dates are not publication or effective-from dates."},
+        "advisor_question": ADVISOR_QUESTION, "decision_limits": dict(DECISION_LIMITS),
         "synthetic_policy_events": [{"id": key, "label": label, "stage": stage, "observed_on": observed,
                                      "synthetic": True, "status": event_status(stage, observed)}
                                     for key, label, stage, observed in SYNTHETIC_EVENTS],

@@ -117,6 +117,57 @@ class ClasPairTests(unittest.TestCase):
         self.assertEqual(versions.event_status("opening", "not-a-date"), "Unknown stage")
 
 
+    def test_structured_scope_and_term_bases_are_separate_roles(self):
+        scope = self.pair["structured_scope"]
+        self.assertEqual((scope["college"], scope["program"]),
+                         ("College of Liberal Arts and Sciences", "Computer Science"))
+        self.assertEqual(scope["facts_are"], "fictitious")
+        bases = self.pair["term_bases"]
+        self.assertEqual(bases["fall-2026"]["label"], "Fall 2026 incoming-class transition")
+        self.assertEqual(bases["spring-2027"]["label"], "Spring 2027 application term")
+        self.assertEqual(set(bases), set(self.pair["terms"]))
+
+    def test_retrospective_observation_is_bound_to_checked_evidence(self):
+        import hashlib
+        from pathlib import Path
+        root = Path(versions.__file__).parent
+        obs = self.pair["retrospective_observation"]
+        self.assertEqual(obs["observed_on"], "2026-12-06")
+        self.assertEqual(obs["manifest_sha256"], hashlib.sha256(
+            (root / "docs/florida-blind-review-input-2026-12-03.json").read_bytes()).hexdigest())
+        self.assertEqual(obs["reconciliation_sha256"], hashlib.sha256(
+            (root / "docs/florida-reconciliation-2026-12-06.json").read_bytes()).hexdigest())
+        self.assertEqual(obs["artifact_sha256"], "3d1325e2de845d105884839b22a49eb368ea0e3e58b3b9114dc5cd6c44840eea")
+        for term, case_id in (("fall-2026", "p01"), ("spring-2027", "p02")):
+            row = obs["cases"][term]
+            self.assertEqual(row["case_id"], case_id)
+            self.assertEqual(row["evidence_ref"], f"docs/florida-reconciliation-2026-12-06.json#{case_id}")
+            self.assertEqual(row["reconciled_label"], self.pair["terms"][term]["screen"]["status"])
+            self.assertEqual(row["controlling_sources"], self.pair["terms"][term]["screen"]["sources"])
+        self.assertNotIn("/tmp", repr(self.pair))
+
+    def test_publication_date_unknown_and_limits_precede_no_claim(self):
+        self.assertEqual(self.pair["publication_date"]["status"], "unknown")
+        self.assertNotIn("date", {k for k in self.pair["publication_date"] if k not in ("status", "note")})
+        self.assertIn("not publication", self.pair["publication_date"]["note"])
+        self.assertEqual(set(self.pair["decision_limits"]), {"credit", "pathway", "admission"})
+        self.assertIn("?", self.pair["advisor_question"])
+        self.assertIn("advisor", self.pair["advisor_question"])
+
+    def test_pair_evidence_rejects_a_different_manifest(self):
+        import json, unittest.mock as mock
+        real = json.loads
+
+        def tampered(text, *args, **kwargs):
+            data = real(text, *args, **kwargs)
+            if isinstance(data, dict) and "sources" in data and "cases" in data:
+                data["manifest_sha256"] = "0" * 64
+            return data
+
+        with mock.patch.object(versions.json, "loads", side_effect=tampered):
+            with self.assertRaises(ValueError):
+                versions.retrospective_evidence()
+
 class ClasPairCliTests(unittest.TestCase):
     def test_cli_pair_matches_module(self):
         import contextlib, io, json, app

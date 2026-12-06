@@ -98,4 +98,9 @@ assert.match(get("verdict"), /Fall 2026.*Transition review.*Equivalence unknown.
 assert.match(get("verdict"), /Physics II \+ lab missing.*Other prerequisites complete/);
 assert.match(get("evidence"), /uf-clas-cs-required · observed 2026-12-03.*Limit:.*uf-clas-cs-transition · observed 2026-12-03.*Limit:/);
 assert.match(get("evidence"), /Limits.*Not a guarantee.*Synthetic policy-stage fixtures.*Proposal only.*Approved · opening not established.*Operative on supplied opening date.*Post-cutoff evidence · not verified/);
+assert.match(get("verdict"), /Before results.*College of Liberal Arts and Sciences.*Computer Science.*Fall 2026 incoming-class transition.*Spring 2027 application term.*Credit.*Pathway.*Admission.*Publication date: unknown.*ask a UF CLAS advisor.*Fall 2026.*Transition review/);
+assert.ok(get("verdict").indexOf("ask a UF CLAS advisor") < get("verdict").indexOf("Selected major prerequisite"));
+assert.match(get("verdict"), /Retrospective observation · 2026-12-06.*p01.*Transition review.*p02.*Selected check not met/);
+assert.match(get("evidence"), /Retrospective observation.*3d1325e2de84.*8a8c1abeebcb.*florida-reconciliation-2026-12-06\.json#p01/);
+assert.doesNotMatch(get("verdict") + get("evidence"), /\/tmp\//);
 assert.doesNotMatch(get("verdict") + get("evidence"), /uf-cise-cps|Engineering Computer Science|CISE/);

@@ -153,7 +153,24 @@ function showPair() {
     }
     return panel;
   });
-  $("verdict").replaceChildren(inputs, ...panels, el("p", pairData.scope, "fine"));
+  const scope = pairData.structured_scope;
+  const before = el("section", undefined, "florida-level");
+  const frame = el("dl");
+  frame.append(pair("Institution", scope.institution), pair("College", scope.college), pair("Program", scope.program),
+    pair("Check", scope.check), pair("Fall basis", pairData.term_bases["fall-2026"].label),
+    pair("Spring basis", pairData.term_bases["spring-2027"].label),
+    pair("Publication date", "unknown"), pair("Credit", pairData.decision_limits.credit),
+    pair("Pathway", pairData.decision_limits.pathway), pair("Admission", pairData.decision_limits.admission));
+  before.append(el("h3", "Before results"), frame, el("p", "Publication date: " + pairData.publication_date.status + ". " +
+    pairData.publication_date.note, "fine"), el("p", pairData.advisor_question, "fine"));
+  const observation = pairData.retrospective_observation;
+  const retro = el("section", undefined, "florida-level");
+  const retroRows = el("dl");
+  for (const [term, row] of Object.entries(observation.cases)) {
+    retroRows.append(pair(row.case_id + " · " + pairData.term_bases[term].label, row.reconciled_label + " · " + row.term_scope));
+  }
+  retro.append(el("h3", "Retrospective observation · " + observation.observed_on), el("p", observation.note, "fine"), retroRows);
+  $("verdict").replaceChildren(inputs, before, ...panels, retro, el("p", pairData.scope, "fine"));
   const nodes = Object.entries(pairData.sources).map(([id, source]) => {
     const rule = el("div", undefined, "rule");
     rule.append(linkedSource({label: source.section, url: source.url}), el("p", id + " · observed " + source.date, "fine"),
@@ -167,7 +184,13 @@ function showPair() {
   for (const event of pairData.synthetic_policy_events) {
     events.append(el("p", event.label + " · " + event.observed_on + " · " + event.status, "fine"));
   }
-  $("evidence").replaceChildren(...nodes, limits, events);
+  const provenance = el("div", undefined, "rule");
+  provenance.append(el("h3", "Retrospective observation provenance"),
+    el("p", "Artifact SHA-256 " + observation.artifact_sha256.slice(0, 12) + " · frozen manifest " +
+      observation.manifest_sha256.slice(0, 12) + " · reconciliation " + observation.reconciliation_sha256.slice(0, 12), "fine"),
+    ...Object.values(observation.cases).map((row) => el("p", row.evidence_ref + " · " +
+      row.controlling_sources.join(", "), "fine")));
+  $("evidence").replaceChildren(...nodes, provenance, limits, events);
 }
 
 function showRetrieval() {
