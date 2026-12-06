@@ -80,29 +80,17 @@ function compare() {
   }
 }
 
-function versionContext(labels = {}) {
-  for (const item of data.retrieval.cases) {
-    const option = el("option", labels[item.id] || item.query);
-    option.value = item.id;
-    $("retrieval-case").append(option);
+function populateCases(name, initial, cases, labels) {
+  const select = $(name + "-case");
+  for (const [id, label] of cases) {
+    const option = el("option", labels[id] || label);
+    option.value = id;
+    select.append(option);
   }
-  $("retrieval-case").value = "irsc-limited";
-  for (const [id, record] of Object.entries(data.versions.cases)) {
-    const item = el("option", labels[id] || record.label);
-    item.value = id;
-    $("version-case").append(item);
-  }
-  $("version-case").value = "clas-fall";
+  select.value = initial;
 }
 
-function floridaContext(labels = {}) {
-  const options = $("florida-case");
-  for (const [id, record] of Object.entries(data.florida.cases)) {
-    const item = el("option", labels[id] || record.label);
-    item.value = id;
-    options.append(item);
-  }
-  options.value = "econ-complete";
+function floridaContext() {
   const report = data.florida.public_outcomes;
   for (const [name, count] of [["Applied", report.applicants], ["Admitted", report.admitted], ["Enrolled", report.enrolled]]) {
     const card = el("article", undefined, "score");
@@ -119,15 +107,6 @@ function floridaContext(labels = {}) {
     $("florida-scores").append(card);
   }
   $("florida-metric").textContent = evalResult.metric + " These are not admissions outcomes. " + evalResult.baseline;
-}
-
-function renderMode(mode, renderers) {
-  const controls = {audit: "audit-controls", historical: "historical-controls", florida: "florida-controls",
-    versions: "version-controls", pair: "pair-controls", retrieval: "retrieval-controls"};
-  for (const [name, id] of Object.entries(controls)) $(id).hidden = mode !== name;
-  if (!Object.hasOwn(renderers, mode)) return false;
-  renderers[mode]();
-  return true;
 }
 
 function pairTerms(pairData) {
@@ -330,12 +309,161 @@ function renderHistoricalEvidence(record, showId = false) {
   );
 }
 
-function startShowcase(update, labels) {
-  floridaContext(labels);
-  versionContext(labels);
+function timeline(...events) {
+  $("timeline").replaceChildren(...events.map(([date, description]) => {
+    const item = el("li");
+    item.append(el("strong", date), el("p", description));
+    return item;
+  }));
+}
+
+function announce(...outcomes) {
+  $("announcement").textContent = outcomes.map(({heading, status, reason}) =>
+    (heading ? heading + ". " : "") + status + ". " + reason).join(" ");
+}
+
+function unavailable() {
+  const reason = "No result is available for these inputs.";
+  $("verdict").replaceChildren(el("p", reason, "reason"));
+  $("evidence").replaceChildren(el("p", "No evidence is available for this selection.", "fine"));
+  timeline(["No case selected", "Choose a case to see its policy dates."]);
+  announce({status: "Result unavailable", reason});
+}
+
+function hasSelection(explorer, name, record, label) {
+  if (!explorer) return true;
+  $(name + "-selection").textContent = label || "";
+  if (!record) unavailable();
+  return Boolean(record);
+}
+
+function showAudit(mode, explorer) {
+  const historical = mode === "historical";
+  const record = selectedAudit(historical);
+  if (!record) {
+    if (explorer) return unavailable();
+    $("verdict").replaceChildren(el("p", "No result is available for these inputs."));
+    $("evidence").replaceChildren();
+    return;
+  }
+  if (explorer) announce(record);
+  renderAuditVerdict(record, historical);
+  if (historical) {
+    if (explorer) timeline([record.course.term, "Fictional course completion"], ["Before Fall 2025", "Completion window in the cited exception"]);
+    return renderHistoricalEvidence(record, explorer);
+  }
+  if (explorer) timeline(...record.evidence.map((edge) => [
+    edge.effective_from + " → " + (edge.effective_until || "open-ended"),
+    edge.id + " · fictional effective interval",
+  ]), [record.date, "Selected policy date"]);
+  renderAuditEvidence(record);
+}
+
+function showVersions(explorer) {
+  const record = data.versions.cases[$("version-case").value];
+  if (!hasSelection(explorer, "version", record, record?.label)) return;
+  const inputs = versionInputs(record);
+  const main = record.inputs.lane === "uf-clas-cs" ? "screen" : "route";
+  const current = record.outputs.qualified[main];
+  if (explorer) {
+    announce(current);
+    timeline([record.inputs.term.replaceAll("-", " "), "Selected term or policy snapshot"],
+      ...current.sources.map((id) => [data.versions.sources[id].date, id + " · source date in export"]));
+  }
+  const panels = versionPanels(record, main);
+  $("verdict").replaceChildren(...caseOrder(inputs, panels, explorer),
+    el("p", "Actual admission: Not determined. " + data.versions.scope, "fine"));
+  showVersionEvidence(current.sources);
+}
+
+function showPair(explorer) {
+  const pairData = data.clas_pair;
+  const terms = pairTerms(pairData);
+  if (explorer) {
+    timeline(...Object.values(pairData.term_bases).map(({label, scope}) => [label, scope]),
+      ...[...new Set(Object.values(pairData.sources).map(({date}) => date))].map((date) =>
+        [date, "Public advising source observed · publication date unknown"]),
+      [pairData.retrospective_observation.observed_on, "Retrospective observation"]);
+    announce(...terms.map(([heading, {screen}]) => ({heading, ...screen})));
+  }
+  renderPair(pairData, terms);
+}
+
+function showRetrieval(explorer) {
+  const bench = data.retrieval;
+  const selected = bench.cases.find(({id}) => id === $("retrieval-case").value);
+  if (!hasSelection(explorer, "retrieval", selected, selected?.query)) return;
+  const status = selected.scoped.applicable.length ? "Matched scope" : "No applicable rule";
+  if (explorer) {
+    const ids = [...new Set([...selected.scoped.applicable, ...selected.scoped.context_only])];
+    timeline(...(ids.length
+      ? ids.map((id) => [bench.sources[id].date, id + " · source date in export"])
+      : [["No matched source", "No source date is available for this question."]]));
+    announce({status, reason: selected.scoped.explanation});
+  }
+  renderRetrieval(bench, selected, status);
+}
+
+function caseOrder(inputs, sections, explorer) {
+  return explorer ? [...sections, inputs] : [inputs, ...sections];
+}
+
+function showFlorida(explorer) {
+  const selected = data.florida.cases[$("florida-case").value];
+  if (!hasSelection(explorer, "florida", selected, selected?.label)) return;
+  const record = selected || data.florida.cases["econ-complete"];
+  if (explorer) {
+    const unresolvedChecks = record.screen.checks.filter(({status}) => status === "Unknown");
+    announce(record.statewide, {
+      status: record.screen.status,
+      reason: [...unresolvedChecks.map(({label}) => label + " is unknown."), record.screen.reason].join(" "),
+    }, record.admission);
+  }
+  const {inputs, sections} = floridaVerdict(record);
+  $("verdict").replaceChildren(...caseOrder(inputs, sections, explorer), el("p", data.florida.scope, "fine"));
+  const unique = floridaSourceIds(record);
+  if (explorer) {
+    const observations = [...new Set([...unique].map((id) => data.florida.sources[id].observed_on))];
+    timeline([record.as_of, "Requested evaluation date"],
+      ...observations.map((date) => [date, "Sources verified for the exported snapshot"]),
+      ...(!observations.length ? [["December 3, 2026", "Only supported policy snapshot"]] : []));
+  }
+  $("evidence").replaceChildren(...floridaEvidence(record, unique, explorer));
+}
+
+function updateShowcase(explorer) {
+  const mode = $("mode").value;
+  if (explorer) $("evidence-panels").hidden = false;
+  const controls = {audit: "audit-controls", historical: "historical-controls", florida: "florida-controls",
+    versions: "version-controls", pair: "pair-controls", retrieval: "retrieval-controls"};
+  for (const [name, id] of Object.entries(controls)) $(id).hidden = mode !== name;
+  const renderers = {retrieval: showRetrieval, pair: showPair, versions: showVersions, florida: showFlorida};
+  if (Object.hasOwn(renderers, mode)) renderers[mode](explorer);
+  else showAudit(mode, explorer);
+}
+
+function showDataError(explorer) {
+  if (explorer) {
+    const reason = "Local data could not load. Keep data.js in the parent showcase folder or regenerate it with python3 showcase/export.py.";
+    $("verdict").replaceChildren(el("p", reason, "reason"));
+    announce({status: "Data unavailable", reason});
+  } else {
+    $("verdict").replaceChildren(el("p", "Local data could not load. Regenerate it with python3 showcase/export.py."));
+  }
+}
+
+function startShowcase({explorer = false, labels = {}} = {}) {
+  if (!data) return showDataError(explorer);
+  populateCases("florida", "econ-complete", Object.entries(data.florida.cases).map(([id, {label}]) => [id, label]), labels);
+  floridaContext();
+  populateCases("retrieval", "irsc-limited", data.retrieval.cases.map(({id, query}) => [id, query]), labels);
+  populateCases("version", "clas-fall", Object.entries(data.versions.cases).map(([id, {label}]) => [id, label]), labels);
   const form = $("controls");
-  form.addEventListener("change", update);
+  form.addEventListener("change", () => updateShowcase(explorer));
   form.addEventListener("submit", (event) => event.preventDefault());
-  update();
+  updateShowcase(explorer);
   compare();
+  if (explorer) {
+    for (const id of ["controls", "public-outcomes", "florida-check", "comparison"]) $(id).hidden = false;
+  }
 }
