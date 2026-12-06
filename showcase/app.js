@@ -11,28 +11,9 @@ function update() {
     $("evidence").replaceChildren();
     return;
   }
-  const inputs = el("dl");
-  if (historical) {
-    inputs.append(pair("Course", record.course.id), pair("Completed", record.course.term),
-      pair("Current listing", record.course.currently_active_in_assist ? "Active" : "Inactive (fixture)"),
-      pair("Target", "Area " + record.target_area));
-  } else {
-    inputs.append(pair("Policy date", record.date),
-      pair("College", record.college.replaceAll("-", " ")),
-      pair("Certification", "Legacy (fixture)"),
-      pair("Continuity", {yes: "Continuous", no: "Not continuous", unknown: "Unknown"}[record.continuity]));
-  }
-  $("verdict").replaceChildren(badge(record.status), el("p", record.reason, "reason"), inputs,
-    el("p", historical ? data.historical.scope : "Fictional rules; outcome applies to this one breadth route.", "fine"));
+  renderAuditVerdict(record, historical);
   if (historical) return showHistoricalEvidence(record);
-  const matches = record.evidence.map((edge) => {
-    const rule = el("div", undefined, "rule");
-    rule.append(el("p", edge.id, "rule-label"),
-      el("p", edge.subject.join(" / ") + " · v" + edge.version),
-      el("p", edge.effective_from + " → " + (edge.effective_until || "open-ended"), "fine"));
-    return rule;
-  });
-  $("evidence").replaceChildren(...(matches.length ? matches : [el("p", "No applicable evidence is available for this college and date.", "reason")]));
+  renderAuditEvidence(record);
 }
 
 function showHistoricalEvidence(record) {
