@@ -301,11 +301,11 @@ class DefensiveInputs(unittest.TestCase):
         archive = tp.Artifact(BODY, cutoff)
         for publication, artifacts, span, expected in (
             (None, (archive,), sha256(SPAN).hexdigest(), "PRELAUNCH_NOT_AVAILABLE"),
-            (None, (), sha256(SPAN).hexdigest(), "ABSTAIN"),
-            (None, (tp.Artifact(BODY + b"wrong", cutoff),), sha256(SPAN).hexdigest(), "ABSTAIN"),
-            (None, (tp.Artifact(BODY, date(2025, 10, 22)),), sha256(SPAN).hexdigest(), "ABSTAIN"),
+            (None, (), sha256(SPAN).hexdigest(), "UNSUPPORTED_REQUIRED_EVIDENCE"),
+            (None, (tp.Artifact(BODY + b"wrong", cutoff),), sha256(SPAN).hexdigest(), "UNSUPPORTED_REQUIRED_EVIDENCE"),
+            (None, (tp.Artifact(BODY, date(2025, 10, 22)),), sha256(SPAN).hexdigest(), "UNSUPPORTED_REQUIRED_EVIDENCE"),
             (None, (archive,), "0" * 64, "UNSUPPORTED_REQUIRED_EVIDENCE"),
-            (date(2025, 10, 22), (archive,), sha256(SPAN).hexdigest(), "ABSTAIN"),
+            (date(2025, 10, 22), (archive,), sha256(SPAN).hexdigest(), "UNSUPPORTED_REQUIRED_EVIDENCE"),
         ):
             with self.subTest(publication=publication, artifacts=artifacts, span=span):
                 current = BODY + b"late version"

@@ -527,9 +527,11 @@ class Registry:
 
     @staticmethod
     def _term_limit(clause, fact):
-        if (clause.term_kind not in (None, TermKind.UNKNOWN)
-                and fact.term_kind not in (TermKind.UNKNOWN, clause.term_kind)):
-            return Reason.TERM_KIND_MISMATCH
+        if clause.term_kind not in (None, TermKind.UNKNOWN):
+            if fact.term_kind is TermKind.UNKNOWN:
+                return None
+            if fact.term_kind is not clause.term_kind:
+                return Reason.TERM_KIND_MISMATCH
         # The stated launch term can answer questions about entry before launch.
         if clause.role == "PARTNER_TERM" or clause.from_term is None or fact.target_term is None:
             return None
