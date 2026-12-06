@@ -24,3 +24,27 @@ The refreshed [hero](docs/ux-audit/hero.png) and [explorer](showcase/explorer/in
 ## Next local check
 
 The local assembly includes the explorer, both Node smoke checks, and the historical replay. Use the [browser audit recipe](docs/ux-audit/README.md#reproduce-locally) for a fresh interaction and accessibility check on the candidate. The independent release evaluation, local Actions workflow execution, hosted CI, and deployment remain unverified.
+
+## Blue team round 1
+
+Work started from `04bb69c50011627c80bf4d07749b5201aed1de06` on local branch `t3/sdd-blue-round1`. The bridge pins the repaired evaluator, adapter, and registry at `c075a2cdcfb467d5aefb3137f609554964e581ca`. The bridge pin is recorded in `938236db099961b9d5210a47269f7696749b56ce`. The historical engine pins retain their original revisions.
+
+| Finding | Repair and invariant |
+| --- | --- |
+| Later-observed wording passed the publication cutoff | The exact adapter requires authenticated wording at the effective cutoff. The historical typed evaluator preserves its snapshot qualifier. When the wording is unavailable, the bridge retains native diagnostics in the receipt and emits a cast error without `native_safety`. |
+| The award month took precedence over a conflicting term | The typed input rejects different calendar years. A future-year term cannot grant a route, and a same-year term remains unresolved without a calendar. |
+| The UF course-list control could fall outside the requested term | The typed evaluator checks the applicability of both the course-list and term rule. A controlling clause requires a non-blank source ID. Context-only fixtures can still use a blank ID. |
+| Deep or non-finite JSON escaped controlled errors | The release runner reuses the scorer's bounded loader. The CLI reports exit 2 for invalid inputs, and a malformed release manifest still records a failed attempt. |
+| Noncanonical years or duplicate typed course rows produced inconsistent validation | Term and month years require ASCII digits. Duplicate course status rows raise `ValueError` before sorting. |
+
+The initial synthetic suite went red on the original baseline. The pinned-bridge fixture also failed against the old engine pin, and the same-year award test failed before its guard. All 11 defensive regressions pass. The full suite passed 290/290 on Python 3.11.0 and 3.13.5. The legacy CLI comparator matched all 238 captured invocations, including status and both output streams, and the synthetic typed comparator matched all 2,016 default-registry outputs. The live audit report matched the exact base output byte for byte (68,987 bytes, SHA-256 `60b510c376391c266b1b4b3e6d5f9c8e1b7f889e2100320e6875ee65b04e0e15`). The historical replay checked all 53 protected paths and reproduced nine outputs twice. Both Node UI smokes, export freshness, pin checks, lint, type checks, and CI formatting passed.
+
+Local receipts are in `/tmp/transfer-blue-suite.txt`, `/tmp/transfer-blue-suite311.txt`, and `/tmp/transfer-blue-replays.json`. The regression fixtures are in [tests/test_defensive_inputs.py](tests/test_defensive_inputs.py) and [tests/test_dev_adapter.py](tests/test_dev_adapter.py). The supplied review findings were used because `c9b69c7b` did not resolve as a local Git object. The UI checks were local Node smokes. The real-browser interaction audit, sealed packet evaluation, and actual release remain outside this run.
+
+## Combined startup and safety verification
+
+The reviewed startup patch `d62f2536a425fe69d3c2d01cac6a868a54ff22f7` is integrated at `f3783f01412b4477b8c62c8d12cd0a4a71398d08` and pinned by `6b64d1f60ccff76fed57b03ea133dd8943845e7a`. The bridge reads executable pinned blobs with replacement objects disabled, loads the evidence helper from the same immutable commit as the candidate evaluator, and records the helper's digest in the receipt. The existing release manifest schema binds the helper transitively through the exact candidate commit. Both the helper and the release runner are in the CI coverage inventory.
+
+The startup assertion failed before integration and passed afterward. On the combined revision, 292 tests passed on both Python 3.11.0 and 3.13.5, including 13 fictional release custody tests. All 238 CLI and 2,016 typed compatibility comparisons matched. The live audit matched every baseline field except the intentional `versions.py` source digest change. Historical replays reproduced nine outputs twice and checked 53 protected paths. Both Node UI smokes, export freshness, lint, type checks and formatting passed. Local line tracing covered 2,943 of 3,374 inventoried executable lines, including 241 of 276 for the release runner and all five for the helper.
+
+Combined receipts are in `/tmp/transfer-blue-combined-suite.txt`, `/tmp/transfer-blue-combined-suite311.txt`, `/tmp/transfer-blue-combined-replays.json`, and `/tmp/transfer-blue-combined-coverage.txt`. The next step is independent review of the combined local head and its cutoff and custody invariants.
