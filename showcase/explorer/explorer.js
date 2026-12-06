@@ -273,11 +273,11 @@ function showRetrieval() {
 
 // Keep native options short. The selected case's full exported wording is shown below it.
 const shortLabels = {
-  "fall-complete": "CLAS CS · Fall Physics II",
-  "spring-complete": "CLAS CS · Spring Physics II",
+  "fall-complete": "CLAS CS Fall 2026 · Phys II lab present",
+  "spring-complete": "CLAS CS Spring 2027 · Phys II lab present",
   "irsc-limited": "IRSC → UCF · limited access",
   "valencia-limited": "Valencia → UCF · limited access",
-  "rollout-unknown": "IRSC → UCF · rollout date",
+  "rollout-unknown": "IRSC→UCF Fall 2025 · start date unknown",
   "engineering-mismatch": "Engineering CS · Physics II",
   "clas-fall": "CLAS Fall · missing Physics II",
   "clas-fall-incomplete": "CLAS Fall · other courses missing",

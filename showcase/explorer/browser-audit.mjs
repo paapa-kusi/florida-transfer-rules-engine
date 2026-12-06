@@ -61,6 +61,16 @@ async function verifySelectorLabels(page, mode) {
     const options = page.locator("#" + collection + "-case");
     const selection = page.locator("#" + collection + "-selection");
     const original = await options.inputValue();
+    if (mode === "retrieval") {
+      const qualifiers = {
+        "fall-complete": /CLAS CS.*Fall 2026.*Phys(?:ics)? II.*lab present/,
+        "spring-complete": /CLAS CS.*Spring 2027.*Phys(?:ics)? II.*lab present/,
+        "rollout-unknown": /IRSC.*UCF.*Fall 2025.*(?:rollout|start) date unknown/,
+      };
+      for (const [id, pattern] of Object.entries(qualifiers)) {
+        assert.match(await options.locator(`option[value="${id}"]`).textContent(), pattern, id);
+      }
+    }
     const records = await page.evaluate((mode) => {
       const cases = globalThis.transferDemo[mode].cases;
       return mode === "retrieval" ? cases.map(({id, query}) => [id, query])
