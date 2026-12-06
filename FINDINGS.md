@@ -1,5 +1,15 @@
 # Findings
 
+## Current release
+
+1. **The fresh synthetic holdout found no change in native predictions.** Both immutable revisions produced identical outputs for 72 held-out cases across 12 scenario families. They matched strict citations on 42/72 and strict abstention on 22/49. [Benchmark results](benchmarks/synthetic/README.md)
+2. **Safety has substantial missing coverage.** Both revisions issued zero unsafe affirmatives among 38 assessed holdout opportunities. Another 27 of 65 opportunities were unassessed, and only 20 of 72 cases received decisions. Promotion remains unverified. [Aggregate receipt](benchmarks/synthetic/summary.json)
+3. **Term selection reduced wrong-version affirmatives in the original regression.** The term-scoped evaluator issued 0/25 versus 6/25 for latest-only on the same evaluated synthetic inputs. [Historical evaluation](docs/florida-evaluation-report.md)
+4. **The adapter now accepts ongoing coursework.** A capture-bound synthetic checklist verifies that `IN_PROGRESS` abstains without controlling citations. Direct typed facts reject malformed required dates before evaluation. The prior 96-case attempt remains consumed, with zero cases scored. [Milestone verification](docs/engineering/first-milestone.md) · [Prior outcome](archive/overnight/outcome.md)
+5. **Three high-complexity paths became smaller decision units.** Case evaluation moved from CC 43 to 10, contact validation from 34 to 8, and score projection from 36 to 6. The same-scope product inventory grew, and separate evaluator and scorer contracts remain. [Complexity and size](docs/engineering/first-milestone.md)
+
+## Earlier experiments
+
 The measurements below use synthetic applicant facts and explicitly scoped policy questions. The original regression and older frozen packets describe their pinned evaluators. The final prospective release failed before scoring.
 
 1. **Term selection prevented wrong-version positives in the original regression review.** Both modes evaluated 25 of 30 frozen inputs. Term scoping issued 0/25 wrong-version affirmatives versus 6/25 for latest-only selection. This structural count checks the version behind a positive decision and requires no gold labels. The independent source reconciliation cleared only the fixed-facts fall and spring pair for retrospective scoring. Both cases overlap the curated regression set. [Evaluation report](docs/florida-evaluation-report.md)
