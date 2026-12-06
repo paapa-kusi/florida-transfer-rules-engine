@@ -1,5 +1,9 @@
 # Transfer Pathway Auditor handoff
 
+## Evidence cutoff and UF CLAS checklist (DEVELOPMENT)
+
+Isolated worktree started at `848ee7b`, then `git switch --detach 8541833e844d6ad90eefd229f9d1097b1f1a680d` and `git rev-parse HEAD` verified before edits. Local commit only. See `docs/historical-cutoff-checklist-note-2026-12-06.md` and `docs/historical-cutoff-checklist-dev-2026-12-06.json`. Tests: `python3 -B -m unittest discover -s tests` (169 pass; baseline 135), `showcase/export.py --check`, `node showcase/test.mjs`. Concerns: `scripts/run_typed_holdout.py` now fails closed on the changed evaluator (rerun the diagnostic at `36b0e93`); checklist source sentence is REPORT_ONLY and not re-read; results are synthetic DEVELOPMENT only.
+
 ## December 6 blind results receipt
 
 Verified worktree `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-31363830-8ff2a2d4f7416f02` with `pwd`, `git worktree list` and `git status --short --branch`. It started clean at `848ee7ba16e985e5ea529a098dba5b308cf2444b`. Before editing, `git switch --detach 4d97767855a58ca424b47a86b3d65977bf043fb7` and `git show -s --format='%H %P'` verified the frozen commit and direct parent `5e1792366dd8448f05f50c87da04c36f1a7ff1b4`.

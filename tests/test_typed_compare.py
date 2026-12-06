@@ -20,6 +20,17 @@ import typed_policy_compare as cmp_cli
 import versions
 
 REPORT = ROOT / "docs/typed-policy-dev-comparison-2026-12-06.json"
+PINNED_EVALUATOR = "36b0e93e78d33787f131158659f68b8f29bb7cbf"
+EVALUATOR_INPUTS = ("typed_policy.py", "policy/florida-typed-clauses.json")
+
+
+def without_evaluator_hashes(text):
+    """The committed report records the pinned evaluator's own file hashes. The evaluator was later extended
+    (evidence cutoff and checklist), so those two hashes are compared against the pinned commit instead."""
+    data = json.loads(text)
+    for path in EVALUATOR_INPUTS:
+        data["inputs_sha256"].pop(path)
+    return data
 
 
 def out(outcome="answered", polarity="NEGATIVE", status="NOT_MET", reason=None, cited=(), temporal=None):
@@ -203,7 +214,16 @@ class DevelopmentComparisonTests(unittest.TestCase):
 
     def test_report_is_deterministic_and_the_committed_file_matches(self):
         self.assertEqual(cmp_cli.render(self.report), cmp_cli.render(cmp_cli.build_report()))
-        self.assertEqual(REPORT.read_text(), cmp_cli.render(self.report))
+        self.assertEqual(without_evaluator_hashes(REPORT.read_text()), without_evaluator_hashes(cmp_cli.render(self.report)))
+
+    def test_committed_report_still_names_the_pinned_evaluator_files(self):
+        committed = json.loads(REPORT.read_text())["inputs_sha256"]
+        for path in EVALUATOR_INPUTS:
+            try:
+                blob = subprocess.run(["git", "show", f"{PINNED_EVALUATOR}:{path}"], capture_output=True, check=True, cwd=ROOT).stdout
+            except (subprocess.CalledProcessError, FileNotFoundError):
+                self.skipTest("pinned evaluator commit is not available in this checkout")
+            self.assertEqual(committed[path], hashlib.sha256(blob).hexdigest(), path)
 
     def test_old_report_reproduced_byte_for_byte_inside_the_comparison(self):
         old = self.report["old_report"]
@@ -271,7 +291,7 @@ class DevelopmentComparisonTests(unittest.TestCase):
     def test_cli_prints_the_committed_report(self):
         printed = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/typed_policy_compare.py")],
                                  capture_output=True, check=True, cwd=ROOT).stdout.decode()
-        self.assertEqual(printed, REPORT.read_text())
+        self.assertEqual(without_evaluator_hashes(printed), without_evaluator_hashes(REPORT.read_text()))
 
 
 if __name__ == "__main__":

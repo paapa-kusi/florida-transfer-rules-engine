@@ -41,6 +41,7 @@ class Question(Enum):
     CREDENTIAL_QUALIFIES = "CREDENTIAL_QUALIFIES"
     LIMITED_ACCESS_ADMISSION = "LIMITED_ACCESS_ADMISSION"
     APPLICANT_CLASSIFICATION = "APPLICANT_CLASSIFICATION"
+    REQUIRED_COURSE_CHECKLIST = "REQUIRED_COURSE_CHECKLIST"
 
 
 class AsOf(Enum):
@@ -125,7 +126,7 @@ CLAUSE_KEYS = ("clause_id", "source_id", "source_url", "source_sha256", "scope",
                "pre_cutoff_artifact_sha256", "provenance_status", "summary")
 CONTEXT_ROLES = ("PARTNER_TERM", "ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION")
 SUPPORTED_QUESTIONS = {
-    Scope.RESTRICTED_MAJOR: {Question.MINIMUM_CRITERIA, Question.SELECTED_PHYSICS_II_LAB},
+    Scope.RESTRICTED_MAJOR: {Question.MINIMUM_CRITERIA, Question.SELECTED_PHYSICS_II_LAB, Question.REQUIRED_COURSE_CHECKLIST},
     Scope.INSTITUTION_PARTNER: {Question.PARTNER_ROUTE, Question.CREDENTIAL_QUALIFIES, Question.LIMITED_ACCESS_ADMISSION},
 }
 
@@ -201,9 +202,16 @@ def _strict(text):
     return json.loads(text, object_pairs_hook=check)
 
 
-def _exact_keys(data, expected, label):
-    if not isinstance(data, dict) or set(data) != set(expected):
-        raise ValueError(f"{label} keys must be exactly {sorted(expected)}")
+def _exact_keys(data, expected, label, optional=()):
+    if not isinstance(data, dict) or not set(expected) <= set(data) <= set(expected) | set(optional):
+        raise ValueError(f"{label} keys must be exactly {sorted(expected)}" + (f" plus optionally {sorted(optional)}" if optional else ""))
+
+
+def _course_code(code):
+    if not isinstance(code, str) or len(code) not in (7, 8) or not code[:3].isalpha() or not code[:3].isupper() \
+            or not code[3:7].isdigit() or (len(code) == 8 and code[7] != "L"):
+        raise ValueError(f"Course code must look like 'MAC2311' or 'PHY2054L': {code!r}")
+    return code
 
 
 @dataclass(frozen=True)
@@ -242,19 +250,42 @@ class FactRecord:
     program_access: ProgramAccess = ProgramAccess.UNKNOWN
     unmodeled_facts: tuple = ()
     source_snapshot_ids: tuple = ()
+    # Optional. The last date the evidence may be drawn from. The effective cutoff is the earlier of this and
+    # evaluation_date. observation_date is only the date the snapshot was recorded and may follow either cutoff.
+    evidence_cutoff_date: date = None
+    # Optional course-by-course statuses for the required-course checklist. A code that is absent is UNKNOWN.
+    course_statuses: tuple = ()
 
     def __post_init__(self):
-        if self.observation_date > self.evaluation_date:
-            raise ValueError("observation_date cannot follow evaluation_date")
         if not isinstance(self.case_id, str) or not self.case_id.strip():
             raise ValueError("case_id is required")
+        if self.evidence_cutoff_date is not None and type(self.evidence_cutoff_date) is not date:
+            raise ValueError("evidence_cutoff_date must be a date or None")
+        statuses = self.course_statuses.items() if isinstance(self.course_statuses, dict) else self.course_statuses
+        pairs = tuple(sorted((_course_code(code), status) for code, status in statuses))
+        if any(not isinstance(status, CourseStatus) for _, status in pairs) or len({code for code, _ in pairs}) != len(pairs):
+            raise ValueError("course_statuses must map each course code once to a CourseStatus")
+        object.__setattr__(self, "course_statuses", pairs)
+
+    @property
+    def effective_cutoff(self):
+        """The last date any evidence may be visible: the earlier of the evaluation and evidence cutoffs."""
+        if self.evidence_cutoff_date is None:
+            return self.evaluation_date
+        return min(self.evaluation_date, self.evidence_cutoff_date)
+
+    def course_status(self, code):
+        return dict(self.course_statuses).get(code, CourseStatus.UNKNOWN)
 
     @staticmethod
     def from_json(data):
         fields = ("case_id", "scope", "subject", "modality", "question", "term_kind", "target_term", "question_as_of",
                   "evaluation_date", "observation_date", "award", "physics_ii_lecture", "physics_ii_lab",
                   "program_access", "unmodeled_facts", "source_snapshot_ids")
-        _exact_keys(data, fields, "fact")
+        _exact_keys(data, fields, "fact", optional=("evidence_cutoff_date", "course_statuses"))
+        statuses = data.get("course_statuses", {})
+        if not isinstance(statuses, dict):
+            raise ValueError("course_statuses must be an object")
         if not isinstance(data["unmodeled_facts"], dict) or not isinstance(data["source_snapshot_ids"], list):
             raise ValueError("unmodeled_facts must be an object and source_snapshot_ids a list")
         target = data["target_term"]
@@ -268,7 +299,9 @@ class FactRecord:
             physics_ii_lab=_enum(CourseStatus, data["physics_ii_lab"]),
             program_access=_enum(ProgramAccess, data["program_access"]),
             unmodeled_facts=tuple(sorted(data["unmodeled_facts"].items())),
-            source_snapshot_ids=tuple(data["source_snapshot_ids"]))
+            source_snapshot_ids=tuple(data["source_snapshot_ids"]),
+            evidence_cutoff_date=parse_date(data["evidence_cutoff_date"]) if "evidence_cutoff_date" in data else None,
+            course_statuses={code: _enum(CourseStatus, value) for code, value in statuses.items()})
 
 
 def load_facts(text):
@@ -318,9 +351,42 @@ class Clause:
             parse_date(row["source_observed_date"]), artifact, row["provenance_status"], row["summary"])
 
 
+@dataclass(frozen=True)
+class Checklist:
+    """An explicit required-course list. Each requirement lists its acceptable alternatives; an alternative is a
+    tuple of course codes that must all be complete. Nothing is paired across alternatives."""
+    checklist_id: str
+    scope: Scope
+    subject: str
+    course_list_clause_id: str
+    term_clause_id: str
+    list_complete: bool
+    requirements: tuple
+    source_span: str
+
+    @staticmethod
+    def from_json(row):
+        _exact_keys(row, ("checklist_id", "scope", "subject", "course_list_clause_id", "term_clause_id", "list_complete",
+                          "requirements", "source_span"), "checklist")
+        if not isinstance(row["list_complete"], bool) or not isinstance(row["requirements"], list) or not row["requirements"]:
+            raise ValueError("checklist needs a boolean list_complete and a non-empty requirements list")
+        requirements = []
+        for item in row["requirements"]:
+            _exact_keys(item, ("requirement_id", "alternatives"), "requirement")
+            alternatives = tuple(tuple(_course_code(code) for code in alt) for alt in item["alternatives"])
+            if not alternatives or any(not alt for alt in alternatives):
+                raise ValueError("requirement needs at least one non-empty alternative")
+            requirements.append((item["requirement_id"], alternatives))
+        if len({name for name, _ in requirements}) != len(requirements):
+            raise ValueError("Duplicate requirement_id in checklist")
+        return Checklist(row["checklist_id"], _enum(Scope, row["scope"]), row["subject"], row["course_list_clause_id"],
+                         row["term_clause_id"], row["list_complete"], tuple(requirements), row["source_span"])
+
+
 class Registry:
-    def __init__(self, clauses):
+    def __init__(self, clauses, checklists=()):
         self.clauses = tuple(clauses)
+        self.checklists = tuple(checklists)
         ids = [clause.clause_id for clause in self.clauses]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate clause_id in registry")
@@ -331,13 +397,18 @@ class Registry:
     def find(self, scope, subject, role):
         return [c for c in self.clauses if (c.scope, c.subject, c.role) == (scope, subject, role)]
 
+    def checklist(self, scope, subject):
+        found = [c for c in self.checklists if (c.scope, c.subject) == (scope, subject)]
+        return found[0] if len(found) == 1 else None
+
     def knows(self, scope, subject):
         return any((c.scope, c.subject) == (scope, subject) for c in self.clauses)
 
 
 def default_registry():
     data = _strict(REGISTRY_PATH.read_text())
-    return Registry(Clause.from_json(row) for row in data["clauses"])
+    return Registry((Clause.from_json(row) for row in data["clauses"]),
+                    (Checklist.from_json(row) for row in data.get("checklists", ())))
 
 
 @dataclass(frozen=True)
@@ -370,19 +441,21 @@ class Output:
         }
 
 
-def _visibility(clause, evaluation_date):
+def _visibility(clause, cutoff):
     """(usable, note). Published or observed by the cutoff, and not modified after it unless a verified
-    pre-cutoff artifact is registered. A modification date after the cutoff means the wording at the cutoff is unknown."""
+    pre-cutoff artifact is registered. A modification date after the cutoff means the wording at the cutoff is unknown.
+    The cutoff is always the fact's effective cutoff. A publication date anchors visibility; it does not move the
+    separate observation date of the snapshot."""
     anchor = clause.publication_date or clause.source_observed_date
-    if anchor > evaluation_date:
+    if anchor > cutoff:
         return False, "SOURCE_NOT_YET_PUBLISHED" if clause.publication_date else "SOURCE_NOT_YET_OBSERVED"
-    if clause.last_modified_date and clause.last_modified_date > evaluation_date and clause.pre_cutoff_artifact_sha256 is None:
+    if clause.last_modified_date and clause.last_modified_date > cutoff and clause.pre_cutoff_artifact_sha256 is None:
         return False, "SOURCE_MODIFIED_AFTER_CUTOFF"
     return True, None
 
 
-def _visible(clause, evaluation_date):
-    return _visibility(clause, evaluation_date)[0]
+def _visible(clause, cutoff):
+    return _visibility(clause, cutoff)[0]
 
 
 def _after_date(term, when):
@@ -396,6 +469,8 @@ def _stamp(clause, fact):
         notes.append("PUBLICATION_DATE_UNKNOWN")
     if clause.tense is Tense.PRESENT_TENSE:
         notes.append("PRESENT_TENSE_SOURCE")
+    if fact.observation_date > fact.effective_cutoff and clause.source_observed_date > fact.effective_cutoff:
+        notes.append("SOURCE_SNAPSHOT_AFTER_CUTOFF")
     return notes
 
 
@@ -411,9 +486,12 @@ class _Run:
 
     def out(self, status, reason=None, cited=(), context=(), temporal="none", qualifiers=(), unsupported=(), text=""):
         context = [c for c in context if c.clause_id not in cited]
+        qualifiers = tuple(qualifiers)
+        if self.fact.effective_cutoff < self.fact.evaluation_date:
+            qualifiers += ("EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE",)
         return Output(
             self.fact.case_id, status, reason, tuple(sorted(cited)), tuple(sorted(c.clause_id for c in context)),
-            tuple(sorted((c.clause_id, c.event_kind.name) for c in context)), temporal, tuple(qualifiers),
+            tuple(sorted((c.clause_id, c.event_kind.name) for c in context)), temporal, qualifiers,
             tuple(unsupported), self.unevaluated, text)
 
     def abstain(self, reason, qualifiers=(), unsupported=(), context=(), text=""):
@@ -422,7 +500,7 @@ class _Run:
     def clause(self, role):
         """Return (visible clause, qualifiers). A role missing from the registry is not evidence."""
         found = self.registry.find(self.fact.scope, self.fact.subject, role)
-        checks = [(c, _visibility(c, self.fact.evaluation_date)) for c in found]
+        checks = [(c, _visibility(c, self.fact.effective_cutoff)) for c in found]
         visible = [c for c, (ok, _) in checks if ok]
         if len(visible) > 1:
             raise _Conflict(role, visible)
@@ -434,7 +512,7 @@ class _Run:
 
     def context(self):
         return [c for role in CONTEXT_ROLES for c in self.registry.find(self.fact.scope, self.fact.subject, role)
-                if _visible(c, self.fact.evaluation_date)]
+                if _visible(c, self.fact.effective_cutoff)]
 
     def aligned(self, clause):
         return clause.source_observed_date == self.fact.observation_date
@@ -475,6 +553,8 @@ def _restricted_major(run):
         if not rule.applies_onward and fact.target_term > rule.from_term:
             return run.abstain(Reason.TEMPORAL_LIMIT, ("RULE_NOT_STATED_ONWARD",), text="The rule is not stated to continue past its first term and the target term follows the observation.")
         notes += ("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED",)
+    if fact.question is Question.REQUIRED_COURSE_CHECKLIST:
+        return _checklist(run, courses, rule, cited, notes)
     statuses = (fact.physics_ii_lecture, fact.physics_ii_lab)
     if CourseStatus.MISSING in statuses:
         return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule", qualifiers=("APPLICATION_TERM_RULE",) + notes,
@@ -485,6 +565,39 @@ def _restricted_major(run):
         return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=("SELECTED_CHECK_ONLY", "APPLICATION_TERM_RULE") + notes,
                        text="Only the selected Physics II lecture and lab check is met.")
     return run.unsupported_question()
+
+
+def _alternative_state(fact, alternative):
+    statuses = [fact.course_status(code) for code in alternative]
+    if CourseStatus.MISSING in statuses:
+        return "RULED_OUT"
+    return "COMPLETE" if all(status is CourseStatus.COMPLETE for status in statuses) else "OPEN"
+
+
+def _checklist(run, courses, rule, cited, notes):
+    """Selected check only: the explicit required-course list. It never answers MINIMUM_CRITERIA and never reads GPA,
+    credit, grade or admission facts. A requirement is met by one wholly complete alternative, ruled out when every
+    listed alternative has a missing component, and open otherwise."""
+    fact = run.fact
+    checklist = run.registry.checklist(fact.scope, fact.subject)
+    if checklist is None or (checklist.course_list_clause_id, checklist.term_clause_id) != (courses.clause_id, rule.clause_id):
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("CHECKLIST_NOT_REGISTERED",),
+                           text="No registered checklist is bound to the visible course-list and term clauses.")
+    states = {name: [_alternative_state(fact, alt) for alt in alternatives] for name, alternatives in checklist.requirements}
+    unmet = [name for name, found in states.items() if all(state == "RULED_OUT" for state in found)]
+    base = ("SELECTED_CHECK_ONLY", "COURSE_CHECKLIST_ONLY", "APPLICATION_TERM_RULE")
+    if unmet:
+        return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule",
+                       qualifiers=base + tuple(f"UNMET:{name}" for name in unmet) + notes,
+                       text="Every listed alternative for at least one required course has a missing component; this is decisive for the course list only.")
+    if any("COMPLETE" not in found for found in states.values()):
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",),
+                           text="At least one required course has no wholly complete listed alternative and none is ruled out.")
+    if not checklist.list_complete:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COURSE_LIST_NOT_KNOWN_COMPLETE",),
+                           text="The registered course list is not known to be the whole list, so completing it is not a positive.")
+    return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=base + notes,
+                   text="Every course on the explicit required-course list is complete. No GPA, grade, credit or admission result is determined.")
 
 
 def _present_tense(run, role):
@@ -609,7 +722,10 @@ def evaluate(fact, registry=None):
     run = _Run(fact, registry or default_registry())
     if fact.scope not in SUPPORTED_QUESTIONS or not run.registry.knows(fact.scope, fact.subject):
         return run.abstain(Reason.OUT_OF_SCOPE, ("SCOPE_OR_SUBJECT_NOT_MODELED",), text="No modeled rule covers this scope and subject.")
-    rescissions = [c for c in run.registry.find(fact.scope, fact.subject, "RESCISSION") if _visible(c, fact.evaluation_date)]
+    if fact.question_as_of is AsOf.OBSERVATION_DATE and fact.observation_date > fact.effective_cutoff:
+        return run.abstain(Reason.TEMPORAL_LIMIT, ("OBSERVATION_AFTER_EVIDENCE_CUTOFF",),
+                           text="The snapshot was recorded after the effective evidence cutoff, so it cannot answer an observation-date question.")
+    rescissions = [c for c in run.registry.find(fact.scope, fact.subject, "RESCISSION") if _visible(c, fact.effective_cutoff)]
     if rescissions:
         return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
                            text="A visible rescission conflicts with the claims; none is inferred when absent.")

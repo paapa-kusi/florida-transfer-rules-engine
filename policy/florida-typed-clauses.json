@@ -196,6 +196,24 @@
       "pre_cutoff_artifact_sha256": null
     }
   ],
+  "checklists": [
+    {
+      "checklist_id": "UF-CLAS-CS-REQUIRED-COURSES",
+      "scope": "RESTRICTED_MAJOR",
+      "subject": "uf-clas-cs",
+      "course_list_clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
+      "term_clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+      "list_complete": true,
+      "source_span": "Complete MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or 2048 w/ lab), and PHY2054 w/ lab (or 2049 w/ lab). [UF CLAS Transfer Center, Computer Science section, observed 2026-12-06; text from research_notes, REPORT_ONLY, not re-read for this change.] Starting with the Spring 2027 application term, PHY2054 w/ lab (or PHY2049 w/ lab) must also be completed prior to transfer. DESIGN: the lab of each alternative is the L course of the same number; a lab of the other number is not accepted. The page is undated, so the list is an as-observed list for the Spring 2027 application term onward and no earlier effective date is claimed. No GPA or grade cutoff is encoded: the page's 3.0 figures are 'typically ... to be competitive', not a stated minimum.",
+      "requirements": [
+        {"requirement_id": "MAC2311", "alternatives": [["MAC2311"]]},
+        {"requirement_id": "MAC2312", "alternatives": [["MAC2312"]]},
+        {"requirement_id": "MAC2313", "alternatives": [["MAC2313"]]},
+        {"requirement_id": "PHYSICS_I", "alternatives": [["PHY2053", "PHY2053L"], ["PHY2048", "PHY2048L"]]},
+        {"requirement_id": "PHYSICS_II", "alternatives": [["PHY2054", "PHY2054L"], ["PHY2049", "PHY2049L"]]}
+      ]
+    }
+  ],
   "date_roles": {
     "publication_date": "Issuer-stated date the item was published. Null when the issuer states none. A clause is not usable before it.",
     "last_modified_date": "Latest modification date recorded by the issuer or the adjudication. A clause whose modification date is after the evaluation cutoff is not usable unless pre_cutoff_artifact_sha256 names a verified pre-cutoff artifact.",

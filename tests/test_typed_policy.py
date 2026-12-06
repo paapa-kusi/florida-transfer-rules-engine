@@ -110,9 +110,13 @@ class TermKindAndVersionTests(unittest.TestCase):
         self.assertEqual((out.status, out.reason), (tp.Status.ABSTAIN, tp.Reason.INSUFFICIENT_EVIDENCE))
         self.assertIn("SOURCE_NOT_YET_OBSERVED", out.qualifiers)
 
-    def test_observation_cannot_follow_evaluation(self):
-        with self.assertRaises(ValueError):
-            clas(observation_date=date(2026, 12, 7))
+    def test_observation_may_follow_evaluation_but_never_widens_the_evidence(self):
+        # Contract change (was: ValueError). A snapshot recorded after the evaluation date is representable;
+        # visibility still follows the evaluation date, so the undated page stays invisible.
+        fact = clas(question=tp.Question.MINIMUM_CRITERIA, evaluation_date=date(2026, 12, 5), observation_date=date(2026, 12, 6))
+        out = tp.evaluate(fact)
+        self.assertEqual((out.status, out.cited_clause_ids), (tp.Status.ABSTAIN, ()))
+        self.assertIn("SOURCE_NOT_YET_OBSERVED", out.qualifiers)
 
     def test_unsupported_questions_are_visibly_unsupported_not_unknown(self):
         for question in (tp.Question.REVIEW_STAGE_GATE, tp.Question.APPLICANT_CLASSIFICATION):

@@ -1,0 +1,418 @@
+{
+  "base_commit": "8541833e844d6ad90eefd229f9d1097b1f1a680d",
+  "cases": [
+    {
+      "after": {
+        "cited_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "qualifiers": [
+          "RETROSPECTIVE_PARTNER_STATEMENT",
+          "NO_EXACT_EFFECTIVE_DATE",
+          "SOURCE_SNAPSHOT_AFTER_CUTOFF"
+        ],
+        "reason": null,
+        "status": "PRELAUNCH_NOT_AVAILABLE"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "error": "observation_date cannot follow evaluation_date"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CUT-01",
+      "expected": {
+        "cited_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "reason": null,
+        "status": "PRELAUNCH_NOT_AVAILABLE"
+      },
+      "note": "earlier evaluation date, snapshot recorded later, publication and modification both inside the cutoff"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [],
+        "qualifiers": [
+          "SOURCE_MODIFIED_AFTER_CUTOFF",
+          "EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE"
+        ],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "error": "observation_date cannot follow evaluation_date"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CUT-02",
+      "expected": {
+        "cited_clause_ids": [],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "note": "evidence cutoff one day before the issuer's modification date: wording unknown"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [],
+        "qualifiers": [
+          "SOURCE_NOT_YET_PUBLISHED",
+          "EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE"
+        ],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "reason": null,
+        "status": "PRELAUNCH_NOT_AVAILABLE"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CUT-03",
+      "expected": {
+        "cited_clause_ids": [],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "note": "evaluation date late, evidence cutoff before publication: the earlier cutoff governs"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "qualifiers": [
+          "RETROSPECTIVE_PARTNER_STATEMENT",
+          "NO_EXACT_EFFECTIVE_DATE"
+        ],
+        "reason": null,
+        "status": "PRELAUNCH_NOT_AVAILABLE"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "reason": null,
+        "status": "PRELAUNCH_NOT_AVAILABLE"
+      },
+      "before_equals_expected": true,
+      "case_id": "DEV-CUT-04",
+      "expected": {
+        "cited_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "reason": null,
+        "status": "PRELAUNCH_NOT_AVAILABLE"
+      },
+      "note": "equal cutoffs behave as the default"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [],
+        "qualifiers": [
+          "OBSERVATION_AFTER_EVIDENCE_CUTOFF",
+          "EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE"
+        ],
+        "reason": "TEMPORAL_LIMIT",
+        "status": "ABSTAIN"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "reason": null,
+        "status": "CREDENTIAL_OUTSIDE_ROUTE"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CUT-05",
+      "expected": {
+        "cited_clause_ids": [],
+        "reason": "TEMPORAL_LIMIT",
+        "status": "ABSTAIN"
+      },
+      "note": "observation-date question whose snapshot follows the evidence cutoff"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "qualifiers": [
+          "PUBLICATION_DATE_UNKNOWN",
+          "PRESENT_TENSE_SOURCE"
+        ],
+        "reason": null,
+        "status": "CREDENTIAL_OUTSIDE_ROUTE"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "reason": null,
+        "status": "CREDENTIAL_OUTSIDE_ROUTE"
+      },
+      "before_equals_expected": true,
+      "case_id": "DEV-CUT-06",
+      "expected": {
+        "cited_clause_ids": [
+          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+        ],
+        "reason": null,
+        "status": "CREDENTIAL_OUTSIDE_ROUTE"
+      },
+      "note": "snapshot exactly at the cutoff is allowed"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "qualifiers": [
+          "SELECTED_CHECK_ONLY",
+          "COURSE_CHECKLIST_ONLY",
+          "APPLICATION_TERM_RULE",
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
+        ],
+        "reason": null,
+        "status": "MET"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CHK-01",
+      "expected": {
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "reason": null,
+        "status": "MET"
+      },
+      "note": "complete list, PHY 2053/2054 alternatives"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "qualifiers": [
+          "SELECTED_CHECK_ONLY",
+          "COURSE_CHECKLIST_ONLY",
+          "APPLICATION_TERM_RULE",
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
+        ],
+        "reason": null,
+        "status": "MET"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CHK-02",
+      "expected": {
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "reason": null,
+        "status": "MET"
+      },
+      "note": "complete list, PHY 2048/2049 alternatives"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "qualifiers": [
+          "SELECTED_CHECK_ONLY",
+          "COURSE_CHECKLIST_ONLY",
+          "APPLICATION_TERM_RULE",
+          "UNMET:MAC2313",
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
+        ],
+        "reason": null,
+        "status": "NOT_MET"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CHK-03",
+      "expected": {
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "reason": null,
+        "status": "NOT_MET"
+      },
+      "note": "Calculus III missing is decisive for the course list"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "qualifiers": [
+          "SELECTED_CHECK_ONLY",
+          "COURSE_CHECKLIST_ONLY",
+          "APPLICATION_TERM_RULE",
+          "UNMET:PHYSICS_II",
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
+        ],
+        "reason": null,
+        "status": "NOT_MET"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CHK-04",
+      "expected": {
+        "cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "reason": null,
+        "status": "NOT_MET"
+      },
+      "note": "PHY 2054 lecture with the PHY 2049L lab: both listed Physics II alternatives are ruled out"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [],
+        "qualifiers": [
+          "COMPLETION_NOT_ESTABLISHED"
+        ],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "before_equals_expected": true,
+      "case_id": "DEV-CHK-05",
+      "expected": {
+        "cited_clause_ids": [],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "note": "Physics II lab in progress is not a negative"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [],
+        "qualifiers": [
+          "SOURCE_NOT_YET_OBSERVED",
+          "SOURCE_NOT_YET_OBSERVED",
+          "EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE"
+        ],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN"
+      },
+      "before_equals_expected": false,
+      "case_id": "DEV-CHK-06",
+      "expected": {
+        "cited_clause_ids": [],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "note": "same complete record, evidence cutoff before the page was observed"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [],
+        "qualifiers": [
+          "BEFORE_SPRING_2027"
+        ],
+        "reason": "UNKNOWN_VERSION",
+        "status": "ABSTAIN"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [],
+        "reason": "UNKNOWN_VERSION",
+        "status": "ABSTAIN"
+      },
+      "before_equals_expected": true,
+      "case_id": "DEV-CHK-07",
+      "expected": {
+        "cited_clause_ids": [],
+        "reason": "UNKNOWN_VERSION",
+        "status": "ABSTAIN"
+      },
+      "note": "application term before Spring 2027 is outside the modeled rule"
+    },
+    {
+      "after": {
+        "cited_clause_ids": [],
+        "qualifiers": [
+          "COMPLETION_NOT_ESTABLISHED"
+        ],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "after_equals_expected": true,
+      "before": {
+        "cited_clause_ids": [],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "before_equals_expected": true,
+      "case_id": "DEV-CHK-08",
+      "expected": {
+        "cited_clause_ids": [],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN"
+      },
+      "note": "the broad question is not answered from the course subset"
+    }
+  ],
+  "comparator": "literal equality of {status, reason, cited_clause_ids} with the expected triple",
+  "label": "DEVELOPMENT",
+  "label_note": "Synthetic facts written with the expected result visible. Not a blind, held-out or fresh measurement, and no accuracy claim.",
+  "measured_vs_estimated": "MEASURED: every count is produced by running both evaluators in this script. Nothing is estimated.",
+  "totals": {
+    "N": 14,
+    "after_equals_expected": 14,
+    "before_equals_expected": 5,
+    "before_errors": 2
+  }
+}
