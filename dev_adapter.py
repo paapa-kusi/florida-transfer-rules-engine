@@ -26,8 +26,9 @@ class ClaimSpans:
         object.__setattr__(self, "spans", tuple(tuple(span) for span in self.spans))
 
     def matches(self, clause, section, content):
+        artifact = clause.pre_cutoff_artifact_sha256
         return clause.provenance_status == "FROZEN_PACKET" and self.section == section \
-            and self.clause_sha256 == clause_fingerprint(clause) and bool(self.spans) and all(
+            and (artifact is None or tp._is_sha256(artifact)) and self.clause_sha256 == clause_fingerprint(clause) and bool(self.spans) and all(
             0 <= start < end <= len(content) and digest(content[start:end]) == expected
             for start, end, expected in self.spans
         )

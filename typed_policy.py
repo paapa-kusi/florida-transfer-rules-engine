@@ -377,14 +377,15 @@ class Clause:
         for field in ("clause_id", "source_id", "source_url", "subject", "role", "provenance_status", "summary"):
             if type(getattr(self, field)) is not str:
                 raise ValueError(f"Clause {field} must be a string")
-        for field in ("source_sha256", "pre_cutoff_artifact_sha256"):
-            value = getattr(self, field)
-            if value is not None and not _is_sha256(value):
-                raise ValueError(f"Clause {field} must be null or 64 lowercase hex characters")
+        if self.source_sha256 is not None and not _is_sha256(self.source_sha256):
+            raise ValueError("Clause source_sha256 must be null or 64 lowercase hex characters")
 
     @staticmethod
     def from_json(row):
         _exact_keys(row, CLAUSE_KEYS, "clause")
+        artifact = row["pre_cutoff_artifact_sha256"]
+        if artifact is not None and not _is_sha256(artifact):
+            raise ValueError("pre_cutoff_artifact_sha256 must be null or 64 lowercase hex characters")
 
         def optional(parser, key):
             return parser(row[key]) if row[key] is not None else None
@@ -393,7 +394,7 @@ class Clause:
             row["subject"], row["role"], _enum(EventKind, row["event_kind"]), _enum(Tense, row["tense"]),
             optional(lambda v: _enum(TermKind, v), "term_kind"), optional(parse_term, "from_term"),
             row["applies_onward"], optional(parse_date, "publication_date"), optional(parse_date, "last_modified_date"),
-            parse_date(row["source_observed_date"]), row["pre_cutoff_artifact_sha256"], row["provenance_status"], row["summary"])
+            parse_date(row["source_observed_date"]), artifact, row["provenance_status"], row["summary"])
 
 
 @dataclass(frozen=True)

@@ -148,6 +148,13 @@ class ExactClauseEvidenceTests(unittest.TestCase):
                 self.run_case()
             lookup.assert_not_called()
 
+    def test_reviewed_span_rejects_malformed_pre_cutoff_artifact_claim(self):
+        clause = replace(self.clause, pre_cutoff_artifact_sha256="unverified")
+        self.registry = tp.Registry([clause])
+        row = self.run_case(review=replace(self.review, clause_sha256=clause_fingerprint(clause)))
+        self.assertEqual(row["source_issues"], {SOURCE: "CLAIM_SPAN_NOT_VERIFIED"})
+        self.assertEqual(row["bound_clause_ids"], [])
+
     def test_call_uses_snapshots_of_inputs_even_if_caller_rebinds_them(self):
         reviews = {self.clause.clause_id: self.review}
         captures = {SOURCE: BODY}
