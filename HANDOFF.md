@@ -4,7 +4,7 @@
 
 Use the [README quickstart](README.md) to open the static explorer and reproduce the reported historical results. The explorer reads [the checked-in CLI export](showcase/data.js). After a policy or CLI change, regenerate that export with `python3 -B showcase/export.py` and check it before shipping any UI that reads it.
 
-## Verification
+## Reviewed engine snapshot
 
 At reviewed engine base `7011741f075619f3bf93a84e316aaa1a671225cf`, Python 3.13.5 and Node 23.6.1 reproduced these checks.
 
@@ -23,4 +23,4 @@ The refreshed [hero](docs/ux-audit/hero.png) and [explorer](showcase/explorer/in
 
 ## Next local check
 
-Integrate the explorer and UX audit asset paths from the refreshed UI commit alongside these docs on the reviewed engine base. Confirm the README's relative paths resolve, then run the full checks and `node showcase/explorer/test.mjs` on the combined candidate. Integration reported a passing local CI run in a separate overlay. Hosted CI status is unverified. Browser verification on the combined candidate and the final independently scored evaluation remain pending. Keep the historical archive and its pinned fixture receipts intact during integration.
+The local assembly includes the explorer, both Node smoke checks, and the historical replay. Use the [browser audit recipe](docs/ux-audit/README.md#reproduce-locally) for a fresh interaction and accessibility check on the candidate. The independent release evaluation, local Actions workflow execution, hosted CI, and deployment remain unverified.

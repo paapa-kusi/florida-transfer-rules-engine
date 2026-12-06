@@ -44,11 +44,11 @@ The 102 checks are the following 17 states × three widths × two color schemes.
 | Engineering CS with unknown Physics I lab evidence. A.A. applies and the selected UF check has insufficient evidence | JSON only | JSON only | [Hero](hero.png) |
 | Florida requested date outside the snapshot. Outside verified snapshot | JSON only | JSON only | JSON only |
 
-Dark Florida captures are available for [390 px](after/390-florida-dark.webp), [768 px](after/768-florida-dark.webp), and [1440 px](after/1440-florida-dark.webp). The before PNGs are in the supplied `.superpowers/sdd/PLAN/ux-baseline` directory. The browser command below produces the after PNGs.
+Dark Florida captures are available for [390 px](after/390-florida-dark.webp), [768 px](after/768-florida-dark.webp), and [1440 px](after/1440-florida-dark.webp). The archived before captures are available as [WebP files](before/). The browser command below produces fresh PNGs.
 
 ## Reproduce locally
 
-Use Node with the already unpacked local packages. The standard Chrome launch uses the DevTools pipe. Requests from the pages are blocked or fulfilled with local files.
+Set `PLAYWRIGHT_DIR`, `AXE_DIR`, and `CHROME_PATH` to the local package directories and Chrome executable. The standard Chrome launch uses the DevTools pipe. Requests from the pages are blocked or fulfilled with local files.
 
 ```sh
 python3 -B -m unittest discover -s tests
@@ -56,13 +56,10 @@ python3 -B showcase/export.py --check
 node showcase/test.mjs
 node showcase/explorer/test.mjs
 node showcase/explorer/browser-audit.mjs \
-  /tmp/transfer-browser-preflight.DmOujB/pw \
-  /tmp/transfer-browser-preflight.DmOujB/axe \
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
-  /tmp/transfer-ui-audit
+  "$PLAYWRIGHT_DIR" "$AXE_DIR" "$CHROME_PATH" build/explorer-audit
 ```
 
-Measured with Node 23.6.1, Chrome 158.0.8127.108, Playwright Core 1.58.2, and axe-core 4.11.1. The Python suite passed 231 tests. Export checking confirmed the frozen browser data matched the CLI. Both Node smoke checks passed.
+The archived UI snapshot was measured with Node 23.6.1, Chrome 158.0.8127.108, Playwright Core 1.58.2, and axe-core 4.11.1. The Python suite passed 231 tests. Export checking confirmed the frozen browser data matched the CLI. Both Node smoke checks passed.
 
 The [V8 receipt](after/explorer-v8-coverage.json) records Chrome's detailed precise coverage under all six viewport and theme configurations. Both entry points ran their six collections and executed their own recovery script in a fixture with `data.js` absent. The explorer samples also include the exceptional states and the intercepted project subpath. The loading fixture is HTML and CSS only.
 
@@ -83,4 +80,4 @@ Start with Economics, then choose Engineering Computer Science with the unknown 
 
 Portfolio wording supported by this audit: Built a static transfer-policy explorer with case timelines and linked evidence, and verified six case collections and exceptional states using Chrome at three viewport sizes.
 
-The next documentation slice can link the new entry point and use the tested hero PNG. A fresh UI review can re-run the browser command and manually verify screen-reader output and the native keyboard menu.
+A fresh UI review can re-run the browser command and manually verify screen-reader output and the native keyboard menu.
