@@ -32,7 +32,7 @@ from types import MappingProxyType, ModuleType
 
 ROOT = Path(__file__).resolve().parent
 BASELINE = "e1bd7bcdcebb1aefa00976331f3867d2f99f4b87"
-CANDIDATE = "4a04df672bc39ab1c7669d857813ff4641166c8e"
+CANDIDATE = "f224b528ce2462a5029b5d875e50042877a424e2"
 REGISTRY = "policy/florida-typed-clauses.json"
 IRSC_AS = "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
 
