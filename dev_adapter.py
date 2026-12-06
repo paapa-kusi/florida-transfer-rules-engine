@@ -3,11 +3,12 @@
 import argparse
 from collections import Counter
 from dataclasses import dataclass, fields, replace
-from datetime import date
+from datetime import date, datetime
 from enum import Enum
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from types import MappingProxyType
 
 import typed_policy as tp
@@ -49,6 +50,8 @@ REVIEWED_CLAIMS = MappingProxyType({
         (265983, 266175, "2218c6e6a274d8ef854146ed42274ab4a304d7c33d43ddb9a55d9d4d90252426"),
     )),
 })
+
+SYNTHETIC_ARCHIVE_MARKER = "synthetic-sha256-uf-archive-20260210-0001"
 
 FACT_KEYS = ("scope", "subject", "modality", "term_kind", "target_term", "question_as_of",
              "evaluation_date", "observation_date", "program_access")
@@ -191,7 +194,7 @@ def _case_fields(row):
     if artifact is not None:
         checked("pre_cutoff_artifact_sha256", string, artifact)
         # The frozen synthetic archive scenario carries a fixture marker, never an admissible digest.
-        synthetic = data["source_origin"] == "synthetic_qualification" and artifact == "synthetic-sha256-uf-archive-20260210-0001"
+        synthetic = data["source_origin"] == "synthetic_qualification" and artifact == SYNTHETIC_ARCHIVE_MARKER
         if not synthetic and not tp._is_sha256(artifact):
             raise ValueError(f"{row['case_id']}.pre_cutoff_artifact_sha256: expected 64 lowercase hex characters")
     tags = data["source_tags"]
@@ -281,29 +284,99 @@ def _case(row, fields, admitted, issues, checklists):
     return {**projected, "status": status, "output": output}
 
 
-def _validate_contact(contact, index):
-    path = f"official_sources[{index}]"
-    tp._exact_keys(contact, ("source_id", "url", "sha256", "bytes", "http_status", "section", "source_origin",
-                             "is_official_source", "publication_date", "last_modified_date", "source_observed_date"),
-                   path, optional=("observed_utc", "page_created_meta_utc", "provenance_limits", "publisher",
-                                   "reuse_status", "verified_fact_summary"))
-    for field in ("source_id", "url", "section", "source_origin"):
-        if not isinstance(contact[field], str) or not contact[field].strip():
-            raise ValueError(f"{path}.{field}: expected a nonempty string")
-    verified = contact["source_origin"] == "official_verified"
-    for field, valid in (("sha256", tp._is_sha256), ("bytes", lambda value: type(value) is int and value > 0),
-                         ("http_status", lambda value: type(value) is int and 100 <= value <= 599)):
-        value = contact[field]
-        if (verified or value is not None) and not valid(value):
-            raise ValueError(f"{path}.{field}: invalid capture metadata")
-    if type(contact["is_official_source"]) is not bool:
-        raise ValueError(f"{path}.is_official_source: expected a boolean")
+def _validate_contact(contact, index, *, synthetic=False):
+    group = "synthetic_qualification_sources" if synthetic else "official_sources"
+    path = f"{group}[{index}]"
+
+    def require(field, valid, message):
+        if not valid:
+            raise ValueError(f"{path}.{field}: {message}")
+
+    common = ("source_id", "source_origin", "is_official_source", "publication_date",
+              "last_modified_date", "source_observed_date")
+    if synthetic:
+        tp._exact_keys(contact, (*common, "synthetic_source_notice", "summary", "pre_cutoff_artifact_sha256"), path)
+        text_fields = ("source_id", "synthetic_source_notice", "summary")
+        origins = ("synthetic_qualification",)
+    else:
+        tp._exact_keys(contact, (*common, "url", "section", "sha256", "bytes", "http_status"), path,
+                       optional=("observed_utc", "page_created_meta_utc", "provenance_limits", "publisher",
+                                 "reuse_status", "verified_fact_summary"))
+        text_fields = ("source_id", "url", "section", "publisher", "reuse_status", "verified_fact_summary")
+        origins = ("official_verified", "official_registry_report_only")
+
+    for field in text_fields:
+        if field in contact:
+            value = contact[field]
+            require(field, isinstance(value, str) and value.strip(), "expected a nonempty string")
+    require("source_origin", contact["source_origin"] in origins, f"expected one of {', '.join(origins)}")
+    require("is_official_source", contact["is_official_source"] is (not synthetic),
+            f"expected {'false' if synthetic else 'true'}")
     for field in ("publication_date", "last_modified_date", "source_observed_date"):
         if contact[field] is not None or field == "source_observed_date":
             try:
                 tp.parse_date(contact[field])
             except ValueError as exc:
                 raise ValueError(f"{path}.{field}: {exc}") from None
+
+    if synthetic:
+        artifact = contact["pre_cutoff_artifact_sha256"]
+        require("pre_cutoff_artifact_sha256", artifact is None or artifact == SYNTHETIC_ARCHIVE_MARKER
+                or tp._is_sha256(artifact), "expected null, the synthetic archive marker or a lowercase SHA-256")
+        return
+
+    verified = contact["source_origin"] == "official_verified"
+    for field, valid in (("sha256", tp._is_sha256), ("bytes", lambda value: type(value) is int and value > 0),
+                         ("http_status", lambda value: type(value) is int and 100 <= value <= 599)):
+        require(field, valid(contact[field]) if verified else contact[field] is None,
+                "invalid capture metadata" if verified else "expected null for a report-only contact")
+    for field in ("observed_utc", "page_created_meta_utc"):
+        if field not in contact:
+            continue
+        value = contact[field]
+        if field == "observed_utc" and not verified:
+            require(field, value is None, "expected null for a report-only contact")
+        elif value is not None or field == "observed_utc":
+            require(field, isinstance(value, str) and re.fullmatch(
+                r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|\+00:00)", value),
+                "expected an ISO UTC timestamp")
+            try:
+                timestamp = datetime.fromisoformat(value)
+            except ValueError as exc:
+                raise ValueError(f"{path}.{field}: {exc}") from None
+            if field == "observed_utc":
+                require(field, timestamp.date().isoformat() == contact["source_observed_date"],
+                        "must agree with source_observed_date")
+    if "provenance_limits" in contact:
+        limits = contact["provenance_limits"]
+        require("provenance_limits", isinstance(limits, list) and all(
+            isinstance(item, str) and item.strip() for item in limits), "expected a list of nonempty strings")
+    if "reuse_status" in contact:
+        expected = "public_official_webpage_citation_only" if verified else "registry_report_only_citation"
+        require("reuse_status", contact["reuse_status"] == expected, f"expected {expected}")
+
+
+def _packet_contacts(packet, cases):
+    official, seen = {}, set()
+    for group in ("official_sources", "synthetic_qualification_sources"):
+        contacts = packet.get(group, [])
+        if not isinstance(contacts, list):
+            raise ValueError(f"{group}: expected a list")
+        synthetic = group == "synthetic_qualification_sources"
+        for index, contact in enumerate(contacts):
+            tag = contact.get("source_id") if isinstance(contact, dict) else None
+            try:
+                _validate_contact(contact, index, synthetic=synthetic)
+                if tag in seen:
+                    raise ValueError(f"{group}[{index}].source_id: expected a unique nonempty string")
+            except ValueError as exc:
+                affected = [row["case_id"] for row, _ in cases if tag in row["facts"]["source_tags"]]
+                suffix = f" (cases: {', '.join(affected)})" if affected else ""
+                raise ValueError(f"{exc}{suffix}") from None
+            seen.add(tag)
+            if not synthetic:
+                official[tag] = contact
+    return official
 
 
 def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_claims=REVIEWED_CLAIMS):
@@ -319,15 +392,6 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
     if (packet["schema_version"], packet["split"]) != ("florida-overnight-facts.v1", "dev") \
             or packet["is_synthetic"] is not True or packet["contains_labels_or_predictions"] is not False:
         raise ValueError("Expected a synthetic, facts-only development packet")
-    if not isinstance(packet["official_sources"], list):
-        raise ValueError("official_sources: expected a list")
-    contacts = {}
-    for index, contact in enumerate(packet["official_sources"]):
-        _validate_contact(contact, index)
-        tag = contact["source_id"]
-        if tag in contacts:
-            raise ValueError(f"official_sources[{index}].source_id: expected a unique nonempty string")
-        contacts[tag] = contact
     cases, ids = [], set()
     if type(packet["case_count"]) is not int or not isinstance(packet["cases"], list) \
             or len(packet["cases"]) != packet["case_count"]:
@@ -347,6 +411,7 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
             raise ValueError(f"{row['case_id']}.fact_hash: case facts do not match their digest")
         cases.append((row, _case_fields(row)))
         ids.add(row["case_id"])
+    contacts = _packet_contacts(packet, cases)
     registry = tp.default_registry() if registry is None else tp.Registry(
         tuple(map(replace, registry.clauses)), tuple(map(replace, registry.checklists)))
     reviews = dict(reviewed_claims)

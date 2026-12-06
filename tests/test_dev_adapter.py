@@ -303,6 +303,40 @@ class ExactClauseEvidenceTests(unittest.TestCase):
                                     registry=self.registry, reviewed_claims={})
                 lookup.assert_not_called()
 
+    def test_contact_schema_rejects_malformed_records_without_consuming_captures(self):
+        cases = (
+            ("official_sources", {**self.source, "source_origin": "official_verifed"}, "source_origin"),
+            ("official_sources", {**self.source, "observed_utc": {}}, "observed_utc"),
+            ("official_sources", {**self.source, "observed_utc": "2026-12-06"}, "observed_utc"),
+            ("official_sources", {**self.source, "page_created_meta_utc": []}, "page_created_meta_utc"),
+            ("official_sources", {**self.source, "provenance_limits": [{}]}, "provenance_limits"),
+            ("official_sources", {**self.source, "publisher": []}, "publisher"),
+            ("official_sources", {**self.source, "reuse_status": None}, "reuse_status"),
+            ("official_sources", {**self.source, "verified_fact_summary": {}}, "verified_fact_summary"),
+            ("official_sources", {**self.source, "is_official_source": False}, "is_official_source"),
+            ("official_sources", {**self.source, "source_origin": "official_registry_report_only"}, "sha256"),
+            ("synthetic_qualification_sources", {
+                "source_id": SOURCE, "source_origin": "synthetic_qualification", "is_official_source": True,
+                "synthetic_source_notice": "Synthetic fixture", "summary": "Synthetic assertion",
+                "publication_date": None, "last_modified_date": None, "source_observed_date": CUTOFF,
+                "pre_cutoff_artifact_sha256": None,
+            }, "is_official_source"),
+        )
+        for group, contact, field in cases:
+            with self.subTest(field=field):
+                obj = json.loads(packet(sources=[]))
+                obj[group] = [contact]
+                raw = json.dumps(obj).encode()
+                reads = []
+
+                def captures():
+                    reads.append(SOURCE)
+                    yield SOURCE, BODY
+
+                with self.assertRaisesRegex(ValueError, rf"{group}\[0\]\.{field}.*synthetic"):
+                    evaluate_packet(raw, captures(), expected_sha256=digest(raw), registry=self.registry)
+                self.assertEqual(reads, [])
+
     def test_cli_checks_fact_schema_before_reading_capture_files(self):
         raw = packet(changes={"scope_notice": 7}, sources=[self.source])
         with TemporaryDirectory(dir=Path.cwd()) as directory:
