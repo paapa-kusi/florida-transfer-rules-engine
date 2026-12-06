@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import dataclass, fields, replace
 from datetime import date, datetime
 from enum import Enum
+from functools import partial
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -85,6 +86,11 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 
+def _verify_digest(raw, expected, description):
+    if digest(raw) != expected:
+        raise ValueError(f"{description} does not match its release digest")
+
+
 def _typed_fingerprint(record):
     def encode(value):
         if isinstance(value, Enum):
@@ -113,53 +119,90 @@ def checklist_fingerprint(checklist):
     return _typed_fingerprint(checklist)
 
 
+def _verified_contact(contact):
+    return (contact["http_status"] == 200 and contact["source_origin"] == "official_verified"
+            and contact["is_official_source"] is True)
+
+
+def _contact_matches_clause(contact, clause):
+    return (
+        contact["url"], contact["sha256"], contact["publication_date"],
+        contact["last_modified_date"], contact["source_observed_date"],
+    ) == (
+        clause.source_url, clause.source_sha256, _iso(clause.publication_date),
+        _iso(clause.last_modified_date), _iso(clause.source_observed_date),
+    )
+
+
+def _matching_contact_clauses(clauses, contact):
+    candidates = [clause for clause in clauses if clause.source_id == contact["source_id"]]
+    if not candidates:
+        return (), "SOURCE_NOT_REGISTERED"
+    if not _verified_contact(contact):
+        return (), "CONTEXT_WITHOUT_VERIFIED_CAPTURE"
+    matching = [clause for clause in candidates if _contact_matches_clause(contact, clause)]
+    return matching, None if matching else "CAPTURE_METADATA_MISMATCH"
+
+
+def _reviewed_archive(registry, clause, review, section):
+    artifact = registry.verified_artifact(clause, date.max)
+    if artifact is not None and review.matches(clause, section, artifact.content):
+        return artifact
+    return None
+
+
+def _claim_evidence(registry, clauses, section, raw, reviewed_claims):
+    admitted, unresolved, archives, archive_only = [], [], {}, set()
+    context_roles = set(tp.CONTEXT_ONLY_ROLES) - {"RESCISSION"}
+    for clause in clauses:
+        key = clause.clause_id
+        review = reviewed_claims.get(key)
+        if review is None or not review.binds(clause, section):
+            continue
+        observed = raw is not None and review.matches(clause, section, raw)
+        artifact = _reviewed_archive(registry, clause, review, section)
+        if artifact is not None:
+            archives[key] = artifact
+            if not observed:
+                archive_only.add(key)
+        if observed or key in archives:
+            admitted.append(clause)
+        elif clause.role not in context_roles:
+            unresolved.append(clause)
+    return admitted, unresolved, archives, archive_only
+
+
+def _capture_issue(raw, contact):
+    if raw is None:
+        return "CAPTURE_BYTES_MISSING"
+    if not isinstance(raw, bytes) or len(raw) != contact["bytes"] or digest(raw) != contact["sha256"]:
+        return "CAPTURE_BYTES_MISMATCH"
+    return None
+
+
 def _claims(registry, contacts, captures, reviewed_claims):
     """Check each clause before introducing it to the evaluator's scope and cutoff gates."""
     admitted, issues, unresolved, archives = {}, {}, {}, {}
     archive_only = set()
     for tag, contact in contacts.items():
-        candidates = [clause for clause in registry.clauses if clause.source_id == tag]
-        matching = [clause for clause in candidates if (
-            clause.source_url, clause.source_sha256, _iso(clause.publication_date),
-            _iso(clause.last_modified_date), _iso(clause.source_observed_date),
-        ) == (
-            contact["url"], contact["sha256"], contact["publication_date"],
-            contact["last_modified_date"], contact["source_observed_date"],
-        )]
+        matching, issue = _matching_contact_clauses(registry.clauses, contact)
+        if issue:
+            issues[tag] = issue
+            continue
         raw = captures.get(tag)
-        if not candidates:
-            issues[tag] = "SOURCE_NOT_REGISTERED"
-            continue
-        if contact["http_status"] != 200 or contact["source_origin"] != "official_verified" \
-                or contact["is_official_source"] is not True:
-            issues[tag] = "CONTEXT_WITHOUT_VERIFIED_CAPTURE"
-            continue
-        if not matching:
-            issues[tag] = "CAPTURE_METADATA_MISMATCH"
-            continue
-        current = isinstance(raw, bytes) and len(raw) == contact["bytes"] and digest(raw) == contact["sha256"]
-        if not current:
-            issues[tag] = "CAPTURE_BYTES_MISSING" if raw is None else "CAPTURE_BYTES_MISMATCH"
-        else:
-            admitted[tag] = []
-        section = contact["section"]
-        for clause in matching:
-            key = clause.clause_id
-            review = reviewed_claims.get(key)
-            if review is None or not review.binds(clause, section):
-                continue
-            observed = current and review.matches(clause, section, raw)
-            artifact = registry.verified_artifact(clause, date.max)
-            archived = artifact is not None and review.matches(clause, section, artifact.content)
-            if archived:
-                archives[key] = artifact
-                if not observed:
-                    archive_only.add(key)
-            if observed or archived:
-                admitted.setdefault(tag, []).append(clause)
-            elif clause.role == "RESCISSION" or clause.role not in tp.CONTEXT_ONLY_ROLES:
-                unresolved.setdefault(tag, []).append(clause)
-        if current and len(admitted[tag]) != len(matching):
+        issue = _capture_issue(raw, contact)
+        observed = None if issue else raw
+        bound, missing, verified, archived = _claim_evidence(registry, matching, contact["section"],
+                                                             observed, reviewed_claims)
+        if bound or issue is None:
+            admitted[tag] = bound
+        if missing:
+            unresolved[tag] = missing
+        archives.update(verified)
+        archive_only.update(archived)
+        if issue:
+            issues[tag] = issue
+        elif len(bound) != len(matching):
             issues[tag] = "CLAIM_SPAN_NOT_VERIFIED"
     return admitted, issues, unresolved, archives, archive_only
 
@@ -185,60 +228,65 @@ def _iso(value):
     return value.isoformat() if value is not None else None
 
 
-def _case_fields(row):
-    data = row["facts"]
+def _nonempty_string(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("expected a nonempty string")
+    return value
 
-    def checked(field, parser, value):
-        try:
-            return parser(value)
-        except (TypeError, ValueError) as exc:
-            raise ValueError(f"{row['case_id']}.{field}: {exc}") from None
 
-    def string(value):
-        if not isinstance(value, str) or not value.strip():
-            raise ValueError("expected a nonempty string")
-        return value
+def _object(value):
+    if not isinstance(value, dict):
+        raise ValueError("expected an object")
+    return value
 
-    def object_(value):
-        if not isinstance(value, dict):
-            raise ValueError("expected an object")
-        return value
 
-    def enum(field, kind, value, *, unsupported=None):
-        value = checked(field, string, value)
-        return None if value == unsupported else checked(field, lambda name: tp._enum(kind, name), value)
-
+def _validate_case_context(case_id, data, checked):
     for field in ("subject", "route", "sending_institution", "receiving_institution", "receiving_unit"):
-        checked(field, string, data[field])
+        checked(field, _nonempty_string, data[field])
     checked("source_origin", lambda value: tp._enum(_SourceOrigin, value), data["source_origin"])
     if "scope_notice" in data:
-        checked("scope_notice", string, data["scope_notice"])
+        checked("scope_notice", _nonempty_string, data["scope_notice"])
     artifact = data["pre_cutoff_artifact_sha256"]
     if artifact is not None:
-        checked("pre_cutoff_artifact_sha256", string, artifact)
+        checked("pre_cutoff_artifact_sha256", _nonempty_string, artifact)
         # The frozen synthetic archive scenario carries a fixture marker, never an admissible digest.
-        synthetic = data["source_origin"] == "synthetic_qualification" and artifact == SYNTHETIC_ARCHIVE_MARKER
+        synthetic = (data["source_origin"], artifact) == ("synthetic_qualification", SYNTHETIC_ARCHIVE_MARKER)
         if not synthetic and not tp._is_sha256(artifact):
-            raise ValueError(f"{row['case_id']}.pre_cutoff_artifact_sha256: expected 64 lowercase hex characters")
-    tags = data["source_tags"]
-    if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip() for tag in tags) \
-            or len(set(tags)) != len(tags):
-        raise ValueError(f"{row['case_id']}.source_tags: expected unique nonempty strings")
+            raise ValueError(f"{case_id}.pre_cutoff_artifact_sha256: expected 64 lowercase hex characters")
+    if not _valid_tags(data["source_tags"]):
+        raise ValueError(f"{case_id}.source_tags: expected unique nonempty strings")
+
+
+def _valid_tags(tags):
+    return (isinstance(tags, list) and all(isinstance(tag, str) and tag.strip() for tag in tags)
+            and len(set(tags)) == len(tags))
+
+
+def _case_fields(row):
+    case_id, data = row["case_id"], row["facts"]
+
+    checked = partial(_parse_field, case_id)
+
+    def enum(field, kind, value, *, unsupported=None):
+        value = checked(field, _nonempty_string, value)
+        return None if value == unsupported else checked(field, lambda name: tp._enum(kind, name), value)
+
+    _validate_case_context(case_id, data, checked)
     question = data["question"]
     if question == "SELECTED_COURSE_CHECKLIST":
         question = "REQUIRED_COURSE_CHECKLIST"
-    typed = {"case_id": row["case_id"], "subject": data["subject"],
-             "question": enum("question", tp.Question, question)}
+    typed = {"case_id": case_id, "subject": data["subject"], "question": enum("question", tp.Question, question)}
     for field, kind in (("scope", tp.Scope), ("modality", tp.Modality), ("term_kind", tp.TermKind),
                         ("question_as_of", tp.AsOf), ("program_access", tp.ProgramAccess)):
         typed[field] = enum(field, kind, data[field])
-    typed["target_term"] = checked("target_term", tp.parse_term, data["target_term"]) if data["target_term"] is not None else None
+    term = data["target_term"]
+    typed["target_term"] = checked("target_term", tp.parse_term, term) if term is not None else None
     for field in ("evaluation_date", "observation_date", "evidence_cutoff_date"):
         if field in data:
             typed[field] = checked(field, tp.parse_date, data[field])
-    checked("unmodeled_context", object_, data["unmodeled_context"])
-    typed["unmodeled_facts"] = tuple(sorted(data["unmodeled_context"].items()))
-    courses = checked("coursework", object_, data["coursework"])
+    context = checked("unmodeled_context", _object, data["unmodeled_context"])
+    typed["unmodeled_facts"] = tuple(sorted(context.items()))
+    courses = checked("coursework", _object, data["coursework"])
     typed["course_statuses"] = tuple(
         (checked("coursework", tp._course_code, code),
          enum(f"coursework.{code}", _DevelopmentCourseState, status).value)
@@ -347,15 +395,14 @@ def _validate_contact(contact, index, *, synthetic=False):
     _validate_contact_schema(contact, path, synthetic, require)
     for field in ("publication_date", "last_modified_date", "source_observed_date"):
         if contact[field] is not None or field == "source_observed_date":
-            _parse_contact_date(path, field, contact[field], tp.parse_date)
+            _parse_field(path, field, tp.parse_date, contact[field])
 
     if synthetic:
         artifact = contact["pre_cutoff_artifact_sha256"]
-        require("pre_cutoff_artifact_sha256", artifact is None or artifact == SYNTHETIC_ARCHIVE_MARKER
+        require("pre_cutoff_artifact_sha256", artifact in (None, SYNTHETIC_ARCHIVE_MARKER)
                 or tp._is_sha256(artifact), "expected null, the synthetic archive marker or a lowercase SHA-256")
-        return
-
-    _validate_official_contact(contact, path, require)
+    else:
+        _validate_official_contact(contact, path, require)
 
 
 def _validate_contact_schema(contact, path, synthetic, require):
@@ -381,10 +428,10 @@ def _validate_contact_schema(contact, path, synthetic, require):
             f"expected {'false' if synthetic else 'true'}")
 
 
-def _parse_contact_date(path, field, value, parser):
+def _parse_field(path, field, parser, value):
     try:
         return parser(value)
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         raise ValueError(f"{path}.{field}: {exc}") from None
 
 
@@ -419,14 +466,20 @@ def _validate_capture_timestamps(contact, path, verified, require):
             require(field, isinstance(value, str) and re.fullmatch(
                 r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|\+00:00)", value),
                 "expected an ISO UTC timestamp")
-            timestamp = _parse_contact_date(path, field, value, datetime.fromisoformat)
+            timestamp = _parse_field(path, field, datetime.fromisoformat, value)
             if field == "observed_utc":
                 require(field, timestamp.date().isoformat() == contact["source_observed_date"],
                         "must agree with source_observed_date")
 
 
+def _contact_error(error, cases, tag):
+    affected = [row["case_id"] for row, _ in cases if tag in row["facts"]["source_tags"]]
+    suffix = f" (cases: {', '.join(affected)})" if affected else ""
+    return ValueError(f"{error}{suffix}")
+
+
 def _packet_contacts(packet, cases):
-    official, seen = {}, set()
+    contacts_by_id = {}
     for group in ("official_sources", "synthetic_qualification_sources"):
         contacts = packet.get(group, [])
         if not isinstance(contacts, list):
@@ -436,22 +489,16 @@ def _packet_contacts(packet, cases):
             tag = contact.get("source_id") if isinstance(contact, dict) else None
             try:
                 _validate_contact(contact, index, synthetic=synthetic)
-                if tag in seen:
+                if tag in contacts_by_id:
                     raise ValueError(f"{group}[{index}].source_id: expected a unique nonempty string")
             except ValueError as exc:
-                affected = [row["case_id"] for row, _ in cases if tag in row["facts"]["source_tags"]]
-                suffix = f" (cases: {', '.join(affected)})" if affected else ""
-                raise ValueError(f"{exc}{suffix}") from None
-            seen.add(tag)
-            if not synthetic:
-                official[tag] = contact
-    return official
+                raise _contact_error(exc, cases, tag) from None
+            contacts_by_id[tag] = contact
+    return {tag: contact for tag, contact in contacts_by_id.items() if contact["is_official_source"]}
 
 
-def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_claims=REVIEWED_CLAIMS):
-    """Bind a pinned facts-only packet and evaluate it without opening labels or acquiring captures."""
-    if digest(raw) != expected_sha256:
-        raise ValueError("Facts packet does not match its release digest")
+def _development_packet(raw, expected_sha256):
+    _verify_digest(raw, expected_sha256, "Facts packet")
     packet = tp._strict(raw.decode("utf-8"))
     tp._exact_keys(packet, ("schema_version", "split", "is_synthetic", "contains_labels_or_predictions",
                             "official_sources", "case_count", "cases"), "development packet", optional=(
@@ -461,33 +508,34 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
     if (packet["schema_version"], packet["split"]) != ("florida-overnight-facts.v1", "dev") \
             or packet["is_synthetic"] is not True or packet["contains_labels_or_predictions"] is not False:
         raise ValueError("Expected a synthetic, facts-only development packet")
-    cases, ids = [], set()
     if type(packet["case_count"]) is not int or not isinstance(packet["cases"], list) \
             or len(packet["cases"]) != packet["case_count"]:
         raise ValueError("Development case count does not match")
-    for row in packet["cases"]:
+    return packet
+
+
+def _development_cases(rows):
+    cases, ids = [], set()
+    for row in rows:
         tp._exact_keys(row, ("case_id", "split", "is_synthetic", "facts", "fact_hash"), "development case",
                        optional=("family_id", "cluster_id", "variant_index", "mechanism", "stratification_axes",
                                  "seed", "projected_signature_hash"))
-        if row["split"] != "dev" or row["is_synthetic"] is not True or not isinstance(row["case_id"], str) \
-                or not row["case_id"].strip() or row["case_id"] in ids:
+        case_id = row["case_id"]
+        if (row["split"], row["is_synthetic"] is True) != ("dev", True) or not isinstance(case_id, str) \
+                or not case_id.strip() or case_id in ids:
             raise ValueError("Expected distinct synthetic development cases")
         facts = row["facts"]
         tp._exact_keys(facts, (*FACT_KEYS, "route", "sending_institution", "receiving_institution", "receiving_unit",
                                "question", "award", "coursework", "source_origin", "source_tags", "pre_cutoff_artifact_sha256",
-                               "unmodeled_context"), f"{row['case_id']}: development facts", optional=("scope_notice", "evidence_cutoff_date"))
+                               "unmodeled_context"), f"{case_id}: development facts", optional=("scope_notice", "evidence_cutoff_date"))
         if digest(json.dumps(facts, sort_keys=True, separators=(",", ":")).encode()) != row["fact_hash"]:
-            raise ValueError(f"{row['case_id']}.fact_hash: case facts do not match their digest")
+            raise ValueError(f"{case_id}.fact_hash: case facts do not match their digest")
         cases.append((row, _case_fields(row)))
-        ids.add(row["case_id"])
-    contacts = _packet_contacts(packet, cases)
-    registry = tp.default_registry() if registry is None else tp.Registry(
-        tuple(map(replace, registry.clauses)), tuple(map(replace, registry.checklists)), registry._artifacts.values(),
-        reviewed_archive_ids=registry._reviewed_archive_ids)
-    reviews = dict(reviewed_claims)
-    admitted, issues, unresolved, archives, archive_only = _claims(registry, contacts, dict(captures), reviews)
-    checklists = tuple(_reviewed_checklists(registry.checklists, admitted, reviews))
-    rows = [_case(row, fields, admitted, issues, checklists, unresolved, archives, archive_only) for row, fields in cases]
+        ids.add(case_id)
+    return cases
+
+
+def _clause_bindings(admitted, archives, archive_only):
     bindings = {}
     for clauses in admitted.values():
         for clause in clauses:
@@ -500,7 +548,22 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
                 if key in archive_only:
                     binding["capture_sha256"] = binding["pre_cutoff_artifact_sha256"]
             bindings[key] = binding
-    return {"facts_sha256": expected_sha256, "clause_bindings": bindings,
+    return bindings
+
+
+def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_claims=REVIEWED_CLAIMS):
+    """Bind a pinned facts-only packet and evaluate it without opening labels or acquiring captures."""
+    packet = _development_packet(raw, expected_sha256)
+    cases = _development_cases(packet["cases"])
+    contacts = _packet_contacts(packet, cases)
+    registry = tp.default_registry() if registry is None else tp.Registry(
+        tuple(map(replace, registry.clauses)), tuple(map(replace, registry.checklists)), registry._artifacts.values(),
+        reviewed_archive_ids=registry._reviewed_archive_ids)
+    reviews = dict(reviewed_claims)
+    admitted, issues, unresolved, archives, archive_only = _claims(registry, contacts, dict(captures), reviews)
+    checklists = tuple(_reviewed_checklists(registry.checklists, admitted, reviews))
+    rows = [_case(row, fields, admitted, issues, checklists, unresolved, archives, archive_only) for row, fields in cases]
+    return {"facts_sha256": expected_sha256, "clause_bindings": _clause_bindings(admitted, archives, archive_only),
             "counts": dict(Counter(row["status"] for row in rows)), "rows": rows}
 
 
