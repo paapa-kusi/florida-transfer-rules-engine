@@ -252,57 +252,78 @@ def _case_fields(row):
     return typed
 
 
+def _case_input_issue(data, fields):
+    if data["source_origin"] != "official_verified" or data["pre_cutoff_artifact_sha256"] is not None:
+        return "UNSUPPORTED_SYNTHETIC_OR_UNVERIFIED_ARTIFACT"
+    contract = CONTRACT.get(data["subject"])
+    if (
+        contract is None
+        or (data["scope"], data["receiving_institution"], data["sending_institution"]) != contract[:3]
+        or data["route"] != data["subject"]
+        or contract[3].get(data["program_access"]) != data["receiving_unit"]
+    ):
+        return "UNSUPPORTED_INSTITUTION_SCOPE"
+    if fields["award"] is None:
+        return "UNSUPPORTED_AWARD_INPUT"
+    if fields["question"] not in tp.SUPPORTED_QUESTIONS.get(fields["scope"], ()):
+        return "UNSUPPORTED_QUESTION"
+    return None
+
+
+def _bind_case_clauses(tags, subject, admitted, unresolved, source_issues):
+    clauses, unresolved_controls = [], []
+    for tag in tags:
+        registered = admitted.get(tag, ())
+        selected = [clause for clause in registered if (clause.scope, clause.subject) == subject]
+        if not selected and registered:
+            source_issues[tag] = "SOURCE_OUTSIDE_INSTITUTION_SCOPE"
+        clauses.extend(selected)
+        # Reviewed metadata without verified wording can only block the matching control lookup.
+        unresolved_controls.extend(clause for clause in unresolved.get(tag, ())
+                                   if (clause.scope, clause.subject) == subject)
+    return clauses, unresolved_controls
+
+
+def _verify_case_citations(answer, fact, scoped, clauses):
+    roles = {clause.role for clause in clauses}
+    visible = {clause.clause_id for role in roles for clause in scoped.visible(fact, role)[0]}
+    cited = set(answer.cited_clause_ids)
+    context = set(answer.context_clause_ids)
+    context_only = {clause.clause_id for clause in clauses if clause.role in tp.CONTEXT_ONLY_ROLES}
+    if not (cited | context) <= visible or cited & context_only or (answer.polarity != "ABSTAIN" and not cited):
+        raise ValueError("The evaluator returned a result without exact, visible evidence for its cited roles")
+
+
 def _case(row, fields, admitted, issues, checklists, unresolved, archives, archive_only):
     data = row["facts"]
     tags = data["source_tags"]
+    admitted_without_issues = admitted.keys() - issues.keys()
     source_issues = {tag: issues.get(tag, "SOURCE_NOT_REGISTERED") for tag in tags
-                     if tag not in admitted or tag in issues}
+                     if tag not in admitted_without_issues}
     projected = {"case_id": row["case_id"], "fact_hash": row["fact_hash"], "source_issues": source_issues,
                  "bound_clause_ids": [], "output": None}
 
-    def unsupported(reason):
-        return {**projected, "status": reason}
-
-    if data["source_origin"] != "official_verified" or data["pre_cutoff_artifact_sha256"] is not None:
-        return unsupported("UNSUPPORTED_SYNTHETIC_OR_UNVERIFIED_ARTIFACT")
-    contract = CONTRACT.get(data["subject"])
-    if contract is None or (data["scope"], data["receiving_institution"], data["sending_institution"]) != contract[:3] \
-            or data["route"] != data["subject"] or contract[3].get(data["program_access"]) != data["receiving_unit"]:
-        return unsupported("UNSUPPORTED_INSTITUTION_SCOPE")
-    if fields["award"] is None:
-        return unsupported("UNSUPPORTED_AWARD_INPUT")
-    scope = fields["scope"]
-    if fields["question"] not in tp.SUPPORTED_QUESTIONS.get(scope, ()):
-        return unsupported("UNSUPPORTED_QUESTION")
-    subjects = (scope, data["subject"])
-    clauses = []
-    for tag in tags:
-        selected = [clause for clause in admitted.get(tag, ()) if (clause.scope, clause.subject) == subjects]
-        if not selected and admitted.get(tag):
-            source_issues[tag] = "SOURCE_OUTSIDE_INSTITUTION_SCOPE"
-        clauses.extend(selected)
-
-    # Reviewed metadata without verified wording can only block the matching control lookup.
-    unresolved_controls = [clause for tag in tags for clause in unresolved.get(tag, ())
-                           if (clause.scope, clause.subject) == subjects]
+    issue = _case_input_issue(data, fields)
+    if issue is not None:
+        return {**projected, "status": issue}
+    clauses, unresolved_controls = _bind_case_clauses(tags, (fields["scope"], data["subject"]), admitted, unresolved,
+                                                      source_issues)
     if not clauses and not unresolved_controls:
-        return unsupported("UNSUPPORTED_REQUIRED_EVIDENCE")
+        return {**projected, "status": "UNSUPPORTED_REQUIRED_EVIDENCE"}
     fact = tp.FactRecord(**fields, source_snapshot_ids=tuple(sorted({clause.source_id for clause in clauses})))
     projected["bound_clause_ids"] = sorted(clause.clause_id for clause in clauses)
     scoped = tp.Registry(clauses, checklists,
                          (archives[clause.clause_id] for clause in clauses if clause.clause_id in archives),
                          unresolved_controls=unresolved_controls, archive_only=archive_only, reviewed_archive_ids=archives)
     answer = tp.evaluate_exact(fact, scoped)
+    return _project_case_answer(projected, answer, fact, scoped, clauses)
+
+
+def _project_case_answer(projected, answer, fact, scoped, clauses):
     missing_wording = any(note.startswith("EXACT_CUTOFF_WORDING_UNAVAILABLE:") for note in answer.qualifiers)
     if not clauses and not missing_wording:
-        return unsupported("UNSUPPORTED_REQUIRED_EVIDENCE")
-    visible = {clause.clause_id for role in {clause.role for clause in clauses} for clause in scoped.visible(fact, role)[0]}
-    cited = set(answer.cited_clause_ids)
-    context = set(answer.context_clause_ids)
-    context_only = {clause.clause_id for clause in clauses if clause.role in
-                    {"ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION", "RESCISSION"}}
-    if not (cited | context) <= visible or cited & context_only or (answer.polarity != "ABSTAIN" and not cited):
-        raise ValueError("The evaluator returned a result without exact, visible evidence for its cited roles")
+        return {**projected, "status": "UNSUPPORTED_REQUIRED_EVIDENCE"}
+    _verify_case_citations(answer, fact, scoped, clauses)
     output = answer.to_json()
     if answer.observation_sensitivity is not None:
         # Preserve the informational reading while keeping its evidence out of this question's receipt.
@@ -322,6 +343,21 @@ def _validate_contact(contact, index, *, synthetic=False):
         if not valid:
             raise ValueError(f"{path}.{field}: {message}")
 
+    _validate_contact_schema(contact, path, synthetic, require)
+    for field in ("publication_date", "last_modified_date", "source_observed_date"):
+        if contact[field] is not None or field == "source_observed_date":
+            _parse_contact_date(path, field, contact[field], tp.parse_date)
+
+    if synthetic:
+        artifact = contact["pre_cutoff_artifact_sha256"]
+        require("pre_cutoff_artifact_sha256", artifact is None or artifact == SYNTHETIC_ARCHIVE_MARKER
+                or tp._is_sha256(artifact), "expected null, the synthetic archive marker or a lowercase SHA-256")
+        return
+
+    _validate_official_contact(contact, path, require)
+
+
+def _validate_contact_schema(contact, path, synthetic, require):
     common = ("source_id", "source_origin", "is_official_source", "publication_date",
               "last_modified_date", "source_observed_date")
     if synthetic:
@@ -342,24 +378,36 @@ def _validate_contact(contact, index, *, synthetic=False):
     require("source_origin", contact["source_origin"] in origins, f"expected one of {', '.join(origins)}")
     require("is_official_source", contact["is_official_source"] is (not synthetic),
             f"expected {'false' if synthetic else 'true'}")
-    for field in ("publication_date", "last_modified_date", "source_observed_date"):
-        if contact[field] is not None or field == "source_observed_date":
-            try:
-                tp.parse_date(contact[field])
-            except ValueError as exc:
-                raise ValueError(f"{path}.{field}: {exc}") from None
 
-    if synthetic:
-        artifact = contact["pre_cutoff_artifact_sha256"]
-        require("pre_cutoff_artifact_sha256", artifact is None or artifact == SYNTHETIC_ARCHIVE_MARKER
-                or tp._is_sha256(artifact), "expected null, the synthetic archive marker or a lowercase SHA-256")
-        return
 
+def _parse_contact_date(path, field, value, parser):
+    try:
+        return parser(value)
+    except ValueError as exc:
+        raise ValueError(f"{path}.{field}: {exc}") from None
+
+
+def _validate_official_contact(contact, path, require):
     verified = contact["source_origin"] == "official_verified"
     for field, valid in (("sha256", tp._is_sha256), ("bytes", lambda value: type(value) is int and value > 0),
                          ("http_status", lambda value: type(value) is int and 100 <= value <= 599)):
         require(field, valid(contact[field]) if verified else contact[field] is None,
                 "invalid capture metadata" if verified else "expected null for a report-only contact")
+    _validate_capture_timestamps(contact, path, verified, require)
+    _validate_contact_provenance(contact, verified, require)
+
+
+def _validate_contact_provenance(contact, verified, require):
+    if "provenance_limits" in contact:
+        limits = contact["provenance_limits"]
+        require("provenance_limits", isinstance(limits, list) and all(
+            isinstance(item, str) and item.strip() for item in limits), "expected a list of nonempty strings")
+    if "reuse_status" in contact:
+        expected = "public_official_webpage_citation_only" if verified else "registry_report_only_citation"
+        require("reuse_status", contact["reuse_status"] == expected, f"expected {expected}")
+
+
+def _validate_capture_timestamps(contact, path, verified, require):
     for field in ("observed_utc", "page_created_meta_utc"):
         if field not in contact:
             continue
@@ -370,20 +418,10 @@ def _validate_contact(contact, index, *, synthetic=False):
             require(field, isinstance(value, str) and re.fullmatch(
                 r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|\+00:00)", value),
                 "expected an ISO UTC timestamp")
-            try:
-                timestamp = datetime.fromisoformat(value)
-            except ValueError as exc:
-                raise ValueError(f"{path}.{field}: {exc}") from None
+            timestamp = _parse_contact_date(path, field, value, datetime.fromisoformat)
             if field == "observed_utc":
                 require(field, timestamp.date().isoformat() == contact["source_observed_date"],
                         "must agree with source_observed_date")
-    if "provenance_limits" in contact:
-        limits = contact["provenance_limits"]
-        require("provenance_limits", isinstance(limits, list) and all(
-            isinstance(item, str) and item.strip() for item in limits), "expected a list of nonempty strings")
-    if "reuse_status" in contact:
-        expected = "public_official_webpage_citation_only" if verified else "registry_report_only_citation"
-        require("reuse_status", contact["reuse_status"] == expected, f"expected {expected}")
 
 
 def _packet_contacts(packet, cases):
