@@ -1,6 +1,16 @@
 # Zero-cost inference evaluation
 
-The budget is $0 in marginal provider charges. Keep Mac work on evidence processing, development, and small models. Run 7–9B bulk QA on Windows with quantized weights. Use the established private inference route, and keep model downloads and administration on the Windows host. The Mac and Windows measurements below are hardware probes using a short synthetic counting prompt. They do not measure answer quality.
+The budget is $0 in marginal provider charges. Prepare and validate evidence, retrieval, and evaluation code on the Mac. Keep model downloads and administration on the Windows host. The measurements below are hardware probes using a short synthetic counting prompt. They do not measure answer quality.
+
+## Compute placement
+
+| Runtime | Work |
+| --- | --- |
+| Alienware RTX 2070, 8 GB VRAM | Run all repeated evaluations, paired ablations, the final leave-one-out study, local 7–9B Q4 comparisons, and standard equivalency bi-encoder and cross-encoder training in fp16 here. Keep paired arms on this host. |
+| Free Colab T4, 16 GB if allocated | Overflow for a pinned quantized 13–14B open model or an eligible larger-batch training job. A T4 has 16 GB VRAM. If Windows is unavailable and GPU compute is the only remaining blocker, start an eligible Colab job as a separate run. Keep its receipts separate from Windows results. |
+| Intel Mac | Source preparation, local development checks, harness, CI, and small-model probes. |
+
+Treat the free GPU allocation as conditional. Use one interactive Colab session at a time, cap the project at three GPU-hours including restarts, and terminate the runtime when finished. Save durable, approved checkpoints at completed batches. Bind the checkpoint and output cache to the model, fixture, code revision, and decoding settings. Resume from validated completed requests or a complete training checkpoint. Record allocated hardware, elapsed GPU session time and the actual charge. Never assume the notebook filesystem survives a disconnect. [Colab resource limits and restrictions](https://research.google.com/colaboratory/faq.html#resource-limits) · [NVIDIA T4 specifications](https://www.nvidia.com/en-us/data-center/tesla-t4/)
 
 ## Measured hardware probes
 
@@ -19,12 +29,15 @@ The Windows inventory contains Qwen3.5 4B and Llama 3.2 1B/3B. It has no install
 | Evaluation arm | State |
 | --- | --- |
 | System-1 rules or earned graph component | Existing verifier available. The catalog graph pilot was cut. Paired real-question accuracy and latency remain unmeasured. |
-| Windows 7–9B Q4 | Pending model installation. The smaller-model timings above are engineering probes. |
+| Windows 7–9B Q4 | The December 6, 2026 probe reached Ollama over the private route. The target tags were absent. The smaller-model timings above are engineering probes. |
+| Colab T4 quantized 13–14B open model | Overflow candidate. Runtime, model fit, and GPU availability remain unverified. |
 | Gemini free-tier API | Candidate Gemini 4 Hydrogen. Pending a non-billing project, key in the local environment, and an approved outbound packet. |
 | Claude via Claude Code headless, subscription | The installed CLI reports an active first-party Max subscription. Pending confirmation that Extra Usage is off and that the outbound packet is cleared. |
 | Transfer Copilot | Full-system paired accuracy, safety and cost per task remain unmeasured. |
 
 Gemini 4 Hydrogen lists standard input and output as free on the Free tier, with paid rates on billing-enabled projects. Verify the exact model, active model-specific request and token limits, and disabled billing before sending an approved packet. The unpaid terms permit model improvement and human review of submitted content. The public pilot records citations and factual paraphrases. The receipts do not establish authorization for hosted submission. Prepare a separate packet with documented rights for those provider terms. Keep private gold, student data, publisher text and local paths out of hosted requests. [Google pricing](https://aistudio.google.com/docs/models/gemini-4-hydrogen#pricing) · [Google unpaid terms](https://ai.google.dev/gemini-api/terms) · [Google rate limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+
+Google's introductory notebook documents `from google.colab import ai`, `ai.list_models()`, and text generation in public preview, with free users eligible for a subset of models. Google's November 2025 announcement extended keyless access to free users with monthly limits and no numeric allowance. A current free-account model roster, numeric request quota, and stable model/usage reporting for this preview are unverified. Colab's general generative-AI data FAQ describes improvement use and possible human review of prompts and outputs. Its terms also apply the conditions of any connected service. Keep the AI Studio free API as the primary Gemini comparator. Evaluate the Colab route separately only if a free-account check establishes the model and limits and the exact outgoing inputs are cleared. [Python library introduction](https://github.com/googlecolab/colabtools/blob/main/notebooks/Getting_started_with_google_colab_ai.ipynb) · [Colab free-tier announcement](https://medium.com/google-colab/all-colab-users-now-get-access-to-gemini-and-gemma-models-via-colab-python-library-at-no-cost-a392599977c4) · [Colab data FAQ](https://research.google.com/colaboratory/faq.html) · [Colab terms](https://research.google.com/colaboratory/tos_v6.html)
 
 Anthropic documents first-party CLI headless calls under the signed-in owner's plan for ordinary individual usage. Confirm disabled Extra Usage before any request, and pause on account quota limits. Use an empty working directory, safe mode, no tools, explicit empty MCP configuration, and a fixed system prompt. Use subscription authentication and record the CLI version and resolved model. The installed bare mode requires API-key authentication, so it is unsuitable for this arm. Report this measurement as **Claude via Claude Code headless, subscription**. [Anthropic subscription guidance](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan) · [Anthropic legal guidance](https://code.claude.com/docs/en/legal-and-compliance) · [CLI options](https://code.claude.com/docs/en/cli-reference)
 
