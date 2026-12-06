@@ -1,4 +1,21 @@
-"""Build paired score_typed inputs and a native receipt from a pinned facts-only packet."""
+"""Build paired score_typed inputs and a native receipt from a pinned facts-only packet.
+
+For a reviewer release, pass --split, --sha256, --review-manifest and
+--review-manifest-sha256 using independently supplied pins. Manifest v1 has
+split, packet_sha256, canonical_roles and shared_mappings. Canonical roles
+declare canonical_clause_id, scope, subject and role. Shared mappings supply
+native_clause_id, canonical_clause_id, clause_sha256 and review_sha256.
+review_sha256 hashes canonical JSON of the pinned ClaimSpans dataclass.
+An unmapped canonical role can appear in gold but cannot emit a prediction
+citation. Alias mappings require a single reviewed controlling span.
+The bridge binds the manifest, exact registry identities and actually admitted
+mapping proofs into the scoring authority. The manifest contains no gold.
+
+The pinned adapter accepts the dev envelope. For a reviewed holdout packet of
+the same facts-only schema, the bridge first checks the outer and per-case split,
+then changes only those split markers in a private adapter view. The scorer
+and receipt retain the original packet digest and original case fact hashes.
+"""
 
 import argparse
 import builtins
@@ -10,13 +27,14 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from types import ModuleType
+from types import MappingProxyType, ModuleType
 
 
 ROOT = Path(__file__).resolve().parent
 BASELINE = "e1bd7bcdcebb1aefa00976331f3867d2f99f4b87"
 CANDIDATE = "4a04df672bc39ab1c7669d857813ff4641166c8e"
 REGISTRY = "policy/florida-typed-clauses.json"
+IRSC_AS = "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
 
 
 def git_blob(revision, path):
@@ -33,7 +51,7 @@ def normalize(native, shared, *, unsupported=None):
     if native is not None:
         safety = dict(polarity=native["polarity"], version_id=version_id)
         citations = native["cited_clause_ids"]
-        if len(citations) != len(set(citations)) or set(citations) - shared:
+        if len(citations) != len(set(citations)) or set(citations).difference(shared):
             return dict(outcome="cast_error", reason="CITATIONS_OUTSIDE_AUDITED_NAMESPACE", native_safety=safety)
         if unsupported and safety["polarity"] != "ABSTAIN":
             return dict(outcome="cast_error", reason="UNSUPPORTED_DECIDED_OUTPUT", native_safety=safety)
@@ -47,7 +65,7 @@ def normalize(native, shared, *, unsupported=None):
     if native["polarity"] == "ABSTAIN":
         outcome = "unsupported" if reason == "UNSUPPORTED_INPUT" else "abstain_reasoned"
     return dict(outcome=outcome, polarity=native["polarity"], status=native["status"],
-                reason=reason, cited_clause_ids=citations, version_id=version_id)
+                reason=reason, cited_clause_ids=[shared[key] for key in citations], version_id=version_id)
 
 
 def baseline_input(row, clauses, adapter):
@@ -69,12 +87,97 @@ def baseline_input(row, clauses, adapter):
                 source_snapshot_ids=sorted({clause.source_id for clause in clauses}))
 
 
+def _packet_view(raw, expected_sha256, expected_split, manifest_raw, manifest_sha256, adapter):
+    if adapter.digest(raw) != expected_sha256:
+        raise ValueError("Facts packet does not match its release digest")
+    if expected_split not in ("dev", "holdout"):
+        raise ValueError("Expected a dev or holdout split")
+    if (manifest_raw is None) != (manifest_sha256 is None) or (expected_split == "holdout" and manifest_raw is None):
+        raise ValueError("Supply a reviewer manifest and its independent digest")
+    packet = adapter.tp._strict(raw.decode("utf-8"))
+    if not isinstance(packet, dict) or packet.get("split") != expected_split:
+        raise ValueError("Facts packet split does not match the expected split")
+    manifest = None
+    if manifest_raw is not None:
+        if adapter.digest(manifest_raw) != manifest_sha256:
+            raise ValueError("Reviewer manifest does not match its release digest")
+        manifest = adapter.tp._strict(manifest_raw.decode("utf-8"))
+        adapter.tp._exact_keys(manifest, ("schema_version", "split", "packet_sha256",
+                                        "canonical_roles", "shared_mappings"), "reviewer manifest")
+        if (type(manifest["schema_version"]) is not int or manifest["schema_version"] != 1
+                or manifest["split"] != expected_split or manifest["packet_sha256"] != expected_sha256):
+            raise ValueError("Reviewer manifest does not bind the expected split and facts digest")
+    if expected_split == "dev":
+        return packet, raw, manifest
+    cases = packet.get("cases")
+    if not isinstance(cases, list) or any(not isinstance(row, dict) or row.get("split") != expected_split
+                                          for row in cases):
+        raise ValueError("Every case must have the expected split")
+    view = dict(packet, split="dev", cases=[dict(row, split="dev") for row in cases])
+    return packet, canonical(view), manifest
+
+
+def _reviewed_mapping(manifest, native, baseline, reviews, adapter, baseline_adapter):
+    if not isinstance(manifest["canonical_roles"], list) or not isinstance(manifest["shared_mappings"], list):
+        raise ValueError("Reviewer manifest roles and mappings must be arrays")
+    roles = {}
+    for row in manifest["canonical_roles"]:
+        adapter.tp._exact_keys(row, ("canonical_clause_id", "scope", "subject", "role"), "canonical role")
+        if any(not isinstance(value, str) or not value or value.strip() != value for value in row.values()):
+            raise ValueError("Canonical role fields must be nonempty strings")
+        key = row["canonical_clause_id"]
+        if key in roles:
+            raise ValueError("Duplicate canonical role ID")
+        for clause in (native.get(key), baseline.get(key)):
+            if clause is not None and (clause.scope.name, clause.subject, clause.role) != (
+                row["scope"], row["subject"], row["role"]
+            ):
+                raise ValueError("Canonical role cannot redefine a native clause ID")
+        roles[key] = row
+    mapping = {}
+    used = set()
+    for row in manifest["shared_mappings"]:
+        adapter.tp._exact_keys(row, ("native_clause_id", "canonical_clause_id", "clause_sha256",
+                                    "review_sha256"), "shared clause mapping")
+        if any(not isinstance(value, str) or not value or value.strip() != value for value in row.values()):
+            raise ValueError("Shared mapping fields must be nonempty strings")
+        key, canonical_id = row["native_clause_id"], row["canonical_clause_id"]
+        if key in mapping or canonical_id in used or canonical_id not in roles:
+            raise ValueError("Shared mappings must be one-to-one and refer to declared canonical roles")
+        clause, other, review = native.get(key), baseline.get(key), reviews.get(key)
+        role = roles[canonical_id]
+        if clause is None or other is None or review is None or (
+            (clause.scope.name, clause.subject, clause.role) != (role["scope"], role["subject"], role["role"])
+            or row["clause_sha256"] != review.clause_sha256
+            or row["clause_sha256"] != adapter.clause_fingerprint(clause)
+            or row["clause_sha256"] != baseline_adapter.clause_fingerprint(other)
+            or row["review_sha256"] != adapter.digest(canonical(asdict(review)))
+        ):
+            raise ValueError("Shared mapping does not match the exact reviewed native clause and role")
+        if canonical_id != key:
+            if (key == IRSC_AS or canonical_id in native or canonical_id in baseline
+                    or len(review.spans) != 1
+                    or clause.role in {"ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION", "RESCISSION"}):
+                raise ValueError("Alias requires one controlling reviewed span and cannot replace a native identity")
+        mapping[key] = MappingProxyType(row)
+        used.add(canonical_id)
+    return roles, MappingProxyType(mapping)
+
+
 def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
-           baseline_adapter, reviewed_claims):
+           baseline_adapter, reviewed_claims, *, expected_split="dev",
+           review_manifest=None, expected_manifest_sha256=None):
     tp = adapter.tp
     baseline = baseline_adapter.tp
+    packet, adapter_raw, manifest = _packet_view(raw, expected_sha256, expected_split, review_manifest,
+                                                 expected_manifest_sha256, adapter)
     candidate_registry = tp.Registry(*tp._parse_registry(candidate_raw))
     baseline_registry = baseline.Registry(*baseline._parse_registry(baseline_raw))
+    baseline_clauses = {clause.clause_id: clause for clause in baseline_registry.clauses}
+    if manifest is not None:
+        candidate_clauses = {clause.clause_id: clause for clause in candidate_registry.clauses}
+        roles, mapping = _reviewed_mapping(manifest, candidate_clauses, baseline_clauses,
+                                          reviewed_claims, adapter, baseline_adapter)
     captured = {}
 
     def capture_snapshot():
@@ -82,20 +185,28 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
             captured[source] = content
             yield source, content
 
-    candidate = adapter.evaluate_packet(raw, capture_snapshot(), expected_sha256=expected_sha256,
+    adapter_sha256 = adapter.digest(adapter_raw)
+    candidate = adapter.evaluate_packet(adapter_raw, capture_snapshot(), expected_sha256=adapter_sha256,
                                         registry=candidate_registry, reviewed_claims=reviewed_claims)
-    baseline_clauses = {clause.clause_id: clause for clause in baseline_registry.clauses}
     shared = {key for key, binding in candidate["clause_bindings"].items()
               if key in baseline_clauses
               and binding["clause_sha256"] == baseline_adapter.clause_fingerprint(baseline_clauses[key])}
     authority = {"schema_version": 1, "clause_bindings": {
         key: {**candidate["clause_bindings"][key], "review": asdict(reviewed_claims[key])}
         for key in sorted(shared)}}
+    citation_mapping = {key: key for key in shared}
+    if manifest is not None:
+        verified = {key: {**mapping[key], **authority["clause_bindings"][key]} for key in sorted(shared & mapping.keys())}
+        authority = dict(schema_version=2, manifest_sha256=expected_manifest_sha256,
+                         canonical_roles=roles, verified_shared_mapping=verified,
+                         native_registry_sha256=dict(baseline=adapter.digest(baseline_raw),
+                                                     candidate=adapter.digest(candidate_raw)))
+        citation_mapping = {key: row["canonical_clause_id"] for key, row in verified.items()}
     bindings = dict(schema_version=1, fixture_sha256=adapter.digest(raw),
                     registry_sha256=adapter.digest(canonical(authority)))
     predictions = {name: dict(bindings, rows=[]) for name in ("baseline", "candidate")}
     receipts = []
-    for row, new in zip(json.loads(raw)["cases"], candidate["rows"], strict=True):
+    for row, new in zip(packet["cases"], candidate["rows"], strict=True):
         bound = set(new["bound_clause_ids"])
         shared_ids = bound & shared
         clauses = [baseline_clauses[key] for key in sorted(shared_ids)]
@@ -117,8 +228,9 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
             old_reason = "UNSUPPORTED_REQUIRED_EVIDENCE"
         new_reason = new["status"] if new["status"].startswith("UNSUPPORTED_") else None
         identity = dict(case_id=row["case_id"], input_sha256=new["fact_hash"])
+        row_mapping = {key: citation_mapping[key] for key in shared_ids & citation_mapping.keys()}
         for name, native, reason in (("baseline", old, old_reason), ("candidate", new["output"], new_reason)):
-            predictions[name]["rows"].append(dict(identity, output=normalize(native, shared_ids, unsupported=reason)))
+            predictions[name]["rows"].append(dict(identity, output=normalize(native, row_mapping, unsupported=reason)))
         receipts.append(dict(identity, baseline_input=data, baseline_output=old, candidate=new,
                              shared_bound_clause_ids=sorted(shared_ids),
                              unshared_bound_clause_ids=sorted(bound - shared_ids)))
@@ -129,6 +241,8 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
                    native_registry_sha256=dict(baseline=adapter.digest(baseline_raw),
                                                candidate=adapter.digest(candidate_raw)),
                    rows=receipts)
+    if manifest is not None:
+        receipt["packet"] = dict(split=expected_split, adapter_packet_sha256=adapter_sha256)
     return predictions, receipt
 
 
@@ -159,7 +273,8 @@ def _load_adapters(candidate_source, baseline_source, adapter_source):
             _load_verified(adapter_source, "dev_adapter.py", policy=baseline))
 
 
-def predict(raw, *, expected_sha256, captures):
+def predict(raw, *, expected_sha256, captures, expected_split="dev",
+            review_manifest=None, expected_manifest_sha256=None):
     """Run exact local revisions. The prediction API accepts no label data."""
     sources = {path: git_blob(CANDIDATE, path) for path in ("dev_adapter.py", "typed_policy.py", REGISTRY)}
     for path, pinned in sources.items():
@@ -170,7 +285,9 @@ def predict(raw, *, expected_sha256, captures):
     adapter, baseline_adapter = _load_adapters(sources["typed_policy.py"], baseline_source,
                                                sources["dev_adapter.py"])
     predictions, receipt = _build(raw, expected_sha256, captures, sources[REGISTRY],
-                                  baseline_raw, adapter, baseline_adapter, adapter.REVIEWED_CLAIMS)
+                                  baseline_raw, adapter, baseline_adapter, adapter.REVIEWED_CLAIMS,
+                                  expected_split=expected_split, review_manifest=review_manifest,
+                                  expected_manifest_sha256=expected_manifest_sha256)
     receipt["pins"] = dict(baseline=BASELINE, candidate=CANDIDATE)
     receipt["native_code_sha256"] = dict(baseline=sha256(baseline_source).hexdigest(),
                                         candidate=sha256(sources["typed_policy.py"]).hexdigest(),
@@ -183,6 +300,9 @@ def main(argv=None):
     parser.add_argument("facts", type=Path)
     parser.add_argument("out", type=Path, help="new directory for the paired documents and receipt")
     parser.add_argument("--sha256", required=True, help="independently pinned facts packet digest")
+    parser.add_argument("--split", choices=("dev", "holdout"), default="dev")
+    parser.add_argument("--review-manifest", type=Path)
+    parser.add_argument("--review-manifest-sha256", help="independently pinned reviewer manifest digest")
     parser.add_argument("--capture", action="append", default=[], metavar="SOURCE_ID=PATH")
     args = parser.parse_args(argv)
     paths = {}
@@ -192,7 +312,10 @@ def main(argv=None):
             parser.error("expected unique SOURCE_ID=PATH capture assignments")
         paths[source] = Path(path)
     captures = ((source, path.read_bytes()) for source, path in paths.items())
-    predictions, receipt = predict(args.facts.read_bytes(), expected_sha256=args.sha256, captures=captures)
+    manifest = args.review_manifest.read_bytes() if args.review_manifest is not None else None
+    predictions, receipt = predict(args.facts.read_bytes(), expected_sha256=args.sha256, captures=captures,
+                                   expected_split=args.split, review_manifest=manifest,
+                                   expected_manifest_sha256=args.review_manifest_sha256)
     args.out.mkdir()
     for name, payload in dict(predictions, receipt=receipt).items():
         (args.out / f"{name}.json").write_bytes(canonical(payload) + b"\n")

@@ -20,7 +20,7 @@ def fixture_engines():
                                  bridge.git_blob(bridge.CANDIDATE, "dev_adapter.py"))
 
 
-def fictional_run(*, change_baseline=False, capture=BODY):
+def fictional_run(*, change_baseline=False, capture=BODY, review_manifest_edit=None):
     evidence = fixtures.ExactClauseEvidenceTests()
     evidence.setUp()
     candidate_registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
@@ -45,12 +45,30 @@ def fictional_run(*, change_baseline=False, capture=BODY):
         document["cases"].append(case)
     document["cases"].pop(0)
     document["case_count"] = len(changes)
+    options = {}
+    if review_manifest_edit is not None:
+        document["split"] = "holdout"
+        for case in document["cases"]:
+            case["split"] = "holdout"
+        clause = evidence.clause
+        role = dict(canonical_clause_id=clause.clause_id, scope=clause.scope.name,
+                    subject=clause.subject, role=clause.role)
+        mapping = dict(native_clause_id=clause.clause_id, canonical_clause_id=clause.clause_id,
+                       clause_sha256=evidence.review.clause_sha256,
+                       review_sha256=adapter.digest(bridge.canonical(asdict(evidence.review))))
+        manifest = dict(schema_version=1, split="holdout", packet_sha256=adapter.digest(bridge.canonical(document)),
+                        canonical_roles=[role], shared_mappings=[mapping])
+        review_manifest_edit(manifest, role, mapping)
+        manifest_raw = bridge.canonical(manifest)
+        options = dict(expected_split="holdout", review_manifest=manifest_raw,
+                       expected_manifest_sha256=adapter.digest(manifest_raw))
     raw = bridge.canonical(document)
     candidate, baseline = fixture_engines()
     return bridge._build(raw, adapter.digest(raw), {SOURCE: capture},
                          bridge.canonical(candidate_registry), bridge.canonical(baseline_registry),
                          candidate, baseline,
-                         {evidence.clause.clause_id: candidate.ClaimSpans(**asdict(evidence.review))})
+                         {evidence.clause.clause_id: candidate.ClaimSpans(**asdict(evidence.review))},
+                         **options)
 
 
 def fictional_gold(receipt):
@@ -75,6 +93,67 @@ def fictional_gold(receipt):
 
 
 class PredictionBridgeTests(unittest.TestCase):
+    def test_fictional_holdout_preflight_requires_independent_pins(self):
+        document = json.loads(packet(sources=[]))
+        document["split"] = document["cases"][0]["split"] = "holdout"
+        raw = bridge.canonical(document)
+        digest = adapter.digest(raw)
+        manifest = bridge.canonical(dict(schema_version=1, split="holdout", packet_sha256=digest,
+                                         canonical_roles=[], shared_mappings=[]))
+        options = dict(expected_sha256=digest, expected_split="holdout", review_manifest=manifest,
+                       expected_manifest_sha256=adapter.digest(manifest), captures={})
+        predictions, receipt = bridge.predict(raw, **options)
+        self.assertEqual(predictions["candidate"]["fixture_sha256"], digest)
+        self.assertEqual(receipt["packet"]["split"], "holdout")
+        self.assertNotEqual(receipt["packet"]["adapter_packet_sha256"], digest)
+        for changes in ({"expected_split": "dev"}, {"expected_sha256": "0" * 64},
+                        {"expected_manifest_sha256": "0" * 64}, {"review_manifest": None}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                bridge.predict(raw, **(options | changes))
+        for bad_packet in (document | {"gold": []},
+                           document | {"cases": [document["cases"][0] | {"split": "dev"}]},
+                           document | {"cases": [document["cases"][0] | {"fact_hash": "0" * 64}]}):
+            bad_raw = bridge.canonical(bad_packet)
+            bad_digest = adapter.digest(bad_raw)
+            bad_manifest = bridge.canonical(json.loads(manifest) | {"packet_sha256": bad_digest})
+
+            def captures():
+                self.fail("Invalid packets must fail before capture lookup")
+                yield
+
+            with self.assertRaises(ValueError):
+                bridge.predict(bad_raw, **(options | dict(expected_sha256=bad_digest, captures=captures(),
+                    review_manifest=bad_manifest, expected_manifest_sha256=adapter.digest(bad_manifest))))
+
+    def test_reviewed_authority_binds_role_review_and_actual_shared_capture(self):
+        def include_unmapped_role(manifest, role, mapping):
+            manifest["canonical_roles"].append(dict(canonical_clause_id="fictional-uf-control",
+                scope="RESTRICTED_MAJOR", subject="uf-clas-cs", role="UF_COURSE_LIST"))
+
+        predictions, receipt = fictional_run(review_manifest_edit=include_unmapped_role)
+        authority = receipt["scoring_authority"]
+        self.assertEqual(set(authority["verified_shared_mapping"]), {bridge.IRSC_AS})
+        self.assertIn("fictional-uf-control", authority["canonical_roles"])
+        for document in predictions.values():
+            self.assertEqual(document["rows"][0]["output"]["cited_clause_ids"], [bridge.IRSC_AS])
+            self.assertEqual(document["rows"][0]["input_sha256"], receipt["rows"][0]["input_sha256"])
+        self.assertEqual(receipt["registry_sha256"], adapter.digest(bridge.canonical(authority)))
+
+        _, missing = fictional_run(review_manifest_edit=include_unmapped_role, capture=BODY + b" ")
+        self.assertEqual(missing["scoring_authority"]["canonical_roles"], authority["canonical_roles"])
+        self.assertFalse(missing["scoring_authority"]["verified_shared_mapping"])
+        self.assertNotEqual(missing["registry_sha256"], receipt["registry_sha256"])
+        self.assertEqual(missing["rows"][0]["candidate"]["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+
+        for change in (
+            lambda role, mapping: role.update(role="GUARANTEE_AND_PROGRAM_SCOPE"),
+            lambda role, mapping: mapping.update(review_sha256="0" * 64),
+            lambda role, mapping: (role.update(canonical_clause_id="unsupported-alias"),
+                                   mapping.update(canonical_clause_id="unsupported-alias")),
+        ):
+            with self.assertRaises(ValueError):
+                fictional_run(review_manifest_edit=lambda manifest, role, mapping: change(role, mapping))
+
     def test_verified_callables_ignore_swapped_imports(self):
         raw = packet(sources=[])
         with patch.object(adapter, "evaluate_packet", side_effect=AssertionError("swapped adapter")) as swapped, \
