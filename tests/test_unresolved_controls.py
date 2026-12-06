@@ -256,14 +256,18 @@ class UnresolvedControlTests(unittest.TestCase):
                 self.assertEqual(row["output"]["reason"], reason)
                 self.assertEqual(outputs[1]["outcome"], "answered" if status == "MET" else "abstain_reasoned")
 
-    def assert_unassessed(self, row, outputs):
-        self.assertEqual(row["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
-        self.assertEqual(row["output"]["cited_clause_ids"], [])
+    def assert_unassessed(self, row, outputs, *, reason=GOLD["abstain_reason"], status="UNSUPPORTED_REQUIRED_EVIDENCE"):
+        self.assertEqual(row["status"], status)
+        self.assertEqual((row["output"] or {}).get("cited_clause_ids", []), [])
         for output in outputs:
-            counts = score_typed._project(GOLD, output, set())["counts"]
+            self.assertEqual(output.get("cited_clause_ids", []), [])
+            counts = score_typed._project(GOLD | {"abstain_reason": reason}, output, set())["counts"]
             self.assertEqual(counts["strict_abstention"], [0, 1])
             self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
             self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])
+            self.assertEqual(counts["strict_citation_exact"], [0, 1])
+            self.assertEqual(counts["citation_precision"], [0, 0])
+            self.assertEqual(counts["affirmative_precision"], [0, 0])
 
     def test_missing_reviewed_checklist_precedes_rescission_or_duplicate_conflict(self):
         for role, mode in (("RESCISSION", "isolated"), ("RESCISSION", "complete"),
@@ -307,3 +311,54 @@ class UnresolvedControlTests(unittest.TestCase):
         self.assertEqual(row["output"]["reason"], "SOURCE_CONFLICT")
         row, outputs = self.pair("AS_NONE", ("AS_NONE",), facts, "missing", **scope)
         self.assert_unassessed(row, outputs)
+
+    def test_rescission_requires_an_applicable_question_and_established_controls(self):
+        for facts, review_checklist, mode, qualifier in (
+            (dict(UF, modality="UNKNOWN"), False, "complete", "MODALITY_NOT_ESTABLISHED"),
+            (dict(UF, modality="UNKNOWN"), True, "complete", "MODALITY_NOT_ESTABLISHED"),
+            (dict(UF, modality="NOT_APPLICABLE"), False, "complete", "MODALITY_NOT_ESTABLISHED"),
+            (dict(UF, modality="UNKNOWN"), True, "missing", "MODALITY_NOT_ESTABLISHED"),
+            (dict(UF, term_kind="UNKNOWN"), True, "complete", "RULE_KEYED_TO_APPLICATION_TERM"),
+            (UF, False, "complete", "CHECKLIST_NOT_REGISTERED"),
+        ):
+            with self.subTest(facts=facts, review_checklist=review_checklist, mode=mode):
+                row, outputs = self.pair("RESCISSION", CHECKLIST_ROLES, facts, mode, review_checklist=review_checklist)
+                self.assert_unassessed(row, outputs, reason="SOURCE_CONFLICT")
+                self.assertIn(qualifier, row["output"]["qualifiers"])
+                self.assertNotIn("VISIBLE_RESCISSION", row["output"]["qualifiers"])
+
+        row, outputs = self.pair("RESCISSION", CHECKLIST_ROLES, dict(UF, question="REVIEW_STAGE_GATE"), "complete")
+        self.assert_unassessed(row, outputs, reason="SOURCE_CONFLICT", status="UNSUPPORTED_QUESTION")
+
+        row, outputs = self.pair("RESCISSION", CHECKLIST_ROLES, UF, "complete")
+        self.assertEqual(row["output"]["reason"], "SOURCE_CONFLICT")
+        self.assertTrue(all(output["outcome"] == "abstain_reasoned" for output in outputs))
+        row, outputs = self.pair("RESCISSION", CHECKLIST_ROLES, dict(UF, coursework={}), "isolated")
+        self.assertIn("COMPLETION_NOT_ESTABLISHED", row["output"]["qualifiers"])
+        self.assertTrue(all(output["outcome"] == "abstain_reasoned" for output in outputs))
+
+    def test_bounded_clause_requires_a_concrete_term_kind_on_both_sides(self):
+        for role, facts in (
+            ("MODALITY_REDIRECT", dict(UF, modality="ONLINE")),
+            ("AS_NONE", {}),
+            ("GUARANTEE_AND_PROGRAM_SCOPE", LIMITED),
+        ):
+            for clause_kind, fact_kind in ((None, "UNKNOWN"), (None, "ENTRY"), ("UNKNOWN", "ENTRY"),
+                                           ("ENTRY", "UNKNOWN")):
+                with self.subTest(role=role, clause_kind=clause_kind, fact_kind=fact_kind):
+                    row, outputs = self.pair(role, (), facts | dict(term_kind=fact_kind, target_term="Fall 2027"),
+                                             "complete", from_term="Fall 2027", term_kind=clause_kind)
+                    self.assert_unassessed(row, outputs)
+            with self.subTest(role=role, unbounded=True):
+                row, outputs = self.pair(role, (), facts | {"term_kind": "UNKNOWN"}, "complete",
+                                         from_term=None, term_kind=None)
+                self.assertEqual(row["output"]["cited_clause_ids"], ["SYNTHETIC-EXTRA"])
+                self.assertTrue(all(output["cited_clause_ids"] == ["SYNTHETIC-EXTRA"] for output in outputs))
+
+    def test_bounded_rescission_without_term_kind_cannot_supply_a_scorable_conflict(self):
+        row, outputs = self.pair("RESCISSION", CHECKLIST_ROLES, UF, "complete", term_kind=None)
+        self.assert_unassessed(row, outputs, reason="SOURCE_CONFLICT")
+
+    def test_null_fact_term_kind_is_rejected_before_evidence_selection(self):
+        with self.assertRaisesRegex(ValueError, r"synthetic\.term_kind"):
+            self.pair("AS_NONE", (), {"term_kind": None}, "complete", from_term="Fall 2027", term_kind="ENTRY")
