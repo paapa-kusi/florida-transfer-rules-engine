@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 
+from benchmarks.copilot.run_qa import _valid_result
 from benchmarks.copilot.run_qa_holdout import ROOT, verified_corpus
 from benchmarks.copilot.score_qa import DISPOSITIONS, _add, _count, _metrics
 from benchmarks.copilot.score_retrieval import _source_components, _verified_bytes
@@ -61,8 +62,7 @@ def _project_attempt(row):
     output, failure = row["output"], row["failure"]
     if output is None and failure in FAILURES:
         return None, failure, latency
-    if (isinstance(output, dict) and output.keys() == {"disposition", "answer", "citations"}
-            and failure is None and output["disposition"] in DISPOSITIONS):
+    if failure is None and _valid_result(output):
         return output["disposition"], None, latency
     raise ValueError("Invalid attempt state or failure")
 
