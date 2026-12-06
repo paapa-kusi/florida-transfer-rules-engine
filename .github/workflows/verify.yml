@@ -113,7 +113,7 @@ jobs:
           test -x "$chromium_path"
           node showcase/explorer/browser-audit.mjs "$browser_deps/playwright" "$browser_deps/axe-core" "$chromium_path" build/ci/browser
           test -s build/ci/browser/findings.json
-          node -e 'if (!require("./build/ci/browser/explorer-v8-coverage.json").some(entry => entry.functions.length)) process.exit(1)'
+          node .github/ci/check_browser_coverage.mjs build/ci/browser/explorer-v8-coverage.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: explorer-browser-audit
