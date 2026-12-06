@@ -199,3 +199,23 @@ The three older comparators were staged from explicit Git blob paths and run twi
 The separate pinned native baseline replay `replay-e1-native.json` reproduced on both passes with SHA-256 `c73f13074b79922e4f95e58e1eeade9e7e286a5f72527d99039638530fee6644` and regenerated the committed old-method report byte for byte. Existing engine, UX, and frozen artifacts stayed unchanged. No overnight holdout, oracle, generator, raw labels or current score artifacts were accessed. No external actions were taken.
 
 Next, independently review the exact candidate adapter and bridge. A scored development comparison requires approved eligibility, ambiguity and temporal metadata and a reviewed version mapping where applicable. Address the missing UF and UCF authority by recovering the original named capture bytes and independently reviewing their clause spans.
+## Task 3 checklist and intake review follow-up
+
+Started at `68948cb210ad872c4a7d0de4dd829ee3b6fffb9d` in the detached worktree.
+
+- `a27cb24c8203389a026c1af164a6caf20da58ff6` requires typed clause fields and replaces the clause fingerprint encoding with explicit type tags. A plain ISO string or enum name cannot stand in for the typed field in a review.
+- `bd8c53878d0add481ce844678a1baad8d93b1378` requires the same full checklist fingerprint on both the admitted course-list and application-term reviews. This binds alternatives, course codes, scope, role references, completeness fields, and source span. Unreviewed and shortened checklists abstain.
+- `e070d4f2090cd52f15028497c825cd62ad529280` rejects malformed notices and official artifact digests, non-integer contact status and byte counts, duplicate JSON keys, non-finite numbers including overflowed exponents, and inputs beyond 64 nesting levels. The exact synthetic archive marker in the frozen packet remains unsupported and never becomes a capture digest.
+- `0bfae6bfee29bfb0e1c7a08c1721164f05cd2aff` removes the audit's duplicate receiving-policy resolution. Evaluation retrieves catalog evidence lazily only along the existing legacy path. The historical manifest still verifies the original audit source from its Git pin and the working-tree bytes for frozen fixtures.
+- `2cff9faf4ea6d2ccde4110a5d6b533db6535899d` preserves the legacy dataclass caller's reasoned abstention for malformed artifact assertions. Serialized fields and reviewed-evidence admission still reject malformed digests.
+- `b436f99ce3d611c8f19e84eac94aeebae09cb2fb` validates the CLI facts packet before opening any capture path.
+
+### Bridge compatibility and checks
+
+`evaluate_packet` keeps its calling signature and receipt shape. The `clause_sha256` digest values changed because fingerprints now preserve types. For a reviewed checklist, bridge callers should recompute clause pins with `clause_fingerprint` and supply the same `checklist_fingerprint(checklist)` as `ClaimSpans.checklist_sha256` on both reviewed roles. The fourth field is optional for the existing IRSC reviews. Capture SHA-256 values and case fact hashes retain their existing encoding.
+
+The prior test and parity commands passed. The authorized full suite passed 230 tests, all 238 CLI captures matched, and 2,016 typed comparisons matched. The checked export and Node UI smoke passed. The same development packet produced byte-identical receipts twice at the revised fingerprint version, with SHA-256 `a14cf20a74a4ea4d768031935bc5d0fc412a7a66795ebf4e576f868c924525f0`. Coverage stayed at 14 exact scope-bound cases, two decisions, six abstentions and 40 unsupported rows on the same 48 facts.
+
+Measured product code grew from 3,115 to 3,232 physical lines and from 167,501 to 173,126 bytes. The audit resolution cleanup adds four physical lines while removing a duplicate lookup and policy check. The remaining increase is validation and review binding. Policy and frozen artifact bytes are unchanged. The exact UF and UCF development responses still require recovery and independent span review before their claims can be admitted. Other legacy decision paths remain outside the typed registry.
+
+Only the 48 allowlisted development facts, the previously verified local IRSC responses, and the authorized old regression fixtures were used. No protected 144-case artifact was opened. No live capture, network, remote, port, install, inference, delegation, or shared-ref move occurred.
