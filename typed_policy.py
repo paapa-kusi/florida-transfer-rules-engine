@@ -6,6 +6,7 @@ chooses a policy version. Hypothetical facts only; no credit, eligibility or adm
 """
 import hashlib
 import json
+import os
 import threading
 from collections import OrderedDict
 from dataclasses import dataclass, field, replace
@@ -503,8 +504,20 @@ def _parse_registry(raw):
             tuple(Checklist.from_json(row) for row in data.get("checklists", ())))
 
 
+def _read_bytes(path):
+    """The whole file, read to EOF. Plain os calls: the per-call file read is the only cost left on a cache hit."""
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        chunks = []
+        while chunk := os.read(fd, 1 << 16):
+            chunks.append(chunk)
+    finally:
+        os.close(fd)
+    return b"".join(chunks)
+
+
 def default_registry():
-    raw = REGISTRY_PATH.read_bytes()
+    raw = _read_bytes(REGISTRY_PATH)
     with _cache_lock:
         parsed = _cache.get(raw)
         if parsed is not None:

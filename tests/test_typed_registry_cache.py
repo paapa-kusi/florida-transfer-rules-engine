@@ -126,6 +126,17 @@ class RegistryReuseTests(RegistryFileFixture):
         with self.assertRaises(ValueError):
             tp.default_registry()
 
+    def test_files_larger_than_one_read_chunk_and_empty_files_are_handled(self):
+        self.path.write_text(registry_text() + " " * (3 << 16))  # trailing JSON whitespace spans several 64 KiB reads
+        self.assertEqual(len(tp.default_registry().clauses), 9)
+        self.assertEqual(len(tp._read_bytes(self.path)), len(registry_text().encode()) + (3 << 16))
+        self.path.write_bytes(b"")
+        with self.assertRaises(ValueError):
+            tp.default_registry()
+        self.path.unlink()
+        with self.assertRaises(FileNotFoundError):
+            tp.default_registry()
+
     def test_a_failed_load_stores_nothing(self):
         self.path.write_text("{")
         for _ in range(3):
