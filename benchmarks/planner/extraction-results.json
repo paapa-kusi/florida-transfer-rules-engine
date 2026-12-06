@@ -1,0 +1,367 @@
+{
+  "counts": {
+    "record_matches": 21,
+    "machine_parsed": 12,
+    "exact_groups": 12,
+    "exact_nonempty_groups": 12,
+    "labeled_nonempty_groups": 19,
+    "true_edge_proposals": 45,
+    "edge_proposals": 45,
+    "reviewed_edges": 49,
+    "union_edges": 48,
+    "true_union_edges": 48,
+    "scope_limited_reviewed_records": 7,
+    "corequisite_flags": 1,
+    "reviewed_records": 21
+  },
+  "statuses": {
+    "unsupported": 8,
+    "parsed": 12,
+    "no_labeled_clause": 1
+  },
+  "details": [
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "ACG 2021"
+      ],
+      "page": 1944,
+      "status": "unsupported",
+      "exact_groups": false,
+      "flags": [
+        "outside_course_group_grammar"
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "ACG 2071"
+      ],
+      "page": 1944,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "ACG 3101"
+      ],
+      "page": 1944,
+      "status": "unsupported",
+      "exact_groups": false,
+      "flags": [
+        "outside_course_group_grammar"
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "ACG 3401"
+      ],
+      "page": 1944,
+      "status": "unsupported",
+      "exact_groups": false,
+      "flags": [
+        "outside_course_group_grammar"
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "ACG 4341"
+      ],
+      "page": 1944,
+      "status": "unsupported",
+      "exact_groups": false,
+      "flags": [
+        "outside_course_group_grammar"
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "CHM 2210"
+      ],
+      "page": 2059,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "CHM 2211"
+      ],
+      "page": 2059,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [
+        "corequisite_unparsed"
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "CHM 3610"
+      ],
+      "page": 2060,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "MAC 2312"
+      ],
+      "page": 2372,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "MAC 2313"
+      ],
+      "page": 2373,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "MAC 3473"
+      ],
+      "page": 2373,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "MAP 2302"
+      ],
+      "page": 2373,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "MAP 4305"
+      ],
+      "page": 2374,
+      "status": "unsupported",
+      "exact_groups": false,
+      "flags": [
+        "outside_course_group_grammar"
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "MAP 4341"
+      ],
+      "page": 2374,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "MAS 3114"
+      ],
+      "page": 2374,
+      "status": "unsupported",
+      "exact_groups": false,
+      "flags": [
+        "outside_course_group_grammar"
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "UF",
+        "2025-2026",
+        "MAS 4105"
+      ],
+      "page": 2374,
+      "status": "unsupported",
+      "exact_groups": false,
+      "flags": [
+        "outside_course_group_grammar"
+      ],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "FSU",
+        "2024-2025",
+        "ACG 2021"
+      ],
+      "page": 240,
+      "status": "no_labeled_clause",
+      "exact_groups": false,
+      "flags": [],
+      "missing_edges": [],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "FSU",
+        "2024-2025",
+        "ACG 2071"
+      ],
+      "page": 240,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [
+        "ACG 2021"
+      ],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "FSU",
+        "2024-2025",
+        "ACG 3101"
+      ],
+      "page": 240,
+      "status": "unsupported",
+      "exact_groups": false,
+      "flags": [
+        "ambiguous_group_grade"
+      ],
+      "missing_edges": [
+        "ACG 2021"
+      ],
+      "extra_edges": [],
+      "missing_union_edges": [
+        "ACG 2021"
+      ]
+    },
+    {
+      "course": [
+        "FSU",
+        "2024-2025",
+        "ACG 3111"
+      ],
+      "page": 240,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [
+        "ACG 3101"
+      ],
+      "extra_edges": [],
+      "missing_union_edges": []
+    },
+    {
+      "course": [
+        "FSU",
+        "2024-2025",
+        "ACG 4201"
+      ],
+      "page": 241,
+      "status": "parsed",
+      "exact_groups": true,
+      "flags": [],
+      "missing_edges": [
+        "ACG 3111"
+      ],
+      "extra_edges": [],
+      "missing_union_edges": []
+    }
+  ],
+  "candidate_elapsed_seconds": 2.6838,
+  "candidate_sha256": "7a81c94fd07a75736a31ac87d4015ba9f55225d450a9ee64a2a030a329f2bcaf",
+  "authority_sha256": "e517d6f161bdbaaa4273a79b4a66fd5d013ec5e1e572850af7c26d7d032a2d13",
+  "candidate_function_cc": {
+    "canonical_code": 1,
+    "interpret_groups": 10,
+    "assemble_groups": 4,
+    "propose_record": 6,
+    "extract_page": 3,
+    "extract_catalog": 3,
+    "main": 2
+  },
+  "scorer_function_cc": {
+    "complexity": 7,
+    "key": 1,
+    "groups_set": 2,
+    "grouped_edges": 3,
+    "compare": 8,
+    "proposals_by_key": 6,
+    "main": 6
+  }
+}

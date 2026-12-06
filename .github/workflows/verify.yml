@@ -116,7 +116,7 @@ jobs:
           python benchmarks/copilot/qa/validate_corpus.py
           python benchmarks/copilot/export_pilot.py --check
           python -m benchmarks.copilot.verify_pilot_retrieval
-          python -m benchmarks.planner.evaluate --check
+          python -m benchmarks.planner.ablations --check
       - name: Record optional prerequisite skips
         if: always()
         run: |

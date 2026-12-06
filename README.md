@@ -21,7 +21,28 @@ On the frozen 37-question holdout, Nomic and hybrid each found a referenced sour
 
 The local held-out generation comparison matched the reference response state on 1/37 questions closed-book and 6/37 with naive RAG. Neither arm has a human-adjudicated answer or safety score. [Local baseline report](docs/copilot/qa-baseline-holdout.md)
 
-The archived-catalog graph pilot recovered all prerequisite links on 8/8 source-backed probes, versus 6/8 after bounded lexical retrieval and 0/8 with direct lookup. The pilot uses 21 course entries across two editions and makes no student eligibility decisions. [Graph evaluation and intervals](docs/copilot/planner-evidence.md) · [Architecture decisions](docs/adr/README.md)
+## Catalog ablations
+
+These are retrospective comparisons on real archived catalog requirements. The eight investigator-authored queries share two catalog editions. None of the optional implementations qualified for release under the paired evidence gate. The current policy verifier's scope checks remain active.
+
+<!-- catalog-ablations:start -->
+
+| Component | Metric(s) | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict (keep / cut) |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| Embedded graph | Complete edge sets | 0/8 | 8/8 | +100.0 pp [-100.0, +100.0] | 8 | Catalog pilot | Paired time unmeasured | Cut |
+| BM25 prefilter | Complete edge sets | 8/8 | 6/8 | -25.0 pp [-100.0, +100.0] | 8 | Catalog pilot | Paired time unmeasured | Cut |
+| Exact-edition rank filtering | Complete edge sets | 5/8 | 6/8 | +12.5 pp [-100.0, +100.0] | 8 | Catalog pilot | Paired time unmeasured | Cut |
+| Exact-edition rank filtering | Unavailable edition withheld | 0/1 | 1/1 | +100.0 pp [-100.0, +100.0] | 1 | Unavailable edition | Paired time unmeasured | Cut |
+| PDF group grammar | Reviewed links recovered | 45/49 | 48/49 | +6.1 pp [-100.0, +100.0] | 49 | Catalog PDF pages | 2.68 s full extraction, paired time unmeasured | Cut |
+| Context headers | Complete edge sets | 6/8 | 6/8 | +0.0 pp [-100.0, +100.0] | 8 | Catalog pilot | Paired time unmeasured | Cut |
+| Nomic dense ranking | Complete edge sets | 6/8 | 6/8 | +0.0 pp [-100.0, +100.0] | 8 | Catalog pilot | Paired time unmeasured | Cut |
+| Reciprocal-rank fusion | Complete edge sets | 6/8 | 6/8 | +0.0 pp [-100.0, +100.0] | 8 | Catalog pilot | Paired time unmeasured | Cut |
+| ColBERT Small | Complete edge sets | 6/8 | 5/8 | -12.5 pp [-100.0, +100.0] | 8 | Catalog pilot | 44.73 ms p95 with, paired time unmeasured | Cut |
+| MiniLM cross-encoder | Complete edge sets | 6/8 | 6/8 | +0.0 pp [-100.0, +100.0] | 8 | Catalog pilot | 567.45 ms p95 with, paired time unmeasured | Cut |
+
+<!-- catalog-ablations:end -->
+
+[Evaluation design and uncertainty](docs/ablations.md) · [Architecture decisions](docs/adr/README.md) · [Negative results](FINDINGS.md)
 
 ## Why
 

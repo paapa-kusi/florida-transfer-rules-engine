@@ -12,16 +12,16 @@ A separate reader authored eight questions with expected prerequisite links and 
 | Graph traversal after five BM25 hits plus the target | 6/8 [40.9%, 92.9%] | 56/56 | 56/72 | 1/1 |
 | Graph traversal across the reviewed edition | 8/8 [67.6%, 100.0%] | 72/72 | 72/72 | 1/1 |
 
-All methods use the same frozen source records and known target code. The bounded lexical comparator indexes course codes and prerequisite codes, retains the target record, and follows edges only within that subset. Unexpanded courses in the lexical arm include entries filtered out by search. In the full graph they indicate missing coverage. The 72 edges are per-question instances with overlap across questions. The wider traversal recovered 16 links omitted by the bounded comparator, on UF ACG 4341 and MAP 4341. The pilot retains in-memory traversal for scoped prerequisite evidence. It leaves vector-RAG, late interaction, reranking, and external graph storage unmeasured. [Per-question results](../../benchmarks/planner/results.json) · [Graph ADR](../adr/0003-embedded-prerequisite-graph.md)
+All methods use the same frozen source records and known target code. The bounded lexical comparator indexes course codes and prerequisite codes, retains the target record, and follows edges only within that subset. Unexpanded courses in the lexical arm include entries filtered out by search. In the full graph they indicate missing coverage. The 72 edges are per-question instances with overlap across questions. The wider traversal recovered 16 links omitted by the bounded comparator, on UF ACG 4341 and MAP 4341. The pilot traversal was removed under the subsequent evidence gate. The observed gains are development results with insufficient independent edition coverage for promotion. [Paired analysis](../ablations.md) [Per-question results](../../benchmarks/planner/results.json) · [Graph ADR](../adr/0003-embedded-prerequisite-graph.md)
 
 The single missing-edition probe has a 95% Wilson interval of [20.7%, 100.0%] for each method. This demonstrates one fail-closed case. Accuracy on student transcripts, citation span exactness, transfer equivalency, admission, semester optimization, and agent trajectories remain unmeasured. Expected paths in the fixture document source ancestry. They are not reference tool-call logs.
 
-## Reproduce
+## Recheck
 
 ```sh
-python3 -B -m benchmarks.planner.evaluate --check
+python3 -B -m benchmarks.planner.ablations --check
 ```
 
-The command verifies both fixture digests and recomputes the report using the standard library. It reads no catalog PDFs, applicant data or models. A reader can separately verify the transcription against the PDF page links in the source ADR.
+The check validates pinned receipts and recomputes the paired table. A reader can separately verify the transcription against the PDF page links in the source ADR.
 
-The measured inventory increased from 7,117 product lines at the prior Copilot revision to 7,151 with this pilot. The 34 added lines provide the graph traversal and result type. Product maximum cyclomatic complexity stayed at 10 in Python and 8 in JavaScript. The traversal measures 5 with Radon 6.0.1. Reproduce the inventory with `python3 scripts/check_product_budget.py --offline`. That command reports a nonzero status because the current product exceeds the original 5,635-line budget.
+The graph added 34 product lines to the prior 7,117-line inventory. Removing it restores 7,117 lines under the same measurement. Product maximum cyclomatic complexity remains 10 in Python and 8 in JavaScript. The original traversal scored 5 on Radon 6.0.1. Recheck the inventory with `python3 scripts/check_product_budget.py --offline`. Its exit status remains nonzero because the product exceeds the original 5,635-line budget.

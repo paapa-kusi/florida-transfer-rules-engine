@@ -12,6 +12,10 @@ The planner needs to trace multi-hop prerequisites, alternatives and minimum gra
 - Extract complete catalog sections as an evaluation corpus. This would broaden coverage and simplify text lookup. The project has no verified corpus reuse grant and no revision history for those sections.
 - Manually annotate a small set of cited prerequisite facts and pair them with synthetic coursework. This exercises real rule structure with precise citations. Unsupported branches remain visible and each annotation needs review against the original.
 
+## Hypothesis
+
+Source admission is an evaluation prerequisite. A later parsing-component trial must recover at least 5 percentage points more exact reviewed groups than its baseline before it can replace manual admission. That quality claim is untested. This record describes the requirement retrospectively. The completed pilot was exploratory.
+
 ## Decision
 
 Use publisher-identified course prerequisite facts from two archived undergraduate catalog editions. The authority record joins the publisher, pinned PDF digest and one-based PDF page to a course entry under an exact institution and catalog year. Each record contains manually read course identifiers and grade floors, plus a brief factual paraphrase of any additional condition the planner cannot evaluate. The catalog facts support development checks with synthetic coursework. The PDFs and extracted wording remain local and ignored. The recorded reuse status is public citation only. A broader reuse or redistribution grant remains unverified. [Authority fixture](../../benchmarks/planner/authority.json) · [Catalog acquisition receipts](../copilot/catalog-receipts.json) · [Source inventory](../copilot/data-inventory.md)

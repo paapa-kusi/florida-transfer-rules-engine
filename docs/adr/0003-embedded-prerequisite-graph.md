@@ -11,9 +11,13 @@ A catalog entry can name courses whose own prerequisites are documented elsewher
 - Use a scoped adjacency map to follow course links. This can enumerate all reachable reviewed links and identify missing entries.
 - Use FalkorDB or Neo4j. Both support richer cross-institution queries. Neither is required to traverse this small, read-only slice.
 
+## Hypothesis
+
+Full traversal should improve complete edge-set recovery by at least 10 percentage points over direct retrieval on an unseen multi-catalog evaluation, within a preregistered paired latency budget. This record describes the requirement retrospectively. The completed pilot was exploratory.
+
 ## Decision
 
-Evaluate a scoped, in-memory adjacency map first. Report the union of supported dependencies. Retain the source, alternative grouping, grades, and restrictions in the underlying rules. When an entry is absent, report a missing evidence boundary. Keep transfer equivalency, prerequisite satisfaction, and semester scheduling outside this operation.
+The exploratory trial evaluated a scoped, in-memory adjacency map. Cut the implementation after the edition-level paired interval included zero. [Paired result](../ablations.md) Report the union of supported dependencies. Retain the source, alternative grouping, grades, and restrictions in the underlying rules. When an entry is absent, report a missing evidence boundary. Keep transfer equivalency, prerequisite satisfaction, and semester scheduling outside this operation.
 
 ## Consequences
 
