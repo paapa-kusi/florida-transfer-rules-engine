@@ -1,8 +1,10 @@
 """Synthetic evidence tests. No real capture, benchmark label or holdout fixture is read."""
 
+from contextlib import redirect_stderr
 from dataclasses import replace
 from datetime import date
 from hashlib import sha256
+from io import StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -219,14 +221,18 @@ class ExactClauseEvidenceTests(unittest.TestCase):
         self.assertEqual((forged["status"], forged["output"]),
                          ("UNSUPPORTED_SYNTHETIC_OR_UNVERIFIED_ARTIFACT", None))
 
-    def test_issuer_publication_does_not_override_later_wording_modification(self):
+    def test_issuer_dates_do_not_authenticate_later_observed_wording(self):
         partner = next(clause for clause in self.registry.clauses if clause.role == "PARTNER_TERM")
         partner = replace(partner, source_sha256=digest(BODY))
         contact = {**self.source, "source_id": OPTIONAL, "url": partner.source_url,
                    "publication_date": "2025-10-20", "last_modified_date": "2025-10-21"}
         spans = replace(self.review, clause_sha256=clause_fingerprint(partner))
-        for cutoff, status in (("2025-10-19", "ABSTAIN"), ("2025-10-20", "ABSTAIN"),
-                               ("2025-10-21", "PRELAUNCH_NOT_AVAILABLE")):
+        for cutoff, status, qualifier in (
+            ("2025-10-19", "ABSTAIN", "SOURCE_NOT_YET_PUBLISHED"),
+            ("2025-10-20", "ABSTAIN", "SOURCE_MODIFIED_AFTER_CUTOFF"),
+            ("2025-10-21", "UNSUPPORTED_REQUIRED_EVIDENCE", f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{partner.clause_id}"),
+            (CUTOFF, "PRELAUNCH_NOT_AVAILABLE", None),
+        ):
             with self.subTest(cutoff=cutoff):
                 raw = packet(changes={"source_tags": [OPTIONAL], "question": "PARTNER_ROUTE",
                                       "question_as_of": "TARGET_TERM", "target_term": "Summer 2025",
@@ -235,7 +241,9 @@ class ExactClauseEvidenceTests(unittest.TestCase):
                                       registry=tp.Registry([partner]), reviewed_claims={partner.clause_id: spans})["rows"][0]
                 self.assertEqual(row["status"], status)
                 self.assertEqual(row["output"]["cited_clause_ids"],
-                                 [partner.clause_id] if cutoff == "2025-10-21" else [])
+                                 [partner.clause_id] if cutoff == CUTOFF else [])
+                if qualifier:
+                    self.assertIn(qualifier, row["output"]["qualifiers"])
 
     def test_malformed_fact_names_case_and_field_before_source_lookup(self):
         for field, value, path in (
@@ -343,8 +351,11 @@ class ExactClauseEvidenceTests(unittest.TestCase):
             facts = Path(directory) / "facts.json"
             facts.write_bytes(raw)
             missing = Path(directory) / "missing.html"
-            with self.assertRaisesRegex(ValueError, "scope_notice"):
+            errors = StringIO()
+            with redirect_stderr(errors), self.assertRaises(SystemExit) as raised:
                 dev_adapter.main([str(facts), "--sha256", digest(raw), "--capture", f"{SOURCE}={missing}"])
+            self.assertEqual(raised.exception.code, 2)
+            self.assertIn("scope_notice", errors.getvalue())
 
     def test_release_digest_and_facts_only_schema_are_required(self):
         with self.assertRaisesRegex(ValueError, "release digest"):

@@ -266,7 +266,7 @@ def _case(row, fields, admitted, issues, checklists):
     fact = tp.FactRecord(**fields, source_snapshot_ids=tuple(sorted({clause.source_id for clause in clauses})))
     projected["bound_clause_ids"] = sorted(clause.clause_id for clause in clauses)
     scoped = tp.Registry(clauses, checklists)
-    answer = tp.evaluate(fact, scoped, exact_evidence=True)
+    answer = tp.evaluate_exact(fact, scoped)
     visible = {clause.clause_id for role in {clause.role for clause in clauses} for clause in scoped.visible(fact, role)[0]}
     cited = set(answer.cited_clause_ids)
     context = set(answer.context_clause_ids)

@@ -834,8 +834,8 @@ def _present_tense(run, role):
 def _sensitivity(run):
     """What the same facts would give if asked as of the observation date. Informational only, never scored."""
     # Same guarded entry point as a direct observation-date question, so the cutoff guard cannot be bypassed.
-    alt = evaluate(replace(run.fact, question_as_of=AsOf.OBSERVATION_DATE), run.registry,
-                   exact_evidence=run.exact_evidence)
+    alt = _evaluate(replace(run.fact, question_as_of=AsOf.OBSERVATION_DATE), run.registry,
+                    exact_evidence=run.exact_evidence)
     return {"scored": False, "status": alt.status.name, "reason": alt.reason.name if alt.reason else None,
             "cited_clause_ids": list(alt.cited_clause_ids), "qualifiers": list(alt.qualifiers),
             "note": "Observation-date reading of the same facts. It is not the question asked and is not scored."}
@@ -942,9 +942,18 @@ def _partner_route(run):
     return _later_term_limit(run)
 
 
-def evaluate(fact, registry=None, *, exact_evidence=False):
-    """Evaluate typed facts. Exact mode requires cutoff wording; compatibility mode labels later snapshots."""
-    run = _Run(fact, default_registry() if registry is None else registry, exact_evidence=exact_evidence)
+def evaluate(fact, registry=None):
+    """Evaluate typed facts with historical compatibility and label later controlling snapshots."""
+    return _evaluate(fact, default_registry() if registry is None else registry, exact_evidence=False)
+
+
+def evaluate_exact(fact, registry):
+    """Evaluate typed facts using only controlling wording authenticated by the cutoff."""
+    return _evaluate(fact, registry, exact_evidence=True)
+
+
+def _evaluate(fact, registry, *, exact_evidence):
+    run = _Run(fact, registry, exact_evidence=exact_evidence)
     if fact.scope not in SUPPORTED_QUESTIONS or not run.registry.knows(fact.scope, fact.subject):
         return run.abstain(Reason.OUT_OF_SCOPE, ("SCOPE_OR_SUBJECT_NOT_MODELED",), text="No modeled rule covers this scope and subject.")
     if fact.question_as_of is AsOf.OBSERVATION_DATE and fact.observation_date > fact.effective_cutoff:

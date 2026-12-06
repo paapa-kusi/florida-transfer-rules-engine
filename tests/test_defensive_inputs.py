@@ -58,7 +58,7 @@ class DefensiveInputs(unittest.TestCase):
         fact = clas(evidence_cutoff_date=cutoff)
         for artifacts, expected in (((), "ABSTAIN"), ((artifact,), "POSITIVE")):
             scoped = tp.Registry(clauses, registry.checklists, artifacts)
-            self.assertEqual(tp.evaluate(fact, scoped, exact_evidence=True).polarity, expected)
+            self.assertEqual(tp.evaluate_exact(fact, scoped).polarity, expected)
 
     def test_exact_cutoff_blocks_all_decisions_from_later_observed_wording(self):
         cutoff = date(2026, 12, 5)
@@ -69,11 +69,11 @@ class DefensiveInputs(unittest.TestCase):
             legacy = tp.evaluate(fact, registry)
             self.assertNotEqual(legacy.polarity, "ABSTAIN")
             self.assertTrue(any(q.startswith("CONTROLLING_SNAPSHOT_AFTER_CUTOFF:") for q in legacy.qualifiers))
-            exact = tp.evaluate(fact, registry, exact_evidence=True)
+            exact = tp.evaluate_exact(fact, registry)
             self.assertEqual((exact.polarity, exact.cited_clause_ids), ("ABSTAIN", ()))
             self.assertTrue(any(q.startswith("EXACT_CUTOFF_WORDING_UNAVAILABLE:") for q in exact.qualifiers))
             on_observation = replace(fact, evidence_cutoff_date=None)
-            self.assertEqual(tp.evaluate(on_observation, registry, exact_evidence=True),
+            self.assertEqual(tp.evaluate_exact(on_observation, registry),
                              tp.evaluate(on_observation, registry))
 
     def test_snapshot_qualifier_denies_scoring_and_native_safety_credit(self):
