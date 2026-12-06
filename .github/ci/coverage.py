@@ -17,6 +17,7 @@ PRODUCT_PATHS = (
     "historical.py",
     "prediction_bridge.py",
     "retrieval.py",
+    "score_release.py",
     "score_typed.py",
     "scripts/probe_task4_dev_schema.py",
     "showcase/export.py",
