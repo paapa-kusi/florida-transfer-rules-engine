@@ -148,3 +148,54 @@ The preceding verification commands passed on this follow-up. All 223 old and ne
 The same 48-case facts-only run was byte-identical on two executions. The receipt contains 14 cases with at least one exact scope-bound clause, **2 decisions**, **6 abstentions**, and **40 unsupported**. The latter include 34 missing required evidence, three synthetic or unverified artifacts, one award, one institution scope, and one question. The receipt SHA-256 is `a00724ab664f43084761c2b881987ba2c42dd9c0ff699ef9c736db5500ddf3d1`. The command and receipt path are in the previous section. The exact UF and UCF development captures remain unavailable in the retained vault. No source-ID fallback, development gold, overnight holdout, live source request, or protected material was used. No shared ref moved.
 
 Live product measures 3,115 physical lines and 167,501 logical bytes, up 93 lines and 4,363 bytes from the start of this follow-up. The legacy split and receipt consolidation adds 11 net lines to core product code. The 305-line adapter grew by 82 lines with the binding and validation checks. Policy bytes are unchanged. Review the immutable binding and assessor handoff first. The next supported extension is to recover and independently review the missing exact response bytes before registering the associated clause captures. The legacy and typed policy contracts remain distinct.
+
+## Task 4 local scoring integration
+
+Started at exact base `68948cb210ad872c4a7d0de4dd829ee3b6fffb9d` in this detached worktree. Local cherry-picks `7dace7f` and `f21b288` carry metric-core commits `a65be8926a69261cd3004949222781bf4eb0b663` and `ef85d56bc5d70c2e9d524e496f6edf9e43d6f8e0`. The adapter review is pending. No promotion was attempted.
+
+[The bridge](prediction_bridge.py) takes facts and retained captures only. It pins the baseline to `e1bd7bcdcebb1aefa00976331f3867d2f99f4b87` and checks the candidate engine, registry and exact adapter against the base Git blobs. It retains both native outputs, the translated baseline input, the release and case hashes, native registry and engine hashes, source issues, and the review map. The scoring namespace contains only clauses admitted by the exact adapter whose complete parsed identity also matches the baseline. Its digest binds the deterministic namespace and review manifest. Equal reported hashes alone establish neither authority nor mapping correctness. Version IDs are null because this bridge has no audited version mapping. Native temporal scope remains in the receipt.
+
+The development comparison shares only exact per-case clause bindings. The old engine's native snapshot ID field does not filter its registry. The bridge therefore supplies the reviewed clause subset explicitly and runs the old evaluator unchanged. The existing native contract and provenance are exercised separately by the pinned replays. Earlier legacy skips, such as the Spring 2027 partner query and Summer 2025 unsupported term, stay skips under that contract. A native result with a controlling ID outside the audited namespace becomes a cast error with its native output retained. Unavailable adapter rows remain present with their reason and original case identity.
+
+### Measured results
+
+| Scope | Rows | Baseline | Candidate |
+| --- | ---: | --- | --- |
+| Allowlisted development packet | 48 | 2 answered, 6 reasoned abstentions, 40 unsupported | 2 answered, 6 reasoned abstentions, 40 unsupported |
+| Evaluated on shared exact development evidence | 14 | 14 native outputs | 14 native outputs |
+| Candidate-only or baseline-only exact evidence | 0 | 0 | 0 |
+| Fictional scoring fixture | 4 | 1/4 decided, 2/4 joint exact, 2 unsupported | 1/4 decided, 2/4 joint exact, 2 unsupported |
+
+The 34 development rows without either native output remain in both documents. Six more produced native outputs with missing required evidence and normalized as unsupported. All 48 normalized outputs match across methods. Two native outputs differ, with details in the receipt. The two decided rows are observation-date credential exclusions. This is measured answer coverage. The [schema probe](scripts/probe_task4_dev_schema.py) checked all 48 case IDs and fact hashes and found 16 supplied families. Each gold row has only `case_id`, `fact_hash` and `primary` containing `status`, `abstain_reason` and `controlling_clause_ids`. Neither projection supplies per-row eligibility, exclusions, ambiguity receipts or version permissions. The development packet was left unscored. The fictional run had zero unsafe affirmatives over four opportunities and zero temporal opportunities, so its wrong-version rate is null.
+
+The two unavailable exact development captures are UF CLAS `03119081b5b1cdf3257fbae119492fc0527dc90c28e042d5883d07d907d47d13` and UCF retrospective `f9bc543ad4e47cc358a103c3d84fb45d40f921a1dfd666ae573da4a1be607359`. The named retained UF response has digest `3d1325e2de845d105884839b22a49eb368ea0e3e58b3b9114dc5cd6c44840eea`. The named retained UCF response has digest `c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1`, matching the older registry. The approved development contact mismatch remains visible. The two retained IRSC responses passed capture and reviewed-span checks. The bridge did not substitute source IDs or change any dates.
+
+### Reproduction and local evidence
+
+On Python 3.13.5, 93 tests passed across `test_prediction_bridge.py`, `test_dev_adapter.py`, `test_score_typed.py`, `test_typed_compare.py`, and `test_typed_cutoff_checklist.py` using `python3 -B -m unittest discover -s tests -p FILE` separately for each file. `git diff --check 68948cb HEAD` passed.
+
+Artifact root is `/tmp/transfer-task4.vShwgJ`. The development inputs came only from the two exact `git show dc0b2c67d14a0280593b023b2857597fcbf50cd0:benchmarks/dev/overnight-2026-12-06-v2.1/FILE.json` paths. SHA-256 is `02feed11da7a947c833a97fd6c31cf87bd2db78bb6166abbb5932ad9305bd449` for facts and `e1737d3f9f762c123b889e359bcfe05307aacfd0c5a3b3e03896d5ad943fbfb7` for gold. With `p` set to that artifact root and a new output path, run:
+
+```sh
+vault=/tmp/transfer-reconciliation.sklN2C
+python3 -B prediction_bridge.py "$p/dev_facts.json" "$p/new-run" \
+  --sha256 02feed11da7a947c833a97fd6c31cf87bd2db78bb6166abbb5932ad9305bd449 \
+  --capture "SRC-IRSC-DC-PAGE=$vault/irsc-current.html" \
+  --capture "SRC-IRSC-NEWS-2025-09-29=$vault/irsc-launch.html"
+python3 -B scripts/probe_task4_dev_schema.py "$p/dev_facts.json" "$p/dev_gold.json"
+python3 -B -m score_typed "$p/fictional-gold.json" "$p/fictional-baseline.json" "$p/fictional-candidate.json"
+```
+
+Development artifact directories `review-a` and `review-b` matched byte for byte. Both normalized files have SHA-256 `f8f555182fdf68250520e4cfee6841c15ea6a438ae0d5a2bc8781ba2de3e7647`. The receipt SHA-256 is `dcf16c13d8899b35af5754df7eee57978dcc5f9d89053408ca0a836dbaa8d33a`. `dev-schema.json` and `fictional-score.json` reproduced exactly on repeat runs. `fictional-score.txt` renders the same score via `--format text`. The fictional capture mismatch regression retained the row and admitted no clauses.
+
+The three older comparators were staged from explicit Git blob paths and run twice. These local outputs match their committed historical artifacts byte for byte:
+
+| Output | Comparator source pin | SHA-256 |
+| --- | --- | --- |
+| `replay-legacy.json` | `8fcf2aff8cb727527562e14239196c514efced57` | `7b70d91f63c64b8d90c4bec182a79a16793b8e9c718420f1285d65635203fe2e` |
+| `replay-typed.json` | `36b0e93e78d33787f131158659f68b8f29bb7cbf` | `00fe8defdf3664fed5b05f007b6d3804393af3c84f9d06926765678a9842c757` |
+| `replay-cutoff.json` | `8cda7b8828daf7e600d5c3ab89e305b9c1facc18` | `7131a56edfb134a782a36d234b5c33abcfd68fbc316e870cdf332576d00c015e` |
+
+The separate pinned native baseline replay `replay-e1-native.json` reproduced on both passes with SHA-256 `c73f13074b79922e4f95e58e1eeade9e7e286a5f72527d99039638530fee6644` and regenerated the committed old-method report byte for byte. Existing engine, UX, and frozen artifacts stayed unchanged. No overnight holdout, oracle, generator, raw labels or current score artifacts were accessed. No external actions were taken.
+
+Next, independently review the exact candidate adapter and bridge. A scored development comparison requires approved eligibility, ambiguity and temporal metadata and a reviewed version mapping where applicable. Address the missing UF and UCF authority by recovering the original named capture bytes and independently reviewing their clause spans.
