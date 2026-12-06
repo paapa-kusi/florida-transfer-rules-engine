@@ -1,5 +1,33 @@
 # Transfer Pathway Auditor handoff
 
+## Florida pair and evaluation integration
+
+Integration task `1919f938-1059-4692-b57f-33711423e788` verified detached HEAD at `a249457ffbe137ac6e93a075ce17b56674a331ec` in `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-94fe5d70-c0ecc077bdfa8071`. The two selected diffs had disjoint paths and passed whitespace checks. The baseline passed 28 tests.
+
+| Sender → receiver | Artifact and test output | Verdict |
+| --- | --- | --- |
+| Claude Sonnet 5.5 task `c3a67e6e-2734-43b1-96be-856156465b94` → coordinator → integration | `71761ca6c06b86a326ccf7ba12d32752c6e62416`. Coordinator reproduced 37 passing tests, browser data freshness and Node UI smoke. The paired CLI showed Fall transition review and Spring unmet prerequisite, with credit and eligibility unknown. | Accepted and cherry-picked as `1a94e9d4c8d533ae103c7fe10c86af137ada5892`. |
+| Codex GPT-6.2 Sol task `6c8acf75-1932-4db2-963e-7e11aa58de3b` → coordinator and integration | `90dfa35a4a9be26eb75d3d72c4e57dc7f90d5a46`. Sender reported 34 passing tests, clean whitespace checks and exit zero from `evaluation.py`. The base report flagged two out-of-scope affirmatives per method. | Accepted and cherry-picked as `c2d90813d9f4c4ae6cfb317b3d721eb170f97f0f`. |
+| Integration → coordinator → fresh verifier | This commit, the [evaluation report](docs/florida-evaluation-report.md), [frozen input manifest](docs/florida-blind-review-input-2026-12-03.json), and the checks below. | Local integration passes. Fresh verification and blind-label reconciliation remain pending. |
+
+### Local checks
+
+Measured with `/usr/local/bin/python3` (Python 3.11.0) and Node v23.6.1. See [the evaluation report](docs/florida-evaluation-report.md) for the post-guard counts.
+
+| Command | Observed output |
+| --- | --- |
+| `/usr/local/bin/python3 -B -m unittest discover -s tests -v` | 43 tests passed. |
+| `/usr/local/bin/python3 -B app.py florida-clas-pair` | Exit zero. Fall `Transition review` cites `uf-clas-cs-transition`. Spring `Selected check not met` cites `uf-clas-cs-required`. Both show unknown equivalence, unknown eligibility and undetermined admission. |
+| `/usr/local/bin/python3 -B app.py florida-versions` | Exit zero. The scoped and latest-only decision regressions matched 13/13 and 7/13 respectively. |
+| `/usr/local/bin/python3 -B evaluation.py` | Exit zero. p29 and p30 both abstain as `Unsupported policy scope` with empty citations under both methods. Qualified coverage is 14/30 with 11/25 abstentions. Latest-only coverage is 19/30 with 6/25 abstentions. Each method has 0/25 structural out-of-scope affirmatives. |
+| `/usr/local/bin/python3 -B showcase/export.py --check` | `Browser data matches the CLI.` |
+| `node showcase/test.mjs` | `UI state smoke passed: dates, colleges, evidence IDs, official source and retrieval comparison.` |
+| `git diff --check` and `git diff --check a249457 HEAD` | Passed with empty output. |
+
+The frozen manifest SHA-256 is `8a8c1abeebcbca656eaec3f79330f3f93007fd2ef2c858810b72677fc2f57b1c`. Local CLI output is in `/tmp/transfer-integration.1TB4ts/` as `pair.json`, `versions.json`, and `evaluation.json`. The evaluation JSON SHA-256 is `b23931d64739a934b617c2b31288285e0c8ac77adeb887a861b67f1ef47f8cd9`. The commands above reproduce those artifacts. Keep predictions and curated labels out of the blind labeling packet.
+
+Coursework, alternative equivalence settings, and timeline events are fictitious. The policy entries record a December 3, 2026 observation date. The public source artifacts, effective dates, and archive history were outside the local integration checks. Five frozen cases exceed the decision evaluator's input contract. Zero of the 30 cases have reconciled independent labels, so independently scored exact matches and unsupported affirmatives are both null. The next step is a fresh local gate check followed by reconciliation once the blind labels and reviewed evidence arrive.
+
 ## August 31 college isolation
 
 Measured locally on Python 3.11.0 with `PYTHONDONTWRITEBYTECODE=1`. The demo pairs `before` with `legacy-college-before`. Both use August 31, 2025, SMC, Berkeley, legacy certification and continuity set to `no`. Only the receiving college changes.

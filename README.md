@@ -8,7 +8,8 @@ Change a term, not the applicant. See the same hypothetical record move from UF 
 
 If you're viewing this repository online, choose **Code → Download ZIP** and unzip it. If you already have the project folder, skip that step. Open **`showcase/index.html`** in your browser. No Python, account, or server is required.
 
-- **Start with the Florida policy change explorer.** Switch between the otherwise-identical Fall 2026 and Spring 2027 UF **CLAS** CS cases. One can go to transition review; the other misses the published Physics II + lab requirement. Try the IRSC cases: before the expansion, uncertain Fall 2025 cutoff, current A.A., and current A.S. Valencia is a separate named route.
+- **Start with Florida · UF CLAS CS Fall 2026 vs Spring 2027.** The same fictitious Santa Fe record is missing Physics II and lab and has completed the other prerequisites. Fall returns **Transition review** and Spring returns **Selected check not met**. Credit equivalence and eligibility remain unknown. The event timeline uses synthetic dates to illustrate proposal, approval, opening, and the evidence cutoff.
+- **Explore DirectConnect policy versions.** In **Florida · Policy change explorer**, try the IRSC cases before expansion, at the uncertain Fall 2025 cutoff, and with a current A.A. or A.S. Valencia is a separate named route.
 - **Inspect evidence precedence.** Choose Florida · Evidence audit vs search. Compare matching clauses, context-only evidence, and the top text-search result. The limited-access cases show why a real award does not answer a different application stage.
 - **Explore the Santa Fe snapshot.** Compare UF Economics and Engineering Computer Science examples under a December 3, 2026 policy snapshot. Try the Engineering CS case with a missing or below-C Physics I lab: the statewide A.A. route may apply even when a selected UF check is unknown or not met. No scenario confirms admission.
 - **Change the date or college in the fictional lab.** Start on September 1 with continuity set to **Unknown**. Switch from Letters & Science to the fictional Legacy college and compare the outcomes and evidence IDs. Try October 1 and October 2 to see how a conflicting rule expires.
@@ -32,9 +33,11 @@ The IRSC board vote and launch dates are evidence events, not an exact effective
 The Python engine matches rules by exact institution or receiving college, filters them by effective interval, and reports a decision with rule IDs and provenance. The browser demo uses data exported from that CLI rather than reimplementing the rules in JavaScript.
 
 <details>
-<summary>Run or verify the Python CLI (Python 3.11+)</summary>
+<summary>Run or verify the Python CLI (verified with Python 3.11.0)</summary>
 
 ```sh
+/usr/local/bin/python3 -B app.py florida-clas-pair
+/usr/local/bin/python3 -B evaluation.py
 python3 -B app.py florida-retrieval
 python3 -B app.py florida-versions
 python3 -B app.py florida-clas-cs --term fall-2026 --physics-ii missing --other-prereqs complete
@@ -47,6 +50,8 @@ python3 -B app.py historical
 python3 -B app.py compare
 python3 -B -m unittest discover -s tests -v
 ```
+
+Use your Python 3.11 executable if it is installed at a different path. The [Florida evaluation report](docs/florida-evaluation-report.md) documents the frozen fixture counts and the independent label reconciliation command. Both evaluators abstain on the two frozen cases with an unsupported or missing DirectConnect origin. The 30 frozen inputs still have zero reconciled blind labels.
 
 The custom command accepts only supported course codes and letter grades, `unknown` or `not-completed`; omitted courses remain unknown. It does not save inputs. Use hypothetical records only and do not paste private transcript details into a shell.
 
