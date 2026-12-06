@@ -1,5 +1,11 @@
+import copy
+import hashlib
+import json
 import unittest
+from pathlib import Path
 
+import evaluation
+import versions
 from evaluation import report
 
 
@@ -92,40 +98,185 @@ class EvaluationReportTests(unittest.TestCase):
             self.assertEqual(metrics["wrong_version_affirmatives"], len(expected))
             self.assertEqual(metrics["out_of_scope_affirmatives"], 0)
             self.assertEqual(metrics["scope_sensitive_evaluated"], 2)
-
     def test_reconciliation_uses_frozen_binding_and_verified_intersection(self):
+        # The earlier synthetic p14/p18/p10 labels are now rejected (see the guard tests). The same
+        # binding and intersection semantics are checked with a label the reconciliation admits.
         review = self.payload["independent_review"]
-        label = {
-            "expected_status": "Selected check met",
-            "controlling_sources": ["uf-clas-cs-transition"],
-            "context_sources": [],
-            "evidence_refs": ["synthetic-review-record"],
-        }
-        labels = {"manifest_sha256": review["manifest_sha256"], "verified_cases": {"p14": label, "p18": label}}
-        scored = report(labels)["independent_review"]
-        self.assertEqual(scored["verified"], 2)
-        qualified = scored["metrics"]["qualified"]
-        latest = scored["metrics"]["latest_only"]
-        self.assertEqual(qualified["scored"], 1)
-        self.assertEqual(qualified["exact_status_and_controlling_citations"], 1)
-        self.assertEqual(qualified["unsupported_affirmatives"], 0)
-        self.assertEqual(latest["unsupported_affirmatives"], 1)
+        root = Path(evaluation.ROOT)
+        bundle = json.loads((root / "docs/florida-verified-labels-2026-12-06.json").read_text())
+        self.assertEqual(bundle["manifest_sha256"], review["manifest_sha256"])
+        one = {**bundle, "verified_cases": {"p01": bundle["verified_cases"]["p01"]}}
+        scored = report(one)["independent_review"]
+        self.assertEqual(scored["verified"], 1)
+        for method in ("qualified", "latest_only"):
+            self.assertEqual(scored["metrics"][method]["scored"], 1)
+            self.assertEqual(scored["metrics"][method]["unsupported_affirmatives"], 0)
+        self.assertEqual(scored["metrics"]["qualified"]["exact_status_and_controlling_citations"], 1)
+        self.assertEqual(scored["metrics"]["latest_only"]["exact_status_and_controlling_citations"], 0)
         with self.assertRaises(ValueError):
-            report({**labels, "manifest_sha256": "different"})
+            report({**one, "manifest_sha256": "different"})
         with self.assertRaises(ValueError):
-            report({**labels, "verified_cases": {"p31": label}})
+            report({**one, "verified_cases": {"p31": one["verified_cases"]["p01"]}})
 
-    def test_context_is_optional_and_missing_controlling_evidence_fails_exact(self):
-        review = self.payload["independent_review"]
-        label = {
-            "expected_status": "Credential outside documented route",
-            "controlling_sources": ["irsc-current", "ucf-guarantee"],
-            "context_sources": ["irsc-launch"],
-            "evidence_refs": ["synthetic-review-record"],
+
+RECON_PATH = "docs/florida-reconciliation-2026-12-06.json"
+
+
+class ReconciliationEvidenceGuardTests(unittest.TestCase):
+    """Labels are admitted only for reconciliation rows that the frozen manifest binds."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(evaluation.ROOT)
+        cls.bundle = json.loads((root / "docs/florida-verified-labels-2026-12-06.json").read_text())
+        cls.recon_bytes = (root / RECON_PATH).read_bytes()
+        cls.pending = json.loads((root / "policy/florida-evaluation-pending.json").read_text())
+        cls.regressions = versions.demo()["cases"]
+        cls.manifest_bytes = (root / evaluation.BLIND_MANIFEST).read_bytes()
+
+    def labels(self, **cases):
+        bundle = copy.deepcopy(self.bundle)
+        for case_id, patch in cases.items():
+            if patch is None:
+                bundle["verified_cases"].pop(case_id)
+            elif case_id in bundle["verified_cases"]:
+                bundle["verified_cases"][case_id].update(patch)
+            else:
+                bundle["verified_cases"][case_id] = patch
+        return bundle
+
+    def review(self, bundle, recon_bytes=None):
+        return evaluation.independent_review(
+            self.pending, self.regressions, bundle, self.manifest_bytes, recon_bytes or self.recon_bytes)
+
+    def test_valid_pair_is_preserved_with_exact_metrics(self):
+        review = self.review(self.bundle)
+        self.assertEqual(review["verified"], 2)
+        q, latest = review["metrics"]["qualified"], review["metrics"]["latest_only"]
+        self.assertEqual((q["scored"], q["exact_status_and_controlling_citations"], q["unsupported_affirmatives"]), (2, 2, 0))
+        self.assertEqual((latest["scored"], latest["exact_status_and_controlling_citations"], latest["unsupported_affirmatives"]), (2, 1, 0))
+        self.assertEqual(review["reconciled_labels_sha256"],
+                         "68298203c945d840d3e744bd8957d93cf776fe564c219c9e498e516f69a3bdc6")
+
+    def test_label_free_run_needs_no_reconciliation(self):
+        self.assertEqual(evaluation.independent_review(
+            self.pending, self.regressions, None, self.manifest_bytes)["verified"], 0)
+
+    def test_labels_without_reconciliation_are_rejected(self):
+        with self.assertRaises(ValueError):
+            evaluation.independent_review(self.pending, self.regressions, self.bundle, self.manifest_bytes)
+
+    def test_excluded_p11_with_cross_case_reference_is_rejected(self):
+        injected = {
+            "expected_status": "Institution route documented",
+            "controlling_sources": ["valencia-current", "ucf-guarantee"],
+            "context_sources": [],
+            "evidence_refs": [f"{RECON_PATH}#p01"],
         }
-        labels = {"manifest_sha256": review["manifest_sha256"], "verified_cases": {"p10": label}}
-        scores = report(labels)["independent_review"]["metrics"]["qualified"]
-        self.assertEqual(scores["exact_status_and_controlling_citations"], 1)
-        label["controlling_sources"].append("valencia-current")
-        scores = report(labels)["independent_review"]["metrics"]["qualified"]
-        self.assertEqual(scores["exact_status_and_controlling_citations"], 0)
+        with self.assertRaisesRegex(ValueError, "p11"):
+            self.review(self.labels(p11=injected))
+        # Same excluded row with its own pointer is still outside the priority pair.
+        injected["evidence_refs"] = [f"{RECON_PATH}#p11"]
+        with self.assertRaisesRegex(ValueError, "p11"):
+            self.review(self.labels(p11=injected))
+
+    def test_every_non_pair_case_is_rejected_even_with_matching_own_reference(self):
+        base = self.bundle["verified_cases"]["p01"]
+        for number in range(3, 31):
+            case_id = f"p{number:02}"
+            with self.subTest(case_id=case_id), self.assertRaises(ValueError):
+                self.review(self.labels(**{case_id: {**base, "evidence_refs": [f"{RECON_PATH}#{case_id}"]}}))
+
+    def test_cross_case_duplicate_and_foreign_references_are_rejected(self):
+        capture = self.bundle["verified_cases"]["p02"]["evidence_refs"][1]
+        bad_refs = {
+            "cross-case pointer": [f"{RECON_PATH}#p01", capture],
+            "duplicate refs": [f"{RECON_PATH}#p02", f"{RECON_PATH}#p02"],
+            "duplicate capture": [f"{RECON_PATH}#p02", capture, capture],
+            "foreign url": [f"{RECON_PATH}#p02", "https://example.com/uf-clas-cs.html#computer-science"],
+            "foreign path": [f"{RECON_PATH}#p02", "/tmp/other/uf-clas-cs.html#computer-science"],
+            "wrong anchor": [f"{RECON_PATH}#p02", capture.split("#")[0] + "#physics"],
+            "no anchor": [f"{RECON_PATH}#p02", capture.split("#")[0]],
+            "other source capture": [f"{RECON_PATH}#p02", capture.replace("uf-clas-cs", "ucf-list")],
+            "arbitrary note": [f"{RECON_PATH}#p02", "synthetic-review-record"],
+            "other file anchor": [f"{RECON_PATH}#p02", "docs/florida-evaluation-report.md#p02"],
+            "missing reconciliation pointer": [capture],
+            "empty": [],
+        }
+        for name, refs in bad_refs.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.review(self.labels(p02={"evidence_refs": refs}))
+        with self.assertRaises(ValueError):
+            self.review(self.labels(p02={"evidence_refs": "x"}))
+
+    def test_reconciliation_pointer_alone_is_enough_for_unchanged_legacy_bundle(self):
+        review = self.review(self.labels(p01={"evidence_refs": [f"{RECON_PATH}#p01"]}))
+        self.assertEqual(review["verified"], 2)
+        self.assertEqual(review["metrics"]["qualified"]["exact_status_and_controlling_citations"], 2)
+
+    def test_controlling_ids_must_be_the_rows_exact_clause_ids(self):
+        wrong = {
+            "unrelated registered": ["irsc-current"],
+            "other term clause": ["uf-clas-cs-required"],
+            "extra registered": ["uf-clas-cs-transition", "irsc-current"],
+            "both term clauses": ["uf-clas-cs-transition", "uf-clas-cs-required"],
+            "unregistered": ["uf-clas-cs-transition", "made-up"],
+            "empty": [],
+        }
+        for name, ids in wrong.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.review(self.labels(p01={"controlling_sources": ids}))
+
+    def test_context_stays_separate_from_controlling_roles(self):
+        review = self.review(self.labels(p01={"context_sources": ["ucf-board-2025"]}))
+        self.assertEqual(review["metrics"]["qualified"]["exact_status_and_controlling_citations"], 2)
+        for context in (["uf-clas-cs-transition"], ["unregistered-source"]):
+            with self.subTest(context), self.assertRaises(ValueError):
+                self.review(self.labels(p01={"context_sources": context}))
+
+    def test_status_must_match_the_reconciled_row(self):
+        with self.assertRaises(ValueError):
+            self.review(self.labels(p01={"expected_status": "Selected check not met"}))
+        with self.assertRaises(ValueError):
+            self.review(self.labels(p02={"expected_status": "Transition review"}))
+
+    def test_manifest_and_reconciliation_hash_mismatches_are_rejected(self):
+        with self.assertRaises(ValueError):
+            self.review({**self.bundle, "manifest_sha256": "0" * 64})
+        recon = json.loads(self.recon_bytes)
+        recon["manifest_sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            self.review(self.bundle, json.dumps(recon).encode())
+
+    def test_missing_or_unscored_reconciliation_rows_are_rejected(self):
+        for edit in (
+            lambda rows: [r for r in rows if r["id"] != "p01"],
+            lambda rows: [{**r, "scored": False} if r["id"] == "p01" else r for r in rows],
+            lambda rows: [{**r, "evidence_gate": "outside_priority_pair"} if r["id"] == "p01" else r for r in rows],
+            lambda rows: [{**r, "reconciled_label": "Selected check met"} if r["id"] == "p01" else r for r in rows],
+            lambda rows: rows + [rows[0]],
+        ):
+            recon = json.loads(self.recon_bytes)
+            recon["cases"] = edit(recon["cases"])
+            with self.subTest(), self.assertRaises(ValueError):
+                self.review(self.bundle, json.dumps(recon).encode())
+
+    def test_report_binds_and_fingerprints_the_reconciliation_file(self):
+        payload = evaluation.report(self.bundle)
+        self.assertIn(RECON_PATH, payload["local_sha256"])
+        self.assertEqual(payload["independent_review"]["reconciliation_sha256"],
+                         hashlib.sha256(self.recon_bytes).hexdigest())
+        injected = self.labels(p11={
+            "expected_status": "Institution route documented",
+            "controlling_sources": ["valencia-current", "ucf-guarantee"],
+            "context_sources": [], "evidence_refs": [f"{RECON_PATH}#p01"]})
+        with self.assertRaises(ValueError):
+            evaluation.report(injected)
+
+    def test_review_match_semantics_are_unchanged(self):
+        label = {"expected_status": "Credential outside documented route",
+                 "controlling_sources": ["irsc-current", "ucf-guarantee"], "context_sources": ["irsc-launch"]}
+        case = {"status": "Credential outside documented route",
+                "cited_sources": ["irsc-current", "ucf-guarantee", "irsc-launch"]}
+        self.assertTrue(evaluation.review_case(case, label)["exact"])
+        self.assertFalse(evaluation.review_case(case, {**label, "controlling_sources": ["irsc-current", "ucf-guarantee", "valencia-current"]})["exact"])

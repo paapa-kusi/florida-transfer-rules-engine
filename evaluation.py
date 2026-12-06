@@ -13,17 +13,55 @@ ABSTENTIONS = {"Unknown policy version", "Insufficient evidence", "Unsupported p
 POSITIVE_CHECKS = {"Institution route documented", "Selected check met"}
 METHODS = ("qualified", "latest_only")
 BLIND_MANIFEST = "docs/florida-blind-review-input-2026-12-03.json"
+RECONCILIATION = "docs/florida-reconciliation-2026-12-06.json"
+# Committed anchors for optional capture references. The raw bytes are ephemeral and are not required.
+CAPTURE_ANCHORS = {"uf-clas-cs": "computer-science"}
 INPUT_FIELDS = {
     "uf-clas-cs": {"lane", "term", "physics_ii", "other_prereqs"},
     "directconnect": {"lane", "term", "origin", "credential"},
 }
 
 
-def verified_labels(label_bundle, manifest_sha256, case_ids):
+def admitted_rows(reconciliation, manifest_sha256, proposals):
+    """Reconciliation rows that the frozen manifest admits for scoring, with the facts labels must match."""
+    if reconciliation.get("manifest_sha256") != manifest_sha256:
+        raise ValueError("Reconciliation refers to a different frozen manifest")
+    rows = reconciliation["cases"]
+    ids = [row["id"] for row in rows]
+    if len(ids) != len(set(ids)) or set(ids) != proposals.keys():
+        raise ValueError("Reconciliation rows must match the frozen case IDs without duplicates")
+    sources = reconciliation["sources"]
+    admitted = {}
+    for row in rows:
+        if row["scored"] is not True:
+            continue
+        if (row["evidence_gate"] != "verified_retrospective" or row["reconciled_disposition"] != "determinate"
+                or row["additional_source_ids"] or row["post_cutoff_exclusions"] or not row["blind_source_ids"]):
+            raise ValueError(f"{row['id']}: reconciliation row is not admitted for scoring")
+        urls, refs = set(), set()
+        for source_id in row["blind_source_ids"]:
+            source = sources[source_id]
+            capture = source["local_capture"]
+            if (source["reconciled_role"] != "controlling" or capture["status"] != 200
+                    or capture.get("sha256") != source["blind_review"]["sha256"]
+                    or capture["url"] != source["blind_review"]["url"]):
+                raise ValueError(f"{row['id']}: reconciliation source {source_id} is not a matched controlling capture")
+            urls.add(capture["url"])
+            refs.add(f"{capture['path']}#{CAPTURE_ANCHORS[source_id]}")
+        admitted[row["id"]] = {
+            "status": row["reconciled_label"], "controlling": set(proposals[row["id"]]["source_ids"]),
+            "urls": urls, "refs": {f"{RECONCILIATION}#{row['id']}"}, "optional_refs": refs,
+        }
+    return admitted
+
+
+def verified_labels(label_bundle, manifest_sha256, case_ids, admitted=None):
     if label_bundle is None:
         return {}
     if label_bundle["manifest_sha256"] != manifest_sha256:
         raise ValueError("Verifier labels refer to a different frozen manifest")
+    if admitted is None:
+        raise ValueError("Verifier labels require the reconciliation that admits them")
     labels = label_bundle["verified_cases"]
     if labels.keys() - case_ids:
         raise ValueError("Verifier labels include an unknown case ID")
@@ -39,6 +77,17 @@ def verified_labels(label_bundle, manifest_sha256, case_ids):
                 or (status in POSITIVE_CHECKS and not controlling)
                 or controlling & context or (controlling | context) - versions.SOURCES.keys()):
             raise ValueError(f"{case_id}: invalid verifier status or citation roles")
+        row = admitted.get(case_id)
+        if row is None:
+            raise ValueError(f"{case_id}: no admitted reconciliation row binds this label")
+        if (status != row["status"] or len(label["controlling_sources"]) != len(controlling)
+                or controlling != row["controlling"]
+                or {versions.SOURCES[source]["url"] for source in controlling} != row["urls"]):
+            raise ValueError(f"{case_id}: label status or controlling clause IDs differ from the reconciliation row")
+        refs = label["evidence_refs"]
+        if (len(refs) != len(set(refs)) or not row["refs"] <= set(refs)
+                or set(refs) - row["refs"] - row["optional_refs"]):
+            raise ValueError(f"{case_id}: evidence refs are duplicated, foreign or not bound to this case")
     return labels
 
 
@@ -53,7 +102,7 @@ def review_case(case, label):
     }
 
 
-def independent_review(pending, regressions, label_bundle, manifest_bytes):
+def independent_review(pending, regressions, label_bundle, manifest_bytes, reconciliation_bytes=None):
     manifest = json.loads(manifest_bytes)
     manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
     proposals = {case["id"]: case for case in pending["cases"]}
@@ -62,7 +111,12 @@ def independent_review(pending, regressions, label_bundle, manifest_bytes):
             or len(case_ids) != len(pending["cases"])
             or len(case_ids) != len(manifest["cases"])):
         raise ValueError("Proposal and frozen manifest IDs must match without duplicates")
-    labels = verified_labels(label_bundle, manifest_sha256, case_ids)
+    admitted = None
+    if label_bundle is not None:
+        if reconciliation_bytes is None:
+            raise ValueError("Verifier labels require the reconciliation that admits them")
+        admitted = admitted_rows(json.loads(reconciliation_bytes), manifest_sha256, proposals)
+    labels = verified_labels(label_bundle, manifest_sha256, case_ids, admitted)
 
     rows = []
     for case in manifest["cases"]:
@@ -122,6 +176,7 @@ def independent_review(pending, regressions, label_bundle, manifest_bytes):
         }
     return {
         "manifest_sha256": manifest_sha256, "proposed": len(rows), "verified": len(labels),
+        "reconciliation_sha256": hashlib.sha256(reconciliation_bytes).hexdigest() if label_bundle is not None else None,
         "reconciled_labels_sha256": hashlib.sha256(
             json.dumps(label_bundle, sort_keys=True, separators=(",", ":")).encode()
         ).hexdigest() if label_bundle is not None else None,
@@ -194,11 +249,12 @@ def report(label_bundle=None):
             scores["covered"] += bool(actual)
 
     frozen_review = independent_review(
-        pending, version_demo["cases"], label_bundle, (ROOT / BLIND_MANIFEST).read_bytes()
+        pending, version_demo["cases"], label_bundle, (ROOT / BLIND_MANIFEST).read_bytes(),
+        (ROOT / RECONCILIATION).read_bytes() if label_bundle is not None else None,
     )
     files = ("versions.py", "retrieval.py", "evaluation.py", "policy/florida-versions.json",
              "policy/florida-regressions.json", "policy/florida-retrieval-boundaries.json",
-             "policy/florida-retrieval-labels.json", "policy/florida-evaluation-pending.json", BLIND_MANIFEST)
+             "policy/florida-retrieval-labels.json", "policy/florida-evaluation-pending.json", BLIND_MANIFEST, RECONCILIATION)
     return {
         "as_of": pending["as_of"],
         "scope": "Florida hypothetical cases. Curated comparisons and independent review are reported separately.",
