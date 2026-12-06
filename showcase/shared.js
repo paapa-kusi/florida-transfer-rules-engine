@@ -413,10 +413,11 @@ function showFlorida(explorer) {
   if (!hasSelection(explorer, "florida", selected, selected?.label)) return;
   const record = selected || data.florida.cases["econ-complete"];
   if (explorer) {
-    const unresolvedChecks = record.screen.checks.filter(({status}) => status === "Unknown");
+    const unresolvedReasons = record.screen.checks
+      .filter(({status}) => status === "Unknown").map(({label}) => label + " is unknown.");
     announce(record.statewide, {
       status: record.screen.status,
-      reason: [...unresolvedChecks.map(({label}) => label + " is unknown."), record.screen.reason].join(" "),
+      reason: unresolvedReasons.concat(record.screen.reason).join(" "),
     }, record.admission);
   }
   const {inputs, sections} = floridaVerdict(record);
