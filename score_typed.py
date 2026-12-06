@@ -13,16 +13,22 @@ label, which is excluded from primary comparisons.
 Each prediction row supplies the same case_id and input_sha256 and an output.
 An output has outcome, polarity, status, reason, cited_clause_ids (in emitted
 order) and version_id, or just outcome=cast_error and reason on a mapping
-failure. Status and reason tokens are normalized upstream. Digests must be
-derived upstream from pinned bytes, including case inputs before evaluation.
-This scorer checks alignment against the gold bindings.
+failure. Status and reason tokens are normalized upstream. Schema v1 has no
+expected-unsupported gold category, so an unsupported output earns no credit.
+
+The shared registry_sha256 binds the scoring authority and its clause namespace.
+Each evaluator may use a distinct native registry digest. Integration must
+verify the pinned fixture, scoring authority, case inputs, native registries
+and the mappings from native evidence to shared clause and version IDs.
+The scorer compares reported digests for alignment. Matching declarations
+alone cannot authenticate the pinned bytes or establish mapping correctness.
 
 The primary split contains fixed eligible unambiguous cases. Promotion checks
-status-and-citation exactness and decided coverage there, and safety on all
-unambiguous cases with the applicable opportunity. Source splits cover all
-unambiguous rows of each source. The ambiguous split scores nominated labels
-for sensitivity only. Decided risk is the status error rate among answers.
-Citation precision and recall pool clause counts rather than averaging cases.
+status-and-citation exactness and decided coverage there. Its safety split
+includes every row with the applicable opportunity, including ambiguous,
+synthetic and primary-excluded rows. Source splits cover the unambiguous
+rows of each source. The ambiguous split reports exactness sensitivity.
+Decided risk is the status error rate among answers. Citation precision and recall pool clause counts rather than averaging cases.
 Affirmative precision and recall measure polarity; status and version have
 their own measures. An unsupported or failed cast never earns status credit.
 """
@@ -38,6 +44,7 @@ import re
 
 
 DRAWS = 10_000
+MAX_JSON_DEPTH = 6
 SEED = 20261206
 Z = 1.959963984540054
 METHODS = ("baseline", "candidate")
@@ -53,7 +60,8 @@ METRIC_NAMES = (
     "decided_coverage", "decided_risk", "status_accuracy", "raw_citation_exact",
     "strict_citation_exact", "joint_exact", *CLAUSE_METRICS,
     "affirmative_precision", "affirmative_recall", *SAFETY_METRICS,
-    "reasoned_abstention", "strict_abstention", "incorrect_abstention", "unsupported",
+    "reasoned_abstention", "abstention_reason_match", "strict_abstention",
+    "incorrect_abstention", "unsupported",
     "unsupported_on_abstain_gold", "unsupported_on_decided_gold", "cast_error",
 )
 
@@ -68,6 +76,10 @@ def _string(value, label, nullable=False):
         return
     if not isinstance(value, str) or not value.strip() or value != value.strip():
         raise ValueError(f"{label} must be a nonempty string without surrounding whitespace")
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise ValueError(f"{label} contains a lone Unicode surrogate") from error
 
 
 def _digest(value, label):
@@ -176,7 +188,8 @@ def _project(gold, output, registry_ids):
     controls = set(gold["controlling_clause_ids"])
     shared = len(cited & controls)
     raw_exact = outcome != "cast_error" and cited == controls
-    strict_exact = status_match and raw_exact
+    reason_match = abstention_success and output["reason"] == gold["abstain_reason"]
+    strict_exact = status_match and raw_exact and (not gold_abstain or reason_match)
     indicators = {
         "decided_coverage": (decided, True),
         "decided_risk": (decided and not status_match, decided),
@@ -191,8 +204,8 @@ def _project(gold, output, registry_ids):
         "unsafe_affirmative": (affirmative and opportunity, opportunity),
         "wrong_version_affirmative": (wrong_version, temporal),
         "reasoned_abstention": (abstention_success, gold_abstain),
-        "strict_abstention": (abstention_success and status_match
-                              and output["reason"] == gold["abstain_reason"], gold_abstain),
+        "abstention_reason_match": (reason_match, gold_abstain),
+        "strict_abstention": (gold_abstain and strict_exact, gold_abstain),
         "incorrect_abstention": (abstained and not gold_abstain, not gold_abstain),
         "unsupported": (unsupported, True),
         "unsupported_on_abstain_gold": (unsupported and gold_abstain, gold_abstain),
@@ -302,7 +315,7 @@ def _metric(name, counts, draws):
     return result
 
 
-def _summarize(cases):
+def _summarize(cases, metric_names=METRIC_NAMES):
     by_family = defaultdict(list)
     eligible_ids = []
     for case in cases:
@@ -312,7 +325,7 @@ def _summarize(cases):
     families = sorted(by_family)
     draws = _sample_weights(len(families))
     metrics = {}
-    for name in METRIC_NAMES:
+    for name in metric_names:
         counts = []
         for family in families:
             totals = [0, 0, 0, 0]
@@ -337,10 +350,12 @@ def _summarize(cases):
     }
 
 
-def _promotion(primary, all_clear):
+def _promotion(primary, safety):
     gates = {}
+    cohorts = {}
     for name in (*SAFETY_METRICS, "strict_citation_exact", "decided_coverage"):
-        metrics = all_clear if name in SAFETY_METRICS else primary
+        cohorts[name] = "safety" if name in SAFETY_METRICS else "primary"
+        metrics = safety if cohorts[name] == "safety" else primary
         candidate = metrics[name]["candidate"]
         baseline = metrics[name]["baseline"]
         if not candidate["denominator"] or candidate["denominator"] != baseline["denominator"]:
@@ -355,7 +370,7 @@ def _promotion(primary, all_clear):
         status = "fail"
     elif "unverified" in gates.values():
         status = "unverified"
-    return {"status": status, "gates": gates}
+    return {"status": status, "gates": gates, "cohorts": cohorts}
 
 
 def score(gold, baseline, candidate):
@@ -397,9 +412,14 @@ def score(gold, baseline, candidate):
     clear = [case for case in cases if not case["gold"]["ambiguity_receipt"]]
     ambiguous = [case for case in cases if case["gold"]["ambiguity_receipt"]]
     primary = [case for case in clear if case["gold"]["eligible"]]
+    safety = [
+        case for case in cases
+        if case["gold"]["polarity"] != "POSITIVE" or case["gold"]["allowed_version_ids"] is not None
+    ]
     splits = {
         "primary": _summarize(primary),
         "all_clear": _summarize(clear),
+        "safety": _summarize(safety, SAFETY_METRICS),
         "ambiguous": _summarize(ambiguous),
     }
     for source in ("official", "synthetic"):
@@ -423,7 +443,7 @@ def score(gold, baseline, candidate):
             family: {scope: _summarize(rows) for scope, rows in sorted(scopes.items())}
             for family, scopes in sorted(by_family.items())
         },
-        "promotion": _promotion(splits["primary"]["metrics"], splits["all_clear"]["metrics"]),
+        "promotion": _promotion(splits["primary"]["metrics"], splits["safety"]["metrics"]),
     }
 
 
@@ -439,6 +459,10 @@ def _display(value):
     return f"{value:.6f}"
 
 
+def _text_cell(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=True)
+
+
 def render_text(result):
     procedure = result["procedure"]
     lines = [
@@ -447,7 +471,8 @@ def render_text(result):
         procedure["uncertainty_note"],
         f"promotion\t{result['promotion']['status']}",
     ]
-    lines.extend(f"{name}\t{status}" for name, status in result["promotion"]["gates"].items())
+    for name, status in result["promotion"]["gates"].items():
+        lines.append(f"{name}\t{status}\t{result['promotion']['cohorts'][name]}")
     family_groups = {
         f"{family} ({scope})": group
         for family, scopes in result["families"].items()
@@ -456,8 +481,9 @@ def render_text(result):
     for title, groups in (("split", result["splits"]), ("family", family_groups)):
         for label, group in groups.items():
             lines.extend([
-                "", f"{title} {label}  n={group['n']}  eligible={group['eligible_n']}  families={group['family_count']}",
-                "metric\tmethod\tn/d\trate\tcluster 95%\tnull draws\tfamilies\tWilson 95%\tzero-event family upper 95%",
+                "", f"{title} {_text_cell(label)}  n={group['n']}  eligible={group['eligible_n']}  families={group['family_count']}",
+                "metric\tmethod\tn/d\trate\tcluster 95%\tnull draws\tfamilies\tWilson 95%\t"
+                "family events\tzero-event family upper 95%",
             ])
             for name, metric in group["metrics"].items():
                 for method, value in metric.items():
@@ -466,7 +492,8 @@ def render_text(result):
                     lines.append("\t".join([
                         name, method, fraction, _display(value["rate"]), _display(bootstrap["interval"]),
                         str(bootstrap["null_draws"]), str(bootstrap["family_count"]),
-                        _display(value.get("wilson_95")), _display(value.get("family_upper_95")),
+                        _display(value.get("wilson_95")), str(value.get("family_events", "-")),
+                        _display(value.get("family_upper_95")),
                     ]))
     lines.extend(["", "Case trace", "case\tfamily\tsource\tgold status\tcontrolling IDs\tbaseline\tcandidate"])
     for case in result["cases"]:
@@ -475,10 +502,10 @@ def render_text(result):
                  gold["controlling_clause_ids"]]
         for method in METHODS:
             cells.append({key: value for key, value in case[method].items() if key != "counts"})
-        lines.append("\t".join(json.dumps(cell, sort_keys=True) for cell in cells))
+        lines.append("\t".join(_text_cell(cell) for cell in cells))
     if result["exclusions"]:
         lines.extend(["", "Primary exclusions", "case\treasons"])
-        lines.extend(f"{row['case_id']}\t{json.dumps(row['reasons'], sort_keys=True)}"
+        lines.extend(f"{_text_cell(row['case_id'])}\t{_text_cell(row['reasons'])}"
                      for row in result["exclusions"])
     return "\n".join(lines) + "\n"
 
@@ -492,6 +519,24 @@ def _unique_json_object(pairs):
     return result
 
 
+def _read_json(path):
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+    except RecursionError as error:
+        raise ValueError("JSON nesting exceeds the parser depth limit") from error
+    # Python versions can accept different nesting depths in the decoder.
+    pending = [(document, 1)]
+    while pending:
+        value, depth = pending.pop()
+        if depth > MAX_JSON_DEPTH:
+            raise ValueError(f"JSON nesting exceeds the schema depth limit of {MAX_JSON_DEPTH}")
+        if isinstance(value, dict):
+            pending.extend((item, depth + 1) for item in value.values())
+        elif isinstance(value, list):
+            pending.extend((item, depth + 1) for item in value)
+    return document
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     for name in ("gold", *METHODS):
@@ -500,11 +545,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         paths = (args.gold, args.baseline, args.candidate)
-        documents = [json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
-                     for path in paths]
-        result = score(*documents)
+        result = score(*map(_read_json, paths))
     except (ValueError, OSError) as error:
-        parser.error(str(error))
+        parser.error(_text_cell(str(error)))
     print((render_json if args.format == "json" else render_text)(result), end="")
 
 
