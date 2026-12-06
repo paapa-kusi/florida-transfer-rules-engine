@@ -35,9 +35,14 @@ function update() {
   $("historical-controls").hidden = !historical;
   $("florida-controls").hidden = mode !== "florida";
   $("version-controls").hidden = mode !== "versions";
+  $("pair-controls").hidden = mode !== "pair";
   $("retrieval-controls").hidden = mode !== "retrieval";
   if (mode === "retrieval") {
     showRetrieval();
+    return;
+  }
+  if (mode === "pair") {
+    showPair();
     return;
   }
   if (mode === "versions") {
@@ -132,6 +137,37 @@ function showVersions() {
   }
   sourceNodes.push(el("p", "Curated regression cases, not independently labeled or actual admissions.", "fine"));
   $("evidence").replaceChildren(...sourceNodes);
+}
+
+function showPair() {
+  const pairData = data.clas_pair;
+  const inputs = el("dl");
+  inputs.append(pair("Origin", "Santa Fe College (hypothetical)"), pair("Destination", "UF CLAS Computer Science"),
+    pair("Physics II + lab", pairData.facts.physics_ii), pair("Other prerequisites", pairData.facts.other_prereqs));
+  const panels = Object.entries(pairData.terms).map(([term, output]) => {
+    const panel = el("section", undefined, "florida-level");
+    panel.append(el("h3", term === "fall-2026" ? "Fall 2026" : "Spring 2027"));
+    for (const [title, part] of [["Selected major prerequisite", output.screen], ["Credit / equivalence", output.credit],
+      ["Applicant eligibility", output.eligibility], ["Actual admission", output.admission]]) {
+      panel.append(el("h4", title), badge(part.status), el("p", part.reason, "fine"));
+    }
+    return panel;
+  });
+  $("verdict").replaceChildren(inputs, ...panels, el("p", pairData.scope, "fine"));
+  const nodes = Object.entries(pairData.sources).map(([id, source]) => {
+    const rule = el("div", undefined, "rule");
+    rule.append(linkedSource({label: source.section, url: source.url}), el("p", id + " · observed " + source.date, "fine"),
+      el("p", source.summary, "rule-summary"), el("p", "Limit: " + source.limit, "fine"));
+    return rule;
+  });
+  const limits = el("div", undefined, "rule");
+  limits.append(el("h3", "Limits"), ...pairData.limits.map((text) => el("p", text, "fine")));
+  const events = el("div", undefined, "rule");
+  events.append(el("h3", "Synthetic policy-stage fixtures · not real evidence"));
+  for (const event of pairData.synthetic_policy_events) {
+    events.append(el("p", event.label + " · " + event.observed_on + " · " + event.status, "fine"));
+  }
+  $("evidence").replaceChildren(...nodes, limits, events);
 }
 
 function showRetrieval() {

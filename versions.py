@@ -1,4 +1,5 @@
 """Term and scope qualified Florida policy checks; no personal data or admission prediction."""
+from datetime import date
 import json
 from pathlib import Path
 
@@ -11,11 +12,48 @@ def result(status, reason, *sources):
     return {"status": status, "reason": reason, "sources": list(sources)}
 
 
+EQUIVALENCE = {
+    "unknown": ("Equivalence unknown", "No local course-equivalency evidence for Physics II and lab; a major-prerequisite check is not a transfer-credit decision."),
+    "synthetic-established": ("Synthetic equivalence fixture: established", "Synthetic input only, not real evidence. Credit equivalence still does not decide the selected major prerequisite."),
+    "synthetic-none": ("Synthetic equivalence fixture: none", "Synthetic input only, not real evidence. No equivalence is assumed; the selected major check is evaluated separately."),
+}
+CUTOFF = "2026-12-03"
+STAGES = {"proposal": "Proposal only · not operative", "board-approval": "Approved · opening not established",
+          "opening": "Operative on supplied opening date"}
+LIMITS = (
+    "Public pages were observed on 2026-12-03; their own effective dates, archives and later edits are not verified.",
+    "Term labels map only to the two cited UF CLAS statements; no other term or version is inferred.",
+    "Selected Physics II + lab prerequisite only: not GPA, attempts, course equivalency, deadlines, final review or admission.",
+    "Transition review is a referral, not a decision; whether an applicant is eligible for flexibility is unknown here.",
+    "Not a guarantee: no statewide A.A. route, college or department result promises UF CLAS CS admission or a term.",
+)
+NOT_RUN = result("Not evaluated", "Not part of this lane.")
+
+
+def event_status(stage, observed_on):
+    """Classify a synthetic policy event by stage; evidence after the cutoff is never verified."""
+    try:
+        observed = date.fromisoformat(observed_on)
+    except (TypeError, ValueError):
+        return "Unknown stage"
+    if stage not in STAGES or observed.isoformat() != observed_on:
+        return "Unknown stage"
+    if observed > date.fromisoformat(CUTOFF):
+        return "Post-cutoff evidence · not verified"
+    return STAGES[stage]
+
+
 def audit(case, latest=False):
-    lane, term = case["lane"], case["term"]
+    lane, term = case.get("lane"), case["term"]
+    credit = eligibility = NOT_RUN
     if lane == "uf-clas-cs":
         version = "spring-2027" if latest else term
         route = result("Not evaluated", "This check only reviews a selected UF CLAS program prerequisite.")
+        equivalence = case.get("equivalence", "unknown")
+        if equivalence not in EQUIVALENCE:
+            raise ValueError("equivalence must be unknown, synthetic-established or synthetic-none")
+        credit = result(*EQUIVALENCE[equivalence], )
+        eligibility = result("Eligibility unknown", "Whether this applicant qualifies for any UF review or flexibility is not established by the supplied facts.")
         code = {"fall-2026": "uf-clas-cs-transition", "spring-2027": "uf-clas-cs-required"}.get(version)
         if not code:
             screen = result("Unknown policy version", "No verified local version matches the supplied target term.")
@@ -29,17 +67,20 @@ def audit(case, latest=False):
             screen = result("Insufficient evidence", "Other prerequisites are not confirmed; cannot establish whether Fall-only flexibility can apply.", code)
         else:
             screen = result("Selected check not met", "Physics II with lab is not complete and no documented exception applies to these inputs.", code)
-    else:
-        origin, credential = case["origin"], case["credential"]
+    elif lane == "directconnect":
+        origin = case.get("origin")
         version = "dec-2026" if latest else term
         screen = result("Not evaluated", "DirectConnect is an institutional route, not admission to a specific program.")
-        if origin == "irsc" and version == "spring-2025":
+        if origin not in ("irsc", "valencia"):
+            route = result("Unsupported policy scope", "No local DirectConnect rule matches this origin; another institution's rule cannot establish this route.")
+        elif origin == "irsc" and version == "spring-2025":
             route = result("Not in documented partner scope", "The subsequent membership amendment identifies IRSC as a new partner. Other transfer routes are not evaluated.", "ucf-board-2025")
         elif version != "dec-2026":
             route = result("Unknown policy version", "No verified operative membership and credential snapshot for this period; a board or announcement date is not an effective date.")
-        elif origin == "irsc" and credential in {"as-articulated", "as-other"}:
+        elif origin == "irsc" and case["credential"] in {"as-articulated", "as-other"}:
             route = result("Credential outside documented route", "Current IRSC criteria say no IRSC A.S. programs qualify. The launch notice used broader wording.", "irsc-current", "irsc-launch", "ucf-guarantee")
         else:
+            credential = case["credential"]
             source = "irsc-current" if origin == "irsc" else "valencia-current"
             if credential in {"aa", "as-articulated"}:
                 route = result("Institution route documented", "The supplied hypothetical awarded credential supports the named UCF route, subject to university policy. Neither term nor major is guaranteed.", source, "ucf-guarantee")
@@ -47,13 +88,19 @@ def audit(case, latest=False):
                 route = result("Insufficient evidence", "A qualifying awarded credential is not established.", source, "ucf-guarantee")
             else:
                 route = result("Credential outside documented route", "The documented route requires a qualifying awarded credential; other transfer routes are not evaluated.", source, "ucf-guarantee")
+    else:
+        version = term
+        route = result("Unsupported policy scope", "No local rule matches the supplied pathway or receiving program.")
+        screen = result("Unsupported policy scope", "No local rule matches the supplied pathway or receiving program.")
     return {"route": route, "screen": screen,
+            "credit": credit, "eligibility": eligibility,
             "admission": result("Not determined", "This auditor cannot confirm university or program admission."),
             "basis": version}
 
 
-def clas(term, physics_ii, other_prereqs):
-    return {"lane": "uf-clas-cs", "term": term, "physics_ii": physics_ii, "other_prereqs": other_prereqs}
+def clas(term, physics_ii, other_prereqs, equivalence="unknown"):
+    return {"lane": "uf-clas-cs", "term": term, "physics_ii": physics_ii,
+            "other_prereqs": other_prereqs, "equivalence": equivalence}
 
 
 def ucf(term, origin, credential):
@@ -76,3 +123,26 @@ def demo():
             cases[row["id"]]["outputs"][method] = answer
     return {"cases": cases, "sources": SOURCES, "evaluation": counts,
             "scope": "Real published policy; hypothetical facts. Selected criteria only; no advising, certification or admission decision."}
+
+
+# Explicit synthetic fixtures: real sources do not establish these stages or dates.
+SYNTHETIC_EVENTS = (
+    ("proposal", "Synthetic proposed prerequisite change", "proposal", "2026-06-01"),
+    ("board-approval", "Synthetic board approval", "board-approval", "2026-09-01"),
+    ("opening", "Synthetic opening date", "opening", "2026-11-01"),
+    ("post-cutoff", "Synthetic announcement after the 2026-12-03 evidence cutoff", "opening", "2026-12-05"),
+)
+
+
+def pair(equivalence="unknown"):
+    """Same fictitious facts under two UF CLAS CS terms; only the term changes."""
+    facts = {"physics_ii": "missing", "other_prereqs": "complete"}
+    terms = {term: audit(clas(term, equivalence=equivalence, **facts)) for term in ("fall-2026", "spring-2027")}
+    ids = {i for answer in terms.values() for i in answer["screen"]["sources"]}
+    return {
+        "scope": "UF CLAS Computer Science only. Santa Fe College origin is hypothetical; facts are fictitious. Engineering CS is a separate lane.",
+        "facts": facts, "terms": terms, "sources": {i: SOURCES[i] for i in sorted(ids)}, "limits": list(LIMITS),
+        "synthetic_policy_events": [{"id": key, "label": label, "stage": stage, "observed_on": observed,
+                                     "synthetic": True, "status": event_status(stage, observed)}
+                                    for key, label, stage, observed in SYNTHETIC_EVENTS],
+    }

@@ -67,6 +67,9 @@ def main(argv=None):
     clas.add_argument("--term", choices=versions.CLAS_TERMS, required=True)
     clas.add_argument("--physics-ii", choices=("complete", "missing", "unknown"), default="unknown")
     clas.add_argument("--other-prereqs", choices=("complete", "missing", "unknown"), default="unknown")
+    pair = commands.add_parser("florida-clas-pair", help="compare Fall 2026 and Spring 2027 UF CLAS CS with identical fictitious facts")
+    pair.add_argument("--equivalence", choices=tuple(versions.EQUIVALENCE), default="unknown",
+                      help="synthetic fixture only; real equivalence evidence is not available")
     route = commands.add_parser("florida-directconnect", help="audit the scoped UCF institution route")
     route.add_argument("--term", choices=versions.ROUTE_TERMS, required=True)
     route.add_argument("--origin", choices=("irsc", "valencia"), required=True)
@@ -83,6 +86,9 @@ def main(argv=None):
 
     if args.command == "florida-retrieval":
         print(json.dumps(retrieval.demo(), indent=2, sort_keys=True))
+        return 0
+    if args.command == "florida-clas-pair":
+        print(json.dumps(versions.pair(args.equivalence), indent=2, sort_keys=True))
         return 0
     if args.command in {"florida-versions", "florida-clas-cs", "florida-directconnect"}:
         if args.command == "florida-versions":

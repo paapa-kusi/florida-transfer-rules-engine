@@ -39,10 +39,13 @@
     <p class="section-intro">Change one input and see exactly why the result changes.</p>
     <form id="controls" class="control-card">
       <div class="control-lead"><label for="mode">Choose an example</label>
-        <select id="mode"><option value="versions">Florida · Policy change explorer</option><option value="retrieval">Florida · Evidence audit vs search</option><option value="florida">Florida · Santa Fe to UF</option><option value="audit">Fictional date and college example</option><option value="historical">Historical Cal-GETC course</option></select>
+        <select id="mode"><option value="pair">Florida · UF CLAS CS Fall 2026 vs Spring 2027</option><option value="versions">Florida · Policy change explorer</option><option value="retrieval">Florida · Evidence audit vs search</option><option value="florida">Florida · Santa Fe to UF</option><option value="audit">Fictional date and college example</option><option value="historical">Historical Cal-GETC course</option></select>
       </div>
       <div id="retrieval-controls" class="control-grid" hidden>
         <label for="retrieval-case">Public policy question<select id="retrieval-case"></select></label>
+      </div>
+      <div id="pair-controls" class="control-grid" hidden>
+        <p class="control-help">Santa Fe College → UF CLAS Computer Science with identical fictitious facts: Physics II + lab missing, other prerequisites complete. Only the term changes.</p>
       </div>
       <div id="version-controls" class="control-grid">
         <label for="version-case">Hypothetical policy case<select id="version-case"></select></label>
