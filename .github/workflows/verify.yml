@@ -95,18 +95,30 @@ jobs:
           cache-dependency-path: .github/ci/browser/package-lock.json
       - name: Check Node smoke
         run: node showcase/test.mjs
-      - name: Require the real browser runner
+      - name: Require the explorer audit runner
         run: |
-          if ! test -f showcase/browser.test.mjs; then
-            echo "::error::Task 6 must supply showcase/browser.test.mjs. See .github/ci/HANDOFF.md."
+          if ! test -f showcase/explorer/browser-audit.mjs; then
+            echo "::error::Integrate the Task 6 explorer before running browser checks."
             exit 1
           fi
+          node showcase/explorer/test.mjs
       - name: Prepare pinned Playwright and axe
         run: |
           npm ci --prefix .github/ci/browser --ignore-scripts --no-audit --no-fund
           .github/ci/browser/node_modules/.bin/playwright install --with-deps chromium
-      - name: Run file-URL interaction and axe checks
-        env:
-          PLAYWRIGHT_MODULE: ${{ github.workspace }}/.github/ci/browser/node_modules/playwright/index.mjs
-          AXE_CORE_PATH: ${{ github.workspace }}/.github/ci/browser/node_modules/axe-core/axe.min.js
-        run: node showcase/browser.test.mjs
+      - name: Run Chromium interaction, axe and JavaScript coverage checks
+        run: |
+          browser_deps="$PWD/.github/ci/browser/node_modules"
+          chromium_path=$(node -p 'require("./.github/ci/browser/node_modules/playwright").chromium.executablePath()')
+          test -x "$chromium_path"
+          node showcase/explorer/browser-audit.mjs "$browser_deps/playwright" "$browser_deps/axe-core" "$chromium_path" build/ci/browser
+          test -s build/ci/browser/findings.json
+          node -e 'if (!require("./build/ci/browser/explorer-v8-coverage.json").some(entry => entry.functions.length)) process.exit(1)'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: explorer-browser-audit
+          path: |
+            build/ci/browser/findings.json
+            build/ci/browser/explorer-v8-coverage.json
+          if-no-files-found: error
+          retention-days: 7
