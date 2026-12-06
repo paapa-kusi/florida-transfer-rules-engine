@@ -9,9 +9,13 @@ Late interaction could distinguish catalog entries using token-level matches, in
 - Use compact BM25 course text or a dense vector per document.
 - Use the public Answer.AI ColBERT Small model with masked query padding and MaxSim over the same scoped entries.
 
+## Hypothesis
+
+Late interaction must improve complete edge-set recovery by at least 5 percentage points over the resource-matched baseline. This record describes the requirement retrospectively. The completed pilot was exploratory.
+
 ## Decision
 
-Keep the tested configuration as an offline experiment. Continue to recover prerequisite evidence using the reviewed graph.
+Cut the tested implementation and preserve the recorded comparison in the evidence ledger.
 
 ## Consequences
 

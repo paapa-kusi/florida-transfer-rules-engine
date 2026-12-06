@@ -10,9 +10,13 @@ The same course identifier can occur in more than one institution or edition. Te
 - Include scope words in the input and let the ranking model select candidates.
 - Select the exact institution and edition before ranking and withhold results for an unavailable scope.
 
+## Hypothesis
+
+Filtering should improve unavailable-edition withholding by at least 10 percentage points while preserving same-edition edge-set recovery on a frozen held-out set. This record describes the requirement retrospectively. The completed pilot was exploratory.
+
 ## Decision
 
-Retain exact scope matching upstream of catalog ranking. Missing editions produce no hits. Keep program-specific qualifications outside the course-entry graph until reviewed program records support them.
+Cut the catalog rank-filter experiment with the rest of the prototype. The production verifier keeps its exact authority boundaries. [Paired result](../ablations.md)
 
 ## Consequences
 

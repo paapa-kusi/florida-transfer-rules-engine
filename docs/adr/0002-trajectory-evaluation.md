@@ -10,6 +10,10 @@ A graph can return more links by traversing farther. A useful benchmark needs in
 - Score independently read course-entry links. This tests the graph against the archived source.
 - Score live applicant plans. This requires verified transcript, transfer, availability and program evidence outside the current pilot.
 
+## Hypothesis
+
+Independent evaluation must detect a known deliberately wrong edition in every run of the frozen boundary probe. This is a verification invariant. Actual agent trajectory gains remain unmeasured. This record describes the requirement retrospectively. The completed pilot was exploratory.
+
 ## Decision
 
 Measure whether the Pathway Planner follows same-edition prerequisite references beyond the first lookup. Use a fixed development cohort of eight positive archive-based course questions and one edition-boundary question. Compare recursive traversal with a one-hop lookup and a retrieval-limited traversal over the same admitted evidence. Report the edition-boundary result separately.

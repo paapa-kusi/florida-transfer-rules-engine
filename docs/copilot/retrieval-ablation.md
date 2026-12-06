@@ -18,7 +18,7 @@ Eight visible questions target known courses in two archived catalog editions. A
 | ColBERT Small | On | 7/8 | 8/8 | 0.9000 | 0.7703 | 5/8 | 0/1 |
 | MiniLM cross-encoder | On | 8/8 | 8/8 | 1.0000 | 0.8897 | 6/8 | 0/1 |
 
-The factual header adds institution and edition before the codes. Without exact scope filtering, each header variant still suggested evidence from other editions for the unsupported question. Eligibility remains orthogonal to recall. The full reviewed graph recovered 8/8 complete edge sets within exact scope and withheld the unavailable edition. On this slice, retain scope filtering and direct graph traversal. Leave headers, dense fusion, ColBERT and the cross-encoder out of the graph's decision path. [All ranked source IDs](../../benchmarks/planner/retrieval-results.json) · [Architecture decisions](../adr/README.md)
+The factual header adds institution and edition before the codes. Without exact scope filtering, each header variant still suggested evidence from other editions for the unsupported question. Eligibility remains orthogonal to recall. The full reviewed graph recovered 8/8 complete edge sets within exact scope and withheld the unavailable edition. The paired evidence gate removed the catalog graph and the optional ranking implementations. The production verifier still enforces its authority boundaries. [Paired analysis](../ablations.md) [All ranked source IDs](../../benchmarks/planner/retrieval-results.json) · [Architecture decisions](../adr/README.md)
 
 The Wilson 95% intervals for complete edge sets are [30.6%, 86.3%] for 5/8, [40.9%, 92.9%] for 6/8 and [67.6%, 100.0%] for 8/8. These are descriptive counts from overlapping questions. The single unavailable edition probe demonstrates the specified behavior without estimating its population rate. Retrieval of a wrong edition measures candidates shown to the next stage. It does not assert that a student received an incorrect answer.
 
@@ -33,12 +33,10 @@ Both late rankers used the scoped pool of 16 UF or five FSU documents. MiniLM sc
 
 Measurements used a local Intel i9-9880H CPU, one ONNX Runtime thread, and interpolated percentiles. Each warm call includes query encoding and ranking, with documents pre-encoded only for ColBERT. Setup, unavailable scope, citation verification and generation are outside the warm timings. Neither trial incurred a hosted inference charge. Energy and end-to-end task cost are unmeasured. [Runtime and model hashes](../../benchmarks/planner/retrieval-results.json)
 
-## Reproduce
+## Recheck
 
 ```sh
-python3 -B -m benchmarks.planner.retrieval --check
+python3 -B -m benchmarks.planner.ablations --check
 ```
 
-This checks the frozen input hashes and re-scores recorded ranks, and independently runs both BM25 variants. No external services or model weights are needed in CI. With an existing local Ollama service and the pinned Nomic model, use `--local-nomic` and optionally `--context-headers` to regenerate those ranks.
-
-To regenerate the late ranks, put the four exact assets listed in [the pinned model manifest](../../benchmarks/planner/late-models.json) under `build/copilot/late-interaction` with the same relative paths. In an isolated local environment install `onnxruntime==1.23.2`, `numpy==2.4.6` and `tokenizers==0.22.2`. Run `python3 -B -m benchmarks.planner.run_late --trials 20`. The runner verifies model bytes before loading them, uses the CPU runtime, and only reads the checked-in public factual annotations and questions.
+This verifies the pinned results and recalculates the paired evidence table with no external services or model weights. Full prediction reproduction uses the original model manifest and [historical runner revision](https://github.com/paapa-kusi/florida-transfer-rules-engine/tree/eb97b697798379bb0b5698de8216dffeee066530/benchmarks/planner).

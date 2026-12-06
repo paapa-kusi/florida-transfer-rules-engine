@@ -9,6 +9,10 @@ Placing catalog metadata beside the course text may give a ranker clues about co
 - Include institution and edition labels in each indexed document.
 - Retain institution and edition as exact metadata and index course facts alone.
 
+## Hypothesis
+
+Headers should improve complete edge-set recovery by at least 5 percentage points at the same input token budget. This record describes the requirement retrospectively. The completed pilot was exploratory.
+
 ## Decision
 
 Use metadata for scope and omit repeated headers from the graph candidate text.

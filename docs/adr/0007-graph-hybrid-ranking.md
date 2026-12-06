@@ -10,9 +10,13 @@ Exact course codes work well with lexical ranking, but semantic rankers may help
 - Rank with local Nomic document and question embeddings.
 - Fuse BM25 and dense ranks by reciprocal rank.
 
+## Hypothesis
+
+Dense ranking must improve complete edge-set recovery by at least 5 percentage points over BM25, and reciprocal-rank fusion must improve it by at least 5 points over dense ranking, within the same resource budget. This record describes the requirement retrospectively. The completed pilot was exploratory.
+
 ## Decision
 
-Keep the stronger semantic rankers in the experiment only. The graph can follow validated course identifiers directly. The existing FAQ retrieval benchmark retains its separate model comparison.
+Cut the experimental catalog implementations and retain the recorded ranks. The graph can follow validated course identifiers directly. The existing FAQ retrieval benchmark retains its separate model comparison.
 
 ## Consequences
 

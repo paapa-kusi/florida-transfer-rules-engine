@@ -9,9 +9,13 @@ A cross-encoder can score a question jointly with a candidate entry. Pairwise sc
 - Rank the metadata-scoped subset with a cheap ranker.
 - Rescore every admitted entry within the requested edition using a local MiniLM cross-encoder.
 
+## Hypothesis
+
+Cross-encoding must improve complete edge-set recovery by at least 5 percentage points over the resource-matched baseline without exceeding the preregistered end-to-end latency budget. This record describes the requirement retrospectively. The completed pilot was exploratory.
+
 ## Decision
 
-Record the MiniLM comparison and leave it out of the graph runtime.
+Cut the experimental implementation and retain the paired comparison.
 
 ## Consequences
 
