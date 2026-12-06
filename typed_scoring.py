@@ -77,8 +77,7 @@ def summarize(rows):
         "coverage_eligible_determinate": fraction(answered_d, determinate - counts["unsupported_on_determinate"]),
         "answered_risk": fraction(sum(not r["status_match"] for r in answered), len(answered)),
         **counts,
-        "correct_abstain_strict": fraction(counts["correct_abstain_strict"], unknown),
-        "correct_abstain_family": fraction(counts["correct_abstain_family"], unknown),
+        **{key: fraction(counts[key], unknown) for key in ("correct_abstain_strict", "correct_abstain_family")},
         "joint_exact": fraction(joint, answered_d), "joint_exact_of_determinate": fraction(joint, determinate),
         "missing_controls": _missing_controls(rows),
     }
