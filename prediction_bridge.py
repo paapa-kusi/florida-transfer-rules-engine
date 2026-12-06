@@ -115,8 +115,8 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, baseline
 
 def _load_baseline(baseline_source):
     # This module is standalone. Compile the pinned bytes under a distinct module name.
-    name = "_task4_pinned_baseline"
     with TemporaryDirectory(prefix="transfer-baseline-") as directory:
+        name = "_" + Path(directory).name.replace("-", "_")
         path = Path(directory) / "typed_policy.py"
         path.write_bytes(baseline_source)
         spec = importlib.util.spec_from_file_location(name, path)
