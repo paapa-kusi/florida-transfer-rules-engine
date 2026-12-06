@@ -1,0 +1,149 @@
+{
+  "ollama_version": "0.40.19",
+  "models": [
+    {
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "quantization": "Q4_K_M",
+      "reported_weight_bytes_vram": 2324021902,
+      "reported_weight_bytes_total": 2324021902,
+      "first": {
+        "prompt_eval_count": 42,
+        "eval_count": 48,
+        "eval_duration": 457568000,
+        "load_duration": 13723802200,
+        "total_duration": 14373760400,
+        "done_reason": "length",
+        "wall_seconds": 14.545245482999235,
+        "decode_tokens_per_second": 104.90244073012099
+      },
+      "warm": [
+        {
+          "prompt_eval_count": 42,
+          "eval_count": 48,
+          "eval_duration": 415449000,
+          "load_duration": 7459600,
+          "total_duration": 439747800,
+          "done_reason": "length",
+          "wall_seconds": 0.9160959200016805,
+          "decode_tokens_per_second": 115.53764722023642
+        },
+        {
+          "prompt_eval_count": 42,
+          "eval_count": 48,
+          "eval_duration": 416334000,
+          "load_duration": 12534500,
+          "total_duration": 440616100,
+          "done_reason": "length",
+          "wall_seconds": 0.9135172339993005,
+          "decode_tokens_per_second": 115.29204917205897
+        },
+        {
+          "prompt_eval_count": 42,
+          "eval_count": 48,
+          "eval_duration": 417818000,
+          "load_duration": 7405400,
+          "total_duration": 437972000,
+          "done_reason": "length",
+          "wall_seconds": 1.0401376509998954,
+          "decode_tokens_per_second": 114.88255651982442
+        },
+        {
+          "prompt_eval_count": 42,
+          "eval_count": 48,
+          "eval_duration": 416179000,
+          "load_duration": 10225400,
+          "total_duration": 438377700,
+          "done_reason": "length",
+          "wall_seconds": 1.000316052000926,
+          "decode_tokens_per_second": 115.33498807003717
+        },
+        {
+          "prompt_eval_count": 42,
+          "eval_count": 48,
+          "eval_duration": 420855000,
+          "load_duration": 10132300,
+          "total_duration": 442955800,
+          "done_reason": "length",
+          "wall_seconds": 1.0423330220000935,
+          "decode_tokens_per_second": 114.05353387746374
+        }
+      ],
+      "warm_p50_seconds": 1.000316052000926,
+      "warm_p95_seconds_nearest_rank": 1.0423330220000935,
+      "warm_median_decode_tokens_per_second": 115.29204917205897
+    },
+    {
+      "model": "qwen3.5:4b",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "quantization": "Q4_K_M",
+      "reported_weight_bytes_vram": 3071289588,
+      "reported_weight_bytes_total": 3071289588,
+      "first": {
+        "prompt_eval_count": 29,
+        "eval_count": 48,
+        "eval_duration": 700117000,
+        "load_duration": 7630519700,
+        "total_duration": 8642502600,
+        "done_reason": "length",
+        "wall_seconds": 9.113229460001094,
+        "decode_tokens_per_second": 68.55996926228045
+      },
+      "warm": [
+        {
+          "prompt_eval_count": 29,
+          "eval_count": 48,
+          "eval_duration": 659302000,
+          "load_duration": 7699200,
+          "total_duration": 755918400,
+          "done_reason": "length",
+          "wall_seconds": 0.944535906000965,
+          "decode_tokens_per_second": 72.80426875695812
+        },
+        {
+          "prompt_eval_count": 29,
+          "eval_count": 48,
+          "eval_duration": 663566000,
+          "load_duration": 10667200,
+          "total_duration": 740154200,
+          "done_reason": "length",
+          "wall_seconds": 1.0449719080006616,
+          "decode_tokens_per_second": 72.3364367674052
+        },
+        {
+          "prompt_eval_count": 29,
+          "eval_count": 48,
+          "eval_duration": 671313000,
+          "load_duration": 7136300,
+          "total_duration": 747292400,
+          "done_reason": "length",
+          "wall_seconds": 0.9712389369997254,
+          "decode_tokens_per_second": 71.50166911708845
+        },
+        {
+          "prompt_eval_count": 29,
+          "eval_count": 48,
+          "eval_duration": 662229000,
+          "load_duration": 6636700,
+          "total_duration": 740836100,
+          "done_reason": "length",
+          "wall_seconds": 0.9952199510007631,
+          "decode_tokens_per_second": 72.48247962562799
+        },
+        {
+          "prompt_eval_count": 29,
+          "eval_count": 48,
+          "eval_duration": 662221000,
+          "load_duration": 6505000,
+          "total_duration": 734887400,
+          "done_reason": "length",
+          "wall_seconds": 1.4401672359999793,
+          "decode_tokens_per_second": 72.48335525451473
+        }
+      ],
+      "warm_p50_seconds": 0.9952199510007631,
+      "warm_p95_seconds_nearest_rank": 1.4401672359999793,
+      "warm_median_decode_tokens_per_second": 72.48247962562799
+    }
+  ]
+}
