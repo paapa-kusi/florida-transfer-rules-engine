@@ -137,6 +137,23 @@ def _claims(registry, contacts, captures, reviewed_claims):
     return admitted, issues
 
 
+def _reviewed_checklists(checklists, admitted, reviews):
+    clauses = {clause.clause_id: clause for group in admitted.values() for clause in group}
+    for checklist in checklists:
+        identity = (checklist.scope, checklist.subject)
+        fingerprint = checklist_fingerprint(checklist)
+        required = ((checklist.course_list_clause_id, "UF_COURSE_LIST"),
+                    (checklist.term_clause_id, "UF_PHY2_TERM_RULE"))
+        if all(
+            clause_id in clauses
+            and (clauses[clause_id].scope, clauses[clause_id].subject) == identity
+            and clauses[clause_id].role == role
+            and reviews[clause_id].checklist_sha256 == fingerprint
+            for clause_id, role in required
+        ):
+            yield checklist
+
+
 def _iso(value):
     return value.isoformat() if value is not None else None
 
@@ -202,7 +219,7 @@ def _case_fields(row):
     return typed
 
 
-def _case(row, fields, admitted, issues, registry):
+def _case(row, fields, admitted, issues, checklists):
     data = row["facts"]
     tags = data["source_tags"]
     source_issues = {tag: issues.get(tag, "SOURCE_NOT_REGISTERED") for tag in tags
@@ -237,7 +254,7 @@ def _case(row, fields, admitted, issues, registry):
         return unsupported("UNSUPPORTED_REQUIRED_EVIDENCE")
     fact = tp.FactRecord(**fields, source_snapshot_ids=tuple(sorted({clause.source_id for clause in clauses})))
     projected["bound_clause_ids"] = sorted(clause.clause_id for clause in clauses)
-    scoped = tp.Registry(clauses, registry.checklists)
+    scoped = tp.Registry(clauses, checklists)
     answer = tp.evaluate(fact, scoped)
     visible = {clause.clause_id for role in {clause.role for clause in clauses} for clause in scoped.visible(fact, role)[0]}
     cited = set(answer.cited_clause_ids)
@@ -250,7 +267,8 @@ def _case(row, fields, admitted, issues, registry):
     if answer.observation_sensitivity is not None:
         # Preserve the informational reading while keeping its evidence out of this question's receipt.
         output["observation_sensitivity"] = {**answer.observation_sensitivity, "cited_clause_ids": [], "qualifiers": []}
-    status = ("UNSUPPORTED_REQUIRED_EVIDENCE" if any(note.startswith("SOURCE_MISSING:") for note in answer.qualifiers)
+    status = ("UNSUPPORTED_REQUIRED_EVIDENCE" if any(note.startswith("SOURCE_MISSING:") or note == "CHECKLIST_NOT_REGISTERED"
+                                                     for note in answer.qualifiers)
               else answer.status.name)
     return {**projected, "status": status, "output": output}
 
@@ -301,8 +319,10 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
         ids.add(row["case_id"])
     registry = tp.default_registry() if registry is None else tp.Registry(
         tuple(map(replace, registry.clauses)), tuple(map(replace, registry.checklists)))
-    admitted, issues = _claims(registry, contacts, dict(captures), dict(reviewed_claims))
-    rows = [_case(row, fields, admitted, issues, registry) for row, fields in cases]
+    reviews = dict(reviewed_claims)
+    admitted, issues = _claims(registry, contacts, dict(captures), reviews)
+    checklists = tuple(_reviewed_checklists(registry.checklists, admitted, reviews))
+    rows = [_case(row, fields, admitted, issues, checklists) for row, fields in cases]
     bindings = {clause.clause_id: {"source_id": clause.source_id, "capture_sha256": clause.source_sha256,
                                    "clause_sha256": clause_fingerprint(clause)}
                 for clauses in admitted.values() for clause in clauses}

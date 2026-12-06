@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import dev_adapter
 
-from dev_adapter import ClaimSpans, clause_fingerprint, evaluate_packet
+from dev_adapter import ClaimSpans, checklist_fingerprint, clause_fingerprint, evaluate_packet
 import typed_policy as tp
 
 
@@ -164,6 +164,42 @@ class ExactClauseEvidenceTests(unittest.TestCase):
         with patch.object(dev_adapter, "_claims", side_effect=rebind):
             receipt = evaluate_packet(raw, captures, registry=self.registry, reviewed_claims=reviews, expected_sha256=digest(raw))
         self.assertEqual(receipt["rows"][0]["status"], "CREDENTIAL_OUTSIDE_ROUTE")
+
+    def test_entire_checklist_must_be_pinned_before_it_can_decide(self):
+        base = tp.default_registry()
+        checklist = base.checklists[0]
+        clauses = tuple(replace(clause, source_sha256=digest(BODY)) for clause in base.clauses
+                        if clause.clause_id in {checklist.course_list_clause_id, checklist.term_clause_id})
+        reviews = {clause.clause_id: replace(self.review, clause_sha256=clause_fingerprint(clause),
+                                           checklist_sha256=checklist_fingerprint(checklist)) for clause in clauses}
+        source = {**self.source, "source_id": clauses[0].source_id, "url": clauses[0].source_url,
+                  "last_modified_date": None}
+        facts = dict(scope="RESTRICTED_MAJOR", subject="uf-clas-cs", route="uf-clas-cs",
+                     sending_institution="Florida College System institution", receiving_institution="University of Florida",
+                     receiving_unit="College of Liberal Arts and Sciences", program_access="UNKNOWN",
+                     modality="RESIDENTIAL", term_kind="APPLICATION", question="SELECTED_COURSE_CHECKLIST",
+                     question_as_of="TARGET_TERM", source_tags=[source["source_id"]])
+        full_courses = {code: "COMPLETED" for _, alternatives in checklist.requirements for code in alternatives[0]}
+
+        def outcome(candidate, coursework, approved=reviews):
+            raw = packet(changes={**facts, "coursework": coursework}, sources=[source])
+            return evaluate_packet(raw, {source["source_id"]: BODY}, expected_sha256=digest(raw),
+                                   registry=tp.Registry(clauses, [candidate]), reviewed_claims=approved)["rows"][0]
+
+        self.assertEqual(outcome(checklist, full_courses)["status"], "MET")
+        shortened = replace(checklist, requirements=checklist.requirements[:1], list_only_requirements=())
+        wrong_codes = replace(checklist, requirements=tuple(
+            (name, (("COP3502",),)) if name == "MAC2311" else (name, alternatives)
+            for name, alternatives in checklist.requirements))
+        wrong_reference = replace(checklist, term_clause_id=checklist.course_list_clause_id)
+        for candidate in (shortened, wrong_codes, wrong_reference):
+            with self.subTest(candidate=candidate.checklist_id, requirements=candidate.requirements):
+                row = outcome(candidate, {**full_courses, "COP3502": "COMPLETED"})
+                self.assertEqual(row["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+                self.assertEqual(row["output"]["cited_clause_ids"], [])
+        self.assertEqual(outcome(shortened, {"MAC2311": "COMPLETED"})["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+        missing_pin = {**reviews, checklist.term_clause_id: replace(reviews[checklist.term_clause_id], checklist_sha256=None)}
+        self.assertEqual(outcome(checklist, full_courses, missing_pin)["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
 
     def test_cutoff_and_forged_artifact_do_not_admit_evidence(self):
         early = {"evidence_cutoff_date": "2026-06-30"}
