@@ -2,7 +2,7 @@
 
 ## Current release
 
-1. **The fresh synthetic holdout found no change in native predictions.** Both immutable revisions produced identical outputs for 72 held-out cases across 12 scenario families. They matched strict citations on 42/72 and strict abstention on 22/49. [Benchmark results](benchmarks/synthetic/README.md)
+1. **The fresh synthetic holdout found no change in native predictions.** Baseline `0f3b83c` and candidate `ad11629` produced identical outputs for 72 held-out cases across 12 scenario families. A prediction-only replay at `8fd09a1` matched those outputs. They matched strict citations on 42/72 and strict abstention on 22/49. [Benchmark results](benchmarks/synthetic/README.md)
 2. **Safety has substantial missing coverage.** Both revisions issued zero unsafe affirmatives among 38 assessed holdout opportunities. Another 27 of 65 opportunities were unassessed, and only 20 of 72 cases received decisions. Promotion remains unverified. [Aggregate receipt](benchmarks/synthetic/summary.json)
 3. **Term selection reduced wrong-version affirmatives in the original regression.** The term-scoped evaluator issued 0/25 versus 6/25 for latest-only on the same evaluated synthetic inputs. [Historical evaluation](docs/florida-evaluation-report.md)
 4. **The adapter now accepts ongoing coursework.** A capture-bound synthetic checklist verifies that `IN_PROGRESS` abstains without controlling citations. Direct typed facts reject malformed required dates before evaluation. The prior 96-case attempt remains consumed, with zero cases scored. [Milestone verification](docs/engineering/first-milestone.md) · [Prior outcome](archive/overnight/outcome.md)
