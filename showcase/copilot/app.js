@@ -8,7 +8,7 @@
     return;
   }
 
-  const { sources, passages, development } = pilot;
+  const { sources, passages, development, holdout_retrieval: holdout } = pilot;
   const search = document.querySelector("#search");
   const institution = document.querySelector("#institution");
   const results = document.querySelector("#passages");
@@ -39,6 +39,22 @@
     addCell(row, `${hits}/${n}`, `${range}%`);
   }
 
+  function showHoldout(dashboard) {
+    dashboard.querySelector("#holdout-cohort").textContent =
+      `${holdout.case_count} held-out questions in ${holdout.bootstrap.cluster_count} source-group clusters.`;
+    for (const row of dashboard.querySelectorAll('[aria-labelledby="holdout-title"] tbody tr')) {
+      for (const depth of ["hit_at_1", "hit_at_5"]) {
+        const { hits, n } = holdout[depth].methods[row.dataset.method];
+        addCell(row, `${hits}/${n}`, "");
+      }
+    }
+    const delta = holdout.hit_at_1.paired.find((entry) => entry.first === "bm25" && entry.second === "embedding");
+    const points = (fraction) => (fraction * 100).toFixed(1);
+    const [lower, upper] = delta.delta_interval_95.map(points);
+    dashboard.querySelector("#holdout-delta").textContent =
+      `Nomic minus BM25 at top 1 was ${points(delta.second_minus_first)} percentage points (95% paired group bootstrap interval ${lower} to ${upper}).`;
+  }
+
   function showDevelopment() {
     const { retrieval, generation } = development;
     const dashboard = document.querySelector("#development");
@@ -57,6 +73,7 @@
       addScore(row, result.reference_disposition_matches, result.n, result.wilson95_disposition);
       addCell(row, `Median ${result.seconds_p50.toFixed(3)} s`, `p95 ${result.seconds_p95_nearest_rank.toFixed(3)} s`);
     }
+    showHoldout(dashboard);
     dashboard.hidden = false;
   }
 

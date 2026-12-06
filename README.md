@@ -11,11 +11,13 @@ Transfer Copilot is an early Florida transfer evidence assistant that retrieves 
 
 ## Current status
 
-The public evidence pilot freezes 66 questions, including 23 paraphrases of published FAQs, across UF, UCF, FSU, and USF. Two independent labeling passes agreed on all 66 answer, clarification, or abstention dispositions. Claim-level agreement, holdout performance, and advisor review remain unmeasured. [Pilot protocol](benchmarks/copilot/qa/README.md) · [Labeling receipt](docs/copilot/qa-labeling-receipt.md)
+The combined benchmark freezes 211 eligible real FAQ prompts, with 109 development and 102 holdout assignments. The earlier 66-question pilot spans UF, UCF, FSU, and USF and contributes 23 published FAQ paraphrases to the combined cohort. Two independent labeling passes agreed on all 66 answer, clarification, or abstention dispositions. A separate adjudication resolved claim-level differences before sealing the held-out cohort. Held-out answer accuracy and advisor review remain unmeasured. [Pilot protocol](benchmarks/copilot/qa/README.md) · [Adjudication receipt](docs/copilot/qa-adjudication.md)
 
 An official UF business prerequisite table lists 296 positive mappings. Its effective year is unstated and the data audit found no explicit negative decisions, so the matching benchmark has no admitted equivalency cohort. The [public evidence explorer](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) browses 68 attributed passages. The original explorer retains the earlier scoped policy examples. [Source inventory](docs/copilot/data-inventory.md) · [Development plan](docs/copilot/plan.md) · [Model card](docs/copilot/model-card.md)
 
 The developer benchmark compares BM25, Nomic embeddings, and hybrid retrieval on 29 public development questions. Nomic retrieved a jointly labeled source page in the top five on 29/29 questions, versus 27/29 for BM25. This measures page retrieval. Held-out answer accuracy and safety remain unmeasured. [Development results](docs/copilot/model-card.md#development-retrieval)
+
+On the frozen 37-question holdout, Nomic and hybrid each found a referenced source page at rank one on 31/37 questions, versus 29/37 for BM25. All three found one in the top five on 35/37. The paired 95% source-group intervals include zero. [Held-out retrieval report](docs/copilot/qa-retrieval-holdout.md)
 
 ## Why
 

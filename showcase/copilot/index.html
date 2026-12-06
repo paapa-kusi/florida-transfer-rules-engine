@@ -22,7 +22,7 @@
         <div>
           <p class="overline">Florida transfer pilot</p>
           <h1>Transfer policy evidence</h1>
-          <p class="intro">Find university guidance on transfer credit, application requirements, and entry terms. Every passage is a paraphrase linked to its official source. <a href="#development">See development results</a>.</p>
+          <p class="intro">Find university guidance on transfer credit, application requirements, and entry terms. Every passage is a paraphrase linked to its official source. <a href="#development">See pilot results</a>.</p>
         </div>
         <dl class="totals" aria-label="Pilot inventory" hidden>
           <div><dt>Passages</dt><dd id="total-passages"></dd></div>
@@ -82,10 +82,10 @@
       </section>
     </div>
     <section class="wrap development" id="development" aria-labelledby="development-title" tabindex="-1" hidden>
-      <h2 id="development-title">Development results</h2>
+      <h2 id="development-title">Pilot results</h2>
       <div class="result-grid">
         <div class="panel">
-          <h3 id="retrieval-title">Source-page retrieval</h3>
+          <h3 id="retrieval-title">Development source-page retrieval</h3>
           <p id="retrieval-cohort"></p>
           <table aria-labelledby="retrieval-title">
             <thead><tr><th scope="col">Method</th><th scope="col">Top 1</th><th scope="col">Top 5</th></tr></thead>
@@ -111,7 +111,22 @@
           <p>Claim accuracy, safety, and citation precision are unmeasured.</p>
         </div>
       </div>
-      <p class="development-note">Ranges are 95% Wilson intervals that treat questions as independent. Holdout performance remains unmeasured.</p>
+      <p class="development-note">Development ranges are 95% Wilson intervals that treat questions as independent.</p>
+      <div class="panel holdout">
+        <h3 id="holdout-title">Held-out source-page retrieval</h3>
+        <p id="holdout-cohort"></p>
+        <table aria-labelledby="holdout-title">
+          <thead><tr><th scope="col">Method</th><th scope="col">Top 1</th><th scope="col">Top 5</th></tr></thead>
+          <tbody>
+            <tr data-method="bm25"><th scope="row">BM25</th></tr>
+            <tr data-method="embedding"><th scope="row">Nomic embeddings</th></tr>
+            <tr data-method="hybrid"><th scope="row">Reciprocal-rank fusion</th></tr>
+          </tbody>
+        </table>
+        <p id="holdout-delta"></p>
+        <a href="https://github.com/paapa-kusi/florida-transfer-rules-engine/blob/main/docs/copilot/qa-retrieval-holdout.md">Read the held-out retrieval report</a>
+        <p>These counts measure source-page retrieval. Held-out answer accuracy and safety remain unmeasured.</p>
+      </div>
     </section>
   </main>
   <template id="passage-template">
