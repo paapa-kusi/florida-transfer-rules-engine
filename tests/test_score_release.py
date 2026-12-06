@@ -4,6 +4,8 @@ import copy
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -59,6 +61,73 @@ class ReleaseTests(unittest.TestCase):
     def run_release(self, pin=None):
         asset = self.write("release.json", self.manifest)
         return release.run(self.location, self.out, expected_sha256=pin or asset["sha256"])
+
+    def run_isolated(self, manifest=None, out=None):
+        asset = self.write("release.json", self.manifest if manifest is None else manifest)
+        result = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "score_release.py", str(self.location),
+             str(self.out if out is None else out), "--manifest-sha256", asset["sha256"]],
+            cwd=bridge.ROOT, capture_output=True, text=True,
+        )
+        return result, self.root / f".release-attempt-{asset['sha256']}"
+
+    def test_isolated_cli_completes_fictional_release_and_consumes_the_attempt(self):
+        result, marker = self.run_isolated()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        custody_path = self.out / "result" / "custody.json"
+        self.assertEqual(result.stdout.strip(), str(custody_path))
+        custody = json.loads(custody_path.read_bytes())
+        self.assertTrue(custody["custody_verified"])
+        seal = self.out / "predictions" / "seal.json"
+        self.assertEqual(custody["prediction_seal_sha256"], release.digest(seal.read_bytes()))
+        for name, digest in json.loads(seal.read_bytes())["artifacts"].items():
+            self.assertEqual(release.digest((seal.parent / name).read_bytes()), digest)
+        score = self.out / "result" / "score.json"
+        self.assertEqual(custody["score_sha256"], release.digest(score.read_bytes()))
+        self.assertEqual(json.loads(score.read_bytes())["report_kind"], "diagnostic_metrics")
+        self.assertEqual(json.loads(marker.with_suffix(".json").read_bytes())["status"], "started")
+
+        # If the retry ran prediction or gold validation, the modified bytes would fail their pins.
+        self.write("facts.json", b"changed fictional facts")
+        self.write("gold.json", b"changed fictional gold")
+        retry, _ = self.run_isolated(out=self.root / "second")
+        self.assertEqual(retry.returncode, 2, retry.stderr)
+        self.assertIn(marker.name, retry.stderr)
+        self.assertNotIn("SHA-256", retry.stderr)
+        self.assertFalse((self.root / "second").exists())
+        self.assertFalse(marker.with_suffix(".failed.json").exists())
+
+    def test_isolated_cli_rejects_malformed_bootstrap_json_before_seal(self):
+        (self.root / "gold.json").unlink()
+        for raw, diagnostic in (
+            (b'{"split":"dev","split":"holdout"}', "duplicate JSON key"),
+            (b'{"nested":[1e999]}', "Non-finite JSON number"),
+            (b'{"nested":[NaN]}', "Non-finite JSON number"),
+            (b"[" * 80 + b"]" * 80, "nesting"),
+            (b"[" * 5000 + b"]" * 5000, "nesting"),
+        ):
+            with self.subTest(diagnostic=diagnostic, size=len(raw)):
+                result, marker = self.run_isolated(manifest=raw)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertFalse(self.out.exists())
+                self.assertTrue(marker.with_suffix(".json").exists())
+                self.assertEqual(json.loads(marker.with_suffix(".failed.json").read_bytes())["error_type"], "ValueError")
+        self.manifest["facts"] = self.write("facts.json", b"[" * 80 + b"]" * 80)
+        result, marker = self.run_isolated()
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("nesting", result.stderr)
+        self.assertTrue(marker.with_suffix(".failed.json").exists())
+        self.assertFalse(self.out.exists())
+
+    def test_isolated_cli_checks_malformed_gold_after_sealing(self):
+        self.manifest["gold"] = self.write("gold.json", b"[" * 80 + b"]" * 80)
+        result, marker = self.run_isolated()
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("nesting", result.stderr)
+        self.assertTrue((self.out / "predictions" / "seal.json").is_file())
+        self.assertFalse((self.out / "result").exists())
+        self.assertEqual(json.loads(marker.with_suffix(".failed.json").read_bytes())["error_type"], "ValueError")
 
     def assert_never_reads(self, denied, action):
         original = release._read_input

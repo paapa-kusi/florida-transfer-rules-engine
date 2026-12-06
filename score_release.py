@@ -5,6 +5,7 @@ from contextlib import ExitStack
 import fcntl
 from hashlib import sha256
 import json
+from math import isfinite
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -26,9 +27,32 @@ def digest(raw):
 
 
 def _json(raw):
-    from score_typed import loads_json
+    """Parse bootstrap JSON using only code trusted before the release pins are known."""
+    def unique_object(pairs):
+        value = {}
+        for key, item in pairs:
+            if key in value:
+                raise ValueError(f"duplicate JSON key {key!r}")
+            value[key] = item
+        return value
 
-    return loads_json(raw.decode("utf-8"), max_depth=64)
+    try:
+        document = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
+    except RecursionError as error:
+        raise ValueError("JSON nesting exceeds the parser depth limit") from error
+
+    pending = [(document, 1)]
+    while pending:
+        value, depth = pending.pop()
+        if depth > 64:
+            raise ValueError("JSON nesting exceeds the schema depth limit of 64")
+        if isinstance(value, dict):
+            pending.extend((item, depth + 1) for item in value.values())
+        elif isinstance(value, list):
+            pending.extend((item, depth + 1) for item in value)
+        elif type(value) is float and not isfinite(value):
+            raise ValueError("Non-finite JSON number")
+    return document
 
 
 def _keys(value, expected, name):
