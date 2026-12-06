@@ -156,7 +156,7 @@ def _claims(registry, contacts, captures, reviewed_claims):
                     archive_only.add(key)
             if observed or archived:
                 admitted.setdefault(tag, []).append(clause)
-            elif clause.role == "RESCISSION":
+            elif clause.role == "RESCISSION" or clause.role not in tp.CONTEXT_ONLY_ROLES:
                 unresolved.setdefault(tag, []).append(clause)
         if current and len(admitted[tag]) != len(matching):
             issues[tag] = "CLAIM_SPAN_NOT_VERIFIED"
@@ -282,16 +282,16 @@ def _case(row, fields, admitted, issues, checklists, unresolved, archives, archi
             source_issues[tag] = "SOURCE_OUTSIDE_INSTITUTION_SCOPE"
         clauses.extend(selected)
 
-    # A reviewed rescission without bytes can block a decision, but cannot be cited or supply context.
-    rescissions = [clause for tag in tags for clause in unresolved.get(tag, ())
-                   if (clause.scope, clause.subject) == subjects]
-    if not clauses and not rescissions:
+    # Reviewed metadata without verified wording can only block the matching control lookup.
+    unresolved_controls = [clause for tag in tags for clause in unresolved.get(tag, ())
+                           if (clause.scope, clause.subject) == subjects]
+    if not clauses and not unresolved_controls:
         return unsupported("UNSUPPORTED_REQUIRED_EVIDENCE")
     fact = tp.FactRecord(**fields, source_snapshot_ids=tuple(sorted({clause.source_id for clause in clauses})))
     projected["bound_clause_ids"] = sorted(clause.clause_id for clause in clauses)
     scoped = tp.Registry(clauses, checklists,
                          (archives[clause.clause_id] for clause in clauses if clause.clause_id in archives),
-                         unresolved_rescissions=rescissions, archive_only=archive_only, reviewed_archive_ids=archives)
+                         unresolved_controls=unresolved_controls, archive_only=archive_only, reviewed_archive_ids=archives)
     answer = tp.evaluate_exact(fact, scoped)
     visible = {clause.clause_id for role in {clause.role for clause in clauses} for clause in scoped.visible(fact, role)[0]}
     cited = set(answer.cited_clause_ids)

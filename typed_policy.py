@@ -497,11 +497,11 @@ class Artifact:
 
 
 class Registry:
-    def __init__(self, clauses, checklists=(), artifacts=(), *, unresolved_rescissions=(),
+    def __init__(self, clauses, checklists=(), artifacts=(), *, unresolved_controls=(),
                  archive_only=(), reviewed_archive_ids=None):
         self.clauses = tuple(clauses)
         self.checklists = tuple(checklists)
-        self._unresolved_rescissions = tuple(unresolved_rescissions)
+        self._unresolved_controls = tuple(unresolved_controls)
         self._archive_only = frozenset(archive_only)
         self._reviewed_archive_ids = None if reviewed_archive_ids is None else frozenset(reviewed_archive_ids)
         by_hash = {}
@@ -527,12 +527,13 @@ class Registry:
 
     @staticmethod
     def _potentially_applies(clause, fact):
-        if clause.role not in ("RESCISSION", "UF_COURSE_LIST", "UF_PHY2_TERM_RULE"):
-            return True
+        if clause.role in ("AS_NONE", "GUARANTEE_AND_PROGRAM_SCOPE") and clause.source_observed_date != fact.observation_date:
+            return False
         if (clause.term_kind not in (None, TermKind.UNKNOWN)
                 and fact.term_kind not in (TermKind.UNKNOWN, clause.term_kind)):
             return False
-        if clause.from_term is None or fact.target_term is None:
+        # The stated launch term can answer questions about entry before launch.
+        if clause.role == "PARTNER_TERM" or clause.from_term is None or fact.target_term is None:
             return True
         return fact.target_term == clause.from_term or (clause.applies_onward and fact.target_term > clause.from_term)
 
@@ -541,18 +542,22 @@ class Registry:
         visible, exclusions, missing = [], [], []
         cutoff = fact.effective_cutoff
         clauses = self.find(fact.scope, fact.subject, role)
-        unresolved = {clause.clause_id for clause in self._unresolved_rescissions} if rescission_gate else set()
-        if rescission_gate:
-            clauses.extend(clause for clause in self._unresolved_rescissions
-                           if (clause.scope, clause.subject) == (fact.scope, fact.subject))
+        unresolved = set()
+        if require_exact or rescission_gate:
+            for clause in self._unresolved_controls:
+                if (clause.scope, clause.subject, clause.role) == (fact.scope, fact.subject, role):
+                    clauses.append(clause)
+                    unresolved.add(clause.clause_id)
         for clause in clauses:
             applicable = self._potentially_applies(clause, fact)
-            if rescission_gate and not applicable:
+            unverified = clause.clause_id in unresolved
+            if (rescission_gate or unverified) and not applicable:
                 continue
             usable, note = self._visibility(clause, cutoff)
             if applicable and (require_exact or rescission_gate):
                 unavailable = note in ("SOURCE_MODIFIED_AFTER_CUTOFF", "ARCHIVE_NOT_AVAILABLE_AT_CUTOFF")
-                missing_capture = usable and clause.clause_id in unresolved
+                # An undated reviewed source can be unresolved without proving availability.
+                missing_capture = unverified and note != "SOURCE_NOT_YET_PUBLISHED"
                 later_capture = (require_exact and usable and clause.source_observed_date > cutoff
                                  and self.verified_artifact(clause, cutoff) is None)
                 if unavailable or missing_capture or later_capture:
@@ -590,7 +595,7 @@ class Registry:
         return found[0] if len(found) == 1 else None
 
     def knows(self, scope, subject):
-        return any((c.scope, c.subject) == (scope, subject) for c in (*self.clauses, *self._unresolved_rescissions))
+        return any((c.scope, c.subject) == (scope, subject) for c in (*self.clauses, *self._unresolved_controls))
 
     def verified_artifact(self, clause, cutoff):
         """The authenticated pre-cutoff capture for this clause, or None. The digest must be recomputed from held
@@ -759,8 +764,8 @@ def course_completion(statuses):
 
 def _restricted_major(run):
     fact = run.fact
-    redirect, notes = run.clause("MODALITY_REDIRECT")
     if fact.modality is Modality.ONLINE:
+        redirect, notes = run.clause("MODALITY_REDIRECT")
         if redirect is None:
             return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, text="Online modality is stated but its redirect clause is not visible.")
         return run.out(Status.ABSTAIN, Reason.OUT_OF_SCOPE, cited=(redirect.clause_id,), temporal="term_rule",
