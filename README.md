@@ -2,7 +2,7 @@
 
 Rules-based policy QA for college transfer, with decisions tied to the institution, application term, and controlling evidence.
 
-![Transfer case explorer showing a hypothetical Santa Fe to UF Economics case, its selected check, and the evidence trail](docs/ux-audit/hero.png)
+![Transfer case explorer showing a hypothetical Santa Fe to UF Engineering Computer Science case with unknown Physics I lab evidence](docs/ux-audit/hero.png)
 
 ## Quickstart
 
