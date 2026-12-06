@@ -18,7 +18,7 @@ Transfer Copilot will help Florida transfer students distinguish published credi
 - Retrieval and language models propose evidence or structured questions. Only an authenticated, applicable verifier result can produce a decision. The renderer uses the verifier's controlling citations and does not publish model-written policy claims.
 - Public access, processing rights, and redistribution rights are tracked separately. Unknown reuse status keeps original bytes and verbatim passages out of Git. Public questions are paraphrased, with question-level provenance and no personal details.
 - Keep generated regression fixtures separate from real evaluation, and retain the original failures and denominators. Record model digests and inference settings. Do not compare models on different query sets without reporting the difference.
-- Use free local models first. Frontier comparison requires an approved account and budget. Holdout results, pilot outcomes and estimated inference costs are reported separately.
+- Use free local models first. Hosted comparisons follow the [zero-cost compute plan](zero-cost-compute.md) and require an approved outbound packet. Holdout results, pilot outcomes and estimated inference costs are reported separately.
 
 The proposed repository name is `transfer-copilot`. The current repository remains the release target pending owner approval for a rename.
 
