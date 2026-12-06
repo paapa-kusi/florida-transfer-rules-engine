@@ -39,11 +39,11 @@ class UnresolvedControlTests(unittest.TestCase):
         checklist_row = self.registry["checklists"][0] | (checklist_fields or {})
         checklist = self.candidate.tp.Checklist.from_json(checklist_row)
         selected = {row["role"]: row for row in self.registry["clauses"]}
-        extra = dict(selected[role] if role != "RESCISSION" else selected["UF_PHY2_TERM_RULE"],
+        selected["RESCISSION"] = dict(selected["UF_PHY2_TERM_RULE"], clause_id="SYNTHETIC-RESCISSION",
+                                      source_id="SYNTHETIC-RESCISSION", role="RESCISSION", event_kind="RESCISSION")
+        extra = dict(selected[role],
                      clause_id="SYNTHETIC-EXTRA", source_id="SYNTHETIC-EXTRA",
                      source_observed_date="2026-12-06", publication_date="2026-12-05", last_modified_date=None)
-        if role == "RESCISSION":
-            extra.update(role="RESCISSION", event_kind="RESCISSION")
         extra.update(changes)
         rows = []
         for key in active:
@@ -311,10 +311,10 @@ class UnresolvedControlTests(unittest.TestCase):
     def test_unresolved_term_scope_can_still_create_ambiguity(self):
         facts = dict(term_kind="UNKNOWN", target_term="Spring 2027")
         scope = dict(term_kind="ENTRY", from_term="Fall 2027", applies_onward=True)
-        row, _ = self.pair("AS_NONE", ("AS_NONE",), facts, "complete", **scope)
-        self.assertEqual(row["output"]["reason"], "SOURCE_CONFLICT")
-        row, outputs = self.pair("AS_NONE", ("AS_NONE",), facts, "missing", **scope)
-        self.assert_unassessed(row, outputs)
+        for mode in ("complete", "missing"):
+            with self.subTest(mode=mode):
+                row, outputs = self.pair("AS_NONE", ("AS_NONE",), facts, mode, **scope)
+                self.assert_unassessed(row, outputs, reason="SOURCE_CONFLICT")
 
     def test_rescission_requires_an_applicable_question_and_established_controls(self):
         for facts, review_checklist, mode, qualifier in (
@@ -427,3 +427,32 @@ class UnresolvedControlTests(unittest.TestCase):
                     else:
                         self.assert_unassessed(row, outputs)
                         self.assertIn(f"{UNAVAILABLE}:SYNTHETIC-EXTRA", row["output"]["qualifiers"])
+
+    def test_unproven_competitor_cannot_be_scored_as_an_established_conflict(self):
+        for role, others, facts in (
+            ("UF_COURSE_LIST", ("UF_PHY2_TERM_RULE",), UF),
+            ("UF_PHY2_TERM_RULE", ("UF_COURSE_LIST",), UF),
+            ("MODALITY_REDIRECT", (), dict(UF, modality="ONLINE")),
+            ("AS_NONE", (), {}),
+            ("GUARANTEE_AND_PROGRAM_SCOPE", (), LIMITED),
+            ("PARTNER_TERM", (), PARTNER_ROUTE),
+            ("RESCISSION", CHECKLIST_ROLES, UF),
+        ):
+            for established in range(3):
+                active = others + (role,) * established
+                for mode in ("complete", "missing"):
+                    with self.subTest(role=role, established=established, mode=mode):
+                        row, outputs = self.pair(role, active, facts, mode, term_kind=None,
+                                                 from_term="Fall 2027", applies_onward=True)
+                        self.assert_unassessed(row, outputs, reason="SOURCE_CONFLICT")
+                        if mode == "complete":
+                            self.assertIn("SYNTHETIC-EXTRA", row["bound_clause_ids"])
+
+    def test_later_or_inactive_captured_control_does_not_create_uncertainty(self):
+        for changes in ({"term_kind": "APPLICATION"},
+                        {"term_kind": "ENTRY", "from_term": "Fall 2027"},
+                        {"term_kind": None, "from_term": "Fall 2027", "publication_date": "2026-12-07"}):
+            with self.subTest(changes=changes):
+                row, outputs = self.pair("AS_NONE", ("AS_NONE",), {}, "complete", **changes)
+                self.assertEqual(row["status"], "CREDENTIAL_OUTSIDE_ROUTE")
+                self.assertEqual(outputs[1]["cited_clause_ids"], ["IRSC-DC-LEGAL-AS-NONE-CURRENTLY"])

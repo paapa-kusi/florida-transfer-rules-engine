@@ -171,7 +171,7 @@ class Term:
 def parse_term(text):
     parts = text.split(" ") if isinstance(text, str) else []
     if (len(parts) != 2 or len(parts[1]) != 4 or not parts[1].isascii() or not parts[1].isdigit()
-            or parts[0].upper() not in SEASONS or parts[0] != parts[0].title()):
+            or not parts[0].isascii() or parts[0].upper() not in SEASONS or parts[0] != parts[0].title()):
         raise ValueError(f"Term must look like 'Spring 2027': {text!r}")
     return Term(int(parts[1]), parts[0].upper())
 
@@ -780,8 +780,10 @@ class _Run:
                 if len(visible) == 1 and not missing:
                     raise self._inapplicable(visible[0], tuple(notes))
             raise _ControlUnavailable(notes, text="Required controlling wording is unavailable at the evidence cutoff.")
+        candidates = {role: applicable for role, _, applicable, _, _ in checks}
+        self._require_term_scope(candidates)
         if not incomplete:
-            problem = self._authority_problem({role: applicable for role, _, applicable, _, _ in checks})
+            problem = self._checklist_problem(candidates)
             if problem is None:
                 self.authority_established = True
             elif self.exact_evidence:
@@ -792,26 +794,27 @@ class _Run:
             if len(applicable) > 1:
                 raise _Conflict(role, applicable)
             if applicable:
-                clause = applicable[0]
-                limit = self._unproven_term(clause)
-                if limit:
-                    raise limit
-                selected.append((clause, ()))
+                selected.append((applicable[0], ()))
             elif len(visible) == 1:
                 raise self._inapplicable(visible[0])
             else:
                 selected.append((None, ("NO_APPLICABLE_CONTROL:" + role,) if visible else exclusions))
         return selected
 
-    def _authority_problem(self, candidates):
-        proven = {}
+    def _require_term_scope(self, candidates):
         for role, clauses in candidates.items():
-            proofs = [(clause, self._unproven_term(clause)) for clause in clauses]
-            proven[role] = {clause.clause_id for clause, problem in proofs if problem is None}
-            if not proven[role]:
-                problem = proofs[0][1] if len(proofs) == 1 else _ControlUnavailable(("TERM_SCOPE_NOT_ESTABLISHED",))
-                return _ControlUnavailable(
-                    (f"EXACT_REQUIRED_CONTROL_UNAVAILABLE:{role}",) + problem.qualifiers, problem.reason, problem.text)
+            for clause in clauses:
+                problem = self._unproven_term(clause)
+                if problem is None:
+                    continue
+                if self.exact_evidence:
+                    qualifiers = (f"EXACT_REQUIRED_CONTROL_UNAVAILABLE:{role}",
+                                  f"TERM_SCOPE_NOT_ESTABLISHED:{clause.clause_id}")
+                    raise _ControlUnavailable(qualifiers + problem.qualifiers, problem.reason, problem.text)
+                raise problem
+
+    def _checklist_problem(self, candidates):
+        proven = {role: {clause.clause_id for clause in clauses} for role, clauses in candidates.items()}
         if self.fact.question is Question.REQUIRED_COURSE_CHECKLIST and "UF_COURSE_LIST" in proven:
             checklist = self.registry.checklist(self.fact.scope, self.fact.subject)
             if (checklist is None or checklist.course_list_clause_id not in proven["UF_COURSE_LIST"]
@@ -1115,9 +1118,10 @@ def _apply_rescission(run, result):
                            text="An applicable rescission lacks verified wording at the evidence cutoff.")
     if not rescissions:
         return result
-    established = [clause for clause in rescissions if run._unproven_term(clause) is None]
-    if not established:
-        return run.applicability_failure(Reason.INSUFFICIENT_EVIDENCE, ("RESCISSION_TERM_SCOPE_NOT_ESTABLISHED",),
+    unproven = tuple(f"TERM_SCOPE_NOT_ESTABLISHED:{clause.clause_id}"
+                     for clause in rescissions if run._unproven_term(clause) is not None)
+    if unproven:
+        return run.applicability_failure(Reason.INSUFFICIENT_EVIDENCE, ("RESCISSION_TERM_SCOPE_NOT_ESTABLISHED",) + unproven,
                                          context=run.context(), text="The rescission's term scope cannot be established.")
-    return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + established,
+    return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
                        text="A visible rescission conflicts with the claims; none is inferred when absent.")

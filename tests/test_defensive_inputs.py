@@ -126,6 +126,14 @@ class DefensiveInputs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "each course code once"):
             clas(course_statuses=[("MAC2311", tp.CourseStatus.COMPLETE), ("MAC2311", tp.CourseStatus.MISSING)])
 
+    def test_canonical_term_season_uses_ascii_letters(self):
+        for season in ("Spring", "Summer", "Fall"):
+            with self.subTest(season=season):
+                self.assertEqual(tp.parse_term(f"{season} 2027"), tp.Term(2027, season.upper()))
+        for season in ("Sprıng", "Sprİng", "ſpring"):
+            with self.subTest(season=season), self.assertRaises(ValueError):
+                tp.parse_term(f"{season} 2027")
+
     def test_release_and_scoring_reject_invalid_nested_json(self):
         values = ('{"x": [1e999]}', '{"x": [NaN]}', "[" * 80 + "]" * 80, "[" * 5000 + "]" * 5000)
         for parse in (score_release._json, score_typed.loads_json):
@@ -280,7 +288,7 @@ class DefensiveInputs(unittest.TestCase):
                 ({"term_kind": tp.TermKind.APPLICATION, "from_term": tp.Term(2028, "SPRING")}, "MET"),
                 ({"term_kind": tp.TermKind.ENTRY}, "MET"),
                 ({"term_kind": tp.TermKind.APPLICATION, "from_term": tp.Term(2026, "FALL"), "applies_onward": False}, "MET"),
-                ({"from_term": tp.Term(2027, "SPRING")}, "ABSTAIN"),
+                ({"term_kind": tp.TermKind.APPLICATION, "from_term": tp.Term(2027, "SPRING")}, "ABSTAIN"),
                 ({"from_term": None}, "ABSTAIN"),
             ):
                 with self.subTest(role=role, change=change):
@@ -290,7 +298,9 @@ class DefensiveInputs(unittest.TestCase):
                         result = evaluate(clas(), registry)
                         self.assertEqual(result.status.name, expected)
                         if expected == "ABSTAIN":
-                            self.assertEqual(result.reason, tp.Reason.SOURCE_CONFLICT)
+                            unproven = role == "UF_PHY2_TERM_RULE" and change.get("from_term") is None
+                            reason = tp.Reason.INSUFFICIENT_EVIDENCE if unproven else tp.Reason.SOURCE_CONFLICT
+                            self.assertEqual(result.reason, reason)
 
     def test_retained_archive_can_establish_an_undated_claim(self):
         import dev_adapter

@@ -264,8 +264,12 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
         shared_ids = bound & shared
         clauses = [baseline_clauses[key] for key in sorted(shared_ids)]
         data = baseline_input(row, clauses, adapter) if bound and bound == shared_ids else None
+        qualifiers = (new["output"] or {}).get("qualifiers", ())
+        term_scope_unproven = any(note.startswith("TERM_SCOPE_NOT_ESTABLISHED:") for note in qualifiers)
         old = None
-        if data is not None:
+        # The legacy engine assumes concrete term metadata for some roles. Preserve its input
+        # in the receipt, but skip execution when term scope already prevents a paired cast.
+        if data is not None and not term_scope_unproven:
             # The original evaluator's snapshot IDs are descriptive. Give it only
             # the exact reviewed clauses so it cannot pick up unreviewed sources.
             checklists = baseline_adapter._reviewed_checklists(
@@ -276,15 +280,14 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
         if data is None:
             old_reason = ("UNSHARED_CLAUSE_BINDING" if bound != shared_ids else
                           "UNSUPPORTED_BASELINE_INPUT" if bound else new["status"])
-        elif any(note.startswith("SOURCE_MISSING:") or note == "CHECKLIST_NOT_REGISTERED"
-                 for note in old["qualifiers"]):
+        elif old is not None and any(note.startswith("SOURCE_MISSING:") or note == "CHECKLIST_NOT_REGISTERED"
+                                     for note in old["qualifiers"]):
             old_reason = "UNSUPPORTED_REQUIRED_EVIDENCE"
         new_reason = new["status"] if new["status"].startswith("UNSUPPORTED_") else None
         identity = dict(case_id=row["case_id"], input_sha256=new["fact_hash"])
         row_mapping = {key: citation_mapping[key] for key in shared_ids & citation_mapping.keys()}
         # Missing wording for an applicable gate blocks the paired cast even when the
         # old engine omitted the controlling document from its citations and context.
-        qualifiers = (new["output"] or {}).get("qualifiers", ())
         cutoff_blocked = any(note.startswith(f"{CUTOFF_WORDING_UNAVAILABLE}:") for note in qualifiers)
         required_control_missing = any(note.startswith("EXACT_REQUIRED_CONTROL_UNAVAILABLE:") for note in qualifiers)
         predictions["baseline"]["rows"].append(dict(identity, output=normalize(
