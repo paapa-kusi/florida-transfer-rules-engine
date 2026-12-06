@@ -15,7 +15,7 @@ from enum import Enum
 from pathlib import Path
 from types import MappingProxyType
 
-from evidence import evidence_all, evidence_any
+from evidence import evidence_all, requirement_states
 
 REGISTRY_PATH = Path(__file__).parent / "policy/florida-typed-clauses.json"
 SEASONS = {"SPRING": 1, "SUMMER": 2, "FALL": 3}
@@ -61,6 +61,9 @@ class CourseStatus(Enum):
     MISSING = "MISSING"
     IN_PROGRESS = "IN_PROGRESS"
     UNKNOWN = "UNKNOWN"
+
+
+COURSE_EVIDENCE = {CourseStatus.COMPLETE: True, CourseStatus.MISSING: False}
 
 
 class ProgramAccess(Enum):
@@ -730,6 +733,7 @@ class _Run:
         self.fact, self.registry = fact, registry
         self.exact_evidence = exact_evidence
         self.authority_established = False
+        self.checklist = None
         self.unevaluated = tuple(sorted(name for name, _ in fact.unmodeled_facts))
 
     def out(self, status, reason=None, cited=(), context=(), temporal="none", qualifiers=(), unsupported=(), text=""):
@@ -760,8 +764,11 @@ class _Run:
             qualifiers += ("EXACT_REQUIRED_CONTROL_UNAVAILABLE:CASE_APPLICABILITY",)
         return self.abstain(reason, qualifiers, **details)
 
-    def clause(self, role):
-        return self.controls(role)[0]
+    def required_clause(self, role, missing_text=""):
+        clause, notes = self.controls(role)[0]
+        if clause is None:
+            raise _ControlUnavailable(notes, text=missing_text)
+        return clause
 
     def controls(self, *roles):
         """Check every required role before choosing a clause or reporting a conflict."""
@@ -789,11 +796,7 @@ class _Run:
         candidates = {role: applicable for role, _, applicable, _, _ in checks}
         self._require_term_scope(candidates)
         if not incomplete:
-            problem = self._checklist_problem(candidates)
-            if problem is None:
-                self.authority_established = True
-            elif self.exact_evidence:
-                raise problem
+            self.authority_established = self._bind_checklist(candidates)
 
         selected = []
         for role, visible, applicable, exclusions, _ in checks:
@@ -819,15 +822,19 @@ class _Run:
                     raise _ControlUnavailable(qualifiers + problem.qualifiers, problem.reason, problem.text)
                 raise problem
 
-    def _checklist_problem(self, candidates):
-        proven = {role: {clause.clause_id for clause in clauses} for role, clauses in candidates.items()}
-        if self.fact.question is Question.REQUIRED_COURSE_CHECKLIST and "UF_COURSE_LIST" in proven:
-            checklist = self.registry.checklist(self.fact.scope, self.fact.subject)
-            if (checklist is None or checklist.course_list_clause_id not in proven["UF_COURSE_LIST"]
-                    or checklist.term_clause_id not in proven["UF_PHY2_TERM_RULE"]):
-                return _ControlUnavailable(("EXACT_REQUIRED_CONTROL_UNAVAILABLE:CHECKLIST", "CHECKLIST_NOT_REGISTERED"),
-                                           text="No reviewed checklist is bound to the applicable controlling clauses.")
-        return None
+    def _bind_checklist(self, candidates):
+        if self.fact.question is not Question.REQUIRED_COURSE_CHECKLIST or "UF_COURSE_LIST" not in candidates:
+            return True
+        checklist = self.registry.checklist(self.fact.scope, self.fact.subject)
+        if checklist is not None and all(any(c.clause_id == clause_id for c in candidates[role])
+                                         for role, clause_id in (("UF_COURSE_LIST", checklist.course_list_clause_id),
+                                                                 ("UF_PHY2_TERM_RULE", checklist.term_clause_id))):
+            self.checklist = checklist
+            return True
+        if self.exact_evidence:
+            raise _ControlUnavailable(("EXACT_REQUIRED_CONTROL_UNAVAILABLE:CHECKLIST", "CHECKLIST_NOT_REGISTERED"),
+                                      text="No reviewed checklist is bound to the applicable controlling clauses.")
+        return False
 
     def _unproven_term(self, clause):
         required_kind = {"UF_PHY2_TERM_RULE": TermKind.APPLICATION, "PARTNER_TERM": TermKind.ENTRY}.get(clause.role)
@@ -880,16 +887,13 @@ class _Run:
 
 def course_completion(statuses):
     """Combine required components using complete, missing and indeterminate evidence."""
-    evidence = {CourseStatus.COMPLETE: True, CourseStatus.MISSING: False}
-    return evidence_all([evidence.get(status) for status in statuses])
+    return evidence_all([COURSE_EVIDENCE.get(status) for status in statuses])
 
 
 def _restricted_major(run):
     fact = run.fact
     if fact.modality is Modality.ONLINE:
-        redirect, notes = run.clause("MODALITY_REDIRECT")
-        if redirect is None:
-            return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, text="Online modality is stated but its redirect clause is not visible.")
+        redirect = run.required_clause("MODALITY_REDIRECT", "Online modality is stated but its redirect clause is not visible.")
         return run.out(Status.ABSTAIN, Reason.OUT_OF_SCOPE, cited=(redirect.clause_id,), temporal="term_rule",
                        qualifiers=_stamp(redirect, fact), text="The residential rule does not establish online criteria.")
     if fact.modality is not Modality.RESIDENTIAL:
@@ -924,12 +928,11 @@ def _checklist(run, courses, rule, cited, notes):
     credit, grade or admission facts. A requirement is met by one wholly complete alternative, ruled out when every
     listed alternative has a missing component, and open otherwise."""
     fact = run.fact
-    checklist = run.registry.checklist(fact.scope, fact.subject)
-    if checklist is None or (checklist.course_list_clause_id, checklist.term_clause_id) != (courses.clause_id, rule.clause_id):
+    checklist = run.checklist
+    if checklist is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("CHECKLIST_NOT_REGISTERED",),
                            text="No registered checklist is bound to the visible course-list and term clauses.")
-    states = {name: evidence_any([course_completion(fact.course_status(code) for code in alt) for alt in alternatives])
-              for name, alternatives in checklist.requirements}
+    states = requirement_states(checklist.requirements, lambda code: COURSE_EVIDENCE.get(fact.course_status(code)))
     ruled_out = [name for name, completed in states.items() if completed is False]
     # Ruled out is only decisive when the listed alternatives are known to be all of them.
     unmet = [name for name in ruled_out if name not in checklist.incomplete_alternatives]
@@ -962,13 +965,6 @@ def _checklist(run, courses, rule, cited, notes):
                            text="The registered course list is not known to be the whole list, so completing it is not a positive.")
     return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=base + notes,
                    text="Every course on the explicit required-course list is complete. No GPA, grade, credit or admission result is determined.")
-
-
-def _present_tense(run, role):
-    clause, notes = run.clause(role)
-    if clause is None:
-        return None, run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, context=run.context())
-    return clause, None
 
 
 def _sensitivity(run):
@@ -1022,9 +1018,7 @@ def _institution_partner(run):
                                              context=run.context())
         if fact.question_as_of is AsOf.TARGET_TERM:
             return _later_term_limit(run, sensitivity=True)
-        clause, blocked = _present_tense(run, "GUARANTEE_AND_PROGRAM_SCOPE")
-        if blocked:
-            return blocked
+        clause = run.required_clause("GUARANTEE_AND_PROGRAM_SCOPE")
         return run.out(Status.NOT_IN_SCOPE_OF_ROUTE, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
                        qualifiers=("LIMITED_ACCESS_BOUNDARY", "PROGRAM_OUTCOME_UNKNOWN") + tuple(_stamp(clause, fact)),
                        text="The route guarantee does not establish admission to a limited-access program; the program outcome is unknown.")
@@ -1039,9 +1033,7 @@ def _credential(run):
     if fact.question_as_of is not AsOf.OBSERVATION_DATE:
         return _later_term_limit(run, sensitivity=True)
     if kind in (AwardKind.AS_ARTICULATED, AwardKind.AS_OTHER):
-        clause, blocked = _present_tense(run, "AS_NONE")
-        if blocked:
-            return blocked
+        clause = run.required_clause("AS_NONE")
         notes = ["FUTURE_AWARD_CLAIM"] if _award_state(fact) == "FUTURE" or (
             fact.award.award_term is not None and _after_date(fact.award.award_term, fact.reference_date)) else []
         return run.out(Status.CREDENTIAL_OUTSIDE_ROUTE, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
@@ -1054,9 +1046,7 @@ def _credential(run):
                                text="A credential not yet awarded cannot qualify at the observation date.")
         if state != "AWARDED_BY_OBSERVATION":
             return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("AWARD_NOT_ESTABLISHED",), context=run.context())
-        clause, blocked = _present_tense(run, "GUARANTEE_AND_PROGRAM_SCOPE")
-        if blocked:
-            return blocked
+        clause = run.required_clause("GUARANTEE_AND_PROGRAM_SCOPE")
         return run.out(Status.ROUTE_DOCUMENTED, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
                        qualifiers=("LIMITED_ACCESS_BOUNDARY", "CONSISTENT_WITH_UNIVERSITY_POLICY") + tuple(_stamp(clause, fact)),
                        text="The A.A. falls within the stated route scope as of the observation date. This is not admission.")
@@ -1070,10 +1060,7 @@ def _partner_route(run):
                                          context=run.context(), text="The partner term is an entry term; the kind of the supplied term is not inferred.")
     if fact.target_term is None:
         return run.applicability_failure(Reason.INSUFFICIENT_EVIDENCE, ("TARGET_TERM_MISSING",), context=run.context())
-    partner, notes = run.clause("PARTNER_TERM")
-    if partner is None:
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, context=run.context(),
-                           text="No visible partner-term statement; proposals and recommendations do not establish one.")
+    partner = run.required_clause("PARTNER_TERM", "No visible partner-term statement; proposals and recommendations do not establish one.")
     if fact.target_term < partner.from_term:
         return run.out(Status.PRELAUNCH_NOT_AVAILABLE, cited=(partner.clause_id,), context=run.context(),
                        temporal="entry_term_before_partner_term",

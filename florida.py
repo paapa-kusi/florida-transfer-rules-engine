@@ -4,7 +4,7 @@ from datetime import date
 import json
 from pathlib import Path
 
-from evidence import evidence_all as _all, evidence_any as _any
+from evidence import evidence_all as _all, requirement_states
 
 SNAPSHOT = "2026-12-03"
 SCOPE = (
@@ -17,10 +17,10 @@ PROGRAMS = {
     "engineering-cs": ("UF Computer Science · Engineering", "uf-cise-cps"),
 }
 ECO = (
-    ("ECO 2013 · Macroeconomics", ("ECO2013",)),
-    ("ECO 2023 · Microeconomics", ("ECO2023",)),
-    ("MAC 2233 or MAC 2311 · Calculus", ("MAC2233", "MAC2311")),
-    ("STA 2023 · Statistics", ("STA2023",)),
+    ("ECO 2013 · Macroeconomics", (("ECO2013",),)),
+    ("ECO 2023 · Microeconomics", (("ECO2023",),)),
+    ("MAC 2233 or MAC 2311 · Calculus", (("MAC2233",), ("MAC2311",))),
+    ("STA 2023 · Statistics", (("STA2023",),)),
 )
 CPS = ("MAC2311", "MAC2312", "MAC2313", "PHY2048", "PHY2049")
 STATE_SOURCES = ["fl-statute-1007-23", "fldoe-2plus2", "santa-fe-articulation"]
@@ -79,9 +79,9 @@ def audit(program, aa_awarded, records, as_of=SNAPSHOT):
 
     if program == "economics":
         # A transcript course-presence check, not grades, attempts, or accepted transfer credit.
-        outcomes = [_any([_fact(records, code, LETTER_GRADES - {"F"}) for code in alternatives])
-                    for _, alternatives in ECO]
-        screen["checks"] = [_check(label, outcome) for (label, _), outcome in zip(ECO, outcomes)]
+        states = requirement_states(ECO, lambda code: _fact(records, code, LETTER_GRADES - {"F"}))
+        outcomes = list(states.values())
+        screen["checks"] = [_check(label, outcome) for label, outcome in states.items()]
         screen["reason"] = (
             "Only the listed course-presence check. The published typical competitive benchmarks are "
             "3.0 overall and 3.0 across prerequisite attempts; this demo does not evaluate them or approve transfer credit."
@@ -148,7 +148,7 @@ EXPECTED = {
 
 def parse_course_facts(program, facts):
     allowed = (
-        {code for _, codes in ECO for code in codes} if program == "economics"
+        {code for _, alternatives in ECO for group in alternatives for code in group} if program == "economics"
         else set(CPS) | {"PHY2048L", "COP3502C"}
     )
     records = {}
