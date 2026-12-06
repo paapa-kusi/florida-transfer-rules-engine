@@ -66,3 +66,5 @@ PY
 ```
 
 The next course-ranking run needs rights-cleared mappings and catalog text with verified availability covering disjoint institutions and years. Freeze one reviewed cohort as soon as that evidence is available. Report ranking metrics on the positive cohort and open-set availability against the supplied explicit decisions.
+
+When a ranker supplies a probability for no equivalent on every held-out query, the scorer reports AUROC, average precision (step-wise PR area), and ECE over ten equal-width probability bins. It withholds those metrics when either class is absent. The optional precision operating point is chosen from development predictions only. It maximizes accepted development coverage subject to the requested lower Wilson precision bound, then measures precision and coverage on the unchanged holdout. A supplied confidence is the estimated chance that an equivalent exists. The precision result checks whether the first-ranked course was among the reviewed equivalents. No threshold or calibration result has been measured on real course decisions.

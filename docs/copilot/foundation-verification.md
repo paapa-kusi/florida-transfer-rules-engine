@@ -21,3 +21,5 @@ The active inventory includes the course harness along with retrieval, verifier 
 | Split validation accepted URL aliases and invalid term labels | Canonical source aliases cannot cross groups. Frozen dates and term tags are validated independently. The pilot's alternate temporal split remains off-limits during primary development. |
 
 The browser audit ran three states at 390, 768 and 1440 px with zero axe violations and zero horizontal overflow. CI checks the frozen fact and passage digests and a fixed four-question real source retrieval subset. Hosted checks and deployment are recorded against the PR and merged revision.
+
+The evaluation follow-up adds open-set course calibration, a development-selected operating point, and public results and course evidence views. Its active inventory is 7,008 physical lines, up 223 from the foundation. The separate benchmark scoring and source intake tools are outside the active runtime inventory. Maximum function CC remained 10 in Python and 8 in JavaScript. The offline UI matrix grew from nine to 15 states with no axe violations or horizontal overflow.

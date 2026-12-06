@@ -4,6 +4,7 @@ from collections import defaultdict
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 from hashlib import sha256
+from itertools import groupby
 import json
 import math
 import random
@@ -17,7 +18,7 @@ from copilot.retrieval import (
     Clause, Embedder, Provenance, Scope as RetrievalScope, _bm25, _dense, _fuse,
     _observation_date, _tokens, _valid_catalog_year,
 )
-from score_typed import _percentile
+from score_typed import _percentile, _wilson
 
 
 @dataclass(frozen=True)
@@ -86,6 +87,7 @@ class Audit:
 class Ranking:
     indices: tuple[int, ...]
     no_equivalent: bool | None = None
+    no_equivalent_probability: float | None = None
 
 
 Ranker = Callable[[str, Sequence[str]], Ranking]
@@ -301,7 +303,13 @@ def _retrieval_hits(kind, clauses, query, embedder):
 bm25 = make_retriever("bm25")
 
 
+def _validate_probability(value):
+    if value is not None and (type(value) not in (float, int) or not 0 <= value <= 1):
+        raise ValueError("no-equivalent probability must be between zero and one")
+
+
 def _validate_ranking(ranking, count):
+    _validate_probability(ranking.no_equivalent_probability)
     if ranking.no_equivalent is not None and type(ranking.no_equivalent) is not bool:
         raise ValueError("optional no-equivalent decision must be boolean")
     if any(type(index) is not int or not 0 <= index < count for index in ranking.indices):
@@ -325,7 +333,7 @@ def rerank(first: Ranker, score_pairs: PairScorer, *, depth: int) -> Ranker:
         if len(scores) != len(head) or not all(math.isfinite(score) for score in scores):
             raise ValueError("reranker must return one finite score per candidate")
         reordered = tuple(index for _, index in sorted(zip(scores, head), key=lambda pair: -pair[0]))
-        return Ranking(reordered + initial.indices[depth:])
+        return Ranking(reordered + initial.indices[depth:], initial.no_equivalent, initial.no_equivalent_probability)
 
     return rank
 
@@ -354,12 +362,40 @@ def _quality(indices, relevant):
     return float(first == 1), 1 / first if first else 0.0, len(relevant.intersection(indices[:5])) / len(relevant)
 
 
+def _precision_recall_curve(scores, none_count, other_count):
+    tp = fp = auc = ap = 0.0
+    for _, bucket in groupby(sorted(scores, reverse=True), key=lambda row: row[0]):
+        outcomes = [flag for _, flag in bucket]
+        added_tp, added_fp = outcomes.count(True), outcomes.count(False)
+        auc += (tp + added_tp / 2) * added_fp
+        tp += added_tp
+        fp += added_fp
+        ap += (added_tp / none_count) * tp / (tp + fp)
+    return auc / (none_count * other_count), ap
+
+
+def _calibration(rows):
+    scores = [(rank.no_equivalent_probability, not positive) for positive, rank in rows
+              if rank.no_equivalent_probability is not None]
+    result = {"probability_count": len(scores), "auroc": None, "average_precision": None, "ece_10": None}
+    none_count = sum(flag for _, flag in scores)
+    if len(scores) != len(rows) or none_count in (0, len(scores)):
+        return result
+    auroc, ap = _precision_recall_curve(scores, none_count, len(scores) - none_count)
+    bins = defaultdict(list)
+    for probability, observed in scores:
+        bins[min(9, int(probability * 10))].append(probability - observed)
+    ece = sum(abs(math.fsum(errors)) for errors in bins.values()) / len(scores)
+    return dict(result, auroc=auroc, average_precision=ap, ece_10=ece)
+
+
 def _open_set(rows):
-    positives = [decision for positive, decision in rows if positive]
-    negatives = [decision for positive, decision in rows if not positive]
+    positives = [rank.no_equivalent for positive, rank in rows if positive]
+    negatives = [rank.no_equivalent for positive, rank in rows if not positive]
     report = {
         "positive_labels": len(positives), "explicit_no_equivalent_labels": len(negatives),
-        "decision_count": sum(decision is not None for _, decision in rows),
+        "decision_count": len(rows) - positives.count(None) - negatives.count(None),
+        "calibration": _calibration(rows),
         "status": "no_explicit_labels", "no_equivalent_recall": None, "positive_acceptance": None,
     }
     if negatives:
@@ -371,13 +407,14 @@ def _open_set(rows):
 
 
 def _run(method, holdout, courses):
-    values, latencies, decisions = [], [], []
+    values, latencies, decisions, matches = [], [], [], []
     for query in holdout:
         text, candidates, ids = _case_inputs(query, courses)
         ranking, latency = _measure(method, text, candidates)
         latencies.append(latency)
         relevant = {index for index, course_id in enumerate(ids) if course_id in query.equivalent_ids}
-        decisions.append((bool(relevant), ranking.no_equivalent))
+        decisions.append((bool(relevant), ranking))
+        matches.append(_acceptance_row(ranking, relevant))
         if relevant:
             values.append(_quality(ranking.indices, relevant))
     latencies.sort()
@@ -386,7 +423,7 @@ def _run(method, holdout, courses):
         "latency_ms": {"p50": _percentile(latencies, .5), "p95": _percentile(latencies, .95)},
         "open_set": _open_set(decisions),
     }
-    return row, values
+    return row, values, matches
 
 
 def _bootstrap_columns(columns, families, draws):
@@ -434,16 +471,76 @@ def _validate_methods(methods, draws):
         raise ValueError("methods need nonblank names and pins")
 
 
+def _acceptance_row(ranking, relevant):
+    probability = ranking.no_equivalent_probability
+    return None if probability is None or not ranking.indices else (1 - probability, ranking.indices[0] in relevant)
+
+
+def _operating_point(rows, target):
+    ordered = sorted((row for row in rows if row is not None), reverse=True)
+    support = successes = 0
+    selected = None
+    for confidence, bucket in groupby(ordered, key=lambda row: row[0]):
+        outcomes = [correct for _, correct in bucket]
+        support += len(outcomes)
+        successes += sum(outcomes)
+        if _wilson(successes, support)[0] >= target:
+            selected = confidence
+    return selected
+
+
+def _at_threshold(rows, threshold):
+    accepted = [correct for row in rows if row is not None for confidence, correct in (row,) if confidence >= threshold]
+    successes = sum(accepted)
+    return {
+        "correct": successes, "accepted": len(accepted), "n": len(rows),
+        "precision": successes / len(accepted) if accepted else None,
+        "precision_wilson_95": _wilson(successes, len(accepted)),
+    }
+
+
+def _development_threshold(method, target, dev, courses):
+    rows = []
+    for query in dev:
+        text, candidates, ids = _case_inputs(query, courses)
+        ranking, _ = _measure(method, text, candidates)
+        relevant = {index for index, course_id in enumerate(ids) if course_id in query.equivalent_ids}
+        rows.append(_acceptance_row(ranking, relevant))
+    cutoff = _operating_point(rows, target)
+    return {
+        "dev_n": len(rows),
+        "target_lower_precision": target,
+        "threshold": cutoff,
+        "dev": _at_threshold(rows, cutoff) if cutoff is not None else None,
+    }
+
+
+def _score_method(method, benchmark, holdout, courses, precision_target):
+    development = None
+    if precision_target is not None:
+        dev = sorted((query for query in benchmark.queries if query.split == "dev"), key=lambda query: query.query_id)
+        development = _development_threshold(method, precision_target, dev, courses)
+    row, quality, matches = _run(method, holdout, courses)
+    if development is not None:
+        threshold = development["threshold"]
+        row["abstention"] = dict(development, holdout=_at_threshold(matches, threshold) if threshold is not None else None)
+    return row, quality
+
+
 def evaluate(benchmark: Benchmark, methods: Sequence[Method], *, expected_digest: str | None = None,
-             draws: int = 10_000) -> dict:
+             draws: int = 10_000, precision_target: float | None = None) -> dict:
     """Measure every method on the same frozen, label-blind holdout."""
     audit = preflight(benchmark)
     _validate_digest(benchmark, expected_digest, audit)
     _validate_methods(methods, draws)
+    _validate_probability(precision_target)
     courses = {course.course_id: course for course in benchmark.courses}
     holdout = sorted((query for query in benchmark.queries if query.split == "holdout"), key=lambda row: row.query_id)
     families = [_key(courses[query.course_id].family) for query in holdout if query.equivalent_ids]
-    measured = {method.name: _run(method, holdout, courses) for method in methods}
+    measured = {
+        method.name: _score_method(method, benchmark, holdout, courses, precision_target)
+        for method in methods
+    }
     reports = {}
     for name, (row, quality) in measured.items():
         row["ranking"] = _metric_report(quality, families, draws)

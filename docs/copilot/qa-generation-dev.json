@@ -1,0 +1,59 @@
+{
+  "run": {
+    "kind": "local_baseline_run",
+    "model": "qwen2.5:7b",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "split": "development",
+    "seed": 0,
+    "temperature": 0,
+    "case_count": 8,
+    "runner_sha256": "ede976204109bdcdaae87436001e953386b5c44ac9d0d55af9e5ec3c6a40ba1c",
+    "inputs": {
+      "questions.jsonl": "ffa0e47a38d9b45504483c6b8a3bdf0d6255e2d252db7ea85eded747d97d4429",
+      "split_manifest.json": "c198775184e506c11d371db92ec2652d4d8bf03bada64262767841cdf116b7d5",
+      "evidence.jsonl": "15f37deac920215147377fbabc61984032477e609aafdfe758baa48c7fda8b69"
+    }
+  },
+  "prediction_sha256": "0eaaa631a8232adc22c99be83407458448fca0c5b869ae5999f147a7d682e6af",
+  "methods": {
+    "closed_book": {
+      "n": 8,
+      "parsed": 8,
+      "dispositions": {
+        "abstain": 6,
+        "answer": 1,
+        "clarify": 1
+      },
+      "reference_disposition_matches": 1,
+      "wilson95_disposition": [
+        0.02241749145005667,
+        0.4708881822128535
+      ],
+      "seconds_p50": 17.792,
+      "seconds_p95_nearest_rank": 23.992,
+      "paid_provider_cost_usd": 0,
+      "accuracy": null,
+      "unsafe_affirmative_rate": null,
+      "citation_precision": null
+    },
+    "naive_rag": {
+      "n": 8,
+      "parsed": 8,
+      "dispositions": {
+        "answer": 2,
+        "abstain": 6
+      },
+      "reference_disposition_matches": 3,
+      "wilson95_disposition": [
+        0.13684428582359742,
+        0.6942576053973727
+      ],
+      "seconds_p50": 22.921,
+      "seconds_p95_nearest_rank": 27.648,
+      "paid_provider_cost_usd": 0,
+      "accuracy": null,
+      "unsafe_affirmative_rate": null,
+      "citation_precision": null
+    }
+  }
+}

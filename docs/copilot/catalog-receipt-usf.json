@@ -1,0 +1,22 @@
+{
+  "provider": "USF",
+  "edition": "2022-2023",
+  "source": "https://catalog.usf.edu/mime/media/3/4981/2022-2023%2BCatalog.FINAL.pdf",
+  "pdf_sha256": "4cac0ef47d3a7e062b73b0e824d8009a4ef4ddec48a1660867c43b533ff1f9a6",
+  "pdf_bytes": 12588308,
+  "local_file_modification_utc": "2026-12-06T21:35:22+00:00",
+  "catalog_pages": 2426,
+  "toc_entries": 0,
+  "sample_pages": [
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175
+  ],
+  "text_pages": 7,
+  "control_character_pages": [],
+  "parser": "1.27.2.3"
+}

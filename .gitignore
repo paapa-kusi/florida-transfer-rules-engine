@@ -24,3 +24,9 @@ test-results/
 release-manifest.DRAFT.json
 release.json
 .release-attempt-*.json
+
+# QA intake can contain withdrawn or rights-quarantined questions.
+/benchmarks/copilot/qa/expansion/questions.jsonl
+/benchmarks/copilot/qa/expansion/sources.jsonl
+/benchmarks/copilot/qa/expansion/intake_manifest.json
+/benchmarks/copilot/qa/expansion/README.md

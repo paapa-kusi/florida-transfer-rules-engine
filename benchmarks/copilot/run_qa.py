@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent / "qa"
 SCHEMA = {
     "type": "object",
     "properties": {
-        "disposition": {"enum": ["answer", "clarify", "abstain"]},
+        "disposition": {"type": "string", "enum": ["answer", "clarify", "abstain"]},
         "answer": {"type": "string"},
         "citations": {"type": "array", "items": {"type": "string"}},
     },
