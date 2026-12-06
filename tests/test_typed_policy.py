@@ -331,6 +331,33 @@ class AsOfTests(unittest.TestCase):
         self.assertEqual(tp.evaluate(clas(), bounded).status, tp.Status.NOT_MET)
 
 
+class TermAuthorityTests(unittest.TestCase):
+    def test_expired_bounded_rule_cannot_answer_even_after_target_term(self):
+        baseline = tp.default_registry()
+        registry = tp.Registry(
+            dataclasses.replace(clause, applies_onward=False) if clause.role == "UF_PHY2_TERM_RULE" else clause
+            for clause in baseline.clauses
+        )
+        out = tp.evaluate(clas(target_term=tp.Term(2027, "FALL"), evaluation_date=date(2028, 1, 1),
+                               observation_date=date(2028, 1, 1)), registry)
+        self.assertEqual((out.status, out.reason, out.cited_clause_ids), (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT, ()))
+
+    def test_incomplete_or_mismatched_rule_metadata_does_not_control(self):
+        baseline = tp.default_registry()
+        for fact, role, changes in (
+            (clas(), "UF_PHY2_TERM_RULE", {"from_term": None}),
+            (clas(term_kind=tp.TermKind.UNKNOWN), "UF_PHY2_TERM_RULE", {"term_kind": tp.TermKind.UNKNOWN}),
+            (irsc(), "PARTNER_TERM", {"from_term": None}),
+            (irsc(), "PARTNER_TERM", {"term_kind": tp.TermKind.APPLICATION}),
+        ):
+            with self.subTest(role=role, changes=changes):
+                registry = tp.Registry(dataclasses.replace(clause, **changes) if clause.role == role else clause
+                                       for clause in baseline.clauses)
+                out = tp.evaluate(fact, registry)
+                self.assertEqual((out.status, out.reason, out.cited_clause_ids),
+                                 (tp.Status.ABSTAIN, tp.Reason.INSUFFICIENT_EVIDENCE, ()))
+
+
 class RegistryInputTests(unittest.TestCase):
     def rows(self):
         return json.loads((ROOT / "policy/florida-typed-clauses.json").read_text())["clauses"]

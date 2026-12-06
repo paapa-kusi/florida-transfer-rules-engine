@@ -476,6 +476,31 @@ class Registry:
     def find(self, scope, subject, role):
         return [c for c in self.clauses if (c.scope, c.subject, c.role) == (scope, subject, role)]
 
+    def visible(self, fact, role):
+        visible, exclusions = [], []
+        for clause in self.find(fact.scope, fact.subject, role):
+            usable, note = self._visibility(clause, fact.effective_cutoff)
+            if usable:
+                visible.append(clause)
+            elif note not in exclusions:
+                exclusions.append(note)
+        return visible, tuple(exclusions)
+
+    def _visibility(self, clause, cutoff):
+        """(usable, note). Published or observed by the cutoff, and not modified after it unless the registry holds an
+        authenticated pre-cutoff artifact for the clause (see verified_artifact; a digest alone is not one).
+        A modification date after the cutoff means the wording at the cutoff is unknown.
+        The cutoff is always the fact's effective cutoff. A publication date anchors visibility; it does not move the
+        separate observation date of the snapshot."""
+        anchor = clause.publication_date or clause.source_observed_date
+        if anchor > cutoff:
+            return False, "SOURCE_NOT_YET_PUBLISHED" if clause.publication_date else "SOURCE_NOT_YET_OBSERVED"
+        if clause.last_modified_date and clause.last_modified_date > cutoff \
+                and self.verified_artifact(clause, cutoff) is None:
+            return False, "SOURCE_MODIFIED_AFTER_CUTOFF"
+        return True, None
+
+
     def checklist(self, scope, subject):
         found = [c for c in self.checklists if (c.scope, c.subject) == (scope, subject)]
         return found[0] if len(found) == 1 else None
@@ -569,25 +594,6 @@ class Output:
         }
 
 
-def _visibility(clause, cutoff, registry):
-    """(usable, note). Published or observed by the cutoff, and not modified after it unless the registry holds an
-    authenticated pre-cutoff artifact for the clause (see Registry.verified_artifact; a digest alone is not one).
-    A modification date after the cutoff means the wording at the cutoff is unknown.
-    The cutoff is always the fact's effective cutoff. A publication date anchors visibility; it does not move the
-    separate observation date of the snapshot."""
-    anchor = clause.publication_date or clause.source_observed_date
-    if anchor > cutoff:
-        return False, "SOURCE_NOT_YET_PUBLISHED" if clause.publication_date else "SOURCE_NOT_YET_OBSERVED"
-    if clause.last_modified_date and clause.last_modified_date > cutoff \
-            and registry.verified_artifact(clause, cutoff) is None:
-        return False, "SOURCE_MODIFIED_AFTER_CUTOFF"
-    return True, None
-
-
-def _visible(clause, cutoff, registry):
-    return _visibility(clause, cutoff, registry)[0]
-
-
 def _after_date(term, when):
     """True only when the whole term is certainly later than the date; terms carry no calendar dates here."""
     return term.year > when.year
@@ -635,23 +641,15 @@ class _Run:
 
     def clause(self, role):
         """Return (visible clause, qualifiers). A role missing from the registry is not evidence."""
-        found = self.registry.find(self.fact.scope, self.fact.subject, role)
-        checks = [(c, _visibility(c, self.fact.effective_cutoff, self.registry)) for c in found]
-        visible = [c for c, (ok, _) in checks if ok]
+        visible, exclusions = self.registry.visible(self.fact, role)
         if len(visible) > 1:
             raise _Conflict(role, visible)
         if visible:
             return visible[0], ()
-        if found:
-            return None, tuple(dict.fromkeys(note for _, (_, note) in checks))
-        return None, ("SOURCE_MISSING:" + role,)
+        return None, exclusions or ("SOURCE_MISSING:" + role,)
 
     def context(self):
-        return [c for role in CONTEXT_ROLES for c in self.registry.find(self.fact.scope, self.fact.subject, role)
-                if _visible(c, self.fact.effective_cutoff, self.registry)]
-
-    def aligned(self, clause):
-        return clause.source_observed_date == self.fact.observation_date
+        return [c for role in CONTEXT_ROLES for c in self.registry.visible(self.fact, role)[0]]
 
     def unsupported_question(self):
         names = (f"question:{self.fact.question.name}",) + self.unevaluated
@@ -675,6 +673,8 @@ def _restricted_major(run):
     rule, notes_b = run.clause("UF_PHY2_TERM_RULE")
     if courses is None or rule is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes_a + notes_b, text="The controlling clauses are not visible at the evaluation date.")
+    if rule.from_term is None or rule.term_kind in (None, TermKind.UNKNOWN):
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("RULE_TERM_NOT_ESTABLISHED",))
     if fact.term_kind is not rule.term_kind:
         return run.abstain(Reason.TERM_KIND_MISMATCH, (f"RULE_KEYED_TO_{rule.term_kind.name}_TERM",),
                            text="The rule is keyed to a different kind of term; the kind is not inferred.")
@@ -685,9 +685,10 @@ def _restricted_major(run):
                            text="The modeled rule starts at a later term; earlier terms are outside this slice.")
     cited = (courses.clause_id, rule.clause_id)
     notes = tuple(dict.fromkeys(_stamp(courses, fact) + _stamp(rule, fact)))
+    if not rule.applies_onward and fact.target_term > rule.from_term:
+        return run.abstain(Reason.TEMPORAL_LIMIT, ("RULE_NOT_STATED_ONWARD",), text="The rule is not stated to continue past its first term and the target term follows the observation."
+                           if _after_date(fact.target_term, fact.reference_date) else "The rule is not stated to continue past its first term.")
     if _after_date(fact.target_term, fact.reference_date):
-        if not rule.applies_onward and fact.target_term > rule.from_term:
-            return run.abstain(Reason.TEMPORAL_LIMIT, ("RULE_NOT_STATED_ONWARD",), text="The rule is not stated to continue past its first term and the target term follows the observation.")
         notes += ("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED",)
     if fact.question is Question.REQUIRED_COURSE_CHECKLIST:
         return _checklist(run, courses, rule, cited, notes)
@@ -758,7 +759,7 @@ def _present_tense(run, role):
     clause, notes = run.clause(role)
     if clause is None:
         return None, run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, context=run.context())
-    if not run.aligned(clause):
+    if clause.source_observed_date != run.fact.observation_date:
         return None, run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("OBSERVATION_DATE_MISMATCH",), context=run.context(),
                                  text="A present-tense page supports only the date it was observed.")
     return clause, None
@@ -861,6 +862,8 @@ def _partner_route(run):
     if partner is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, context=run.context(),
                            text="No visible partner-term statement; proposals and recommendations do not establish one.")
+    if partner.term_kind is not TermKind.ENTRY or partner.from_term is None:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("RULE_TERM_NOT_ESTABLISHED",), context=run.context())
     if fact.target_term < partner.from_term:
         return run.out(Status.PRELAUNCH_NOT_AVAILABLE, cited=(partner.clause_id,), context=run.context(),
                        temporal="entry_term_before_partner_term",
@@ -880,7 +883,7 @@ def evaluate(fact, registry=None):
     if fact.question_as_of is AsOf.OBSERVATION_DATE and fact.observation_date > fact.effective_cutoff:
         return run.abstain(Reason.TEMPORAL_LIMIT, ("OBSERVATION_AFTER_EVIDENCE_CUTOFF",),
                            text="The snapshot was recorded after the effective evidence cutoff, so it cannot answer an observation-date question.")
-    rescissions = [c for c in run.registry.find(fact.scope, fact.subject, "RESCISSION") if _visible(c, fact.effective_cutoff, run.registry)]
+    rescissions, _ = run.registry.visible(fact, "RESCISSION")
     if rescissions:
         return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
                            text="A visible rescission conflicts with the claims; none is inferred when absent.")
