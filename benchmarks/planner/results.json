@@ -1,0 +1,1268 @@
+{
+  "fixtures": {
+    "authority_sha256": "e517d6f161bdbaaa4273a79b4a66fd5d013ec5e1e572850af7c26d7d032a2d13",
+    "questions_sha256": "28e7045d099e3226c2e3aa2286c3c6d8d154fed101f438c01028fbe431059564"
+  },
+  "methods": {
+    "direct": {
+      "edge_precision": {
+        "matches": 22,
+        "n": 22,
+        "rate": 1.0
+      },
+      "edge_recall": {
+        "matches": 22,
+        "n": 72,
+        "rate": 0.3055555555555556
+      },
+      "exact_edges": {
+        "matches": 0,
+        "n": 8,
+        "rate": 0.0,
+        "wilson_95_descriptive": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "scope_abstention": {
+        "matches": 1,
+        "n": 1,
+        "rate": 1.0,
+        "wilson_95_descriptive": [
+          0.20654931437723745,
+          1.0
+        ]
+      }
+    },
+    "graph": {
+      "edge_precision": {
+        "matches": 72,
+        "n": 72,
+        "rate": 1.0
+      },
+      "edge_recall": {
+        "matches": 72,
+        "n": 72,
+        "rate": 1.0
+      },
+      "exact_edges": {
+        "matches": 8,
+        "n": 8,
+        "rate": 1.0,
+        "wilson_95_descriptive": [
+          0.6755924351161198,
+          1.0
+        ]
+      },
+      "scope_abstention": {
+        "matches": 1,
+        "n": 1,
+        "rate": 1.0,
+        "wilson_95_descriptive": [
+          0.20654931437723745,
+          1.0
+        ]
+      }
+    },
+    "lexical_subset": {
+      "edge_precision": {
+        "matches": 56,
+        "n": 56,
+        "rate": 1.0
+      },
+      "edge_recall": {
+        "matches": 56,
+        "n": 72,
+        "rate": 0.7777777777777778
+      },
+      "exact_edges": {
+        "matches": 6,
+        "n": 8,
+        "rate": 0.75,
+        "wilson_95_descriptive": [
+          0.40927543031016883,
+          0.9285207872478909
+        ]
+      },
+      "scope_abstention": {
+        "matches": 1,
+        "n": 1,
+        "rate": 1.0,
+        "wilson_95_descriptive": [
+          0.20654931437723745,
+          1.0
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "direct": {
+        "edges": [
+          [
+            "ACG 3101",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2071"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": null
+      },
+      "expected_abstention": false,
+      "expected_edges": [
+        [
+          "ACG 2071",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3101",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3101",
+          "ACG 2071"
+        ]
+      ],
+      "graph": {
+        "edges": [
+          [
+            "ACG 2071",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2071"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": []
+      },
+      "id": "uf-acg-3101",
+      "lexical_subset": {
+        "edges": [
+          [
+            "ACG 2071",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2071"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": []
+      }
+    },
+    {
+      "direct": {
+        "edges": [
+          [
+            "ACG 3401",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3401",
+            "CGS 2531"
+          ],
+          [
+            "ACG 3401",
+            "ISM 3013"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": null
+      },
+      "expected_abstention": false,
+      "expected_edges": [
+        [
+          "ACG 2071",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3401",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3401",
+          "ACG 2071"
+        ],
+        [
+          "ACG 3401",
+          "CGS 2531"
+        ],
+        [
+          "ACG 3401",
+          "ISM 3013"
+        ]
+      ],
+      "graph": {
+        "edges": [
+          [
+            "ACG 2071",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3401",
+            "CGS 2531"
+          ],
+          [
+            "ACG 3401",
+            "ISM 3013"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "CGS 2531",
+          "ISM 3013"
+        ]
+      },
+      "id": "uf-acg-3401",
+      "lexical_subset": {
+        "edges": [
+          [
+            "ACG 2071",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3401",
+            "CGS 2531"
+          ],
+          [
+            "ACG 3401",
+            "ISM 3013"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "CGS 2531",
+          "ISM 3013"
+        ]
+      }
+    },
+    {
+      "direct": {
+        "edges": [
+          [
+            "ACG 4341",
+            "ACG 3101"
+          ],
+          [
+            "ACG 4341",
+            "ACG 3401"
+          ],
+          [
+            "ACG 4341",
+            "MAC 2234"
+          ],
+          [
+            "ACG 4341",
+            "MAC 2312"
+          ],
+          [
+            "ACG 4341",
+            "QMB 3250"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": null
+      },
+      "expected_abstention": false,
+      "expected_edges": [
+        [
+          "ACG 2071",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3101",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3101",
+          "ACG 2071"
+        ],
+        [
+          "ACG 3401",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3401",
+          "ACG 2071"
+        ],
+        [
+          "ACG 3401",
+          "CGS 2531"
+        ],
+        [
+          "ACG 3401",
+          "ISM 3013"
+        ],
+        [
+          "ACG 4341",
+          "ACG 3101"
+        ],
+        [
+          "ACG 4341",
+          "ACG 3401"
+        ],
+        [
+          "ACG 4341",
+          "MAC 2234"
+        ],
+        [
+          "ACG 4341",
+          "MAC 2312"
+        ],
+        [
+          "ACG 4341",
+          "QMB 3250"
+        ],
+        [
+          "MAC 2312",
+          "MAC 2311"
+        ],
+        [
+          "MAC 2312",
+          "MAC 3472"
+        ]
+      ],
+      "graph": {
+        "edges": [
+          [
+            "ACG 2071",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3401",
+            "CGS 2531"
+          ],
+          [
+            "ACG 3401",
+            "ISM 3013"
+          ],
+          [
+            "ACG 4341",
+            "ACG 3101"
+          ],
+          [
+            "ACG 4341",
+            "ACG 3401"
+          ],
+          [
+            "ACG 4341",
+            "MAC 2234"
+          ],
+          [
+            "ACG 4341",
+            "MAC 2312"
+          ],
+          [
+            "ACG 4341",
+            "QMB 3250"
+          ],
+          [
+            "MAC 2312",
+            "MAC 2311"
+          ],
+          [
+            "MAC 2312",
+            "MAC 3472"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "CGS 2531",
+          "ISM 3013",
+          "MAC 2234",
+          "MAC 2311",
+          "MAC 3472",
+          "QMB 3250"
+        ]
+      },
+      "id": "uf-acg-4341",
+      "lexical_subset": {
+        "edges": [
+          [
+            "ACG 2071",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3401",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3401",
+            "CGS 2531"
+          ],
+          [
+            "ACG 3401",
+            "ISM 3013"
+          ],
+          [
+            "ACG 4341",
+            "ACG 3101"
+          ],
+          [
+            "ACG 4341",
+            "ACG 3401"
+          ],
+          [
+            "ACG 4341",
+            "MAC 2234"
+          ],
+          [
+            "ACG 4341",
+            "MAC 2312"
+          ],
+          [
+            "ACG 4341",
+            "QMB 3250"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "ACG 2021",
+          "CGS 2531",
+          "ISM 3013",
+          "MAC 2234",
+          "MAC 2312",
+          "QMB 3250"
+        ]
+      }
+    },
+    {
+      "direct": {
+        "edges": [
+          [
+            "MAC 2313",
+            "MAC 2312"
+          ],
+          [
+            "MAC 2313",
+            "MAC 2512"
+          ],
+          [
+            "MAC 2313",
+            "MAC 3473"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": null
+      },
+      "expected_abstention": false,
+      "expected_edges": [
+        [
+          "MAC 2312",
+          "MAC 2311"
+        ],
+        [
+          "MAC 2312",
+          "MAC 3472"
+        ],
+        [
+          "MAC 2313",
+          "MAC 2312"
+        ],
+        [
+          "MAC 2313",
+          "MAC 2512"
+        ],
+        [
+          "MAC 2313",
+          "MAC 3473"
+        ],
+        [
+          "MAC 3473",
+          "MAC 2311"
+        ],
+        [
+          "MAC 3473",
+          "MAC 3472"
+        ]
+      ],
+      "graph": {
+        "edges": [
+          [
+            "MAC 2312",
+            "MAC 2311"
+          ],
+          [
+            "MAC 2312",
+            "MAC 3472"
+          ],
+          [
+            "MAC 2313",
+            "MAC 2312"
+          ],
+          [
+            "MAC 2313",
+            "MAC 2512"
+          ],
+          [
+            "MAC 2313",
+            "MAC 3473"
+          ],
+          [
+            "MAC 3473",
+            "MAC 2311"
+          ],
+          [
+            "MAC 3473",
+            "MAC 3472"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "MAC 2311",
+          "MAC 2512",
+          "MAC 3472"
+        ]
+      },
+      "id": "uf-mac-2313",
+      "lexical_subset": {
+        "edges": [
+          [
+            "MAC 2312",
+            "MAC 2311"
+          ],
+          [
+            "MAC 2312",
+            "MAC 3472"
+          ],
+          [
+            "MAC 2313",
+            "MAC 2312"
+          ],
+          [
+            "MAC 2313",
+            "MAC 2512"
+          ],
+          [
+            "MAC 2313",
+            "MAC 3473"
+          ],
+          [
+            "MAC 3473",
+            "MAC 2311"
+          ],
+          [
+            "MAC 3473",
+            "MAC 3472"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "MAC 2311",
+          "MAC 2512",
+          "MAC 3472"
+        ]
+      }
+    },
+    {
+      "direct": {
+        "edges": [
+          [
+            "MAP 4341",
+            "MAP 2302"
+          ],
+          [
+            "MAP 4341",
+            "MAP 4305"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": null
+      },
+      "expected_abstention": false,
+      "expected_edges": [
+        [
+          "MAC 2312",
+          "MAC 2311"
+        ],
+        [
+          "MAC 2312",
+          "MAC 3472"
+        ],
+        [
+          "MAC 2313",
+          "MAC 2312"
+        ],
+        [
+          "MAC 2313",
+          "MAC 2512"
+        ],
+        [
+          "MAC 2313",
+          "MAC 3473"
+        ],
+        [
+          "MAC 3473",
+          "MAC 2311"
+        ],
+        [
+          "MAC 3473",
+          "MAC 3472"
+        ],
+        [
+          "MAP 2302",
+          "MAC 2312"
+        ],
+        [
+          "MAP 2302",
+          "MAC 2512"
+        ],
+        [
+          "MAP 2302",
+          "MAC 3473"
+        ],
+        [
+          "MAP 4305",
+          "EGM 3344"
+        ],
+        [
+          "MAP 4305",
+          "MAP 2302"
+        ],
+        [
+          "MAP 4305",
+          "MAS 3114"
+        ],
+        [
+          "MAP 4305",
+          "MAS 4105"
+        ],
+        [
+          "MAP 4341",
+          "MAP 2302"
+        ],
+        [
+          "MAP 4341",
+          "MAP 4305"
+        ],
+        [
+          "MAS 3114",
+          "MAC 2312"
+        ],
+        [
+          "MAS 3114",
+          "MAC 2512"
+        ],
+        [
+          "MAS 3114",
+          "MAC 3473"
+        ],
+        [
+          "MAS 4105",
+          "MAC 2313"
+        ],
+        [
+          "MAS 4105",
+          "MAC 3474"
+        ],
+        [
+          "MAS 4105",
+          "MAS 3300"
+        ],
+        [
+          "MAS 4105",
+          "MHF 3202"
+        ]
+      ],
+      "graph": {
+        "edges": [
+          [
+            "MAC 2312",
+            "MAC 2311"
+          ],
+          [
+            "MAC 2312",
+            "MAC 3472"
+          ],
+          [
+            "MAC 2313",
+            "MAC 2312"
+          ],
+          [
+            "MAC 2313",
+            "MAC 2512"
+          ],
+          [
+            "MAC 2313",
+            "MAC 3473"
+          ],
+          [
+            "MAC 3473",
+            "MAC 2311"
+          ],
+          [
+            "MAC 3473",
+            "MAC 3472"
+          ],
+          [
+            "MAP 2302",
+            "MAC 2312"
+          ],
+          [
+            "MAP 2302",
+            "MAC 2512"
+          ],
+          [
+            "MAP 2302",
+            "MAC 3473"
+          ],
+          [
+            "MAP 4305",
+            "EGM 3344"
+          ],
+          [
+            "MAP 4305",
+            "MAP 2302"
+          ],
+          [
+            "MAP 4305",
+            "MAS 3114"
+          ],
+          [
+            "MAP 4305",
+            "MAS 4105"
+          ],
+          [
+            "MAP 4341",
+            "MAP 2302"
+          ],
+          [
+            "MAP 4341",
+            "MAP 4305"
+          ],
+          [
+            "MAS 3114",
+            "MAC 2312"
+          ],
+          [
+            "MAS 3114",
+            "MAC 2512"
+          ],
+          [
+            "MAS 3114",
+            "MAC 3473"
+          ],
+          [
+            "MAS 4105",
+            "MAC 2313"
+          ],
+          [
+            "MAS 4105",
+            "MAC 3474"
+          ],
+          [
+            "MAS 4105",
+            "MAS 3300"
+          ],
+          [
+            "MAS 4105",
+            "MHF 3202"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "EGM 3344",
+          "MAC 2311",
+          "MAC 2512",
+          "MAC 3472",
+          "MAC 3474",
+          "MAS 3300",
+          "MHF 3202"
+        ]
+      },
+      "id": "uf-map-4341",
+      "lexical_subset": {
+        "edges": [
+          [
+            "MAP 2302",
+            "MAC 2312"
+          ],
+          [
+            "MAP 2302",
+            "MAC 2512"
+          ],
+          [
+            "MAP 2302",
+            "MAC 3473"
+          ],
+          [
+            "MAP 4305",
+            "EGM 3344"
+          ],
+          [
+            "MAP 4305",
+            "MAP 2302"
+          ],
+          [
+            "MAP 4305",
+            "MAS 3114"
+          ],
+          [
+            "MAP 4305",
+            "MAS 4105"
+          ],
+          [
+            "MAP 4341",
+            "MAP 2302"
+          ],
+          [
+            "MAP 4341",
+            "MAP 4305"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "EGM 3344",
+          "MAC 2312",
+          "MAC 2512",
+          "MAC 3473",
+          "MAS 3114",
+          "MAS 4105"
+        ]
+      }
+    },
+    {
+      "direct": {
+        "edges": [
+          [
+            "CHM 2211",
+            "CHM 2210"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2212"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": null
+      },
+      "expected_abstention": false,
+      "expected_edges": [
+        [
+          "CHM 2210",
+          "CHM 2046"
+        ],
+        [
+          "CHM 2210",
+          "CHM 2047"
+        ],
+        [
+          "CHM 2210",
+          "CHM 2051"
+        ],
+        [
+          "CHM 2210",
+          "CHM 2096"
+        ],
+        [
+          "CHM 2211",
+          "CHM 2210"
+        ],
+        [
+          "CHM 2211",
+          "CHM 2212"
+        ]
+      ],
+      "graph": {
+        "edges": [
+          [
+            "CHM 2210",
+            "CHM 2046"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2047"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2051"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2096"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2210"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2212"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "CHM 2046",
+          "CHM 2047",
+          "CHM 2051",
+          "CHM 2096",
+          "CHM 2212"
+        ]
+      },
+      "id": "uf-chm-2211",
+      "lexical_subset": {
+        "edges": [
+          [
+            "CHM 2210",
+            "CHM 2046"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2047"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2051"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2096"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2210"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2212"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "CHM 2046",
+          "CHM 2047",
+          "CHM 2051",
+          "CHM 2096",
+          "CHM 2212"
+        ]
+      }
+    },
+    {
+      "direct": {
+        "edges": [
+          [
+            "CHM 3610",
+            "CHM 2211"
+          ],
+          [
+            "CHM 3610",
+            "CHM 2213"
+          ],
+          [
+            "CHM 3610",
+            "CHM 3217"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": null
+      },
+      "expected_abstention": false,
+      "expected_edges": [
+        [
+          "CHM 2210",
+          "CHM 2046"
+        ],
+        [
+          "CHM 2210",
+          "CHM 2047"
+        ],
+        [
+          "CHM 2210",
+          "CHM 2051"
+        ],
+        [
+          "CHM 2210",
+          "CHM 2096"
+        ],
+        [
+          "CHM 2211",
+          "CHM 2210"
+        ],
+        [
+          "CHM 2211",
+          "CHM 2212"
+        ],
+        [
+          "CHM 3610",
+          "CHM 2211"
+        ],
+        [
+          "CHM 3610",
+          "CHM 2213"
+        ],
+        [
+          "CHM 3610",
+          "CHM 3217"
+        ]
+      ],
+      "graph": {
+        "edges": [
+          [
+            "CHM 2210",
+            "CHM 2046"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2047"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2051"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2096"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2210"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2212"
+          ],
+          [
+            "CHM 3610",
+            "CHM 2211"
+          ],
+          [
+            "CHM 3610",
+            "CHM 2213"
+          ],
+          [
+            "CHM 3610",
+            "CHM 3217"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "CHM 2046",
+          "CHM 2047",
+          "CHM 2051",
+          "CHM 2096",
+          "CHM 2212",
+          "CHM 2213",
+          "CHM 3217"
+        ]
+      },
+      "id": "uf-chm-3610",
+      "lexical_subset": {
+        "edges": [
+          [
+            "CHM 2210",
+            "CHM 2046"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2047"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2051"
+          ],
+          [
+            "CHM 2210",
+            "CHM 2096"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2210"
+          ],
+          [
+            "CHM 2211",
+            "CHM 2212"
+          ],
+          [
+            "CHM 3610",
+            "CHM 2211"
+          ],
+          [
+            "CHM 3610",
+            "CHM 2213"
+          ],
+          [
+            "CHM 3610",
+            "CHM 3217"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": [
+          "CHM 2046",
+          "CHM 2047",
+          "CHM 2051",
+          "CHM 2096",
+          "CHM 2212",
+          "CHM 2213",
+          "CHM 3217"
+        ]
+      }
+    },
+    {
+      "direct": {
+        "edges": [
+          [
+            "ACG 4201",
+            "ACG 3111"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": null
+      },
+      "expected_abstention": false,
+      "expected_edges": [
+        [
+          "ACG 2071",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3101",
+          "ACG 2021"
+        ],
+        [
+          "ACG 3101",
+          "ACG 2071"
+        ],
+        [
+          "ACG 3111",
+          "ACG 3101"
+        ],
+        [
+          "ACG 4201",
+          "ACG 3111"
+        ]
+      ],
+      "graph": {
+        "edges": [
+          [
+            "ACG 2071",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3111",
+            "ACG 3101"
+          ],
+          [
+            "ACG 4201",
+            "ACG 3111"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": []
+      },
+      "id": "fsu-acg-4201",
+      "lexical_subset": {
+        "edges": [
+          [
+            "ACG 2071",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2021"
+          ],
+          [
+            "ACG 3101",
+            "ACG 2071"
+          ],
+          [
+            "ACG 3111",
+            "ACG 3101"
+          ],
+          [
+            "ACG 4201",
+            "ACG 3111"
+          ]
+        ],
+        "status": "traced",
+        "unexpanded_courses": []
+      }
+    },
+    {
+      "direct": {
+        "edges": [],
+        "status": "unsupported_scope_or_target"
+      },
+      "expected_abstention": true,
+      "expected_edges": [],
+      "graph": {
+        "edges": [],
+        "status": "unsupported_scope_or_target"
+      },
+      "id": "fsu-acg-4201-unadmitted-edition",
+      "lexical_subset": {
+        "edges": [],
+        "status": "unsupported_scope_or_target"
+      }
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "catalogs": [
+    {
+      "institution": "UF",
+      "catalog_year": "2025-2026",
+      "sources": [
+        {
+          "id": "uf-2025-2026-catalog",
+          "publisher": "University of Florida",
+          "url": "https://catalog.ufl.edu/pdf/2025-2026%20UF%20UGRD%20Catalog.pdf",
+          "pdf_sha256": "337839634a134a31789649da6183755b10c58dd4850031aa7025b4fd2ef44e06",
+          "observed_utc": "2026-12-06T22:03:29Z",
+          "reuse_status": "public_citation_only"
+        }
+      ],
+      "courses": [
+        {
+          "code": "ACG 2021",
+          "span_id": "uf-2025-2026-acg-2021",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 1944,
+          "groups": [],
+          "scope_limits": [
+            "Requires at least sophomore standing."
+          ]
+        },
+        {
+          "code": "ACG 2071",
+          "span_id": "uf-2025-2026-acg-2071",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 1944,
+          "groups": [
+            {
+              "any_of": [
+                "ACG 2021"
+              ],
+              "minimum_grade": null
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "ACG 3101",
+          "span_id": "uf-2025-2026-acg-3101",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 1944,
+          "groups": [
+            {
+              "any_of": [
+                "ACG 2021"
+              ],
+              "minimum_grade": "B"
+            },
+            {
+              "any_of": [
+                "ACG 2071"
+              ],
+              "minimum_grade": "B"
+            }
+          ],
+          "scope_limits": [
+            "Requires at least 70% on each of the Fisher School's financial accounting and managerial competency assessments."
+          ]
+        },
+        {
+          "code": "ACG 3401",
+          "span_id": "uf-2025-2026-acg-3401",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 1944,
+          "groups": [
+            {
+              "any_of": [
+                "ACG 2021"
+              ],
+              "minimum_grade": "B"
+            },
+            {
+              "any_of": [
+                "ACG 2071"
+              ],
+              "minimum_grade": "B"
+            },
+            {
+              "any_of": [
+                "CGS 2531",
+                "ISM 3013"
+              ],
+              "minimum_grade": null
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "ACG 4341",
+          "span_id": "uf-2025-2026-acg-4341",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 1944,
+          "groups": [
+            {
+              "any_of": [
+                "ACG 3101"
+              ],
+              "minimum_grade": "C"
+            },
+            {
+              "any_of": [
+                "ACG 3401"
+              ],
+              "minimum_grade": "C"
+            },
+            {
+              "any_of": [
+                "QMB 3250"
+              ],
+              "minimum_grade": null
+            },
+            {
+              "any_of": [
+                "MAC 2234",
+                "MAC 2312"
+              ],
+              "minimum_grade": null
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "CHM 2210",
+          "span_id": "uf-2025-2026-chm-2210",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2059,
+          "groups": [
+            {
+              "any_of": [
+                "CHM 2046",
+                "CHM 2096",
+                "CHM 2047",
+                "CHM 2051"
+              ],
+              "minimum_grade": null
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "CHM 2211",
+          "span_id": "uf-2025-2026-chm-2211",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2059,
+          "groups": [
+            {
+              "any_of": [
+                "CHM 2210",
+                "CHM 2212"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": [
+            "Requires CHM 2211L as a corequisite."
+          ]
+        },
+        {
+          "code": "CHM 3610",
+          "span_id": "uf-2025-2026-chm-3610",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2060,
+          "groups": [
+            {
+              "any_of": [
+                "CHM 2211",
+                "CHM 2213",
+                "CHM 3217"
+              ],
+              "minimum_grade": null
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "MAC 2312",
+          "span_id": "uf-2025-2026-mac-2312",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2372,
+          "groups": [
+            {
+              "any_of": [
+                "MAC 2311",
+                "MAC 3472"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "MAC 2313",
+          "span_id": "uf-2025-2026-mac-2313",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2373,
+          "groups": [
+            {
+              "any_of": [
+                "MAC 2312",
+                "MAC 2512",
+                "MAC 3473"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "MAC 3473",
+          "span_id": "uf-2025-2026-mac-3473",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2373,
+          "groups": [
+            {
+              "any_of": [
+                "MAC 3472",
+                "MAC 2311"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "MAP 2302",
+          "span_id": "uf-2025-2026-map-2302",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2373,
+          "groups": [
+            {
+              "any_of": [
+                "MAC 2312",
+                "MAC 2512",
+                "MAC 3473"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "MAP 4305",
+          "span_id": "uf-2025-2026-map-4305",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2374,
+          "groups": [
+            {
+              "any_of": [
+                "MAP 2302"
+              ],
+              "minimum_grade": "C"
+            },
+            {
+              "any_of": [
+                "MAS 3114",
+                "MAS 4105",
+                "EGM 3344"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "MAP 4341",
+          "span_id": "uf-2025-2026-map-4341",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2374,
+          "groups": [
+            {
+              "any_of": [
+                "MAP 2302"
+              ],
+              "minimum_grade": "C"
+            },
+            {
+              "any_of": [
+                "MAP 4305"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "MAS 3114",
+          "span_id": "uf-2025-2026-mas-3114",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2374,
+          "groups": [
+            {
+              "any_of": [
+                "MAC 2312",
+                "MAC 2512",
+                "MAC 3473"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": [
+            "Requires prior experience in a scientific programming language."
+          ]
+        },
+        {
+          "code": "MAS 4105",
+          "span_id": "uf-2025-2026-mas-4105",
+          "source_id": "uf-2025-2026-catalog",
+          "page": 2374,
+          "groups": [
+            {
+              "any_of": [
+                "MAC 2313",
+                "MAC 3474"
+              ],
+              "minimum_grade": "C"
+            },
+            {
+              "any_of": [
+                "MAS 3300",
+                "MHF 3202"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": []
+        }
+      ]
+    },
+    {
+      "institution": "FSU",
+      "catalog_year": "2024-2025",
+      "sources": [
+        {
+          "id": "fsu-2024-2025-catalog",
+          "publisher": "Florida State University Office of the University Registrar",
+          "url": "https://registrar.fsu.edu/sites/default/files/documents/archive-bulletin-undergraduate/2024_gen_bulletin.pdf",
+          "pdf_sha256": "7073d0e887d98579e8c40d332fc24f98ba52e4e3bf4c471c0a95f0b1af078057",
+          "observed_utc": "2026-12-06T22:03:29Z",
+          "reuse_status": "public_citation_only"
+        }
+      ],
+      "courses": [
+        {
+          "code": "ACG 2021",
+          "span_id": "fsu-2024-2025-acg-2021",
+          "source_id": "fsu-2024-2025-catalog",
+          "page": 240,
+          "groups": [],
+          "scope_limits": []
+        },
+        {
+          "code": "ACG 2071",
+          "span_id": "fsu-2024-2025-acg-2071",
+          "source_id": "fsu-2024-2025-catalog",
+          "page": 240,
+          "groups": [
+            {
+              "any_of": [
+                "ACG 2021"
+              ],
+              "minimum_grade": "C-"
+            }
+          ],
+          "scope_limits": []
+        },
+        {
+          "code": "ACG 3101",
+          "span_id": "fsu-2024-2025-acg-3101",
+          "source_id": "fsu-2024-2025-catalog",
+          "page": 240,
+          "groups": [
+            {
+              "any_of": [
+                "ACG 2021"
+              ],
+              "minimum_grade": "B"
+            },
+            {
+              "any_of": [
+                "ACG 2071"
+              ],
+              "minimum_grade": "B"
+            }
+          ],
+          "scope_limits": [
+            "Requires at least 70% on the FSU ACG 2021 final or on the competency exam.",
+            "Accounting majors using transfer credit for ACG 2021 or its approved equivalent must take the FSU Accounting Competency Exam.",
+            "The accounting major bars repeat enrollment after two attempts without the minimum passing grade in that upper-level accounting course."
+          ]
+        },
+        {
+          "code": "ACG 3111",
+          "span_id": "fsu-2024-2025-acg-3111",
+          "source_id": "fsu-2024-2025-catalog",
+          "page": 240,
+          "groups": [
+            {
+              "any_of": [
+                "ACG 3101"
+              ],
+              "minimum_grade": "C"
+            }
+          ],
+          "scope_limits": [
+            "Accounting majors need B or higher in both ACG 2021 and ACG 2071 and at least 70% on the accounting competency assessment.",
+            "Accounting majors using transfer credit for ACG 2021 or its approved equivalent must take the FSU Accounting Competency Exam.",
+            "The accounting major bars repeat enrollment after two attempts without the minimum passing grade in that upper-level accounting course."
+          ]
+        },
+        {
+          "code": "ACG 4201",
+          "span_id": "fsu-2024-2025-acg-4201",
+          "source_id": "fsu-2024-2025-catalog",
+          "page": 241,
+          "groups": [
+            {
+              "any_of": [
+                "ACG 3111"
+              ],
+              "minimum_grade": "C-"
+            }
+          ],
+          "scope_limits": [
+            "Accounting majors need B or higher in both ACG 2021 and ACG 2071 and at least 70% on the accounting competency assessment.",
+            "Accounting majors using transfer credit for ACG 2021 or its approved equivalent must take the FSU Accounting Competency Exam.",
+            "The accounting major additionally requires ACG 3101 at C or higher for 4000-level ACG courses.",
+            "The accounting major bars repeat enrollment after two attempts without the minimum passing grade in that upper-level accounting course."
+          ],
+          "supporting_pages": [
+            240
+          ]
+        }
+      ]
+    }
+  ]
+}
