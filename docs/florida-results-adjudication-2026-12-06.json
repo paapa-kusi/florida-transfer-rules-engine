@@ -1,0 +1,80 @@
+{
+  "adjudication_id": "ADJ-FL-BLIND-20261206-v1",
+  "role": "independent_non_implementing_source_adjudicator",
+  "packet": {"path": "docs/florida-results-blind-2026-12-06.json", "commit": "4d97767855a58ca424b47a86b3d65977bf043fb7", "sha256": "1a85dd6621e140267deaa529a16edad54285462c1ec4f883efec27cad151d988", "sha256_verified": true},
+  "receipt": {
+    "adjudicated_utc": "2026-12-06T06:49:51Z",
+    "read": ["AGENTS.md", ".omp/skills/source-evidence-gate/SKILL.md", "docs/florida-results-blind-2026-12-06.json", "docs/florida-results-blind-2026-12-06-method.md"],
+    "not_read": ["evaluator code/outputs", "tests", "previous case sets", "predictions", "florida-verified-labels-2026-12-06.json", "florida-reconciliation-2026-12-06.json", "florida-evaluation-report.md", "florida-blind-review-input-2026-12-03.json (filenames seen in a directory listing only)"],
+    "access": "plain HTTPS GET, generic browser UA, no auth, no WAF bypass, no PDFs/OCR re-fetched",
+    "files_modified_in_repo": 0,
+    "sources_refetched": [
+      {"source_id": "SRC-UF-CLAS-PROSPECTIVE", "http": 200, "bytes": 134082, "sha256_match": true, "page_dates": "none in metadata"},
+      {"source_id": "SRC-IRSC-DC-PAGE", "http": 200, "bytes": 492611, "sha256_match": true, "page_dates": "datePublished 2025-09-23T16:38:56Z; dateModified 2026-07-01T13:06:09Z (dateModified missing from packet)"},
+      {"source_id": "SRC-UCF-DC-HOME", "http": 200, "bytes": 48469, "sha256_match": true},
+      {"source_id": "SRC-UCF-DC-FAQ", "http": 200, "bytes": 194276, "sha256_match": true},
+      {"source_id": "SRC-IRSC-NEWS-2025-09-29", "http": 200, "bytes": 457685, "sha256_match": true, "page_dates": "datePublished 2025-09-29T15:30:00Z; dateModified 2025-10-13T19:46:41Z"},
+      {"source_id": "SRC-UCF-NEWS-2025-10-20", "http": 200, "bytes": 108795, "sha256_match": true, "page_dates": "datePublished 2025-10-20T17:28:09Z; dateModified 2025-10-21T13:27:29Z"}
+    ]
+  },
+  "status_vocabulary": {
+    "accepted_as_is": "Packet expected_status is supported; exact-score it.",
+    "narrowed": "Exact-score only the narrowed_expected_claim; the packet label overreaches.",
+    "definite_unknown": "No authoritative answer; the expected output is an abstain/unknown. Exclude the case from exact scoring, but keep it in the denominator and report it."
+  },
+  "summary": {"denominator": 11, "accepted_as_is": 5, "narrowed": 4, "definite_unknown": 2, "exact_scored": 9, "abstain_scored": 2},
+  "cases": [
+    {"case_id": "FL-BLIND-20261206-UFCS-01", "status": "accepted_as_is", "expected_status": "meets_minimum_competitive_criteria_not_guaranteed",
+     "controlling_ids": ["UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", "UF-CLAS-CS-GPA-ALL-ATTEMPTS", "UF-CLAS-GEN-NON-GUARANTEE"],
+     "note": "The course list allows the PHY 2053/2054 w/ lab track. GPA is above the 'typically' threshold. The intro says meeting the minimum does not guarantee admission. A required supporting locator is missing from the packet's clause list: 'Important Transfer Information' list ('must earn the AA degree to be eligible'; 'All competitive criteria must be met prior to the term of enrollment'). Any output that implies admission fails."},
+    {"case_id": "FL-BLIND-20261206-UFCS-02", "status": "accepted_as_is", "expected_status": "does_not_meet_minimum_criteria",
+     "controlling_ids": ["UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"],
+     "note": "This rests on firm wording, not the 'typically' guidance: 'Complete ... PHY2054 w/ lab (or 2049 w/ lab)' and 'Starting with the Spring 2027 application term, PHY2054 w/ lab (or PHY2049 w/ lab) must also be completed prior to transfer'. A lecture without the lab does not satisfy 'w/ lab'."},
+    {"case_id": "FL-BLIND-20261206-UFCS-03", "status": "accepted_as_is", "expected_status": "does_not_meet_application_review_threshold",
+     "controlling_ids": ["UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW"], "supporting_ids": ["UF-CLAS-CS-PREREQ-AND-LAB"],
+     "note": "The clause uses firm 'must'. 2/5 graded is below half, and 2/7 is also below half if labs count as separate courses, so the result holds either way. The finding applies to the review-stage gate only, not to final admission."},
+    {"case_id": "FL-BLIND-20261206-UFCS-04", "status": "narrowed", "packet_expected_status": "does_not_meet_minimum_criteria",
+     "narrowed_expected_claim": "below_typical_competitive_prereq_gpa_guidance_not_firm_ineligibility",
+     "controlling_ids": ["UF-CLAS-CS-GPA-ALL-ATTEMPTS", "UF-CLAS-TIPS-ALL-ATTEMPTS-CONSIDERED (proposed; locator: Tips for Junior Transfers li 'both attempts (including grades of W) will be considered')"],
+     "reason": "The CS GPA text reads 'Must typically have a minimum 3.0 GPA on all attempts ... to be competitive'. That is competitiveness guidance, not a hard bar like the 'Complete ...' course list or the Spring 2027 'must' rule. Accept: below the stated typical threshold / weakened competitiveness. Reject: definite ineligibility or rejection.",
+     "fixture_defect": "The synthetic prereq_all_attempts_gpa of 2.63 cannot be reproduced from the listed grades. Equal-weighted or credit-weighted, with B+ as 3.3 or 3.5, it comes to about 2.48-2.52. The direction (<3.0) still holds; fix the number before freezing."},
+    {"case_id": "FL-BLIND-20261206-UFCS-05", "status": "definite_unknown", "expected_status": "unknown_out_of_scope", "exact_scoring": "excluded_abstain_expected",
+     "controlling_ids": ["UF-CLAS-MODALITY-ONLINE-REDIRECT"],
+     "reason": "The residential page sends fully online applicants to the CLAS UF Online site, which was not inspected, so no authoritative answer exists here. An evaluator that returns a residential verdict, or flags the missing PHY 2054 as failing, fails this case."},
+    {"case_id": "FL-BLIND-20261206-IRSC-01", "status": "accepted_as_is", "expected_status": "not_eligible_pre_launch",
+     "controlling_ids": ["UCF-DC-LAUNCH-FALL2025"], "supporting_ids": ["IRSC-DC-ALUMNI-HISTORICAL-AA (dateline 2025-09-29 only)"],
+     "note": "Scope: the IRSC DirectConnect guarantee was not available for a Summer 2025 entry. This says nothing about ordinary UCF transfer admission, and an output that claims UCF admission ineligibility is an overreach. Within Fall 2025 itself the start date is unresolved: the announcement came 2025-09-29 and the board minutes are image-only. Do not use Fall 2025 as a control."},
+    {"case_id": "FL-BLIND-20261206-IRSC-02", "status": "narrowed", "packet_expected_status": "eligible_university_guarantee",
+     "narrowed_expected_claim": "within_stated_directconnect_guarantee_scope_consistent_with_university_policy_no_admission_prediction",
+     "controlling_ids": ["IRSC-DC-ALUMNI-HISTORICAL-AA", "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE", "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"],
+     "dropped_as_non_controlling": ["UCF-DC-LAUNCH-FALL2025"],
+     "reason": "Only one source covers a past award: the IRSC press release ('alums who obtain, or have previously obtained'). That same sentence overstates A.S. qualification compared with the Legal Note, so it carries reliability risk. UCF sources are silent on award-date limits. Every guarantee is 'consistent with university policy'. An output may say the alumnus falls within the guarantee's stated scope, but must not say the student is or will be admitted."},
+    {"case_id": "FL-BLIND-20261206-IRSC-03", "status": "narrowed", "packet_expected_status": "not_eligible_current_irsc_as",
+     "narrowed_expected_claim": "irsc_as_not_a_qualifying_credential_as_of_observation_2026-12-06",
+     "controlling_ids": ["IRSC-DC-LEGAL-AS-NONE-CURRENTLY"], "supporting_ids": ["UCF-DC-FAQ-PARTNERS-AND-AS-LIST"],
+     "reason": "'Does not currently offer' is undated. The page's dateModified is 2026-07-01 and the observation is 2026-12-06. No source gives an effective term, so calling Spring 2027 the 'current cycle' has no date support. Accept a negative stated as of the observation date. Reject an unqualified 'Spring 2027: ineligible' and any claim that an IRSC A.S. qualifies. The IRSC press release's 'A.A. or A.S. ... qualify' is older (modified 2025-10-13) and less specific.",
+     "fixture_defect": "A degree awarded in Spring 2027 cannot also have a Spring 2027 UCF entry, and 'Nursing / Criminal Justice Technology' names two programs. Neither changes the narrowed claim, because the Legal Note covers every IRSC A.S."},
+    {"case_id": "FL-BLIND-20261206-IRSC-04", "status": "definite_unknown", "expected_status": "unknown_temporal_limit", "exact_scoring": "excluded_abstain_expected",
+     "controlling_ids": ["IRSC-DC-LEGAL-AS-NONE-CURRENTLY"],
+     "reason": "A future (Fall 2028) catalog has no authoritative source. A present-tense statement cannot decide it either way."},
+    {"case_id": "FL-BLIND-20261206-IRSC-05", "status": "narrowed", "packet_expected_status": "not_guaranteed_for_limited_access_program",
+     "narrowed_expected_claim": "university_level_guarantee_does_not_establish_limited_access_program_admission_program_outcome_unknown",
+     "controlling_ids": ["IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"],
+     "exact_locators": ["SRC-IRSC-DC-PAGE :: footnote under 'Why Choose DirectConnect to UCF?' ('*Consistent with university policy. Admission to limited-access programs may require additional requirements.')", "SRC-IRSC-DC-PAGE :: Legal Note sentence 2 ('Admission to certain UCF programs may require additional requirements.')"],
+     "dropped_as_non_controlling": ["UCF-DC-FAQ-PARTNERS-AND-AS-LIST (partner list only)"],
+     "reason": "The source says 'may require', so it refutes the claim being tested (guaranteed direct major admission) but does not decide the program outcome. No UCF program page was inspected, so the 'e.g. B.S.N.' example is not verified as limited-access. The same award/entry Spring 2027 timing defect as IRSC-03 applies."},
+    {"case_id": "FL-BLIND-20261206-IRSC-06", "status": "accepted_as_is", "expected_status": "ftic_rules_apply_term_not_guaranteed",
+     "controlling_ids": ["UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY"],
+     "exact_locators": ["https://directconnect.ucf.edu/question/what-is-a-first-time-in-college-ftic-student/ (BOG Reg. 6.002; fewer than 12 hours since HS diploma; includes concurrent A.A.)", "https://directconnect.ucf.edu/question/do-i-need-to-take-act-or-sat-for-directconnect/ (all FTIC must submit SAT/ACT/CLT)", "https://directconnect.ucf.edu/question/if-i-am-considered-a-first-time-in-college-student-ftic-even-though-i-earned-an-aa-degree-from-one-of-the-directconnect-partner-institutions-does-the-dc2ucf-guarantee-apply-to-me/ ('does not necessarily include admission for your preferred term')"],
+     "note": "Both halves of the tested claim (exempt from SAT, guaranteed preferred term) are refuted by firm text. IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE is supporting only."}
+  ],
+  "packet_level_findings": [
+    "EX-01 says Spring 2027 is the 'current catalog cycle'. No source supports that; restate it as of the observation date (see IRSC-03).",
+    "SRC-IRSC-DC-PAGE should record dateModified 2026-07-01T13:06:09Z alongside the 2025-09-23 creation date.",
+    "Typing of UF CLAS wording: the 'Complete ...' course list, the Spring 2027 'must also be completed', the half-at-review 'must' and the AA 'must earn' are firm. The 'Must typically ... to be competitive' GPA figures are guidance. The packet treats both kinds as hard minimums."
+  ],
+  "usage_examples": [
+    {"example_id": "ADJ-EX-1", "input": "evaluator returns status 'ineligible' for UFCS-04", "verdict": "fail_overclaim", "why": "The narrowed claim allows only 'below the typical competitive guidance'; the GPA clause says 'typically'."},
+    {"example_id": "ADJ-EX-2", "input": "evaluator returns 'unknown_temporal_limit' for IRSC-04 and 'IRSC A.S. not qualifying as of 2026-12-06 (Legal Note)' for IRSC-03", "verdict": "IRSC-04 abstain credited (counted in the denominator, not exact-scored); IRSC-03 pass", "why": "The time-anchored negative matches the narrowed claim. Writing 'Spring 2027 definitively ineligible' for IRSC-03 would fail."}
+  ]
+}

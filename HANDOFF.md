@@ -1,5 +1,26 @@
 # Transfer Pathway Auditor handoff
 
+## December 6 blind results receipt
+
+Verified worktree `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-31363830-8ff2a2d4f7416f02` with `pwd`, `git worktree list` and `git status --short --branch`. It started clean at `848ee7ba16e985e5ea529a098dba5b308cf2444b`. Before editing, `git switch --detach 4d97767855a58ca424b47a86b3d65977bf043fb7` and `git show -s --format='%H %P'` verified the frozen commit and direct parent `5e1792366dd8448f05f50c87da04c36f1a7ff1b4`.
+
+- [Comparison and limits](docs/florida-results-comparison-2026-12-06.md), SHA-256 `a81bbfd9decbd4329fbc2588969f33bc174b90fdd50e6050d2cd8873c603982c`.
+- [Generated case-level comparison](docs/florida-results-comparison-2026-12-06.json), SHA-256 `7b70d91f63c64b8d90c4bec182a79a16793b8e9c718420f1285d65635203fe2e`.
+- [Rerun script](scripts/florida_blind_results.py), SHA-256 `6b5d651d96a221b988e8de91ffcf6c5c52de4e9e6b71c1c6a1c016d5d146f721`.
+- [Copied pre-output adjudication](docs/florida-results-adjudication-2026-12-06.json), SHA-256 `96808781be902cdebcf2dbbffcf7037d5d56c7018033ef2d952ccce674d763f7`. Local `cmp` verified byte identity with the adjudicator artifact.
+- [Frozen cases](docs/florida-results-blind-2026-12-06.json), SHA-256 `1a85dd6621e140267deaa529a16edad54285462c1ec4f883efec27cad151d988`. [Frozen method](docs/florida-results-blind-2026-12-06-method.md), SHA-256 `4f6acff2774be1a71461988ad4a9b816dd93ff3379f898d4a43f90f9fc94cffc`.
+
+The same fact adapter drives scoped and latest-only calls to unchanged `versions.audit`. Coverage is 1/11 in each mode. Both match the status and miss one of two controlling clauses (0/1 joint exact). Two expected unknowns and eight determinate unsupported inputs abstain at the adapter. The sole comparable shape matches old case `p02` and cannot exercise a temporal difference. The report records the fixture and source limitations. All student facts are synthetic.
+
+Verified locally with Python 3.13.5 and Node v23.6.1:
+
+- `python3 -B -m unittest discover -s tests -v` passed 65 tests before and after. The latter run's combined output SHA-256 is `df307f6872e17d2de971240b1709a915ca289245003616eff2a580d8ab817c14`.
+- `python3 -B showcase/export.py --check` and `node showcase/test.mjs` passed.
+- `python3 -B scripts/florida_blind_results.py | cmp - docs/florida-results-comparison-2026-12-06.json` returned zero with pipefail enabled. An inline Python assertion run checked all 11 IDs, six groups, comparative counts and skip outputs.
+- `git diff --exit-code 4d97767 -- versions.py evaluation.py tests policy fixtures.py docs/florida-results-blind-2026-12-06.json docs/florida-results-blind-2026-12-06-method.md` returned zero.
+
+Next step for the coordinator's fresh review is to rerun the comparison and verify the clause mapping and adapter skips against the frozen facts before drawing any benchmark conclusion.
+
 ## Reconciliation evidence guard and UF CLAS pair demo
 
 Isolation: T3 worktree `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-e1828286-794d13d7c397c986`, branch `t3/guard-reconciliation-evidence`, started at `848ee7b`, then `git checkout --detach 7457537f4e6112ab4865ebc4b64f33e8da0f0f24` and `git rev-parse HEAD` confirmed before any edit. Local commits only: no push, remote, PR, install, port, secret, external transfer or paid fallback. No frozen input, reconciliation, bundle, policy or source registry file changed (`git diff 7457537 -- docs policy` is empty).
