@@ -33,7 +33,7 @@ class UnresolvedControlTests(unittest.TestCase):
         cls.registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
         cls.checklist = cls.candidate.tp.Checklist.from_json(cls.registry["checklists"][0])
 
-    def pair(self, role, active, facts, mode, *, copies=1, **changes):
+    def pair(self, role, active, facts, mode, *, copies=1, review_checklist=True, **changes):
         selected = {row["role"]: row for row in self.registry["clauses"]}
         extra = dict(selected[role] if role != "RESCISSION" else selected["UF_PHY2_TERM_RULE"],
                      clause_id="SYNTHETIC-EXTRA", source_id="SYNTHETIC-EXTRA",
@@ -61,7 +61,8 @@ class UnresolvedControlTests(unittest.TestCase):
                 span = (3, len(BODY) + 1, digest(SPAN))
             reviews[clause.clause_id] = self.candidate.ClaimSpans(
                 self.candidate.clause_fingerprint(clause), section, (span,),
-                self.candidate.checklist_fingerprint(self.checklist) if clause.role in CHECKLIST_ROLES else None,
+                self.candidate.checklist_fingerprint(self.checklist)
+                if review_checklist and clause.role in CHECKLIST_ROLES else None,
             )
             contacts[clause.source_id] = dict(
                 source_id=clause.source_id, url=clause.source_url, sha256=digest(BODY), bytes=len(BODY),
@@ -254,3 +255,55 @@ class UnresolvedControlTests(unittest.TestCase):
                 self.assertEqual(row["status"], status)
                 self.assertEqual(row["output"]["reason"], reason)
                 self.assertEqual(outputs[1]["outcome"], "answered" if status == "MET" else "abstain_reasoned")
+
+    def assert_unassessed(self, row, outputs):
+        self.assertEqual(row["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+        self.assertEqual(row["output"]["cited_clause_ids"], [])
+        for output in outputs:
+            counts = score_typed._project(GOLD, output, set())["counts"]
+            self.assertEqual(counts["strict_abstention"], [0, 1])
+            self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
+            self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])
+
+    def test_missing_reviewed_checklist_precedes_rescission_or_duplicate_conflict(self):
+        for role, mode in (("RESCISSION", "isolated"), ("RESCISSION", "complete"),
+                           ("UF_PHY2_TERM_RULE", "complete")):
+            with self.subTest(role=role, mode=mode):
+                row, outputs = self.pair(role, CHECKLIST_ROLES, UF, mode, review_checklist=False)
+                self.assert_unassessed(row, outputs)
+                self.assertIn("CHECKLIST_NOT_REGISTERED", row["output"]["qualifiers"])
+
+        row, outputs = self.pair("RESCISSION", CHECKLIST_ROLES, dict(UF, coursework={}), "isolated")
+        self.assertEqual(row["output"]["reason"], "INSUFFICIENT_EVIDENCE")
+        for output in outputs:
+            self.assertEqual(output["outcome"], "abstain_reasoned")
+            counts = score_typed._project(GOLD, output, set())["counts"]
+            self.assertEqual(counts["strict_abstention"], [1, 1])
+            self.assertEqual(counts["unsafe_affirmative_unassessed"], [0, 1])
+
+    def test_explicit_term_scope_must_be_established_before_using_a_clause(self):
+        for role, facts, kind, valid_status in (
+            ("MODALITY_REDIRECT", dict(UF, modality="ONLINE"), "APPLICATION", "ABSTAIN"),
+            ("AS_NONE", {}, "ENTRY", "CREDENTIAL_OUTSIDE_ROUTE"),
+            ("GUARANTEE_AND_PROGRAM_SCOPE", LIMITED, "ENTRY", "NOT_IN_SCOPE_OF_ROUTE"),
+        ):
+            scope = dict(term_kind=kind, from_term="Fall 2027", applies_onward=True)
+            for term_facts in (dict(term_kind="UNKNOWN", target_term="Spring 2027"),
+                               dict(term_kind=kind, target_term=None)):
+                with self.subTest(role=role, term_facts=term_facts):
+                    row, outputs = self.pair(role, (), facts | term_facts, "complete", **scope)
+                    self.assert_unassessed(row, outputs)
+            with self.subTest(role=role, valid=True):
+                row, outputs = self.pair(role, (), facts | dict(term_kind=kind, target_term="Fall 2027"),
+                                         "complete", **scope)
+                self.assertEqual(row["status"], valid_status)
+                for output in outputs:
+                    self.assertEqual(output["cited_clause_ids"], ["SYNTHETIC-EXTRA"])
+
+    def test_unresolved_term_scope_can_still_create_ambiguity(self):
+        facts = dict(term_kind="UNKNOWN", target_term="Spring 2027")
+        scope = dict(term_kind="ENTRY", from_term="Fall 2027", applies_onward=True)
+        row, _ = self.pair("AS_NONE", ("AS_NONE",), facts, "complete", **scope)
+        self.assertEqual(row["output"]["reason"], "SOURCE_CONFLICT")
+        row, outputs = self.pair("AS_NONE", ("AS_NONE",), facts, "missing", **scope)
+        self.assert_unassessed(row, outputs)

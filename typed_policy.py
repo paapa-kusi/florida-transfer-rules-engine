@@ -773,18 +773,55 @@ class _Run:
                 if len(visible) == 1 and not missing:
                     raise self._inapplicable(visible[0], tuple(notes))
             raise _ControlUnavailable(notes, text="Required controlling wording is unavailable at the evidence cutoff.")
+        if self.exact_evidence:
+            self._preflight_authority({role: applicable for role, _, applicable, _, _ in checks})
 
         selected = []
         for role, visible, applicable, exclusions, _ in checks:
             if len(applicable) > 1:
                 raise _Conflict(role, applicable)
             if applicable:
-                selected.append((applicable[0], ()))
+                clause = applicable[0]
+                limit = self._unproven_term(clause)
+                if limit:
+                    raise limit
+                selected.append((clause, ()))
             elif len(visible) == 1:
                 raise self._inapplicable(visible[0])
             else:
                 selected.append((None, ("NO_APPLICABLE_CONTROL:" + role,) if visible else exclusions))
         return selected
+
+    def _preflight_authority(self, candidates):
+        proven = {}
+        for role, clauses in candidates.items():
+            proofs = [(clause, self._unproven_term(clause)) for clause in clauses]
+            proven[role] = {clause.clause_id for clause, problem in proofs if problem is None}
+            if not proven[role]:
+                problem = proofs[0][1] if len(proofs) == 1 else _ControlUnavailable(("TERM_SCOPE_NOT_ESTABLISHED",))
+                raise _ControlUnavailable(
+                    (f"EXACT_REQUIRED_CONTROL_UNAVAILABLE:{role}",) + problem.qualifiers, problem.reason, problem.text)
+        if self.fact.question is Question.REQUIRED_COURSE_CHECKLIST and "UF_COURSE_LIST" in proven:
+            checklist = self.registry.checklist(self.fact.scope, self.fact.subject)
+            if (checklist is None or checklist.course_list_clause_id not in proven["UF_COURSE_LIST"]
+                    or checklist.term_clause_id not in proven["UF_PHY2_TERM_RULE"]):
+                raise _ControlUnavailable(("EXACT_REQUIRED_CONTROL_UNAVAILABLE:CHECKLIST", "CHECKLIST_NOT_REGISTERED"),
+                                          text="No reviewed checklist is bound to the applicable controlling clauses.")
+
+    def _unproven_term(self, clause):
+        required_kind = {"UF_PHY2_TERM_RULE": TermKind.APPLICATION, "PARTNER_TERM": TermKind.ENTRY}.get(clause.role)
+        if required_kind is not None and (clause.term_kind is not required_kind or clause.from_term is None):
+            return _ControlUnavailable(("RULE_TERM_NOT_ESTABLISHED",))
+        if clause.term_kind is TermKind.UNKNOWN:
+            return _ControlUnavailable(("RULE_TERM_NOT_ESTABLISHED",))
+        if clause.term_kind is not None and self.fact.term_kind is TermKind.UNKNOWN:
+            if clause.role == "UF_COURSE_LIST":
+                return _ControlUnavailable(("COURSE_LIST_TERM_KIND_MISMATCH",), Reason.TERM_KIND_MISMATCH)
+            return _ControlUnavailable((f"RULE_KEYED_TO_{clause.term_kind.name}_TERM",), Reason.TERM_KIND_MISMATCH,
+                                       "The rule is keyed to a different kind of term; the kind is not inferred.")
+        if clause.from_term is not None and self.fact.target_term is None:
+            return _ControlUnavailable(("TARGET_TERM_MISSING",))
+        return None
 
     def _inapplicable(self, clause, qualifiers=()):
         role = clause.role
@@ -841,15 +878,8 @@ def _restricted_major(run):
     (courses, notes_a), (rule, notes_b) = run.controls("UF_COURSE_LIST", "UF_PHY2_TERM_RULE")
     if courses is None or rule is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes_a + notes_b, text="The controlling clauses are not visible at the evaluation date.")
-    if rule.from_term is None or rule.term_kind is not TermKind.APPLICATION:
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("RULE_TERM_NOT_ESTABLISHED",))
-    if fact.term_kind is not rule.term_kind:
-        return run.abstain(Reason.TERM_KIND_MISMATCH, (f"RULE_KEYED_TO_{rule.term_kind.name}_TERM",),
-                           text="The rule is keyed to a different kind of term; the kind is not inferred.")
     if fact.target_term is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("TARGET_TERM_MISSING",))
-    if courses.term_kind is not None and courses.term_kind is not fact.term_kind:
-        return run.abstain(Reason.TERM_KIND_MISMATCH, ("COURSE_LIST_TERM_KIND_MISMATCH",))
     cited = (courses.clause_id, rule.clause_id)
     notes = tuple(dict.fromkeys(_stamp(courses, fact) + _stamp(rule, fact)))
     if _after_date(fact.target_term, fact.reference_date):
@@ -1023,8 +1053,6 @@ def _partner_route(run):
     if partner is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, context=run.context(),
                            text="No visible partner-term statement; proposals and recommendations do not establish one.")
-    if partner.term_kind is not TermKind.ENTRY or partner.from_term is None:
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("RULE_TERM_NOT_ESTABLISHED",), context=run.context())
     if fact.target_term < partner.from_term:
         return run.out(Status.PRELAUNCH_NOT_AVAILABLE, cited=(partner.clause_id,), context=run.context(),
                        temporal="entry_term_before_partner_term",
