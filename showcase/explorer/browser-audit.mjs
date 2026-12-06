@@ -63,9 +63,9 @@ async function verifySelectorLabels(page, mode) {
     const original = await options.inputValue();
     if (mode === "retrieval") {
       const qualifiers = {
-        "fall-complete": /CLAS CS.*Fall 2026.*Phys(?:ics)? II.*lab present/,
-        "spring-complete": /CLAS CS.*Spring 2027.*Phys(?:ics)? II.*lab present/,
-        "rollout-unknown": /IRSC.*UCF.*Fall 2025.*(?:rollout|start) date unknown/,
+        "fall-complete": /Fall 2026.*Physics II lab done/,
+        "spring-complete": /Spring 2027.*Physics II lab done/,
+        "rollout-unknown": /IRSC.*Fall 2025.*start unknown/,
       };
       for (const [id, pattern] of Object.entries(qualifiers)) {
         assert.match(await options.locator(`option[value="${id}"]`).textContent(), pattern, id);
