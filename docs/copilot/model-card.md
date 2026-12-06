@@ -1,0 +1,34 @@
+# Transfer Copilot model card
+
+## Intended use
+
+Find public Florida transfer policy evidence and show where a term-specific check is supported or unresolved. The language model may select a passage. The existing typed verifier decides only the questions and fact types its registry covers. Retrieved text and model output cannot introduce policy claims, execute tools, or supply citation authority. A visible policy passage describes a rule. It does not confirm an individual credit award.
+
+## Models and data
+
+| Component | Version and role |
+| --- | --- |
+| Embedding baseline | Nomic Embed Text v1.5, Apache-2.0, local Ollama manifest `0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f`. The run prefixes query and passage inputs separately. |
+| Local generation | Qwen2.5 7B via Ollama, manifest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`. The development runner uses temperature zero and a fixed seed. |
+| Authority | A curated Florida registry with typed scope, term roles, dates and controlling clauses. The exact verifier is used for rendered typed decisions. |
+| Evidence pilot | 66 public-source questions, 16 university sources and 68 attributed paraphrases. No student records or raw catalog text are published. |
+
+See the [source inventory](data-inventory.md), the [pilot data protocol](../../benchmarks/copilot/qa/README.md), and the [Nomic model documentation](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5).
+
+## Development retrieval
+
+On 29 questions from the frozen development split, a hit means at least one top-ranked passage is from a source page named independently by both labelers. All methods search the same 68 paraphrases. The evidence index includes pages that originated the questions. These figures describe page retrieval on a small, curated development set, with no assessment of answer correctness, citation exactness, or safety.
+
+| Method | Top 1, Wilson 95% interval | Top 5, Wilson 95% interval |
+| --- | ---: | ---: |
+| BM25 | 20/29 (50.8–82.7%) | 27/29 (78.0–98.1%) |
+| Nomic embeddings | 25/29 (69.4–94.5%) | 29/29 (88.3–100%) |
+| Reciprocal-rank fusion | 24/29 (65.5–92.4%) | 28/29 (82.8–99.4%) |
+
+Intervals describe the individual rows and do not adjust for related questions sharing a source. The local encode batch took 14.192 seconds. It combined the development questions and passage pool and is not per-query latency. [Machine-readable result](qa-retrieval-dev.json)
+
+## Coverage and limitations
+
+The pilot covers four public universities and does not measure performance at smaller receiving institutions or for private, international, or military credit. Some cases draw from curriculum rules or deliberately ask about missing evidence. Count these separately from paraphrases of published questions. The exact runtime retrieves only known program and catalog-year metadata. The pilot evidence includes undated policy materials and is available for page retrieval experiments rather than authority for a past catalog. Historical decisions require the matching edition or capture.
+
+The course equivalency benchmark has no admitted corpus, explicit negatives, or trained model. The QA holdout has no verified end-to-end scores. A comparison with frontier services, an advisor audit, and analysis by institution or program are pending.

@@ -1,0 +1,106 @@
+{
+  "parser": "PyMuPDF 1.27.2.3",
+  "catalogs": [
+    {
+      "provider": "FSU",
+      "edition": "2022-2023",
+      "source": "https://registrar.fsu.edu/sites/default/files/documents/archive-bulletin-undergraduate/2022_gen_bulletin.pdf",
+      "catalog_pages": 574,
+      "accounting_bookmark_page": 233,
+      "pages_sampled": 7,
+      "course_reference_pages": [
+        234,
+        235
+      ],
+      "control_character_pages": [
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239
+      ],
+      "pdf_sha256": "e4d6846565496af28edbcf009173fe618bd67c5a831f6afc4ee37510dce41abc",
+      "pdf_bytes": 8790437,
+      "local_file_modification_utc": "2026-12-06T21:19:33+00:00"
+    },
+    {
+      "provider": "FSU",
+      "edition": "2023-2024",
+      "source": "https://registrar.fsu.edu/sites/default/files/documents/archive-bulletin-undergraduate/2023_gen_bulletin.pdf",
+      "catalog_pages": 590,
+      "accounting_bookmark_page": 237,
+      "pages_sampled": 7,
+      "course_reference_pages": [
+        238,
+        239
+      ],
+      "control_character_pages": [],
+      "pdf_sha256": "eada7082bbd477c2f25d0723cd965c06bbd33f75c702f005edbc0be9be02912e",
+      "pdf_bytes": 6510872,
+      "local_file_modification_utc": "2026-12-06T21:19:35+00:00"
+    },
+    {
+      "provider": "FSU",
+      "edition": "2024-2025",
+      "source": "https://registrar.fsu.edu/sites/default/files/documents/archive-bulletin-undergraduate/2024_gen_bulletin.pdf",
+      "catalog_pages": 594,
+      "accounting_bookmark_page": 239,
+      "pages_sampled": 7,
+      "course_reference_pages": [
+        240,
+        241
+      ],
+      "control_character_pages": [],
+      "pdf_sha256": "7073d0e887d98579e8c40d332fc24f98ba52e4e3bf4c471c0a95f0b1af078057",
+      "pdf_bytes": 7416595,
+      "local_file_modification_utc": "2026-12-06T21:19:37+00:00"
+    },
+    {
+      "provider": "UF",
+      "edition": "2023-2024",
+      "source": "https://catalog.ufl.edu/pdf/2023-2024-undergraduate.pdf",
+      "catalog_pages": 2246,
+      "accounting_bookmark_page": 1673,
+      "pages_sampled": 7,
+      "course_reference_pages": [
+        1674
+      ],
+      "control_character_pages": [],
+      "pdf_sha256": "e3f167f3cebcf99eb041c07ed4d6888166eb6af69b9569f3848351e193953cae",
+      "pdf_bytes": 27416745,
+      "local_file_modification_utc": "2026-12-06T21:19:28+00:00"
+    },
+    {
+      "provider": "UF",
+      "edition": "2024-2025",
+      "source": "https://catalog.ufl.edu/pdf/2024-2025%20UF%20Undergraduate%20Catalog.pdf",
+      "catalog_pages": 2477,
+      "accounting_bookmark_page": 1878,
+      "pages_sampled": 7,
+      "course_reference_pages": [
+        1879
+      ],
+      "control_character_pages": [],
+      "pdf_sha256": "a9fd1267c0b17e2eed3b8e9cd4e5d34d36ab2227e02bb57dab21bb5325fa9a52",
+      "pdf_bytes": 30068382,
+      "local_file_modification_utc": "2026-12-06T21:19:32+00:00"
+    },
+    {
+      "provider": "UF",
+      "edition": "2025-2026",
+      "source": "https://catalog.ufl.edu/pdf/2025-2026%20UF%20UGRD%20Catalog.pdf",
+      "catalog_pages": 2589,
+      "accounting_bookmark_page": 1943,
+      "pages_sampled": 7,
+      "course_reference_pages": [
+        1944
+      ],
+      "control_character_pages": [],
+      "pdf_sha256": "337839634a134a31789649da6183755b10c58dd4850031aa7025b4fd2ef44e06",
+      "pdf_bytes": 25695656,
+      "local_file_modification_utc": "2026-12-06T21:19:36+00:00"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Foundation verification
+
+The pivot starts from the consolidated verifier at `0f2b076`. The original showcase, exports and historical fixtures are retained. The new public page is an evidence explorer. It contains source paraphrases and development previews, with no released applicant decisions or scores copied from private artifacts.
+
+| Inventory | Consolidated verifier | Copilot foundation |
+| --- | ---: | ---: |
+| Active product files | 23 | 31 |
+| Physical product lines | 5,621 | 6,785 |
+| Maximum Python function CC | 10 | 10 |
+| Maximum JavaScript function CC | 8 | 8 |
+
+The active inventory includes the course harness along with retrieval, verifier integration and the browser assets. Both revisions exclude generated browser data. The foundation added 1,164 physical lines. Removing obsolete live synthetic tooling and reducing that footprint remain open. [Prior inventory](../engineering/product-budget.md) · [Measurement script](../../scripts/check_product_budget.py)
+
+## Defensive review
+
+| Finding | Recheck |
+| --- | --- |
+| A model-selected clause could stand in for unrelated typed questions or omit a second mandatory citation | The proposal receives an explicit verifier-owned scope and question, and all controlling citations must have been offered. A partial selection fails closed. |
+| A live digest could be returned for a decision that used an archive | Citations bind the verified capture digest and observation date when the cutoff gate used that capture. Malformed HTTPS references or absent digests cannot support a decision. |
+| A local provider could redirect or return malformed data | The client refuses redirects, verifies the model manifest digest before inference, bounds response size and JSON nesting, and rejects bad provider envelopes. |
+| Split validation accepted URL aliases and invalid term labels | Canonical source aliases cannot cross groups. Frozen dates and term tags are validated independently. The pilot's alternate temporal split remains off-limits during primary development. |
+
+The browser audit ran three states at 390, 768 and 1440 px with zero axe violations and zero horizontal overflow. CI checks the frozen fact and passage digests and a fixed four-question real source retrieval subset. Hosted checks and deployment are recorded against the PR and merged revision.
