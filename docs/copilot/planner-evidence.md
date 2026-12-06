@@ -23,3 +23,5 @@ python3 -B -m benchmarks.planner.evaluate --check
 ```
 
 The command verifies both fixture digests and recomputes the report using the standard library. It reads no catalog PDFs, applicant data or models. A reader can separately verify the transcription against the PDF page links in the source ADR.
+
+The measured inventory increased from 7,117 product lines at the prior Copilot revision to 7,151 with this pilot. The 34 added lines provide the graph traversal and result type. Product maximum cyclomatic complexity stayed at 10 in Python and 8 in JavaScript. The traversal measures 5 with Radon 6.0.1. Reproduce the inventory with `python3 scripts/check_product_budget.py --offline`. That command reports a nonzero status because the current product exceeds the original 5,635-line budget.

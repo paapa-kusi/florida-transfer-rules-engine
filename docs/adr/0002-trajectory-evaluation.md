@@ -1,5 +1,15 @@
 # ADR 0002 — Evaluate catalog traversal against archived prerequisite evidence
 
+## Context
+
+A graph can return more links by traversing farther. A useful benchmark needs independent source references, an explicit edition boundary, and a way to count unsupported edges.
+
+## Options considered
+
+- Score cases generated from the graph. This is cheap to replay and shares transcription errors with the graph.
+- Score independently read course-entry links. This tests the graph against the archived source.
+- Score live applicant plans. This requires verified transcript, transfer, availability and program evidence outside the current pilot.
+
 ## Decision
 
 Measure whether the Pathway Planner follows same-edition prerequisite references beyond the first lookup. Use a fixed development cohort of eight positive archive-based course questions and one edition-boundary question. Compare recursive traversal with a one-hop lookup and a retrieval-limited traversal over the same admitted evidence. Report the edition-boundary result separately.
