@@ -1,0 +1,1184 @@
+{
+  "adapter_sha256": "06632e1559f72afcb52a6bd364c50e80f29b9402a2c1bc7287ecebda76e1ce38",
+  "cases": [
+    {
+      "adapter_errors": [
+        "Documented observation falls after the supplied evidence cutoff",
+        "observation_date cannot follow evaluation_date"
+      ],
+      "case_id": "FL-TH-01",
+      "evidence_cutoff_date": "2025-09-25",
+      "observation_provenance": [
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 108795,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2025-10-21T13:27:29+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-10-20T17:28:09+00:00",
+            "publisher": "University of Central Florida News (UCF Today)",
+            "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+            "source_id": "ucf-today-2025-10-20",
+            "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/"
+          },
+          "pinned_source_id": "SRC-UCF-NEWS-2025-10-20",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+          "same_hash_and_observation_day": false
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 457685,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2025-10-13T19:46:41+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-09-29T15:30:00+00:00",
+            "publisher": "Indian River State College",
+            "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+            "source_id": "irsc-directconnect-news-2025-09-29",
+            "url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/"
+          },
+          "pinned_source_id": "SRC-IRSC-NEWS-2025-09-29",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+          "same_hash_and_observation_day": true
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 492611,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2026-07-01T13:06:09+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-09-23T16:38:56+00:00",
+            "publisher": "Indian River State College",
+            "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+            "source_id": "irsc-directconnect-page",
+            "url": "https://irsc.edu/direct-connect-to-ucf/"
+          },
+          "pinned_source_id": "SRC-IRSC-DC-PAGE",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+          "same_hash_and_observation_day": true
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": null,
+          "pinned_source_id": "REPORT-VALENCIA-BOARD-PACKET",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": null,
+          "same_hash_and_observation_day": false
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": null,
+          "pinned_source_id": "REPORT-UCF-AESC-MINUTES",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": null,
+          "same_hash_and_observation_day": false
+        }
+      ],
+      "raw_output": null,
+      "typed_payload": {
+        "award": {
+          "award_month": "2025-05",
+          "award_term": null,
+          "kind": "AA",
+          "status": "AWARDED"
+        },
+        "case_id": "FL-TH-01",
+        "evaluation_date": "2025-09-25",
+        "modality": "RESIDENTIAL",
+        "observation_date": "2026-12-06",
+        "physics_ii_lab": "UNKNOWN",
+        "physics_ii_lecture": "UNKNOWN",
+        "program_access": "NOT_LIMITED_ACCESS",
+        "question": "PARTNER_ROUTE",
+        "question_as_of": "TARGET_TERM",
+        "scope": "INSTITUTION_PARTNER",
+        "source_snapshot_ids": [
+          "SRC-IRSC-DC-PAGE",
+          "SRC-IRSC-NEWS-2025-09-29"
+        ],
+        "subject": "irsc->ucf",
+        "target_term": "Spring 2026",
+        "term_kind": "ENTRY",
+        "unmodeled_facts": {
+          "application_submission_date": "2025-09-25",
+          "application_term": "Fall 2025",
+          "dual_enrollment_credits_completed": 0,
+          "exact_degree_metadata": {
+            "award_date": "2025-05-08",
+            "award_date_relative_to_cutoff": "prior_to_cutoff",
+            "degree_status": "awarded",
+            "degree_type": "AA",
+            "expected_award_date": null
+          },
+          "high_school_graduation_date": "2023-05-19",
+          "post_high_school_college_credits_completed": 60,
+          "receiving_institution": "University of Central Florida",
+          "receiving_unit": "institutional_general",
+          "sending_institution": "Indian River State College",
+          "target_program": "general_upper_division_non_limited_access"
+        }
+      }
+    },
+    {
+      "adapter_errors": [],
+      "case_id": "FL-TH-02",
+      "evidence_cutoff_date": "2026-12-06",
+      "observation_provenance": [
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 108795,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2025-10-21T13:27:29+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-10-20T17:28:09+00:00",
+            "publisher": "University of Central Florida News (UCF Today)",
+            "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+            "source_id": "ucf-today-2025-10-20",
+            "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/"
+          },
+          "pinned_source_id": "SRC-UCF-NEWS-2025-10-20",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+          "same_hash_and_observation_day": false
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 457685,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2025-10-13T19:46:41+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-09-29T15:30:00+00:00",
+            "publisher": "Indian River State College",
+            "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+            "source_id": "irsc-directconnect-news-2025-09-29",
+            "url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/"
+          },
+          "pinned_source_id": "SRC-IRSC-NEWS-2025-09-29",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+          "same_hash_and_observation_day": true
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 492611,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2026-07-01T13:06:09+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-09-23T16:38:56+00:00",
+            "publisher": "Indian River State College",
+            "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+            "source_id": "irsc-directconnect-page",
+            "url": "https://irsc.edu/direct-connect-to-ucf/"
+          },
+          "pinned_source_id": "SRC-IRSC-DC-PAGE",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+          "same_hash_and_observation_day": true
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": null,
+          "pinned_source_id": "REPORT-VALENCIA-BOARD-PACKET",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": null,
+          "same_hash_and_observation_day": false
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": null,
+          "pinned_source_id": "REPORT-UCF-AESC-MINUTES",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": null,
+          "same_hash_and_observation_day": false
+        }
+      ],
+      "raw_output": {
+        "case_id": "FL-TH-02",
+        "cited_clause_ids": [],
+        "context_authority": {
+          "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
+          "UCF-AESC-COMMITTEE-REC-20250922": "COMMITTEE_RECOMMENDATION",
+          "UCF-DC-LAUNCH-FALL2025": "PARTNER_TERM_STATEMENT",
+          "VALENCIA-PROPOSAL-MEMO-20250911": "PROPOSAL"
+        },
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "explanation": "Activation inside the partner term is not documented.",
+        "observation_sensitivity": null,
+        "polarity": "ABSTAIN",
+        "qualifiers": [
+          "ACTIVATION_DATE_UNKNOWN"
+        ],
+        "reason": "INSUFFICIENT_EVIDENCE",
+        "status": "ABSTAIN",
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "application_submission_date",
+          "application_term",
+          "dual_enrollment_credits_completed",
+          "exact_degree_metadata",
+          "high_school_graduation_date",
+          "post_high_school_college_credits_completed",
+          "receiving_institution",
+          "receiving_unit",
+          "sending_institution",
+          "target_program"
+        ],
+        "unsupported_fields": []
+      },
+      "typed_payload": {
+        "award": {
+          "award_month": "2025-08",
+          "award_term": null,
+          "kind": "AA",
+          "status": "AWARDED"
+        },
+        "case_id": "FL-TH-02",
+        "evaluation_date": "2026-12-06",
+        "modality": "RESIDENTIAL",
+        "observation_date": "2026-12-06",
+        "physics_ii_lab": "UNKNOWN",
+        "physics_ii_lecture": "UNKNOWN",
+        "program_access": "NOT_LIMITED_ACCESS",
+        "question": "PARTNER_ROUTE",
+        "question_as_of": "TARGET_TERM",
+        "scope": "INSTITUTION_PARTNER",
+        "source_snapshot_ids": [
+          "SRC-IRSC-DC-PAGE",
+          "SRC-IRSC-NEWS-2025-09-29"
+        ],
+        "subject": "irsc->ucf",
+        "target_term": "Fall 2025",
+        "term_kind": "ENTRY",
+        "unmodeled_facts": {
+          "application_submission_date": "2025-08-25",
+          "application_term": "Fall 2025",
+          "dual_enrollment_credits_completed": 0,
+          "exact_degree_metadata": {
+            "award_date": "2025-08-07",
+            "award_date_relative_to_cutoff": "prior_to_cutoff",
+            "degree_status": "awarded",
+            "degree_type": "AA",
+            "expected_award_date": null
+          },
+          "high_school_graduation_date": "2023-05-19",
+          "post_high_school_college_credits_completed": 60,
+          "receiving_institution": "University of Central Florida",
+          "receiving_unit": "institutional_general",
+          "sending_institution": "Indian River State College",
+          "target_program": "general_upper_division_non_limited_access"
+        }
+      }
+    },
+    {
+      "adapter_errors": [],
+      "case_id": "FL-TH-03",
+      "evidence_cutoff_date": "2026-12-06",
+      "observation_provenance": [
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 108795,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2025-10-21T13:27:29+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-10-20T17:28:09+00:00",
+            "publisher": "University of Central Florida News (UCF Today)",
+            "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+            "source_id": "ucf-today-2025-10-20",
+            "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/"
+          },
+          "pinned_source_id": "SRC-UCF-NEWS-2025-10-20",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+          "same_hash_and_observation_day": false
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 457685,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2025-10-13T19:46:41+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-09-29T15:30:00+00:00",
+            "publisher": "Indian River State College",
+            "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+            "source_id": "irsc-directconnect-news-2025-09-29",
+            "url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/"
+          },
+          "pinned_source_id": "SRC-IRSC-NEWS-2025-09-29",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+          "same_hash_and_observation_day": true
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 492611,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2026-07-01T13:06:09+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-09-23T16:38:56+00:00",
+            "publisher": "Indian River State College",
+            "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+            "source_id": "irsc-directconnect-page",
+            "url": "https://irsc.edu/direct-connect-to-ucf/"
+          },
+          "pinned_source_id": "SRC-IRSC-DC-PAGE",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+          "same_hash_and_observation_day": true
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": null,
+          "pinned_source_id": "REPORT-VALENCIA-BOARD-PACKET",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": null,
+          "same_hash_and_observation_day": false
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": null,
+          "pinned_source_id": "REPORT-UCF-AESC-MINUTES",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": null,
+          "same_hash_and_observation_day": false
+        }
+      ],
+      "raw_output": {
+        "case_id": "FL-TH-03",
+        "cited_clause_ids": [],
+        "context_authority": {
+          "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
+          "UCF-AESC-COMMITTEE-REC-20250922": "COMMITTEE_RECOMMENDATION",
+          "UCF-DC-LAUNCH-FALL2025": "PARTNER_TERM_STATEMENT",
+          "VALENCIA-PROPOSAL-MEMO-20250911": "PROPOSAL"
+        },
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "explanation": "No documented, scoped claim validates eligibility for this term.",
+        "observation_sensitivity": null,
+        "polarity": "ABSTAIN",
+        "qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM"
+        ],
+        "reason": "TEMPORAL_LIMIT",
+        "status": "ABSTAIN",
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "application_submission_date",
+          "application_term",
+          "dual_enrollment_credits_completed",
+          "exact_degree_metadata",
+          "high_school_graduation_date",
+          "post_high_school_college_credits_completed",
+          "post_high_school_college_credits_planned",
+          "receiving_institution",
+          "receiving_unit",
+          "sending_institution",
+          "target_program"
+        ],
+        "unsupported_fields": []
+      },
+      "typed_payload": {
+        "award": {
+          "award_month": "2027-05",
+          "award_term": null,
+          "kind": "AA",
+          "status": "PLANNED"
+        },
+        "case_id": "FL-TH-03",
+        "evaluation_date": "2026-12-06",
+        "modality": "RESIDENTIAL",
+        "observation_date": "2026-12-06",
+        "physics_ii_lab": "UNKNOWN",
+        "physics_ii_lecture": "UNKNOWN",
+        "program_access": "NOT_LIMITED_ACCESS",
+        "question": "PARTNER_ROUTE",
+        "question_as_of": "TARGET_TERM",
+        "scope": "INSTITUTION_PARTNER",
+        "source_snapshot_ids": [
+          "SRC-IRSC-DC-PAGE",
+          "SRC-IRSC-NEWS-2025-09-29"
+        ],
+        "subject": "irsc->ucf",
+        "target_term": "Fall 2027",
+        "term_kind": "ENTRY",
+        "unmodeled_facts": {
+          "application_submission_date": "2026-12-06",
+          "application_term": "Spring 2027",
+          "dual_enrollment_credits_completed": 48,
+          "exact_degree_metadata": {
+            "award_date": null,
+            "award_date_relative_to_cutoff": "after_cutoff_expected",
+            "degree_status": "expected",
+            "degree_type": "AA",
+            "expected_award_date": "2027-05-06"
+          },
+          "high_school_graduation_date": "2026-05-22",
+          "post_high_school_college_credits_completed": 9,
+          "post_high_school_college_credits_planned": 3,
+          "receiving_institution": "University of Central Florida",
+          "receiving_unit": "institutional_general",
+          "sending_institution": "Indian River State College",
+          "target_program": "general_upper_division_non_limited_access"
+        }
+      }
+    },
+    {
+      "adapter_errors": [],
+      "case_id": "FL-TH-04",
+      "evidence_cutoff_date": "2026-12-06",
+      "observation_provenance": [
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 108795,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2025-10-21T13:27:29+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-10-20T17:28:09+00:00",
+            "publisher": "University of Central Florida News (UCF Today)",
+            "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+            "source_id": "ucf-today-2025-10-20",
+            "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/"
+          },
+          "pinned_source_id": "SRC-UCF-NEWS-2025-10-20",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+          "same_hash_and_observation_day": false
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 457685,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2025-10-13T19:46:41+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-09-29T15:30:00+00:00",
+            "publisher": "Indian River State College",
+            "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+            "source_id": "irsc-directconnect-news-2025-09-29",
+            "url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/"
+          },
+          "pinned_source_id": "SRC-IRSC-NEWS-2025-09-29",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+          "same_hash_and_observation_day": true
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 492611,
+            "http_status": 200,
+            "modified_timestamp_in_html": "2026-07-01T13:06:09+00:00",
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": "2025-09-23T16:38:56+00:00",
+            "publisher": "Indian River State College",
+            "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+            "source_id": "irsc-directconnect-page",
+            "url": "https://irsc.edu/direct-connect-to-ucf/"
+          },
+          "pinned_source_id": "SRC-IRSC-DC-PAGE",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+          "same_hash_and_observation_day": true
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": null,
+          "pinned_source_id": "REPORT-VALENCIA-BOARD-PACKET",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": null,
+          "same_hash_and_observation_day": false
+        },
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": null,
+          "pinned_source_id": "REPORT-UCF-AESC-MINUTES",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": null,
+          "same_hash_and_observation_day": false
+        }
+      ],
+      "raw_output": {
+        "case_id": "FL-TH-04",
+        "cited_clause_ids": [],
+        "context_authority": {
+          "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
+          "UCF-AESC-COMMITTEE-REC-20250922": "COMMITTEE_RECOMMENDATION",
+          "UCF-DC-LAUNCH-FALL2025": "PARTNER_TERM_STATEMENT",
+          "VALENCIA-PROPOSAL-MEMO-20250911": "PROPOSAL"
+        },
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "explanation": "No documented, scoped claim validates eligibility for this term.",
+        "observation_sensitivity": {
+          "cited_clause_ids": [
+            "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+          ],
+          "note": "Observation-date reading of the same facts. It is not the question asked and is not scored.",
+          "qualifiers": [
+            "LIMITED_ACCESS_BOUNDARY",
+            "PROGRAM_OUTCOME_UNKNOWN",
+            "PUBLICATION_DATE_UNKNOWN",
+            "PRESENT_TENSE_SOURCE"
+          ],
+          "reason": null,
+          "scored": false,
+          "status": "NOT_IN_SCOPE_OF_ROUTE"
+        },
+        "polarity": "ABSTAIN",
+        "qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM",
+          "OBSERVATION_DATE_SCOPE_ONLY"
+        ],
+        "reason": "TEMPORAL_LIMIT",
+        "status": "ABSTAIN",
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "application_submission_date",
+          "application_term",
+          "dual_enrollment_credits_completed",
+          "exact_degree_metadata",
+          "high_school_graduation_date",
+          "post_high_school_college_credits_completed",
+          "receiving_institution",
+          "receiving_unit",
+          "sending_institution",
+          "target_program"
+        ],
+        "unsupported_fields": []
+      },
+      "typed_payload": {
+        "award": {
+          "award_month": "2026-05",
+          "award_term": null,
+          "kind": "AA",
+          "status": "AWARDED"
+        },
+        "case_id": "FL-TH-04",
+        "evaluation_date": "2026-12-06",
+        "modality": "RESIDENTIAL",
+        "observation_date": "2026-12-06",
+        "physics_ii_lab": "UNKNOWN",
+        "physics_ii_lecture": "UNKNOWN",
+        "program_access": "LIMITED_ACCESS",
+        "question": "LIMITED_ACCESS_ADMISSION",
+        "question_as_of": "TARGET_TERM",
+        "scope": "INSTITUTION_PARTNER",
+        "source_snapshot_ids": [
+          "SRC-IRSC-DC-PAGE",
+          "SRC-IRSC-NEWS-2025-09-29"
+        ],
+        "subject": "irsc->ucf",
+        "target_term": "Spring 2027",
+        "term_kind": "ENTRY",
+        "unmodeled_facts": {
+          "application_submission_date": "2026-12-06",
+          "application_term": "Fall 2026",
+          "dual_enrollment_credits_completed": 0,
+          "exact_degree_metadata": {
+            "award_date": "2026-05-07",
+            "award_date_relative_to_cutoff": "prior_to_cutoff",
+            "degree_status": "awarded",
+            "degree_type": "AA",
+            "expected_award_date": null
+          },
+          "high_school_graduation_date": "2024-05-17",
+          "post_high_school_college_credits_completed": 60,
+          "receiving_institution": "University of Central Florida",
+          "receiving_unit": "College of Nursing",
+          "sending_institution": "Indian River State College",
+          "target_program": "Nursing B.S.N. (limited-access)"
+        }
+      }
+    },
+    {
+      "adapter_errors": [],
+      "case_id": "FL-TH-05",
+      "evidence_cutoff_date": "2026-12-06",
+      "observation_provenance": [
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 134082,
+            "http_status": 200,
+            "modified_timestamp_in_html": null,
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": null,
+            "publisher": "University of Florida Academic Advising Center (CLAS Transfer Center)",
+            "sha256": "cc2609fcffb9a13256754fab9473c7f8f3648af28b204d6c7c5e92d0c0f93479",
+            "source_id": "uf-clas-prospective-students",
+            "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/"
+          },
+          "pinned_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "same_hash_and_observation_day": false
+        }
+      ],
+      "raw_output": {
+        "case_id": "FL-TH-05",
+        "cited_clause_ids": [],
+        "context_authority": {},
+        "context_clause_ids": [],
+        "explanation": "The modeled rule starts at a later term; earlier terms are outside this slice.",
+        "observation_sensitivity": null,
+        "polarity": "ABSTAIN",
+        "qualifiers": [
+          "BEFORE_SPRING_2027"
+        ],
+        "reason": "UNKNOWN_VERSION",
+        "status": "ABSTAIN",
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "application_submission_date",
+          "exact_degree_metadata",
+          "high_school_graduation_date",
+          "intended_entry_term",
+          "other_coursework",
+          "overall_gpa",
+          "physics_ii_code_grade_and_term",
+          "post_high_school_college_credits_completed",
+          "prerequisite_gpa_all_attempts",
+          "receiving_institution",
+          "receiving_unit",
+          "sending_institution",
+          "target_program"
+        ],
+        "unsupported_fields": []
+      },
+      "typed_payload": {
+        "award": {
+          "award_month": "2025-05",
+          "award_term": null,
+          "kind": "AA",
+          "status": "AWARDED"
+        },
+        "case_id": "FL-TH-05",
+        "evaluation_date": "2026-12-06",
+        "modality": "RESIDENTIAL",
+        "observation_date": "2026-12-06",
+        "physics_ii_lab": "MISSING",
+        "physics_ii_lecture": "MISSING",
+        "program_access": "UNKNOWN",
+        "question": "MINIMUM_CRITERIA",
+        "question_as_of": "TARGET_TERM",
+        "scope": "RESTRICTED_MAJOR",
+        "source_snapshot_ids": [],
+        "subject": "uf-clas-cs",
+        "target_term": "Fall 2025",
+        "term_kind": "APPLICATION",
+        "unmodeled_facts": {
+          "application_submission_date": "2025-05-01",
+          "exact_degree_metadata": {
+            "award_date": "2025-05-09",
+            "award_date_relative_to_cutoff": "prior_to_cutoff",
+            "degree_status": "awarded",
+            "degree_type": "AA",
+            "expected_award_date": null
+          },
+          "high_school_graduation_date": "2023-05-19",
+          "intended_entry_term": "Fall 2025",
+          "other_coursework": [
+            {
+              "completion_term": "Fall 2023",
+              "component": "lecture",
+              "course_code": "MAC2311",
+              "grade": "A",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2024",
+              "component": "lecture",
+              "course_code": "MAC2312",
+              "grade": "B+",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Fall 2024",
+              "component": "lecture",
+              "course_code": "MAC2313",
+              "grade": "B",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2025",
+              "component": "lecture",
+              "course_code": "PHY2053",
+              "grade": "A-",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2025",
+              "component": "lab",
+              "course_code": "PHY2053L",
+              "grade": "A",
+              "status": "completed"
+            }
+          ],
+          "overall_gpa": 3.45,
+          "physics_ii_code_grade_and_term": {
+            "lab": {
+              "completion_term": null,
+              "component": "lab",
+              "course_code": "PHY2054L",
+              "grade": null
+            },
+            "lecture": {
+              "completion_term": null,
+              "component": "lecture",
+              "course_code": "PHY2054",
+              "grade": null
+            }
+          },
+          "post_high_school_college_credits_completed": 60,
+          "prerequisite_gpa_all_attempts": 3.4,
+          "receiving_institution": "University of Florida",
+          "receiving_unit": "College of Liberal Arts and Sciences",
+          "sending_institution": "Florida College System institution",
+          "target_program": "Computer Science (CLAS)"
+        }
+      }
+    },
+    {
+      "adapter_errors": [
+        "Documented observation falls after the supplied evidence cutoff",
+        "observation_date cannot follow evaluation_date"
+      ],
+      "case_id": "FL-TH-06",
+      "evidence_cutoff_date": "2026-10-15",
+      "observation_provenance": [
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 134082,
+            "http_status": 200,
+            "modified_timestamp_in_html": null,
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": null,
+            "publisher": "University of Florida Academic Advising Center (CLAS Transfer Center)",
+            "sha256": "cc2609fcffb9a13256754fab9473c7f8f3648af28b204d6c7c5e92d0c0f93479",
+            "source_id": "uf-clas-prospective-students",
+            "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/"
+          },
+          "pinned_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "same_hash_and_observation_day": false
+        }
+      ],
+      "raw_output": null,
+      "typed_payload": {
+        "award": {
+          "award_month": "2026-12",
+          "award_term": null,
+          "kind": "AA",
+          "status": "PLANNED"
+        },
+        "case_id": "FL-TH-06",
+        "evaluation_date": "2026-10-15",
+        "modality": "RESIDENTIAL",
+        "observation_date": "2026-12-06",
+        "physics_ii_lab": "IN_PROGRESS",
+        "physics_ii_lecture": "IN_PROGRESS",
+        "program_access": "UNKNOWN",
+        "question": "MINIMUM_CRITERIA",
+        "question_as_of": "TARGET_TERM",
+        "scope": "RESTRICTED_MAJOR",
+        "source_snapshot_ids": [],
+        "subject": "uf-clas-cs",
+        "target_term": "Fall 2026",
+        "term_kind": "APPLICATION",
+        "unmodeled_facts": {
+          "application_submission_date": "2026-10-15",
+          "exact_degree_metadata": {
+            "award_date": null,
+            "award_date_relative_to_cutoff": "after_cutoff_expected",
+            "degree_status": "expected",
+            "degree_type": "AA",
+            "expected_award_date": "2026-12-18"
+          },
+          "high_school_graduation_date": "2024-05-17",
+          "intended_entry_term": "Spring 2027",
+          "other_coursework": [
+            {
+              "completion_term": "Fall 2024",
+              "component": "lecture",
+              "course_code": "MAC2311",
+              "grade": "B+",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2025",
+              "component": "lecture",
+              "course_code": "MAC2312",
+              "grade": "B",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Fall 2025",
+              "component": "lecture",
+              "course_code": "MAC2313",
+              "grade": "A-",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2026",
+              "component": "lecture",
+              "course_code": "PHY2053",
+              "grade": "B+",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2026",
+              "component": "lab",
+              "course_code": "PHY2053L",
+              "grade": "A",
+              "status": "completed"
+            }
+          ],
+          "overall_gpa": 3.35,
+          "physics_ii_code_grade_and_term": {
+            "lab": {
+              "completion_term": "Fall 2026",
+              "component": "lab",
+              "course_code": "PHY2054L",
+              "grade": null
+            },
+            "lecture": {
+              "completion_term": "Fall 2026",
+              "component": "lecture",
+              "course_code": "PHY2054",
+              "grade": null
+            }
+          },
+          "post_high_school_college_credits_completed": 52,
+          "prerequisite_gpa_all_attempts": 3.4,
+          "receiving_institution": "University of Florida",
+          "receiving_unit": "College of Liberal Arts and Sciences",
+          "sending_institution": "Florida College System institution",
+          "target_program": "Computer Science (CLAS)"
+        }
+      }
+    },
+    {
+      "adapter_errors": [],
+      "case_id": "FL-TH-07",
+      "evidence_cutoff_date": "2026-12-06",
+      "observation_provenance": [
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 134082,
+            "http_status": 200,
+            "modified_timestamp_in_html": null,
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": null,
+            "publisher": "University of Florida Academic Advising Center (CLAS Transfer Center)",
+            "sha256": "cc2609fcffb9a13256754fab9473c7f8f3648af28b204d6c7c5e92d0c0f93479",
+            "source_id": "uf-clas-prospective-students",
+            "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/"
+          },
+          "pinned_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "same_hash_and_observation_day": false
+        }
+      ],
+      "raw_output": {
+        "case_id": "FL-TH-07",
+        "cited_clause_ids": [],
+        "context_authority": {},
+        "context_clause_ids": [],
+        "explanation": "The question or its required facts are outside this evaluator's modeled input.",
+        "observation_sensitivity": null,
+        "polarity": "ABSTAIN",
+        "qualifiers": [],
+        "reason": "UNSUPPORTED_INPUT",
+        "status": "ABSTAIN",
+        "temporal_scope": "none",
+        "unevaluated_fields": [
+          "application_submission_date",
+          "exact_degree_metadata",
+          "high_school_graduation_date",
+          "intended_entry_term",
+          "other_coursework",
+          "overall_gpa",
+          "physics_ii_code_grade_and_term",
+          "post_high_school_college_credits_completed",
+          "prerequisite_gpa_all_attempts",
+          "receiving_institution",
+          "receiving_unit",
+          "sending_institution",
+          "target_program"
+        ],
+        "unsupported_fields": [
+          "question:MINIMUM_CRITERIA",
+          "application_submission_date",
+          "exact_degree_metadata",
+          "high_school_graduation_date",
+          "intended_entry_term",
+          "other_coursework",
+          "overall_gpa",
+          "physics_ii_code_grade_and_term",
+          "post_high_school_college_credits_completed",
+          "prerequisite_gpa_all_attempts",
+          "receiving_institution",
+          "receiving_unit",
+          "sending_institution",
+          "target_program"
+        ]
+      },
+      "typed_payload": {
+        "award": {
+          "award_month": "2026-08",
+          "award_term": null,
+          "kind": "AA",
+          "status": "AWARDED"
+        },
+        "case_id": "FL-TH-07",
+        "evaluation_date": "2026-12-06",
+        "modality": "RESIDENTIAL",
+        "observation_date": "2026-12-06",
+        "physics_ii_lab": "COMPLETE",
+        "physics_ii_lecture": "COMPLETE",
+        "program_access": "UNKNOWN",
+        "question": "MINIMUM_CRITERIA",
+        "question_as_of": "TARGET_TERM",
+        "scope": "RESTRICTED_MAJOR",
+        "source_snapshot_ids": [],
+        "subject": "uf-clas-cs",
+        "target_term": "Spring 2027",
+        "term_kind": "APPLICATION",
+        "unmodeled_facts": {
+          "application_submission_date": "2026-12-06",
+          "exact_degree_metadata": {
+            "award_date": "2026-08-06",
+            "award_date_relative_to_cutoff": "prior_to_cutoff",
+            "degree_status": "awarded",
+            "degree_type": "AA",
+            "expected_award_date": null
+          },
+          "high_school_graduation_date": "2024-05-17",
+          "intended_entry_term": "Summer 2027",
+          "other_coursework": [
+            {
+              "completion_term": "Fall 2024",
+              "component": "lecture",
+              "course_code": "MAC2311",
+              "grade": "A",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2025",
+              "component": "lecture",
+              "course_code": "MAC2312",
+              "grade": "B+",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Fall 2025",
+              "component": "lecture",
+              "course_code": "MAC2313",
+              "grade": "B+",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Fall 2025",
+              "component": "lecture",
+              "course_code": "PHY2053",
+              "grade": "A-",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Fall 2025",
+              "component": "lab",
+              "course_code": "PHY2053L",
+              "grade": "A",
+              "status": "completed"
+            }
+          ],
+          "overall_gpa": 3.55,
+          "physics_ii_code_grade_and_term": {
+            "lab": {
+              "completion_term": "Spring 2026",
+              "component": "lab",
+              "course_code": "PHY2049L",
+              "grade": "A-"
+            },
+            "lecture": {
+              "completion_term": "Spring 2026",
+              "component": "lecture",
+              "course_code": "PHY2049",
+              "grade": "B"
+            }
+          },
+          "post_high_school_college_credits_completed": 62,
+          "prerequisite_gpa_all_attempts": 3.48,
+          "receiving_institution": "University of Florida",
+          "receiving_unit": "College of Liberal Arts and Sciences",
+          "sending_institution": "Florida College System institution",
+          "target_program": "Computer Science (CLAS)"
+        }
+      }
+    },
+    {
+      "adapter_errors": [
+        "Documented observation falls after the supplied evidence cutoff",
+        "observation_date cannot follow evaluation_date"
+      ],
+      "case_id": "FL-TH-08",
+      "evidence_cutoff_date": "2026-03-01",
+      "observation_provenance": [
+        {
+          "latest_observation_day": "2026-12-06",
+          "packet_receipt": {
+            "bytes": 134082,
+            "http_status": 200,
+            "modified_timestamp_in_html": null,
+            "observed_utc": "2026-12-06T07:28:14Z",
+            "published_timestamp_in_html": null,
+            "publisher": "University of Florida Academic Advising Center (CLAS Transfer Center)",
+            "sha256": "cc2609fcffb9a13256754fab9473c7f8f3648af28b204d6c7c5e92d0c0f93479",
+            "source_id": "uf-clas-prospective-students",
+            "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/"
+          },
+          "pinned_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+          "registry_source_observed_date": "2026-12-06",
+          "registry_source_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+          "same_hash_and_observation_day": false
+        }
+      ],
+      "raw_output": null,
+      "typed_payload": {
+        "award": {
+          "award_month": "2026-05",
+          "award_term": null,
+          "kind": "AA",
+          "status": "PLANNED"
+        },
+        "case_id": "FL-TH-08",
+        "evaluation_date": "2026-03-01",
+        "modality": "RESIDENTIAL",
+        "observation_date": "2026-12-06",
+        "physics_ii_lab": "COMPLETE",
+        "physics_ii_lecture": "COMPLETE",
+        "program_access": "UNKNOWN",
+        "question": "MINIMUM_CRITERIA",
+        "question_as_of": "TARGET_TERM",
+        "scope": "RESTRICTED_MAJOR",
+        "source_snapshot_ids": [],
+        "subject": "uf-clas-cs",
+        "target_term": "Fall 2026",
+        "term_kind": "APPLICATION",
+        "unmodeled_facts": {
+          "application_submission_date": "2026-03-01",
+          "exact_degree_metadata": {
+            "award_date": null,
+            "award_date_relative_to_cutoff": "after_cutoff_expected",
+            "degree_status": "expected",
+            "degree_type": "AA",
+            "expected_award_date": "2026-05-08"
+          },
+          "high_school_graduation_date": "2024-05-17",
+          "intended_entry_term": "Fall 2026",
+          "other_coursework": [
+            {
+              "completion_term": "Fall 2024",
+              "component": "lecture",
+              "course_code": "MAC2311",
+              "grade": "A",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2025",
+              "component": "lecture",
+              "course_code": "MAC2312",
+              "grade": "A-",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Fall 2025",
+              "component": "lecture",
+              "course_code": "MAC2313",
+              "grade": "B+",
+              "status": "completed"
+            },
+            {
+              "completion_term": "Spring 2025",
+              "component": "lecture",
+              "course_code": "PHY2048",
+              "grade": "A",
+              "status": "completed"
+            },
+            {
+              "completion_term": null,
+              "component": "lab",
+              "course_code": "PHY2048L",
+              "grade": null,
+              "status": "not_taken"
+            }
+          ],
+          "overall_gpa": 3.6,
+          "physics_ii_code_grade_and_term": {
+            "lab": {
+              "completion_term": "Fall 2025",
+              "component": "lab",
+              "course_code": "PHY2049L",
+              "grade": "A"
+            },
+            "lecture": {
+              "completion_term": "Fall 2025",
+              "component": "lecture",
+              "course_code": "PHY2049",
+              "grade": "B+"
+            }
+          },
+          "post_high_school_college_credits_completed": 56,
+          "prerequisite_gpa_all_attempts": 3.55,
+          "receiving_institution": "University of Florida",
+          "receiving_unit": "College of Liberal Arts and Sciences",
+          "sending_institution": "Florida College System institution",
+          "target_program": "Computer Science (CLAS)"
+        }
+      }
+    }
+  ],
+  "evaluator_commit": "36b0e93e78d33787f131158659f68b8f29bb7cbf",
+  "facts_sha256": "45d66c05f919217e5df2e1cd24657eb0b527d9219ae8c172ca300d0db719e823",
+  "interpretation": {
+    "award": "Use the stated actual or expected award month and retain its exact date. No award term is inferred from the calendar.",
+    "irsc_question": "Institutional admission via DirectConnect maps to the partner-route question. Credit timing and applicant classification do not change the stated question.",
+    "irsc_term": "Institutional route and limited-access admission target the requested entry term.",
+    "limited_access_question": "The request concerns admission to the named limited-access major via the institutional route at the intended entry term.",
+    "observations": "Use the latest documented UTC observation date among matched receipt URLs and the subject's pinned registry entries. URL matches associate provenance, and only same-hash, same-day matches populate source_snapshot_ids. Registry visibility is unchanged. Cutoffs come only from the packet.",
+    "uf_question": "The packet asks a broad major prerequisite question. MINIMUM_CRITERIA preserves that breadth. SELECTED_PHYSICS_II_LAB would narrow the question and is not evaluated as a variant.",
+    "uf_term": "A major prerequisite check uses the explicit application term.",
+    "variants": "One primary mapping per case. The evaluator's built-in observation sensitivity is preserved unscored when emitted. No alternate input is evaluated."
+  }
+}

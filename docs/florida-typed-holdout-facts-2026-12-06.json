@@ -1,0 +1,539 @@
+{
+  "schema_version": "florida-typed-holdout-facts.v1",
+  "packet_id": "florida-typed-holdout-facts-2026-12-06",
+  "authored_date": "2026-12-06",
+  "is_synthetic": true,
+  "contains_labels_or_expectations": false,
+  "allowed_pathways": [
+    "irsc_to_ucf_institutional",
+    "uf_residential_clas_cs"
+  ],
+  "source_receipts": [
+    {
+      "source_id": "uf-clas-prospective-students",
+      "publisher": "University of Florida Academic Advising Center (CLAS Transfer Center)",
+      "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "observed_utc": "2026-12-06T07:28:14Z",
+      "http_status": 200,
+      "bytes": 134082,
+      "sha256": "cc2609fcffb9a13256754fab9473c7f8f3648af28b204d6c7c5e92d0c0f93479",
+      "published_timestamp_in_html": null,
+      "modified_timestamp_in_html": null
+    },
+    {
+      "source_id": "irsc-directconnect-page",
+      "publisher": "Indian River State College",
+      "url": "https://irsc.edu/direct-connect-to-ucf/",
+      "observed_utc": "2026-12-06T07:28:14Z",
+      "http_status": 200,
+      "bytes": 492611,
+      "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+      "published_timestamp_in_html": "2025-09-23T16:38:56+00:00",
+      "modified_timestamp_in_html": "2026-07-01T13:06:09+00:00"
+    },
+    {
+      "source_id": "irsc-directconnect-news-2025-09-29",
+      "publisher": "Indian River State College",
+      "url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/",
+      "observed_utc": "2026-12-06T07:28:14Z",
+      "http_status": 200,
+      "bytes": 457685,
+      "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+      "published_timestamp_in_html": "2025-09-29T15:30:00+00:00",
+      "modified_timestamp_in_html": "2025-10-13T19:46:41+00:00"
+    },
+    {
+      "source_id": "ucf-today-2025-10-20",
+      "publisher": "University of Central Florida News (UCF Today)",
+      "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "observed_utc": "2026-12-06T07:28:14Z",
+      "http_status": 200,
+      "bytes": 108795,
+      "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+      "published_timestamp_in_html": "2025-10-20T17:28:09+00:00",
+      "modified_timestamp_in_html": "2025-10-21T13:27:29+00:00"
+    },
+    {
+      "source_id": "ucf-directconnect-faq",
+      "publisher": "University of Central Florida DirectConnect",
+      "url": "https://directconnect.ucf.edu/faq/",
+      "observed_utc": "2026-12-06T07:28:15Z",
+      "http_status": 200,
+      "bytes": 194276,
+      "sha256": "04da52a2bbea0bd11428dc60a73569affc4b3edb91f9d86f28e020a87a651591",
+      "published_timestamp_in_html": "2022-09-06T20:48:12+00:00",
+      "modified_timestamp_in_html": "2026-07-09T15:08:43+00:00"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "FL-TH-01",
+      "pathway": "irsc_to_ucf_institutional",
+      "question_scope": "institutional_admission",
+      "evaluation_context": {
+        "evaluation_cutoff_date": "2025-09-25",
+        "evidence_cutoff_date": "2025-09-25"
+      },
+      "proposed_events": {
+        "application_term": "Fall 2025",
+        "intended_entry_term": "Spring 2026",
+        "application_submission_date": "2025-09-25",
+        "receiving_institution": "University of Central Florida",
+        "receiving_unit": "institutional_general",
+        "target_program": "general_upper_division_non_limited_access",
+        "modality": "residential"
+      },
+      "student_record": {
+        "sending_institution": "Indian River State College",
+        "high_school_graduation_date": "2023-05-19",
+        "post_high_school_college_credits_completed": 60,
+        "dual_enrollment_credits_completed": 0,
+        "degree": {
+          "degree_type": "AA",
+          "degree_status": "awarded",
+          "award_date": "2025-05-08",
+          "expected_award_date": null,
+          "award_date_relative_to_cutoff": "prior_to_cutoff"
+        },
+        "coursework": []
+      },
+      "fact_summary": "Synthetic applicant who graduated high school on 2023-05-19 and earned an Associate in Arts degree from Indian River State College on 2025-05-08 with 60 post-high-school college credits. On 2025-09-25 (evaluation and evidence cutoff), the applicant submits a Fall 2025 transfer application for Spring 2026 residential institutional admission to UCF in a non-limited-access program."
+    },
+    {
+      "case_id": "FL-TH-02",
+      "pathway": "irsc_to_ucf_institutional",
+      "question_scope": "institutional_admission",
+      "evaluation_context": {
+        "evaluation_cutoff_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06"
+      },
+      "proposed_events": {
+        "application_term": "Fall 2025",
+        "intended_entry_term": "Fall 2025",
+        "application_submission_date": "2025-08-25",
+        "receiving_institution": "University of Central Florida",
+        "receiving_unit": "institutional_general",
+        "target_program": "general_upper_division_non_limited_access",
+        "modality": "residential"
+      },
+      "student_record": {
+        "sending_institution": "Indian River State College",
+        "high_school_graduation_date": "2023-05-19",
+        "post_high_school_college_credits_completed": 60,
+        "dual_enrollment_credits_completed": 0,
+        "degree": {
+          "degree_type": "AA",
+          "degree_status": "awarded",
+          "award_date": "2025-08-07",
+          "expected_award_date": null,
+          "award_date_relative_to_cutoff": "prior_to_cutoff"
+        },
+        "coursework": []
+      },
+      "fact_summary": "Synthetic applicant who graduated high school on 2023-05-19 and earned an Associate in Arts degree from Indian River State College on 2025-08-07 with 60 post-high-school college credits. Evaluated as of 2026-12-06 for an application submitted on 2025-08-25 seeking Fall 2025 residential institutional admission to UCF in a non-limited-access program."
+    },
+    {
+      "case_id": "FL-TH-03",
+      "pathway": "irsc_to_ucf_institutional",
+      "question_scope": "institutional_admission",
+      "evaluation_context": {
+        "evaluation_cutoff_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06"
+      },
+      "proposed_events": {
+        "application_term": "Spring 2027",
+        "intended_entry_term": "Fall 2027",
+        "application_submission_date": "2026-12-06",
+        "receiving_institution": "University of Central Florida",
+        "receiving_unit": "institutional_general",
+        "target_program": "general_upper_division_non_limited_access",
+        "modality": "residential"
+      },
+      "student_record": {
+        "sending_institution": "Indian River State College",
+        "high_school_graduation_date": "2026-05-22",
+        "post_high_school_college_credits_completed": 9,
+        "post_high_school_college_credits_planned": 3,
+        "dual_enrollment_credits_completed": 48,
+        "degree": {
+          "degree_type": "AA",
+          "degree_status": "expected",
+          "award_date": null,
+          "expected_award_date": "2027-05-06",
+          "award_date_relative_to_cutoff": "after_cutoff_expected"
+        },
+        "coursework": []
+      },
+      "fact_summary": "Synthetic applicant who graduated high school on 2026-05-22 after earning 48 dual-enrollment credits at Indian River State College. By the 2026-12-06 evaluation cutoff, the applicant has completed 9 post-high-school credits at IRSC, plans 3 additional credits in Spring 2027, expects an IRSC Associate in Arts degree on 2027-05-06, and applies in Spring 2027 for Fall 2027 residential institutional admission to UCF."
+    },
+    {
+      "case_id": "FL-TH-04",
+      "pathway": "irsc_to_ucf_institutional",
+      "question_scope": "limited_access_major_admission",
+      "evaluation_context": {
+        "evaluation_cutoff_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06"
+      },
+      "proposed_events": {
+        "application_term": "Fall 2026",
+        "intended_entry_term": "Spring 2027",
+        "application_submission_date": "2026-12-06",
+        "receiving_institution": "University of Central Florida",
+        "receiving_unit": "College of Nursing",
+        "target_program": "Nursing B.S.N. (limited-access)",
+        "modality": "residential"
+      },
+      "student_record": {
+        "sending_institution": "Indian River State College",
+        "high_school_graduation_date": "2024-05-17",
+        "post_high_school_college_credits_completed": 60,
+        "dual_enrollment_credits_completed": 0,
+        "degree": {
+          "degree_type": "AA",
+          "degree_status": "awarded",
+          "award_date": "2026-05-07",
+          "expected_award_date": null,
+          "award_date_relative_to_cutoff": "prior_to_cutoff"
+        },
+        "coursework": []
+      },
+      "fact_summary": "Synthetic applicant who graduated high school on 2024-05-17 and earned an Associate in Arts degree from Indian River State College on 2026-05-07 with 60 post-high-school college credits. Evaluated as of 2026-12-06 for Fall 2026 application to Spring 2027 residential entry, asking about guaranteed admission into UCF's limited-access Nursing B.S.N. major via DirectConnect."
+    },
+    {
+      "case_id": "FL-TH-05",
+      "pathway": "uf_residential_clas_cs",
+      "question_scope": "major_prerequisite_check",
+      "evaluation_context": {
+        "evaluation_cutoff_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06"
+      },
+      "proposed_events": {
+        "application_term": "Fall 2025",
+        "intended_entry_term": "Fall 2025",
+        "application_submission_date": "2025-05-01",
+        "receiving_institution": "University of Florida",
+        "receiving_unit": "College of Liberal Arts and Sciences",
+        "target_program": "Computer Science (CLAS)",
+        "modality": "residential"
+      },
+      "student_record": {
+        "sending_institution": "Florida College System institution",
+        "high_school_graduation_date": "2023-05-19",
+        "post_high_school_college_credits_completed": 60,
+        "overall_gpa": 3.45,
+        "prerequisite_gpa_all_attempts": 3.4,
+        "degree": {
+          "degree_type": "AA",
+          "degree_status": "awarded",
+          "award_date": "2025-05-09",
+          "expected_award_date": null,
+          "award_date_relative_to_cutoff": "prior_to_cutoff"
+        },
+        "coursework": [
+          {
+            "course_code": "MAC2311",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2023",
+            "grade": "A"
+          },
+          {
+            "course_code": "MAC2312",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Spring 2024",
+            "grade": "B+"
+          },
+          {
+            "course_code": "MAC2313",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2024",
+            "grade": "B"
+          },
+          {
+            "course_code": "PHY2053",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Spring 2025",
+            "grade": "A-"
+          },
+          {
+            "course_code": "PHY2053L",
+            "component": "lab",
+            "status": "completed",
+            "completion_term": "Spring 2025",
+            "grade": "A"
+          },
+          {
+            "course_code": "PHY2054",
+            "component": "lecture",
+            "status": "not_taken",
+            "completion_term": null,
+            "grade": null
+          },
+          {
+            "course_code": "PHY2054L",
+            "component": "lab",
+            "status": "not_taken",
+            "completion_term": null,
+            "grade": null
+          }
+        ]
+      },
+      "fact_summary": "Synthetic Florida College System applicant with an Associate in Arts degree awarded 2025-05-09, overall GPA 3.45, and prerequisite GPA 3.40. Completed MAC2311, MAC2312, MAC2313, PHY2053 lecture, and PHY2053L lab by Spring 2025; neither PHY2054 lecture nor PHY2054L lab was taken. Evaluated as of 2026-12-06 for Fall 2025 application and Fall 2025 entry to UF residential CLAS Computer Science."
+    },
+    {
+      "case_id": "FL-TH-06",
+      "pathway": "uf_residential_clas_cs",
+      "question_scope": "major_prerequisite_check",
+      "evaluation_context": {
+        "evaluation_cutoff_date": "2026-10-15",
+        "evidence_cutoff_date": "2026-10-15"
+      },
+      "proposed_events": {
+        "application_term": "Fall 2026",
+        "intended_entry_term": "Spring 2027",
+        "application_submission_date": "2026-10-15",
+        "receiving_institution": "University of Florida",
+        "receiving_unit": "College of Liberal Arts and Sciences",
+        "target_program": "Computer Science (CLAS)",
+        "modality": "residential"
+      },
+      "student_record": {
+        "sending_institution": "Florida College System institution",
+        "high_school_graduation_date": "2024-05-17",
+        "post_high_school_college_credits_completed": 52,
+        "overall_gpa": 3.35,
+        "prerequisite_gpa_all_attempts": 3.4,
+        "degree": {
+          "degree_type": "AA",
+          "degree_status": "expected",
+          "award_date": null,
+          "expected_award_date": "2026-12-18",
+          "award_date_relative_to_cutoff": "after_cutoff_expected"
+        },
+        "coursework": [
+          {
+            "course_code": "MAC2311",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2024",
+            "grade": "B+"
+          },
+          {
+            "course_code": "MAC2312",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Spring 2025",
+            "grade": "B"
+          },
+          {
+            "course_code": "MAC2313",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2025",
+            "grade": "A-"
+          },
+          {
+            "course_code": "PHY2053",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Spring 2026",
+            "grade": "B+"
+          },
+          {
+            "course_code": "PHY2053L",
+            "component": "lab",
+            "status": "completed",
+            "completion_term": "Spring 2026",
+            "grade": "A"
+          },
+          {
+            "course_code": "PHY2054",
+            "component": "lecture",
+            "status": "in_progress",
+            "completion_term": "Fall 2026",
+            "grade": null
+          },
+          {
+            "course_code": "PHY2054L",
+            "component": "lab",
+            "status": "in_progress",
+            "completion_term": "Fall 2026",
+            "grade": null
+          }
+        ]
+      },
+      "fact_summary": "Synthetic Florida College System applicant with 52 completed credits, overall GPA 3.35, prerequisite GPA 3.40 on completed courses, and an Associate in Arts degree expected on 2026-12-18. Evaluated as of 2026-10-15 for a Fall 2026 application targeting Spring 2027 residential entry to UF CLAS Computer Science, with MAC2311, MAC2312, MAC2313, PHY2053, and PHY2053L completed and both PHY2054 lecture and PHY2054L lab in progress during Fall 2026."
+    },
+    {
+      "case_id": "FL-TH-07",
+      "pathway": "uf_residential_clas_cs",
+      "question_scope": "major_prerequisite_check",
+      "evaluation_context": {
+        "evaluation_cutoff_date": "2026-12-06",
+        "evidence_cutoff_date": "2026-12-06"
+      },
+      "proposed_events": {
+        "application_term": "Spring 2027",
+        "intended_entry_term": "Summer 2027",
+        "application_submission_date": "2026-12-06",
+        "receiving_institution": "University of Florida",
+        "receiving_unit": "College of Liberal Arts and Sciences",
+        "target_program": "Computer Science (CLAS)",
+        "modality": "residential"
+      },
+      "student_record": {
+        "sending_institution": "Florida College System institution",
+        "high_school_graduation_date": "2024-05-17",
+        "post_high_school_college_credits_completed": 62,
+        "overall_gpa": 3.55,
+        "prerequisite_gpa_all_attempts": 3.48,
+        "degree": {
+          "degree_type": "AA",
+          "degree_status": "awarded",
+          "award_date": "2026-08-06",
+          "expected_award_date": null,
+          "award_date_relative_to_cutoff": "prior_to_cutoff"
+        },
+        "coursework": [
+          {
+            "course_code": "MAC2311",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2024",
+            "grade": "A"
+          },
+          {
+            "course_code": "MAC2312",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Spring 2025",
+            "grade": "B+"
+          },
+          {
+            "course_code": "MAC2313",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2025",
+            "grade": "B+"
+          },
+          {
+            "course_code": "PHY2053",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2025",
+            "grade": "A-"
+          },
+          {
+            "course_code": "PHY2053L",
+            "component": "lab",
+            "status": "completed",
+            "completion_term": "Fall 2025",
+            "grade": "A"
+          },
+          {
+            "course_code": "PHY2049",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Spring 2026",
+            "grade": "B"
+          },
+          {
+            "course_code": "PHY2049L",
+            "component": "lab",
+            "status": "completed",
+            "completion_term": "Spring 2026",
+            "grade": "A-"
+          }
+        ]
+      },
+      "fact_summary": "Synthetic Florida College System applicant with an Associate in Arts degree awarded 2026-08-06, 62 completed credits, overall GPA 3.55, and prerequisite GPA 3.48 on all attempts. Completed MAC2311, MAC2312, MAC2313, PHY2053 lecture, PHY2053L lab, PHY2049 lecture, and PHY2049L lab prior to the 2026-12-06 cutoff, applying in Spring 2027 for Summer 2027 residential entry to UF CLAS Computer Science."
+    },
+    {
+      "case_id": "FL-TH-08",
+      "pathway": "uf_residential_clas_cs",
+      "question_scope": "major_prerequisite_check",
+      "evaluation_context": {
+        "evaluation_cutoff_date": "2026-03-01",
+        "evidence_cutoff_date": "2026-03-01"
+      },
+      "proposed_events": {
+        "application_term": "Fall 2026",
+        "intended_entry_term": "Fall 2026",
+        "application_submission_date": "2026-03-01",
+        "receiving_institution": "University of Florida",
+        "receiving_unit": "College of Liberal Arts and Sciences",
+        "target_program": "Computer Science (CLAS)",
+        "modality": "residential"
+      },
+      "student_record": {
+        "sending_institution": "Florida College System institution",
+        "high_school_graduation_date": "2024-05-17",
+        "post_high_school_college_credits_completed": 56,
+        "overall_gpa": 3.6,
+        "prerequisite_gpa_all_attempts": 3.55,
+        "degree": {
+          "degree_type": "AA",
+          "degree_status": "expected",
+          "award_date": null,
+          "expected_award_date": "2026-05-08",
+          "award_date_relative_to_cutoff": "after_cutoff_expected"
+        },
+        "coursework": [
+          {
+            "course_code": "MAC2311",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2024",
+            "grade": "A"
+          },
+          {
+            "course_code": "MAC2312",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Spring 2025",
+            "grade": "A-"
+          },
+          {
+            "course_code": "MAC2313",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2025",
+            "grade": "B+"
+          },
+          {
+            "course_code": "PHY2048",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Spring 2025",
+            "grade": "A"
+          },
+          {
+            "course_code": "PHY2048L",
+            "component": "lab",
+            "status": "not_taken",
+            "completion_term": null,
+            "grade": null
+          },
+          {
+            "course_code": "PHY2049",
+            "component": "lecture",
+            "status": "completed",
+            "completion_term": "Fall 2025",
+            "grade": "B+"
+          },
+          {
+            "course_code": "PHY2049L",
+            "component": "lab",
+            "status": "completed",
+            "completion_term": "Fall 2025",
+            "grade": "A"
+          }
+        ]
+      },
+      "fact_summary": "Synthetic Florida College System applicant with 56 completed credits, overall GPA 3.60, prerequisite GPA 3.55 on all attempts, and an Associate in Arts degree expected on 2026-05-08. Evaluated as of 2026-03-01 for Fall 2026 application and Fall 2026 residential entry to UF CLAS Computer Science, with MAC2311, MAC2312, MAC2313, PHY2048 lecture, PHY2049 lecture, and PHY2049L lab completed, and PHY2048L lab not taken."
+    }
+  ]
+}
