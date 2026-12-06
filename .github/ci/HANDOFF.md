@@ -1,8 +1,21 @@
-# Task 7 CI and licensing handoff
+# CI and licensing handoff
 
-The initial CI commit is `16892664f497a23e4d2dd5a8f17569633a8d9ae1`, based on `7011741f075619f3bf93a84e316aaa1a671225cf`. The workflows are local definitions. Verification is manual or called by the Pages workflow. The Pages dispatch requires the approval checkbox, repository variable `ENABLE_PAGES_DEPLOY=true`, and the default branch. Verification must pass before packaging. The deploy job uses the `github-pages` environment. Before any authorized hosted deployment, configure that environment for the default branch and required review where available, and select GitHub Actions as the Pages source. Review Dependabot activation separately. MIT contributor attribution follows the overnight ruling and is provisional pending owner confirmation. CODEOWNERS awaits a verified ownership handle.
+Pushes to `main` and pull requests targeting `main` run the full verification workflow. Manual dispatch runs the same checks. Pages packages the tested revision after all five verification jobs succeed on `main`. Select GitHub Actions as the Pages source and set the repository variable `ENABLE_PAGES_DEPLOY=true` to enable publishing. For the first deployment after enabling Pages, dispatch **Verify transfer pathway** on `main` with **Authorize publishing this verified main revision** selected. Subsequent pushes to `main` automatically follow the same deployment path.
 
-## Local verification
+The public evaluation artifact contains the fixed-fixture regression report and the paired benchmark report. The workflow checks fixture counts and safety metrics and requires the benchmark to complete. Benchmark timings are descriptive. The browser audit artifact contains Playwright screenshots, axe results, and V8 JavaScript coverage. Python line coverage is archived separately for both Python versions. CI uses public, synthetic fixtures on CPU and records that private-data and GPU checks were skipped. Dependabot covers GitHub Actions, the CI Python requirements, and browser npm dependencies. The MIT license credits Paapa Kusi.
+
+## Local release check
+
+- `build/publish-tools/actionlint/actionlint`, `bash -n .github/ci/package_pages.sh`, and the workflow's Flake8, Black and mypy commands passed.
+- `python3 -B evaluation.py > build/ci/evaluation.json` and `python3 -B .github/ci/check_evaluation.py build/ci/evaluation.json` passed. Changing the qualified wrong-version affirmative count from zero to one in a local copy made the gate exit 1.
+- `python3 -B scripts/benchmark_typed_policy_v2.py --old 923dbf9d6e7f7806417b879b05b7a2f72a4f0977 --new HEAD --trials 5 --iterations 1100 --end-to-end` completed on macOS. The Python 3.11.0 and 3.13.5 results are under `build/ci/benchmark.json` and `build/ci/benchmark-3.13.json`.
+- `python3 -B .github/ci/check_pins.py`, `python3 -B scripts/replay_historical.py`, `python3 -B showcase/export.py --check`, both `node showcase/test.mjs` and `node showcase/explorer/test.mjs`, and `bash .github/ci/package_pages.sh` passed. The historical replay report under `build/ci/historical-replay.json` records nine matches. The packaging command printed the staged site directory under `build/`.
+- `python -B .github/ci/coverage.py` passed all 327 tests on both local Python versions at `0f3b83c`. It traced 3,136 of 3,580 product lines on Python 3.11.0 and 3,131 of 3,580 on Python 3.13.5. The reports are `build/ci/python-coverage-3.11.txt` and `build/ci/python-coverage-3.13.txt`.
+- The Playwright and axe audit passed 102 checks with locally installed Chrome `158.0.8127.108` and pinned npm dependencies installed from cache. `node .github/ci/check_browser_coverage.mjs build/ci/browser/explorer-v8-coverage.json` passed with 118/135 explorer and 72/89 legacy V8 source ranges executed. The findings, V8 report and screenshots are under `build/ci/browser/`.
+
+Hosted verification and Pages deployment first passed together at `7a6a8d5`. All six verification jobs and both Pages jobs passed. [Actions run](https://github.com/paapa-kusi/florida-transfer-rules-engine/actions/runs/47696756962) · [Live explorer](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/explorer/)
+
+## Initial CI implementation and verification
 
 - On the initial CI revision, `python3 -B .github/ci/coverage.py` passed all 259 tests and traced 2,465 of 2,855 product lines on Python 3.13.5. With `/usr/local/bin/python3` it passed all 259 and traced 2,466 of 2,855 on Python 3.11.0. See `build/ci/coverage-final-*.log`. This measures in-process Python lines. Child processes and branches are outside the instrumentation.
 - `python3 -B .github/ci/check_pins.py` found nine historical commit pins in HEAD history. `python3 -B scripts/replay_historical.py` matched nine revealed fixture outputs.
@@ -13,12 +26,12 @@ The initial CI commit is `16892664f497a23e4d2dd5a8f17569633a8d9ae1`, based on `7
 - With the bridge candidate pin updated only in the overlay to `41f2d28d28805acc3a2300e97a22435b7a4ca29a`, `python3 -B -m unittest discover -s tests` passed 259 tests, `python3 -B showcase/export.py --check` matched the generated data, and `python3 -B scripts/replay_historical.py --candidate HEAD` matched nine outputs. The checkout's unrepinned bridge test correctly rejects the live annotation change as source drift.
 - The workflow's Flake8 and Black commands, `git diff --check`, and local YAML structure and Bash syntax checks passed. `actionlint` and `act` were unavailable. Actions semantic lint, local Actions workflow execution, hosted CI, and deployment remain unverified.
 
-## Integration
+## Initial integration notes
 
 Land the explorer on the integrated revision and update `prediction_bridge.CANDIDATE` to the immutable integrated commit containing the exact reviewed evaluator, adapter, and registry bytes. If commits are cherry-picked, use the resulting integrated SHA. Preserve historical engine, registry, and replay pins. Repeat the full suite, export check, and historical replay on the assembled candidate. The workflow resolves Chromium from the pinned Playwright installation and uploads the two audit JSON files. The Pages artifact preserves the legacy entry at `showcase/index.html` and the explorer at `showcase/explorer/index.html`.
 
 The current historical inventory classifies code suffixes under `.github/ci/` as product. Exclude CI tooling and browser test code from the next measured product size report.
 
-## Precise coverage report follow-up
+## Historical coverage report follow-up
 
 The latest UI overlay used exact revision `104e5d2faf47a84b364b3c19d9711fa42ee5503c` over CI base `4fc5353bb3351c023bd4e3bffb916f5a96414b2e`. Its root is recorded in `build/ci/coverage-overlay-path`. The same cached packages and installed Chrome ran the browser audit with a confirmed debugging pipe. The audit passed 102 Playwright and axe checks. The workflow post-check, `node .github/ci/check_browser_coverage.mjs build/ci/browser/explorer-v8-coverage.json`, passed with 34 samples, 118/135 executed V8 source ranges for the explorer, and 72/89 for the legacy app. These are V8 source-range counts. Malformed JSON, the previous array format, a one-script report, zero executed ranges, and a mismatched range total each exited 1. Both artifact filenames remain available in the overlay's `build/ci/browser/`.

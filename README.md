@@ -2,6 +2,8 @@
 
 A deterministic rules engine and case explorer for auditing college transfer policy against a specific institution, term, and set of controlling clauses.
 
+[![Verify](https://github.com/paapa-kusi/florida-transfer-rules-engine/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/paapa-kusi/florida-transfer-rules-engine/actions/workflows/verify.yml)
+[![Pages](https://img.shields.io/github/deployments/paapa-kusi/florida-transfer-rules-engine/github-pages?label=Pages)](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/explorer/)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Python 3.11 and 3.13](https://img.shields.io/badge/Python-3.11%20%7C%203.13-blue)](.github/workflows/verify.yml)
 
