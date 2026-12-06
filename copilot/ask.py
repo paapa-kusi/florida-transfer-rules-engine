@@ -10,8 +10,8 @@ from copilot.ollama import LocalModel
 from score_typed import loads_json
 from typed_policy import FactRecord, default_registry
 
-MODEL = "qwen2.5-coder:3b"
-MODEL_DIGEST = "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225"
+MODEL = "qwen2.5:7b"
+MODEL_DIGEST = "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
 SELECTION = {
     "type": "object",
     "properties": {"clause_id": {"type": ["string", "null"]}},

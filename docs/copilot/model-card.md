@@ -9,11 +9,12 @@ Find public Florida transfer policy evidence and show where a term-specific chec
 | Component | Version and role |
 | --- | --- |
 | Embedding baseline | Nomic Embed Text v1.5, Apache-2.0, local Ollama manifest `0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f`. The run prefixes query and passage inputs separately. |
-| Local generation | Qwen2.5 7B via Ollama, manifest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`. The development runner uses temperature zero and a fixed seed. |
+| Local generation | Qwen2.5 7B via Ollama, Apache-2.0, manifest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`. The development runner uses temperature zero and a fixed seed. |
+| Local research baseline | Qwen2.5 Coder 3B via Ollama, Qwen Research license, manifest `f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225`. Used for the local pilot comparison only. |
 | Authority | A curated Florida registry with typed scope, term roles, dates and controlling clauses. The exact verifier is used for rendered typed decisions. |
 | Evidence pilot | 66 public-source questions, 16 university sources and 68 attributed paraphrases. No student records or raw catalog text are published. |
 
-See the [source inventory](data-inventory.md), the [pilot data protocol](../../benchmarks/copilot/qa/README.md), and the [Nomic model documentation](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5).
+See the [source inventory](data-inventory.md), the [pilot data protocol](../../benchmarks/copilot/qa/README.md), and the [Nomic model documentation](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5) · [Qwen2.5 7B license](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE) · [Qwen Coder model card](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct).
 
 ## Development retrieval
 
@@ -43,3 +44,5 @@ With the runner pinned at `01aa1f3`, the Qwen2.5 model generated both arms for t
 | Naive RAG | 3/8 (13.7–69.4%) | 22.921 s | 27.648 s |
 
 Both arms abstained on six questions. The scores count the declared answer, clarify, or abstain state. They leave correctness of the accompanying text and citations unmeasured. The two p95 values are nearest-rank estimates and equal their respective sample maxima at this sample size. The run used no paid provider calls. [Aggregate receipt](qa-generation-dev.json)
+
+The separate [local holdout comparison](qa-baseline-holdout.md) used Qwen2.5 Coder 3B on 37 frozen questions. It reports declared response states and latency independently of claim quality. The live typed CLI defaults to the Apache-licensed 7B model.

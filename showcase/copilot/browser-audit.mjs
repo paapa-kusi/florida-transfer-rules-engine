@@ -38,6 +38,9 @@ async function verifyDevelopmentResults(page, width) {
   await holdout.getByRole("row", { name: /BM25.*29\/37.*35\/37/ }).waitFor();
   await holdout.getByRole("row", { name: /Nomic embeddings.*31\/37.*35\/37/ }).waitFor();
   await page.getByText("These counts measure source-page retrieval. Held-out answer accuracy and safety remain unmeasured.").waitFor();
+  const baseline = page.getByRole("table", { name: "Held-out response disposition" });
+  await baseline.getByRole("row", { name: /Closed book.*\/37/ }).waitFor();
+  await baseline.getByRole("row", { name: /Naive RAG.*\/37/ }).waitFor();
   await inspect(page, `${width}-development`);
 }
 

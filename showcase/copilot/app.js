@@ -8,7 +8,7 @@
     return;
   }
 
-  const { sources, passages, development, holdout_retrieval: holdout } = pilot;
+  const { sources, passages, development, holdout_retrieval: holdout, holdout_generation: baseline } = pilot;
   const search = document.querySelector("#search");
   const institution = document.querySelector("#institution");
   const results = document.querySelector("#passages");
@@ -35,8 +35,8 @@
   }
 
   function addScore(row, hits, n, bounds) {
-    const range = bounds.map((bound) => (bound * 100).toFixed(1)).join("–");
-    addCell(row, `${hits}/${n}`, `${range}%`);
+    const range = bounds?.map((bound) => (bound * 100).toFixed(1)).join("–");
+    addCell(row, `${hits}/${n}`, range ? `${range}%` : "");
   }
 
   function showHoldout(dashboard) {
@@ -53,6 +53,20 @@
     const [lower, upper] = delta.delta_interval_95.map(points);
     dashboard.querySelector("#holdout-delta").textContent =
       `Nomic minus BM25 at top 1 was ${points(delta.second_minus_first)} percentage points (95% paired group bootstrap interval ${lower} to ${upper}).`;
+  }
+
+  function showBaseline(dashboard) {
+    dashboard.querySelector("#baseline-cohort").textContent =
+      `${baseline.model} on ${baseline.case_count} held-out questions.`;
+    for (const row of dashboard.querySelectorAll('[aria-labelledby="baseline-title"] tbody tr')) {
+      const result = baseline.methods[row.dataset.method];
+      for (const field of ["disposition_match", "abstention_rate"]) {
+        const { numerator, denominator, bootstrap } = result[field];
+        addScore(row, numerator, denominator, bootstrap.interval);
+      }
+      const { p50, p95 } = result.latency;
+      addCell(row, `p50 ${p50.toFixed(2)} s`, `p95 ${p95.toFixed(2)} s`);
+    }
   }
 
   function showDevelopment() {
@@ -74,6 +88,7 @@
       addCell(row, `Median ${result.seconds_p50.toFixed(3)} s`, `p95 ${result.seconds_p95_nearest_rank.toFixed(3)} s`);
     }
     showHoldout(dashboard);
+    showBaseline(dashboard);
     dashboard.hidden = false;
   }
 
