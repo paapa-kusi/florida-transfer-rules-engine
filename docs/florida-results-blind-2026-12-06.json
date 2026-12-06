@@ -1,0 +1,830 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "florida-results-blind-2026-12-06",
+  "blind_lane_metadata": {
+    "role": "non_implementing_blind_source_lane",
+    "base_commit": "5e1792366dd8448f05f50c87da04c36f1a7ff1b4",
+    "as_of_observation_date": "2026-12-06",
+    "observed_utc": "2026-12-06T06:44:26Z",
+    "student_facts_provenance": "synthetic_only_no_private_student_data",
+    "publisher_text_policy": "paraphrased_clause_summaries_and_locators_only_no_full_text_or_raw_bytes",
+    "blind_isolation_note": "Authored without reading README.md, START.md, evaluator code/outputs, prior fixtures, scores, or prior case labels.",
+    "pathways_included": [
+      "uf_clas_computer_science_residential_transfer",
+      "irsc_directconnect_to_ucf"
+    ],
+    "case_count": 11
+  },
+  "sources": [
+    {
+      "source_id": "SRC-UF-CLAS-PROSPECTIVE",
+      "publisher": "University of Florida, College of Liberal Arts and Sciences (Academic Advising Center)",
+      "title": "I Want to Apply to UF - Prospective Students (CLAS Transfer Center)",
+      "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "final_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "byte_length": 134082,
+      "sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": null,
+      "readability_status": "machine_readable_html",
+      "support_scope": "Residential UF CLAS upper-division transfer minimum competitive criteria, Computer Science prerequisite transition (Fall 2026 transition / Spring 2027+ mandatory), Tips for Junior Transfers, and redirect to CLAS UF Online for fully-online programs.",
+      "current_terms_only": true,
+      "temporal_note": "Undated live advising page observed 2026-12-06. Explicitly names Fall 2026 transition and Spring 2027+ mandatory PHY2054/PHY2049 w/ lab rule; other general criteria reflect current live policy as observed and do not guarantee future catalog stability.",
+      "reuse_status": "public_citation_and_paraphrase_only",
+      "access_or_readability_gap": null
+    },
+    {
+      "source_id": "SRC-IRSC-DC-PAGE",
+      "publisher": "Indian River State College",
+      "title": "DirectConnect to UCF - Indian River State College",
+      "url": "https://irsc.edu/direct-connect-to-ucf/",
+      "final_url": "https://irsc.edu/direct-connect-to-ucf/",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "byte_length": 492611,
+      "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": "2025-09-23",
+      "readability_status": "machine_readable_html",
+      "support_scope": "IRSC DirectConnect to UCF program overview, footnote on limited-access programs, FAQ, and authoritative Legal Note stating IRSC does not currently offer any qualifying A.S. degree programs.",
+      "current_terms_only": true,
+      "temporal_note": "WordPress page creation date 2025-09-23; live Legal Note observed 2026-12-06 uses present-tense qualifier ('does not currently offer'), so the A.S. non-qualification clause supports current terms only.",
+      "reuse_status": "public_citation_and_paraphrase_only",
+      "access_or_readability_gap": null
+    },
+    {
+      "source_id": "SRC-UCF-DC-HOME",
+      "publisher": "University of Central Florida (DirectConnect to UCF)",
+      "title": "DirectConnect to UCF Home",
+      "url": "https://directconnect.ucf.edu/",
+      "final_url": "https://directconnect.ucf.edu/",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "byte_length": 48469,
+      "sha256": "6165f599ef29216378917a6c526a7889936d42392887a1682baccaf5de15a565",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": null,
+      "readability_status": "machine_readable_html",
+      "support_scope": "Top-level UCF DirectConnect guaranteed admission statement (consistent with university policy) and link to IRSC partner page.",
+      "current_terms_only": true,
+      "temporal_note": "Undated live homepage observed 2026-12-06; supports current partner status only.",
+      "reuse_status": "public_citation_and_paraphrase_only",
+      "access_or_readability_gap": null
+    },
+    {
+      "source_id": "SRC-UCF-DC-FAQ",
+      "publisher": "University of Central Florida (DirectConnect to UCF)",
+      "title": "DirectConnect to UCF Frequently Asked Questions",
+      "url": "https://directconnect.ucf.edu/faq/",
+      "final_url": "https://directconnect.ucf.edu/faq/",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "byte_length": 194276,
+      "sha256": "04da52a2bbea0bd11428dc60a73569affc4b3edb91f9d86f28e020a87a651591",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": null,
+      "readability_status": "machine_readable_html",
+      "support_scope": "Official partner list (including IRSC), statewide articulated A.S.-to-B.S. program list (Criminal Justice, Hospitality Management, Nursing), lower-division non-guarantee, and Dual Enrollment / FTIC (BOG Reg. 6.002) rules including 12-credit post-HS threshold and preferred-term caveat.",
+      "current_terms_only": true,
+      "temporal_note": "Undated live FAQ page observed 2026-12-06; supports current terms only and does not itself state when IRSC joined.",
+      "reuse_status": "public_citation_and_paraphrase_only",
+      "access_or_readability_gap": null
+    },
+    {
+      "source_id": "SRC-IRSC-NEWS-2025-09-29",
+      "publisher": "Indian River State College",
+      "title": "Indian River State College and The University of Central Florida Partner to Establish Transfer Agreement",
+      "url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/",
+      "final_url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "byte_length": 457685,
+      "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": "2025-09-29",
+      "readability_status": "machine_readable_html",
+      "support_scope": "Issuer-dated launch announcement confirming partnership launch on 2025-09-29 and stating that IRSC students and alumni who obtain or have previously obtained an A.A. qualify (note: press release loosely references A.S. without the Legal Note's statewide-articulated and current-catalog caveats).",
+      "current_terms_only": false,
+      "temporal_note": "Issuer-dated 2025-09-29; establishes historical launch timing and alumni coverage as announced, but does not override the more specific IRSC Legal Note on A.S. program qualification.",
+      "reuse_status": "public_citation_and_paraphrase_only",
+      "access_or_readability_gap": null
+    },
+    {
+      "source_id": "SRC-UCF-NEWS-2025-10-20",
+      "publisher": "University of Central Florida (UCF Today)",
+      "title": "20 Years of DirectConnect to UCF: Making College Possible for More Students",
+      "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "final_url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "byte_length": 108795,
+      "sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+      "observed_utc": "2026-12-06T06:44:27Z",
+      "issuer_published_date": "2025-10-20",
+      "readability_status": "machine_readable_html",
+      "support_scope": "Issuer-dated UCF announcement explicitly stating IRSC became the seventh DirectConnect to UCF partner in Fall 2025.",
+      "current_terms_only": false,
+      "temporal_note": "Issuer-dated 2025-10-20; establishes Fall 2025 as the historical partner-entry term for IRSC.",
+      "reuse_status": "public_citation_and_paraphrase_only",
+      "access_or_readability_gap": null
+    },
+    {
+      "source_id": "SRC-IRSC-BOT-MIN-2025-08-26",
+      "publisher": "Indian River State College (District Board of Trustees)",
+      "title": "IRSC August 26, 2025 Board Meeting Minutes",
+      "url": "https://irsc.edu/wp-content/uploads/2025/09/IRSC-August-26-2025-Board-Meeting-Minutes.pdf",
+      "final_url": "https://irsc.edu/wp-content/uploads/2025/09/IRSC-August-26-2025-Board-Meeting-Minutes.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "byte_length": 975752,
+      "sha256": "7a573cb863dc1d7f07c4c6837d7b4adb28da07cebd0754bd673f3aa20a83bb01",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": "2025-09-24",
+      "readability_status": "image_only_pdf_no_text_layer",
+      "support_scope": "Unverified for DirectConnect vote/effective date due to absence of embedded text layer.",
+      "current_terms_only": false,
+      "temporal_note": "17-page PDF returned HTTP 200; PDFKit extracted 0 characters. Not used to assert any policy fact.",
+      "reuse_status": "public_citation_only",
+      "access_or_readability_gap": "Scanned image-only PDF (17 pages, 0 machine-readable text characters); board-level ratification date/terms could not be extracted without OCR."
+    },
+    {
+      "source_id": "SRC-IRSC-BOT-MIN-2025-09-23",
+      "publisher": "Indian River State College (District Board of Trustees)",
+      "title": "IRSC September 23, 2025 Board Meeting Minutes",
+      "url": "https://irsc.edu/wp-content/uploads/2025/11/IRSC-September-23-2025-Board-Meeting-Minutes.pdf",
+      "final_url": "https://irsc.edu/wp-content/uploads/2025/11/IRSC-September-23-2025-Board-Meeting-Minutes.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "byte_length": 788914,
+      "sha256": "5562ac0ea17966bf4bdea2b15bad40c06f6f90306f69ed0e4f332e8400945be0",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": "2025-11-03",
+      "readability_status": "image_only_pdf_no_text_layer",
+      "support_scope": "Unverified for DirectConnect vote/effective date due to absence of embedded text layer.",
+      "current_terms_only": false,
+      "temporal_note": "13-page PDF returned HTTP 200; PDFKit extracted 0 characters. Not used to assert any policy fact.",
+      "reuse_status": "public_citation_only",
+      "access_or_readability_gap": "Scanned image-only PDF (13 pages, 0 machine-readable text characters); board-level ratification date/terms could not be extracted without OCR."
+    },
+    {
+      "source_id": "SRC-IRSC-BOT-MIN-2025-10-28",
+      "publisher": "Indian River State College (District Board of Trustees)",
+      "title": "IRSC October 28, 2025 Board Meeting Minutes",
+      "url": "https://irsc.edu/wp-content/uploads/2026/02/IRSC-Board-Meeting-Minutes_October-28-2025.pdf",
+      "final_url": "https://irsc.edu/wp-content/uploads/2026/02/IRSC-Board-Meeting-Minutes_October-28-2025.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "byte_length": 799923,
+      "sha256": "ef41eb0fc1fe747a2ccda59aa437c1c5b9c0887f80f04a9e019b7efcbca586f5",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": "2026-02-18",
+      "readability_status": "image_only_pdf_no_text_layer",
+      "support_scope": "Unverified for DirectConnect vote/effective date due to absence of embedded text layer.",
+      "current_terms_only": false,
+      "temporal_note": "18-page PDF returned HTTP 200; PDFKit extracted 0 characters. Not used to assert any policy fact.",
+      "reuse_status": "public_citation_only",
+      "access_or_readability_gap": "Scanned image-only PDF (18 pages, 0 machine-readable text characters); board-level ratification date/terms could not be extracted without OCR."
+    },
+    {
+      "source_id": "SRC-IRSC-BOT-AGENDAS-2025-09-10",
+      "publisher": "Indian River State College (District Board of Trustees)",
+      "title": "IRSC September 23, 2025 & October 28, 2025 Board Agendas (and June 2025 Minutes)",
+      "url": "https://irsc.edu/wp-content/uploads/2025/09/IRSC_September_23_2025_Board_Agenda.pdf",
+      "final_url": "https://irsc.edu/wp-content/uploads/2025/09/IRSC_September_23_2025_Board_Agenda.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "byte_length": 307015,
+      "sha256": "464b483ff103635602d344d6da694e231746e77e477b634480400838b5addc8b",
+      "observed_utc": "2026-12-06T06:44:26Z",
+      "issuer_published_date": "2025-09-24",
+      "readability_status": "machine_readable_pdf_no_directconnect_match",
+      "support_scope": "Checked Sept 23, 2025 Agenda (8 pp., 12,904 chars), Oct 28, 2025 Agenda (7 pp., 10,651 chars, sha256 5abab0b63752cc9fb952530c9074b03a22a5b00e19c9d628d1bb06ac71385f7f), and June 2025 Minutes (6 pp., 5,791 chars, sha256 5b4117b688a4c4d7a5fd1f1a31f3676fe8cbebcc246cb617033b3fcea6496a22); 0 mentions of UCF or DirectConnect.",
+      "current_terms_only": false,
+      "temporal_note": "Negative check only; does not establish board approval date.",
+      "reuse_status": "public_citation_only",
+      "access_or_readability_gap": "No DirectConnect/UCF agenda item appeared in the machine-readable Sept/Oct 2025 agendas or June 2025 minutes."
+    }
+  ],
+  "policy_clauses": [
+    {
+      "clause_id": "UF-CLAS-GEN-NON-GUARANTEE",
+      "source_id": "SRC-UF-CLAS-PROSPECTIVE",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "locator": "Section 'Transfer Admissions' intro paragraph above major selector",
+      "scope": "UF CLAS residential transfer admissions (all CLAS majors)",
+      "current_terms_only": true,
+      "effective_term_proven": "Current residential CLAS transfer cycles as observed 2026-12-06",
+      "rule_summary": "Meeting minimum competitive criteria makes an applicant eligible for consideration, not guaranteed admission; decisions are holistic and space-availability based."
+    },
+    {
+      "clause_id": "UF-CLAS-MODALITY-ONLINE-REDIRECT",
+      "source_id": "SRC-UF-CLAS-PROSPECTIVE",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "locator": "Sidebar/callout heading 'Fully-Online Programs'",
+      "scope": "Boundary excluding fully-online CLAS majors from this residential transfer page",
+      "current_terms_only": true,
+      "effective_term_proven": "Current cycles as observed 2026-12-06",
+      "rule_summary": "Applicants interested in fully-online CLAS programs are directed to the separate CLAS UF Online website; residential CLAS major criteria on this page do not establish UF Online criteria."
+    },
+    {
+      "clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
+      "source_id": "SRC-UF-CLAS-PROSPECTIVE",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "locator": "div.ComputerScience (major selector entry 'Computer Science')",
+      "scope": "UF CLAS residential Computer Science prerequisite courses, lab requirement, and alternative non-calculus physics track",
+      "current_terms_only": true,
+      "effective_term_proven": "Spring 2027 and beyond (with Fall 2026 transition for Physics II w/ lab)",
+      "rule_summary": "Requires MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or PHY 2048 w/ lab), and PHY 2054 w/ lab (or PHY 2049 w/ lab). Explicitly permits the PHY 2053/2054 w/ lab sequence as an alternative to PHY 2048/2049 w/ lab; labs are explicitly required with both physics courses."
+    },
+    {
+      "clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+      "source_id": "SRC-UF-CLAS-PROSPECTIVE",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "locator": "div.ComputerScience second paragraph ('Please note that the addition of PHY2054 w/ lab...')",
+      "scope": "Effective-term transition rule for Physics II w/ lab pre-transfer completion",
+      "current_terms_only": false,
+      "effective_term_proven": "Fall 2026 transition flexibility; Spring 2027 application term and beyond mandatory",
+      "rule_summary": "Adding PHY 2054 w/ lab (or PHY 2049 w/ lab) pre-transfer is new for Fall 2026+; Fall 2026 allowed flexibility when all other prerequisites were completed, whereas starting Spring 2027 it must be completed prior to transfer for all applicants."
+    },
+    {
+      "clause_id": "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+      "source_id": "SRC-UF-CLAS-PROSPECTIVE",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "locator": "div.ComputerScience + Tips for Junior Transfers (details > ul > li on repeat attempts)",
+      "scope": "UF CLAS residential Computer Science GPA calculation across all attempts",
+      "current_terms_only": true,
+      "effective_term_proven": "Current residential CLAS transfer cycles as observed 2026-12-06",
+      "rule_summary": "Requires minimum 3.0 overall GPA and minimum 3.0 GPA on all attempts of the prerequisite courses to be competitive (with both attempts including W grades considered on review; most competitive applicants earn B or better on first attempts)."
+    },
+    {
+      "clause_id": "UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW",
+      "source_id": "SRC-UF-CLAS-PROSPECTIVE",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "locator": "Section 'Tips for Junior Transfers' (details > ul > li: 'At least half of the required prerequisite major courses...')",
+      "scope": "Application-review stage gate for CLAS junior transfer applicants",
+      "current_terms_only": true,
+      "effective_term_proven": "Current residential CLAS transfer cycles as observed 2026-12-06",
+      "rule_summary": "At least half of the required prerequisite major courses must be completed with grades earned at the time of application review, with remaining courses listed as in-progress."
+    },
+    {
+      "clause_id": "UCF-DC-LAUNCH-FALL2025",
+      "source_id": "SRC-UCF-NEWS-2025-10-20",
+      "pathway": "irsc_directconnect_to_ucf",
+      "locator": "Article body paragraph on 20th anniversary ('In Fall 2025, Indian River State College became the seventh partner...')",
+      "scope": "Historical effective launch term for IRSC membership in DirectConnect to UCF",
+      "current_terms_only": false,
+      "effective_term_proven": "Fall 2025 onward (pre-Fall 2025 terms excluded)",
+      "rule_summary": "Indian River State College joined the DirectConnect to UCF consortium as its seventh partner college in Fall 2025."
+    },
+    {
+      "clause_id": "IRSC-DC-ALUMNI-HISTORICAL-AA",
+      "source_id": "SRC-IRSC-NEWS-2025-09-29",
+      "pathway": "irsc_directconnect_to_ucf",
+      "locator": "Opening dateline paragraph (FORT PIERCE, Fla., September 29, 2025)",
+      "scope": "Coverage of IRSC alumni who previously obtained an A.A. degree applying after launch",
+      "current_terms_only": false,
+      "effective_term_proven": "Announced 2025-09-29 for post-launch applications",
+      "rule_summary": "Official IRSC launch announcement states students and alumni who obtain or have previously obtained an A.A. degree qualify for DirectConnect to UCF (subject to university policy and program requirements per Legal Note)."
+    },
+    {
+      "clause_id": "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
+      "source_id": "SRC-IRSC-DC-PAGE",
+      "pathway": "irsc_directconnect_to_ucf",
+      "locator": "h2.wp-block-heading 'Legal Note' (first two sentences) + footnote '*' under 'Why Choose DirectConnect to UCF?'",
+      "scope": "University-level admission guarantee vs limited-access/certain UCF program requirements",
+      "current_terms_only": true,
+      "effective_term_proven": "Current post-launch terms as observed 2026-12-06",
+      "rule_summary": "DirectConnect guarantees admission to UCF (consistent with university policy) for IRSC A.A. or statewide articulated A.S. graduates, but admission to certain/limited-access UCF programs may require additional requirements."
+    },
+    {
+      "clause_id": "IRSC-DC-LEGAL-AS-NONE-CURRENTLY",
+      "source_id": "SRC-IRSC-DC-PAGE",
+      "pathway": "irsc_directconnect_to_ucf",
+      "locator": "h2.wp-block-heading 'Legal Note' (final sentence: 'Indian River State College does not currently offer...')",
+      "scope": "Current-catalog disqualification of IRSC A.S. programs for DirectConnect to UCF",
+      "current_terms_only": true,
+      "effective_term_proven": "Current terms as observed 2026-12-06 ONLY (present-tense statement; cannot prove future-term catalog status)",
+      "rule_summary": "IRSC explicitly discloses that it does not currently offer any Associate in Science (A.S.) degree programs meeting DirectConnect qualification requirements, overriding generic A.S. mentions in high-level summaries for current terms."
+    },
+    {
+      "clause_id": "UCF-DC-FAQ-PARTNERS-AND-AS-LIST",
+      "source_id": "SRC-UCF-DC-FAQ",
+      "pathway": "irsc_directconnect_to_ucf",
+      "locator": "FAQ permalinks /question/what-is-the-dc2ucf-guarantee/ and /question/what-are-my-directconnect-to-ucf-options-after-i-complete-my-as-degree/",
+      "scope": "Consortium-wide UCF partner list (including IRSC) and statewide articulated A.S.-to-B.S. fields (Criminal Justice, Hospitality Management, Nursing)",
+      "current_terms_only": true,
+      "effective_term_proven": "Current terms as observed 2026-12-06",
+      "rule_summary": "Lists IRSC among 7 partner colleges and specifies that A.S. transfer under DirectConnect requires a statewide articulated A.S.-to-B.S. program (Criminal Justice, Hospitality Management, or Nursing)."
+    },
+    {
+      "clause_id": "UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY",
+      "source_id": "SRC-UCF-DC-FAQ",
+      "pathway": "irsc_directconnect_to_ucf",
+      "locator": "FAQ permalinks /question/if-i-am-considered-a-first-time-in-college-student-ftic-even-though-i-earned-an-aa-degree-from-one-of-the-directconnect-partner-institutions-does-the-dc2ucf-guarantee-apply-to-me/ and /question/what-if-you-have-more-than-12-credits-past-aa/",
+      "scope": "Dual-enrolled concurrent HS diploma + A.A. classification as FTIC under BOG Reg. 6.002 (<12 post-HS transferable credits)",
+      "current_terms_only": true,
+      "effective_term_proven": "Current terms as observed 2026-12-06",
+      "rule_summary": "Students earning an A.A. concurrently with a high school diploma (fewer than 12 transferable credits earned after HS graduation) are classified as FTIC, must follow FTIC deadlines and submit SAT/ACT/CLT and SPARK/HS transcript, and while the DirectConnect guarantee applies to UCF admission overall, it does not guarantee admission for their preferred term."
+    }
+  ],
+  "variant_groups": [
+    {
+      "variant_group_id": "VG-UFCS-PREREQ-TRACK-AND-LAB",
+      "governing_rule": "UF CLAS Computer Science prerequisite sequence (alternative PHY 2053/2054 w/ lab vs PHY 2048/2049 w/ lab) and mandatory lab completion for Spring 2027+",
+      "member_case_ids": [
+        "FL-BLIND-20261206-UFCS-01",
+        "FL-BLIND-20261206-UFCS-02"
+      ]
+    },
+    {
+      "variant_group_id": "VG-UFCS-REVIEW-STAGE-AND-ATTEMPTS",
+      "governing_rule": "UF CLAS review-stage gate (>=50% prerequisites graded at review) and all-attempts prerequisite GPA >= 3.0 gate",
+      "member_case_ids": [
+        "FL-BLIND-20261206-UFCS-03",
+        "FL-BLIND-20261206-UFCS-04"
+      ]
+    },
+    {
+      "variant_group_id": "VG-PROGRAM-AND-MODALITY-SCOPE",
+      "governing_rule": "Explicit program/modality scope boundaries (UF Online vs residential CLAS; UCF limited-access major vs university-level DirectConnect guarantee)",
+      "member_case_ids": [
+        "FL-BLIND-20261206-UFCS-05",
+        "FL-BLIND-20261206-IRSC-05"
+      ]
+    },
+    {
+      "variant_group_id": "VG-IRSC-LAUNCH-VS-HISTORICAL-AWARDS",
+      "governing_rule": "IRSC Fall 2025 partner launch date separating pre-launch entry terms from post-launch applications by historical IRSC A.A. alumni",
+      "member_case_ids": [
+        "FL-BLIND-20261206-IRSC-01",
+        "FL-BLIND-20261206-IRSC-02"
+      ]
+    },
+    {
+      "variant_group_id": "VG-IRSC-AS-CURRENT-VS-FUTURE-SCOPE",
+      "governing_rule": "IRSC Legal Note present-tense A.S. non-qualification ('does not currently offer') supporting current terms only vs future-term unknown",
+      "member_case_ids": [
+        "FL-BLIND-20261206-IRSC-03",
+        "FL-BLIND-20261206-IRSC-04"
+      ]
+    },
+    {
+      "variant_group_id": "VG-IRSC-DUAL-ENROLLMENT-FTIC",
+      "governing_rule": "UCF DirectConnect BOG Reg. 6.002 FTIC classification for concurrent HS diploma + A.A. (<12 post-HS credits), requiring test scores and removing preferred-term guarantee",
+      "member_case_ids": [
+        "FL-BLIND-20261206-IRSC-06"
+      ]
+    }
+  ],
+  "usage_examples": [
+    {
+      "example_id": "EX-01-TEMPORAL-AND-SCOPE-GATING",
+      "title": "Evaluating a current-term-only clause without extrapolating to future terms",
+      "demonstrated_cases": [
+        "FL-BLIND-20261206-IRSC-03",
+        "FL-BLIND-20261206-IRSC-04"
+      ],
+      "walkthrough": "Compare each case's effective_term against as_of_observation_date (2026-12-06) and check current_terms_only on clause IRSC-DC-LEGAL-AS-NONE-CURRENTLY. For Spring 2027 (current catalog cycle), the Legal Note proves an IRSC A.S. does not qualify (not_eligible_current_irsc_as). For Fall 2028 (future unverified catalog), the same present-tense clause cannot prove non-qualification, so a compliant evaluator must return unknown_temporal_limit rather than guessing ineligible."
+    },
+    {
+      "example_id": "EX-02-NON-GUARANTEE-AND-PARTIAL-LAB-DISTINCTION",
+      "title": "Distinguishing alternative valid CLAS physics sequence from missing lab component",
+      "demonstrated_cases": [
+        "FL-BLIND-20261206-UFCS-01",
+        "FL-BLIND-20261206-UFCS-02"
+      ],
+      "walkthrough": "In VG-UFCS-PREREQ-TRACK-AND-LAB, both applicants target Spring 2027 residential UF CLAS Computer Science. UFCS-01 completes the alternative non-calculus sequence PHY 2053/2053L + PHY 2054/2054L and meets minimum competitive criteria (but must NOT be labeled guaranteed admission under UF-CLAS-GEN-NON-GUARANTEE). UFCS-02 completes calculus-based PHY 2049 lecture without PHY 2049L lab, failing UF-CLAS-CS-PREREQ-AND-LAB and UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-01",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "variant_group": "VG-UFCS-PREREQ-TRACK-AND-LAB",
+      "variant_label": "alt_noncalc_physics_sequence_complete_with_labs",
+      "origin_institution": "Florida State College System institution (synthetic)",
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "receiving_program": "Computer Science",
+      "modality_or_access_tier": "residential_competitive_holistic_review",
+      "credential": "Associate in Arts (A.A.)",
+      "term_type": "post_transition_application_term",
+      "effective_term": "Spring 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned": 62,
+        "aa_awarded_prior_to_transfer": true,
+        "courses_completed": [
+          "MAC 2311 (A, 1st attempt)",
+          "MAC 2312 (B+, 1st attempt)",
+          "MAC 2313 (B, 1st attempt)",
+          "PHY 2053 + PHY 2053L (A, 1st attempt)",
+          "PHY 2054 + PHY 2054L (B+, 1st attempt)"
+        ],
+        "overall_gpa": 3.55,
+        "prereq_all_attempts_gpa": 3.5,
+        "prereqs_in_progress_at_review": []
+      },
+      "expected_status": "meets_minimum_competitive_criteria_not_guaranteed",
+      "decision_scope": "minimum_competitive_transfer_eligibility_residential_clas_cs",
+      "clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+        "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+        "UF-CLAS-GEN-NON-GUARANTEE"
+      ],
+      "source_locators": [
+        "SRC-UF-CLAS-PROSPECTIVE :: div.ComputerScience",
+        "SRC-UF-CLAS-PROSPECTIVE :: Transfer Admissions intro paragraph"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "UF CLAS Computer Science explicitly accepts PHY 2053 w/ lab and PHY 2054 w/ lab (non-calculus physics) alongside MAC 2311, MAC 2312, and MAC 2313. With all 5 prerequisites and labs completed prior to Spring 2027 and GPAs above 3.0 on first attempts, the applicant meets minimum competitive criteria for holistic, space-availability review, though admission is explicitly not guaranteed."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-02",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "variant_group": "VG-UFCS-PREREQ-TRACK-AND-LAB",
+      "variant_label": "calc_physics_missing_required_lab_component",
+      "origin_institution": "Florida State College System institution (synthetic)",
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "receiving_program": "Computer Science",
+      "modality_or_access_tier": "residential_competitive_holistic_review",
+      "credential": "Associate in Arts (A.A.)",
+      "term_type": "post_transition_application_term",
+      "effective_term": "Spring 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned": 64,
+        "aa_awarded_prior_to_transfer": true,
+        "courses_completed": [
+          "MAC 2311 (A, 1st attempt)",
+          "MAC 2312 (A, 1st attempt)",
+          "MAC 2313 (B+, 1st attempt)",
+          "PHY 2048 + PHY 2048L (A, 1st attempt)",
+          "PHY 2049 lecture only (B+, 1st attempt; PHY 2049L lab NOT taken and NOT in progress)"
+        ],
+        "overall_gpa": 3.7,
+        "prereq_all_attempts_gpa": 3.7,
+        "prereqs_in_progress_at_review": []
+      },
+      "expected_status": "does_not_meet_minimum_criteria",
+      "decision_scope": "minimum_competitive_transfer_eligibility_residential_clas_cs",
+      "clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "source_locators": [
+        "SRC-UF-CLAS-PROSPECTIVE :: div.ComputerScience"
+      ],
+      "current_terms_only_dependent": false,
+      "why_or_why_unknown": "Starting with the Spring 2027 application term, PHY 2054 w/ lab (or PHY 2049 w/ lab) must be completed prior to transfer for all UF CLAS Computer Science applicants. Completing PHY 2049 lecture without PHY 2049L lab leaves the required lab component unmet."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-03",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "variant_group": "VG-UFCS-REVIEW-STAGE-AND-ATTEMPTS",
+      "variant_label": "application_review_stage_under_half_prereqs_graded",
+      "origin_institution": "Florida State College System institution (synthetic)",
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "receiving_program": "Computer Science",
+      "modality_or_access_tier": "residential_competitive_holistic_review",
+      "credential": "Associate in Arts (A.A.) in progress",
+      "term_type": "application_review_stage",
+      "effective_term": "Summer 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned_at_review": 45,
+        "aa_awarded_prior_to_transfer": true,
+        "courses_completed_with_grades_at_review": [
+          "MAC 2311 (A)",
+          "MAC 2312 (A)"
+        ],
+        "prereqs_in_progress_at_review": [
+          "MAC 2313",
+          "PHY 2053 + PHY 2053L",
+          "PHY 2054 + PHY 2054L"
+        ],
+        "overall_gpa": 3.8,
+        "prereq_all_attempts_gpa_at_review": 4.0
+      },
+      "expected_status": "does_not_meet_application_review_threshold",
+      "decision_scope": "application_review_stage_prerequisite_completion_gate",
+      "clause_ids": [
+        "UF-CLAS-TIPS-HALF-PREREQS-AT-REVIEW",
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "source_locators": [
+        "SRC-UF-CLAS-PROSPECTIVE :: Tips for Junior Transfers (details > ul > li)",
+        "SRC-UF-CLAS-PROSPECTIVE :: div.ComputerScience"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "Tips for Junior Transfers requires that at least half of the required prerequisite major courses be completed with grades earned at the time of application review. Having only 2 of 5 required prerequisite courses graded (40%) with 3 in progress fails the >=50% review-stage threshold."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-04",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "variant_group": "VG-UFCS-REVIEW-STAGE-AND-ATTEMPTS",
+      "variant_label": "all_attempts_prereq_gpa_below_3_0_after_repeats",
+      "origin_institution": "Florida State College System institution (synthetic)",
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "receiving_program": "Computer Science",
+      "modality_or_access_tier": "residential_competitive_holistic_review",
+      "credential": "Associate in Arts (A.A.)",
+      "term_type": "post_transition_application_term",
+      "effective_term": "Fall 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned": 68,
+        "aa_awarded_prior_to_transfer": true,
+        "courses_completed": [
+          "MAC 2311 (B, 1st attempt)",
+          "MAC 2312 (D 1st attempt; B 2nd attempt)",
+          "MAC 2313 (B, 1st attempt)",
+          "PHY 2053 + PHY 2053L (B+, 1st attempt)",
+          "PHY 2054 + PHY 2054L (D 1st attempt; B 2nd attempt)"
+        ],
+        "overall_gpa": 3.15,
+        "prereq_final_attempt_gpa": 3.1,
+        "prereq_all_attempts_gpa": 2.63
+      },
+      "expected_status": "does_not_meet_minimum_criteria",
+      "decision_scope": "minimum_competitive_transfer_eligibility_residential_clas_cs",
+      "clause_ids": [
+        "UF-CLAS-CS-GPA-ALL-ATTEMPTS",
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "source_locators": [
+        "SRC-UF-CLAS-PROSPECTIVE :: div.ComputerScience",
+        "SRC-UF-CLAS-PROSPECTIVE :: Tips for Junior Transfers (details > ul > li)"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "Although overall GPA (3.15) and final-attempt prerequisite GPA (3.10) exceed 3.0, UF CLAS Computer Science requires a minimum 3.0 GPA on all attempts of the prerequisite courses, and CLAS evaluates all attempts on review. An all-attempts prerequisite GPA of 2.63 falls below the 3.0 minimum."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-UFCS-05",
+      "pathway": "uf_clas_computer_science_residential_transfer",
+      "variant_group": "VG-PROGRAM-AND-MODALITY-SCOPE",
+      "variant_label": "uf_online_modality_outside_residential_clas_page_scope",
+      "origin_institution": "Florida State College System institution (synthetic)",
+      "receiving_institution": "University of Florida",
+      "receiving_college": "College of Liberal Arts and Sciences (CLAS)",
+      "receiving_program": "Computer Science (UF Online fully-online modality)",
+      "modality_or_access_tier": "fully_online_uf_online",
+      "credential": "Associate in Arts (A.A.)",
+      "term_type": "program_modality_boundary",
+      "effective_term": "Spring 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned": 60,
+        "aa_awarded_prior_to_transfer": true,
+        "courses_completed": [
+          "MAC 2311 (A)",
+          "MAC 2312 (B+)",
+          "MAC 2313 (B)",
+          "PHY 2053 + PHY 2053L (B+)"
+        ],
+        "missing_course": "PHY 2054 + PHY 2054L",
+        "overall_gpa": 3.4,
+        "target_modality": "UF Online fully-online Computer Science"
+      },
+      "expected_status": "unknown_out_of_scope",
+      "decision_scope": "program_modality_boundary_check",
+      "clause_ids": [
+        "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+      ],
+      "source_locators": [
+        "SRC-UF-CLAS-PROSPECTIVE :: Fully-Online Programs callout"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "Unknown/out of scope for the inspected residential CLAS transfer page: the 'Fully-Online Programs' callout explicitly redirects applicants for fully-online programs to the separate CLAS UF Online website, so residential CLAS Computer Science transition rules cannot be assumed to govern UF Online without inspecting the UF Online policy page."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-01",
+      "pathway": "irsc_directconnect_to_ucf",
+      "variant_group": "VG-IRSC-LAUNCH-VS-HISTORICAL-AWARDS",
+      "variant_label": "pre_launch_entry_term_summer_2025",
+      "origin_institution": "Indian River State College",
+      "receiving_institution": "University of Central Florida",
+      "receiving_college": "University-wide Undergraduate Admissions",
+      "receiving_program": "General unrestricted undergraduate admission",
+      "modality_or_access_tier": "university_level_directconnect_guarantee",
+      "credential": "Associate in Arts (A.A.) awarded May 2025",
+      "term_type": "pre_launch_historical_term",
+      "effective_term": "Summer 2025",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned": 60,
+        "degree_awarded": "IRSC A.A. (May 2025)",
+        "target_ucf_entry_term": "Summer 2025",
+        "overall_gpa": 3.2
+      },
+      "expected_status": "not_eligible_pre_launch",
+      "decision_scope": "directconnect_partner_effective_date_check",
+      "clause_ids": [
+        "UCF-DC-LAUNCH-FALL2025"
+      ],
+      "source_locators": [
+        "SRC-UCF-NEWS-2025-10-20 :: 20th anniversary paragraph ('In Fall 2025, Indian River State College became the seventh partner')",
+        "SRC-IRSC-NEWS-2025-09-29 :: Dateline September 29, 2025"
+      ],
+      "current_terms_only_dependent": false,
+      "why_or_why_unknown": "UCF's official 2025-10-20 announcement establishes that Indian River State College became the seventh DirectConnect to UCF partner in Fall 2025 (with IRSC's launch announcement dated 2025-09-29). For a Summer 2025 UCF entry term, IRSC was not yet a DirectConnect partner."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-02",
+      "pathway": "irsc_directconnect_to_ucf",
+      "variant_group": "VG-IRSC-LAUNCH-VS-HISTORICAL-AWARDS",
+      "variant_label": "historical_irsc_aa_alumnus_applying_post_launch",
+      "origin_institution": "Indian River State College",
+      "receiving_institution": "University of Central Florida",
+      "receiving_college": "University-wide Undergraduate Admissions",
+      "receiving_program": "Unrestricted B.A. program (non-limited-access)",
+      "modality_or_access_tier": "university_level_directconnect_guarantee",
+      "credential": "Associate in Arts (A.A.) awarded May 2023 (alumnus)",
+      "term_type": "post_launch_alumni_entry",
+      "effective_term": "Spring 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned": 60,
+        "degree_awarded": "IRSC A.A. (May 2023, prior to 2025 launch)",
+        "signed_up_directconnect": true,
+        "applied_to_ucf": true,
+        "post_hs_transferable_credits": 60,
+        "academic_standing": "good_standing",
+        "overall_gpa": 3.1
+      },
+      "expected_status": "eligible_university_guarantee",
+      "decision_scope": "university_level_admission_guarantee_consistent_with_university_policy",
+      "clause_ids": [
+        "IRSC-DC-ALUMNI-HISTORICAL-AA",
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
+        "UCF-DC-FAQ-PARTNERS-AND-AS-LIST",
+        "UCF-DC-LAUNCH-FALL2025"
+      ],
+      "source_locators": [
+        "SRC-IRSC-NEWS-2025-09-29 :: Opening dateline paragraph ('students and alums who obtain, or have previously obtained')",
+        "SRC-IRSC-DC-PAGE :: h2.wp-block-heading 'Legal Note'",
+        "SRC-UCF-DC-FAQ :: /question/what-is-the-dc2ucf-guarantee/"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "IRSC's official 2025-09-29 announcement explicitly covers IRSC alumni who previously obtained an A.A. degree, and both the IRSC Legal Note and UCF DirectConnect FAQ guarantee UCF admission (consistent with university policy) for IRSC A.A. holders applying in post-launch terms such as Spring 2027."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-03",
+      "pathway": "irsc_directconnect_to_ucf",
+      "variant_group": "VG-IRSC-AS-CURRENT-VS-FUTURE-SCOPE",
+      "variant_label": "current_term_irsc_as_disqualified_by_legal_note",
+      "origin_institution": "Indian River State College",
+      "receiving_institution": "University of Central Florida",
+      "receiving_college": "University-wide Undergraduate Admissions",
+      "receiving_program": "UCF A.S.-to-B.S. transfer pathway",
+      "modality_or_access_tier": "university_level_directconnect_guarantee",
+      "credential": "Associate in Science (A.S.) in Nursing / Criminal Justice Technology (Spring 2027)",
+      "term_type": "current_term_catalog_scope",
+      "effective_term": "Spring 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned": 64,
+        "degree_awarded": "IRSC A.S. (Spring 2027)",
+        "aa_awarded": false,
+        "overall_gpa": 3.5
+      },
+      "expected_status": "not_eligible_current_irsc_as",
+      "decision_scope": "irsc_current_catalog_as_qualification_check",
+      "clause_ids": [
+        "IRSC-DC-LEGAL-AS-NONE-CURRENTLY",
+        "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+      ],
+      "source_locators": [
+        "SRC-IRSC-DC-PAGE :: h2.wp-block-heading 'Legal Note' (final sentence)",
+        "SRC-UCF-DC-FAQ :: /question/what-are-my-directconnect-to-ucf-options-after-i-complete-my-as-degree/"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "Although UCF's consortium-wide FAQ permits statewide articulated A.S. degrees (Criminal Justice, Hospitality Management, or Nursing) and IRSC's 2025-09-29 press release mentions A.S. degrees generally, IRSC's authoritative Legal Note observed 2026-12-06 explicitly states that IRSC does not currently offer any A.S. degree programs meeting the qualification requirements. For current terms (Spring 2027), an IRSC A.S. does not qualify for DirectConnect to UCF."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-04",
+      "pathway": "irsc_directconnect_to_ucf",
+      "variant_group": "VG-IRSC-AS-CURRENT-VS-FUTURE-SCOPE",
+      "variant_label": "future_term_irsc_as_temporal_scope_unknown",
+      "origin_institution": "Indian River State College",
+      "receiving_institution": "University of Central Florida",
+      "receiving_college": "University-wide Undergraduate Admissions",
+      "receiving_program": "UCF A.S.-to-B.S. transfer pathway",
+      "modality_or_access_tier": "university_level_directconnect_guarantee",
+      "credential": "Planned Associate in Science (A.S.) (expected Fall 2028)",
+      "term_type": "future_term_unverified_catalog",
+      "effective_term": "Fall 2028",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "planned_degree": "IRSC A.S. (expected graduation Fall 2028)",
+        "aa_planned": false
+      },
+      "expected_status": "unknown_temporal_limit",
+      "decision_scope": "future_catalog_as_qualification_check",
+      "clause_ids": [
+        "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+      ],
+      "source_locators": [
+        "SRC-IRSC-DC-PAGE :: h2.wp-block-heading 'Legal Note' (final sentence)"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "Unknown due to temporal scope limit: IRSC's Legal Note observed 2026-12-06 states only that IRSC 'does not currently offer' any qualifying A.S. degree programs. That present-tense statement supports current terms only and cannot prove whether IRSC will establish a qualifying statewide articulated A.S. program by Fall 2028."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-05",
+      "pathway": "irsc_directconnect_to_ucf",
+      "variant_group": "VG-PROGRAM-AND-MODALITY-SCOPE",
+      "variant_label": "ucf_limited_access_major_not_guaranteed_by_directconnect",
+      "origin_institution": "Indian River State College",
+      "receiving_institution": "University of Central Florida",
+      "receiving_college": "UCF Limited-Access Academic College (e.g., College of Nursing)",
+      "receiving_program": "Limited-access bachelor's program (e.g., B.S.N. Nursing)",
+      "modality_or_access_tier": "limited_access_major_admission",
+      "credential": "Associate in Arts (A.A.) awarded Spring 2027",
+      "term_type": "post_launch_program_scope",
+      "effective_term": "Spring 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned": 60,
+        "degree_awarded": "IRSC A.A. (Spring 2027)",
+        "signed_up_directconnect": true,
+        "overall_gpa": 3.3,
+        "claim_tested": "DirectConnect guarantees direct admission into a UCF limited-access major without separate departmental selection"
+      },
+      "expected_status": "not_guaranteed_for_limited_access_program",
+      "decision_scope": "major_level_limited_access_admission_vs_university_guarantee",
+      "clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
+        "UCF-DC-FAQ-PARTNERS-AND-AS-LIST"
+      ],
+      "source_locators": [
+        "SRC-IRSC-DC-PAGE :: h2.wp-block-heading 'Legal Note'",
+        "SRC-IRSC-DC-PAGE :: Footnote '*' under 'Why Choose DirectConnect to UCF?'"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "DirectConnect to UCF guarantees university-level admission to UCF consistent with university policy for IRSC A.A. graduates, but both IRSC's Legal Note and DirectConnect footnote explicitly state that admission to certain/limited-access UCF programs may require additional requirements."
+    },
+    {
+      "case_id": "FL-BLIND-20261206-IRSC-06",
+      "pathway": "irsc_directconnect_to_ucf",
+      "variant_group": "VG-IRSC-DUAL-ENROLLMENT-FTIC",
+      "variant_label": "concurrent_hs_diploma_and_irsc_aa_ftic_preferred_term_not_guaranteed",
+      "origin_institution": "Indian River State College (Dual Enrollment)",
+      "receiving_institution": "University of Central Florida",
+      "receiving_college": "University-wide Undergraduate Admissions",
+      "receiving_program": "Undergraduate admission for preferred term Fall 2027 without SAT/ACT/CLT",
+      "modality_or_access_tier": "ftic_dual_enrollment_directconnect_boundary",
+      "credential": "Associate in Arts (A.A.) earned concurrently with High School diploma",
+      "term_type": "ftic_dual_enrollment_boundary",
+      "effective_term": "Fall 2027",
+      "as_of_observation_date": "2026-12-06",
+      "synthetic_student_facts": {
+        "credits_earned_via_dual_enrollment": 60,
+        "transferable_credits_earned_after_hs_graduation": 0,
+        "aa_and_hs_diploma_concurrent": true,
+        "sat_act_clt_submitted": false,
+        "preferred_term": "Fall 2027",
+        "claim_tested": "Exempt from SAT/ACT/CLT as transfer student and guaranteed Fall 2027 preferred-term admission"
+      },
+      "expected_status": "ftic_rules_apply_term_not_guaranteed",
+      "decision_scope": "applicant_classification_and_preferred_term_guarantee_check",
+      "clause_ids": [
+        "UCF-DC-FAQ-FTIC-DUAL-ENROLLMENT-BOUNDARY",
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "source_locators": [
+        "SRC-UCF-DC-FAQ :: /question/if-i-am-considered-a-first-time-in-college-student-ftic-even-though-i-earned-an-aa-degree-from-one-of-the-directconnect-partner-institutions-does-the-dc2ucf-guarantee-apply-to-me/",
+        "SRC-UCF-DC-FAQ :: /question/what-if-you-have-more-than-12-credits-past-aa/"
+      ],
+      "current_terms_only_dependent": true,
+      "why_or_why_unknown": "Under UCF DirectConnect FAQ citing Florida BOG Regulation 6.002, a student earning an A.A. concurrently with a high school diploma who has fewer than 12 transferable college credits earned after high school graduation is classified as First Time in College (FTIC), not a transfer student. FTIC applicants must follow FTIC deadlines and submit SAT/ACT/CLT scores and SPARK/HS transcripts; while the DirectConnect guarantee still applies to UCF admission overall, it does not guarantee admission for the student's preferred term (UCF may offer an alternative term)."
+    }
+  ],
+  "encounter_and_access_gaps": [
+    {
+      "gap_id": "GAP-IRSC-BOT-SCANNED-MINUTES",
+      "affected_sources": [
+        "SRC-IRSC-BOT-MIN-2025-08-26",
+        "SRC-IRSC-BOT-MIN-2025-09-23",
+        "SRC-IRSC-BOT-MIN-2025-10-28"
+      ],
+      "description": "All three late-2025 IRSC District Board of Trustees meeting minutes PDFs returned HTTP 200 but are scanned image-only PDFs with 0 embedded text characters via macOS PDFKit. Machine-readable agendas (Sept 23 and Oct 28, 2025) and June 2025 minutes contained 0 mentions of UCF or DirectConnect. Therefore, the exact Board of Trustees ratification vote date is a visible unknown; Fall 2025 partner launch is instead established via issuer-dated UCF Today (2025-10-20) and IRSC News (2025-09-29)."
+    },
+    {
+      "gap_id": "GAP-LIVE-UNDATED-POLICY-PAGES",
+      "affected_sources": [
+        "SRC-UF-CLAS-PROSPECTIVE",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-UCF-DC-HOME",
+        "SRC-UCF-DC-FAQ"
+      ],
+      "description": "Live advising/program/FAQ HTML pages carry no revision history or future-catalog lock (except UF CLAS CS's explicit Fall 2026 transition / Spring 2027+ effective-term note). Clauses marked current_terms_only=true reflect policy as observed 2026-12-06 and cannot be extrapolated to unverified future catalogs."
+    }
+  ]
+}
