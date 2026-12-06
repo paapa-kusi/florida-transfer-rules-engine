@@ -77,17 +77,23 @@ class CourseScoringTests(unittest.TestCase):
             self.assertNotRegex(query + " ".join(candidates), "CAT2000|LAB1001|Fictional target|review")
             lexical = bm25(query, candidates)
             if "Bead weaving" in query:
-                return Ranking((), no_equivalent=True)
-            return Ranking(lexical.indices, no_equivalent=False)
+                return Ranking((), no_equivalent=True, no_equivalent_probability=.9)
+            return Ranking(lexical.indices, no_equivalent=False, no_equivalent_probability=.1)
 
         data = fixture()
         q = replace(data.courses[7], description="CAT 2000 see LAB-1001. Observe Astral sextant")
         data = replace(data, courses=(*data.courses[:7], q, *data.courses[8:]))
-        result = evaluate(data, (Method("bm25", bm25, "test"), Method("zero-shot", blind, "test")), draws=32)
+        result = evaluate(data, (Method("bm25", bm25, "test"), Method("zero-shot", blind, "test")), draws=32, precision_target=.2)
         self.assertEqual(result["holdout_queries"], 3)
         self.assertEqual(result["methods"]["bm25"]["ranking"]["mrr"]["value"], 1)
         self.assertEqual(result["methods"]["bm25"]["open_set"]["status"], "missing_decisions")
         self.assertEqual(result["methods"]["zero-shot"]["open_set"]["no_equivalent_recall"], 1)
+        calibration = result["methods"]["zero-shot"]["open_set"]["calibration"]
+        self.assertEqual((calibration["auroc"], calibration["average_precision"]), (1, 1))
+        self.assertAlmostEqual(calibration["ece_10"], .1)
+        abstention = result["methods"]["zero-shot"]["abstention"]
+        self.assertEqual(abstention["holdout"]["accepted"], 2)
+        self.assertIsNone(result["methods"]["bm25"]["abstention"]["threshold"])
         self.assertEqual(result["methods"]["zero-shot"]["ranking"]["p_at_1"]["interval_95"], (1, 1))
         self.assertEqual(result["methods"]["zero-shot"]["delta_vs_bm25"]["r_at_5"]["value"], 0)
         latency = result["methods"]["zero-shot"]["latency_ms"]

@@ -8,13 +8,16 @@
     return;
   }
 
-  const { sources, passages } = pilot;
+  const { sources, passages, development } = pilot;
   const search = document.querySelector("#search");
   const institution = document.querySelector("#institution");
   const results = document.querySelector("#passages");
   const more = document.querySelector("#more");
   const clear = document.querySelector("#clear");
+  const tryCourse = document.querySelector("#try-course");
   const template = document.querySelector("#passage-template");
+  const course = document.querySelector("#course-example");
+  const mappings = [...course.querySelectorAll("[data-sending]")];
   const institutionNames = Object.fromEntries(
     Array.from(institution.options, ({ value, text }) => [value, text]),
   );
@@ -22,6 +25,40 @@
   const formatDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
   let matches = [];
   let shown = 0;
+  let mappingCount = 0;
+
+  function addCell(row, value, detail) {
+    const cell = row.insertCell();
+    const secondary = document.createElement("small");
+    secondary.textContent = detail;
+    cell.append(value, secondary);
+  }
+
+  function addScore(row, hits, n, bounds) {
+    const range = bounds.map((bound) => (bound * 100).toFixed(1)).join("–");
+    addCell(row, `${hits}/${n}`, `${range}%`);
+  }
+
+  function showDevelopment() {
+    const { retrieval, generation } = development;
+    const dashboard = document.querySelector("#development");
+    dashboard.querySelector("#retrieval-cohort").textContent =
+      `${retrieval.case_count} development questions across ${retrieval.passages} passages. Embeddings use ${retrieval.model}.`;
+    dashboard.querySelector("#generation-model").textContent =
+      `${generation.model} on ${generation.case_count} UF development questions.`;
+    for (const row of dashboard.querySelectorAll('[aria-labelledby="retrieval-title"] tbody tr')) {
+      for (const k of [1, 5]) {
+        const { hits, n, wilson_95 } = retrieval.metrics[row.dataset.method][k];
+        addScore(row, hits, n, wilson_95);
+      }
+    }
+    for (const row of dashboard.querySelectorAll('[aria-labelledby="generation-title"] tbody tr')) {
+      const result = generation.methods[row.dataset.method];
+      addScore(row, result.reference_disposition_matches, result.n, result.wilson95_disposition);
+      addCell(row, `Median ${result.seconds_p50.toFixed(3)} s`, `p95 ${result.seconds_p95_nearest_rank.toFixed(3)} s`);
+    }
+    dashboard.hidden = false;
+  }
 
   function formatTerm(term) {
     return term ? term[0].toUpperCase() + term.slice(1).replace("-", " ") : "";
@@ -65,6 +102,17 @@
     return card;
   }
 
+  function filterMappings(words) {
+    const context = "ACG2021 UF University of Florida Warrington business tracking prerequisite course mapping equivalency";
+    for (const mapping of mappings) {
+      const text = `${mapping.textContent} ${context}`.toLowerCase();
+      const matchesInstitution = ["", "UF", mapping.dataset.sending].includes(institution.value);
+      mapping.hidden = !words.length || !matchesInstitution || !words.every((word) => text.includes(word));
+    }
+    mappingCount = mappings.filter((mapping) => !mapping.hidden).length;
+    course.hidden = !mappingCount;
+  }
+
   function showMore(moveFocus) {
     const start = shown;
     const cards = matches.slice(start, start + batchSize).map(
@@ -73,14 +121,17 @@
     results.append(...cards);
     shown += cards.length;
     const unit = matches.length === 1 ? "passage" : "passages";
-    status.textContent = matches.length ? `Showing ${shown} of ${matches.length} ${unit}` : "No matching passages.";
+    const passageCount = matches.length ? `Showing ${shown} of ${matches.length} ${unit}` : "No matching passages.";
+    const mappingLabel = mappingCount === 1 ? "course mapping" : "course mappings";
+    status.textContent = mappingCount ? `${mappingCount} ${mappingLabel} · ${passageCount}` : passageCount;
     more.hidden = shown >= matches.length;
     if (moveFocus) cards[0]?.querySelector("summary").focus();
   }
 
   function filter() {
-    const words = search.value.trim().toLowerCase().split(/\s+/u);
+    const words = search.value.trim().toLowerCase().split(/\s+/u).filter(Boolean);
     matches = passages.filter((record) => recordMatches(record, words));
+    filterMappings(words);
     clear.hidden = !search.value && !institution.value;
     results.replaceChildren();
     shown = 0;
@@ -93,6 +144,12 @@
   document.querySelector(".filters").hidden = false;
   search.addEventListener("input", filter);
   institution.addEventListener("change", filter);
+  tryCourse.addEventListener("click", () => {
+    search.value = "ACG 2021";
+    institution.value = "";
+    filter();
+    search.focus();
+  });
   clear.addEventListener("click", () => {
     search.value = "";
     institution.value = "";
@@ -100,5 +157,6 @@
     search.focus();
   });
   more.addEventListener("click", () => showMore(true));
+  showDevelopment();
   filter();
 })();

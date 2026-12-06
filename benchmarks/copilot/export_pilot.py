@@ -1,4 +1,4 @@
-"""Export public source paraphrases for the offline Transfer Copilot showcase."""
+"""Export public source paraphrases and development metrics for the offline showcase."""
 
 import argparse
 import json
@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS = Path(__file__).resolve().parent / "qa"
+REPORTS = ROOT / "docs" / "copilot"
 DESTINATION = ROOT / "showcase" / "copilot" / "data.js"
 
 # Preview questions come from the primary development partition. The mapped
@@ -62,6 +63,28 @@ def add_previews(passages, questions, splits):
         passage["faq"] = question["lineage"] == "published_faq_paraphrase"
 
 
+def development_results():
+    retrieval = json.loads((REPORTS / "qa-retrieval-dev.json").read_text(encoding="utf-8"))
+    generation = json.loads((REPORTS / "qa-generation-dev.json").read_text(encoding="utf-8"))
+    if generation["run"]["split"] != "development":
+        raise ValueError("The showcase requires development generation results")
+    generation_fields = (
+        "n", "reference_disposition_matches", "wilson95_disposition",
+        "seconds_p50", "seconds_p95_nearest_rank",
+    )
+    return {
+        "retrieval": {key: retrieval[key] for key in ("model", "case_count", "passages", "metrics")},
+        "generation": {
+            "model": generation["run"]["model"],
+            "case_count": generation["run"]["case_count"],
+            "methods": {
+                name: {key: result[key] for key in generation_fields}
+                for name, result in generation["methods"].items()
+            },
+        },
+    }
+
+
 def bundle():
     sources = {row["id"]: row for row in rows("sources")}
     passages = {
@@ -74,6 +97,7 @@ def bundle():
     return {
         "sources": {key: public_source(row) for key, row in sources.items()},
         "passages": [passages[passage_id] for passage_id in ordered],
+        "development": development_results(),
     }
 
 

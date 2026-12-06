@@ -1,0 +1,10 @@
+{
+  "status": "first_review_only",
+  "intake": 194,
+  "first_review_admitted": 159,
+  "withheld": 35,
+  "sha256": {
+    "questions.reviewed.jsonl": "267378048736670ed5d9c3b8b29b726fa15456ca2ef400b2418d2f3bce938b67",
+    "sources.reviewed.jsonl": "156629d56c5d5983549c03b45e13966ec8a2151f63e335a6e2b6cf10d16a7163"
+  }
+}

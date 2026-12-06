@@ -32,3 +32,14 @@ Intervals describe the individual rows and do not adjust for related questions s
 The pilot covers four public universities and does not measure performance at smaller receiving institutions or for private, international, or military credit. Some cases draw from curriculum rules or deliberately ask about missing evidence. Count these separately from paraphrases of published questions. The exact runtime retrieves only known program and catalog-year metadata. The pilot evidence includes undated policy materials and is available for page retrieval experiments rather than authority for a past catalog. Historical decisions require the matching edition or capture.
 
 The course equivalency benchmark has no admitted corpus, explicit negatives, or trained model. The QA holdout has no verified end-to-end scores. A comparison with frontier services, an advisor audit, and analysis by institution or program are pending.
+
+## Local generation pilot
+
+The pinned Qwen2.5 model generated both arms for the first eight ordered development questions. All eight are from UF. Both arms returned valid response objects for all eight. This pilot measures the response disposition against the shared label and wall-clock generation latency on one machine.
+
+| Method | Disposition agreement, Wilson 95% interval | p50 | p95 |
+| --- | ---: | ---: | ---: |
+| Closed book | 1/8 (2.2–47.1%) | 17.792 s | 23.992 s |
+| Naive RAG | 3/8 (13.7–69.4%) | 22.921 s | 27.648 s |
+
+Both arms abstained on six questions. The scores count the declared answer, clarify, or abstain state. They leave correctness of the accompanying text and citations unmeasured. The two p95 values are nearest-rank estimates and equal their respective sample maxima at this sample size. The run used no paid provider calls. [Aggregate receipt](qa-generation-dev.json)

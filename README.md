@@ -15,6 +15,8 @@ The public evidence pilot freezes 66 questions, including 23 paraphrases of publ
 
 An official UF business prerequisite table lists 296 positive mappings. Its effective year is unstated and the data audit found no explicit negative decisions, so the matching benchmark has no admitted equivalency cohort. The [public evidence explorer](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) browses 68 attributed passages. The original explorer retains the earlier scoped policy examples. [Source inventory](docs/copilot/data-inventory.md) · [Development plan](docs/copilot/plan.md) · [Model card](docs/copilot/model-card.md)
 
+The developer benchmark compares BM25, Nomic embeddings, and hybrid retrieval on 29 public development questions. Nomic retrieved a jointly labeled source page in the top five on 29/29 questions, versus 27/29 for BM25. This measures page retrieval. Held-out answer accuracy and safety remain unmeasured. [Development results](docs/copilot/model-card.md#development-retrieval)
+
 ## Why
 
 The same coursework can meet different requirements across terms. A statewide transfer pathway, a named institution route, and a program prerequisite can also have different rules. A reviewer needs to see which question the tool answered, which clause governed it, and what evidence is still missing.

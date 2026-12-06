@@ -6,7 +6,7 @@
 2. **A matching course number can carry different credits.** The FSCJ and USF ACG 2021 entries list three credits, and UF's entry lists four. The UF business matrix independently establishes that those sending courses can satisfy its tracking requirement. [Source inventory](docs/copilot/data-inventory.md)
 3. **Catalog PDFs require extraction checks.** Seven sampled pages of the 2022–2023 FSU edition contained control characters in PDF text extraction. A local OCR pass recovered readable course references on the inspected page. [Catalog receipts](docs/copilot/catalog-receipts.json)
 4. **The pilot covers four institutions and multiple task types.** It contains 23 published FAQ paraphrases, 35 policy-derived questions, and eight official-evidence boundary probes. The primary split contains 29 development and 37 holdout questions. [Pilot protocol](benchmarks/copilot/qa/README.md)
-5. **Two independent label passes aligned on decision to answer.** Their answer, clarify, or abstain dispositions matched on 66/66 pilot questions. Both named the same source pages on 62/66 questions. Clause-level agreement and model answer accuracy remain unmeasured. [Labeling receipt](docs/copilot/qa-labeling-receipt.md)
+5. **Embeddings retrieved more agreed source pages on development.** Nomic found a shared source page in the top five on 29/29 development questions, versus 27/29 for BM25 and 28/29 for fusion. Both local generation arms abstained on 6/8 UF development questions. Page retrieval and response disposition are separate measurements. Question-level correctness and holdout safety remain unmeasured. [Development results](docs/copilot/model-card.md)
 
 ## Prior verifier release
 

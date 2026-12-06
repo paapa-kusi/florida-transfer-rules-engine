@@ -22,6 +22,48 @@ async function inspect(page, label) {
   audit.push({ state: label, axeViolations: rules.length, horizontalOverflow: false });
 }
 
+async function verifyDevelopmentResults(page, width) {
+  await page.getByRole("link", { name: "See development results" }).click();
+  const retrieval = page.getByRole("table", { name: "Source-page retrieval" });
+  await page.getByText(/29 development questions across 68 passages.*nomic-embed-text:v1.5/).waitFor();
+  await retrieval.getByRole("row", { name: /BM25.*20\/29.*27\/29/ }).waitFor();
+  await retrieval.getByRole("row", { name: /Nomic embeddings.*25\/29.*29\/29/ }).waitFor();
+  await retrieval.getByRole("row", { name: /Reciprocal-rank fusion.*24\/29.*28\/29/ }).waitFor();
+  const generation = page.getByRole("table", { name: "Local response generation" });
+  await page.getByText("qwen2.5:7b on 8 UF development questions.", { exact: true }).waitFor();
+  await generation.getByRole("row", { name: /Closed book.*1\/8.*17\.792 s.*23\.992 s/ }).waitFor();
+  await generation.getByRole("row", { name: /Naive RAG.*3\/8.*22\.921 s.*27\.648 s/ }).waitFor();
+  await page.getByText("Claim accuracy, safety, and citation precision are unmeasured.", { exact: true }).waitFor();
+  await inspect(page, `${width}-development`);
+}
+
+async function verifyCourseMappings(page, width) {
+  await page.getByRole("button", { name: "Try ACG 2021" }).click();
+  const mappings = page.getByRole("region", { name: "ACG 2021 course mappings" });
+  await mappings.getByText("Effective term is unknown. Individual credit decisions require university review.").waitFor();
+  await mappings.getByText(/UF ACG 2021 lists 4 credits/).waitFor();
+  assert.equal(await mappings.getByText(/lists 3 credits/).count(), 2);
+  const urls = [
+    "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+    "https://catalog.ufl.edu/UGRD/courses/accounting/",
+    "https://catalog.fscj.edu/courses/1000961",
+    "https://cloud.usf.edu/academic-programs/details/prefix/ACG/code/2021",
+  ];
+  assert.deepEqual(await mappings.getByRole("link").evaluateAll((links) => links.map((link) => link.href).sort()), urls.sort());
+  await mappings.scrollIntoViewIfNeeded();
+  await inspect(page, `${width}-course`);
+  await page.getByLabel("Search passages").fill("FSCJ ACG 2021");
+  assert.equal(await mappings.getByRole("listitem").count(), 1);
+  await mappings.getByRole("link", { name: /Florida State College at Jacksonville/ }).waitFor();
+  await page.getByLabel("Institution").selectOption("USF");
+  await mappings.waitFor({ state: "hidden" });
+  await page.getByLabel("Search passages").fill("ACG2021");
+  await mappings.getByRole("link", { name: /University of South Florida/ }).waitFor();
+  assert.equal(await mappings.getByRole("listitem").count(), 1);
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await mappings.waitFor({ state: "hidden" });
+}
+
 async function verifyLayout(width, height) {
   const context = await browser.newContext({ viewport: { width, height }, offline: true });
   const page = await context.newPage();
@@ -57,6 +99,8 @@ async function verifyLayout(width, height) {
   await inspect(page, `${width}-empty`);
   await page.getByRole("button", { name: "Clear filters" }).click();
   await results.getByText("Showing 12 of 68 passages").waitFor();
+  await verifyCourseMappings(page, width);
+  await verifyDevelopmentResults(page, width);
   assert.deepEqual(errors, []);
   assert.deepEqual(network, []);
   await context.close();
