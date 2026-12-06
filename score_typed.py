@@ -395,7 +395,7 @@ def _summarize(cases, metric_names=METRIC_NAMES):
     }
 
 
-def _promotion(primary, safety, version_mapping_gaps):
+def _promotion(primary, safety, version_mapping_gaps, primary_cases):
     gates = {}
     cohorts = {}
     for name in (*SAFETY_METRICS, "strict_citation_exact", "decided_coverage"):
@@ -417,6 +417,16 @@ def _promotion(primary, safety, version_mapping_gaps):
             gates[name] = "unverified"
         else:
             gates[name] = "pass"
+    support_gate = "decided_strict_citation_support"
+    cohorts[support_gate] = "primary"
+    supported = all(
+        any(case[method]["output"]["outcome"] == "answered"
+            and case[method]["counts"]["strict_citation_exact"][0]
+            and case["gold"]["controlling_clause_ids"]
+            for case in primary_cases)
+        for method in METHODS
+    )
+    gates[support_gate] = "pass" if supported else "unverified"
     status = "pass"
     if "fail" in gates.values():
         status = "fail"
@@ -503,7 +513,8 @@ def score(gold, baseline, candidate):
             family: {scope: _summarize(rows) for scope, rows in sorted(scopes.items())}
             for family, scopes in sorted(by_family.items())
         },
-        "promotion": _promotion(splits["primary"]["metrics"], splits["safety"]["metrics"], version_mapping_gaps),
+        "promotion": _promotion(splits["primary"]["metrics"], splits["safety"]["metrics"], version_mapping_gaps,
+                                primary),
     }
 
 

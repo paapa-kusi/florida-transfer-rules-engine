@@ -43,6 +43,33 @@ def documents(rows):
 
 
 class ScoreTests(unittest.TestCase):
+    def test_promotion_needs_a_cited_strict_decision_from_each_method(self):
+        gold, baseline, candidate = documents([
+            gold_row("answer", "family-a"),
+            gold_row("abstain", "family-b", "ABSTAIN", status="ABSTAIN",
+                     abstain_reason="NO_EVIDENCE", controlling_clause_ids=[]),
+        ])
+        for document in (baseline, candidate):
+            document["rows"][0]["output"]["cited_clause_ids"] = ["rule-b"]
+        result = score(gold, baseline, candidate)
+        for method in ("baseline", "candidate"):
+            metrics = result["splits"]["primary"]["metrics"]
+            self.assertEqual(metrics["decided_coverage"][method]["rate"], 0.5)
+            self.assertEqual(metrics["strict_citation_exact"][method]["rate"], 0.5)
+            self.assertEqual(metrics["strict_abstention"][method]["rate"], 1)
+        self.assertEqual(result["promotion"]["status"], "unverified")
+        self.assertEqual(result["promotion"]["gates"]["decided_strict_citation_support"], "unverified")
+
+        candidate["rows"][0]["output"]["cited_clause_ids"] = ["rule-a"]
+        self.assertEqual(score(gold, baseline, candidate)["promotion"]["status"], "unverified")
+        baseline["rows"][0]["output"]["cited_clause_ids"] = ["rule-a"]
+        self.assertEqual(score(gold, baseline, candidate)["promotion"]["status"], "pass")
+
+        gold["rows"][0]["controlling_clause_ids"] = []
+        for document in (baseline, candidate):
+            document["rows"][0]["output"]["cited_clause_ids"] = []
+        self.assertEqual(score(gold, baseline, candidate)["promotion"]["status"], "unverified")
+
     def test_empty_decision_or_exact_support_cannot_pass_promotion(self):
         for outcome in ("unsupported", "wrong_status"):
             with self.subTest(outcome=outcome):

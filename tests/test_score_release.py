@@ -234,6 +234,24 @@ class ReleaseTests(unittest.TestCase):
                 self.run_release()
         self.assertEqual(list((self.out/"result").iterdir()), [])
 
+    def test_sync_failure_after_result_rename_records_failed_attempt(self):
+        original = release._sync_directory
+
+        def fail_after_rename(path):
+            if path == self.out and (path / "result").exists():
+                raise OSError("fictional result directory sync failure")
+            return original(path)
+
+        with patch.object(release, "_sync_directory", side_effect=fail_after_rename):
+            with self.assertRaisesRegex(OSError, "result directory sync failure"):
+                self.run_release()
+        self.assertTrue((self.out / "result" / "custody.json").is_file())
+        failed, = self.root.glob(".release-attempt-*.failed.json")
+        self.assertEqual(json.loads(failed.read_bytes())["status"], "failed")
+        self.out = self.root / "retry"
+        with self.assertRaisesRegex(FileExistsError, "attempt"):
+            self.run_release()
+
     def test_run_root_must_be_private_canonical_and_contain_the_output(self):
         manifest = self.write("release.json", self.manifest)
         alias = self.root / "alias"
