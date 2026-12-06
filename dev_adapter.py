@@ -2,7 +2,8 @@
 
 import argparse
 from collections import Counter
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass, fields, replace
+from datetime import date
 from enum import Enum
 from hashlib import sha256
 import json
@@ -19,6 +20,8 @@ class ClaimSpans:
     # Zero-based half-open byte intervals and their digests in the registered response.
     spans: tuple[tuple[int, int, str], ...]
 
+    checklist_sha256: str | None = None
+
     def __post_init__(self):
         object.__setattr__(self, "spans", tuple(tuple(span) for span in self.spans))
 
@@ -34,14 +37,14 @@ IRSC_PAGE_SECTION = "DirectConnect to UCF program overview, footnote, and A.S. e
 # Independently pin the complete reviewed clause, including its scope, authority and dates.
 # These spans were reviewed against the surviving exact bytes in the local reconciliation vault.
 REVIEWED_CLAIMS = MappingProxyType({
-    "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE": ClaimSpans("631bf1d807c11f6ec82a0c54e716c56a76f88b62d43aafef644e8eee9e9f589b", IRSC_PAGE_SECTION, (
+    "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE": ClaimSpans("5ab9728f5169353cc04a6ef45f9b2d7e3c2b4cdf0ba10ec95acb2836347dfb77", IRSC_PAGE_SECTION, (
         (301960, 302069, "da97160bbf282da7668eb93d9b773b9693136a80f125997b25b1e53c771d4fbf"),
         (311867, 312072, "b60a019492da5019eaa7d31f7f70cbef38ef373a1a324c27f41e07bed821d1b7"),
     )),
-    "IRSC-DC-LEGAL-AS-NONE-CURRENTLY": ClaimSpans("2e910c918155aab9103607c63e69d447fb0b9acc6d419b22011aaff8786ed8af", IRSC_PAGE_SECTION, (
+    "IRSC-DC-LEGAL-AS-NONE-CURRENTLY": ClaimSpans("7c5beff31eedf44d6c9528ea708f62b01c20d00e7559c9524ff0f90d42cb82fa", IRSC_PAGE_SECTION, (
         (312153, 312294, "c1abe35f7337ad58e1b379186c1f2ce6b5cb6bd2d15c1052b9620a9fb0e502e7"),
     )),
-    "IRSC-DC-ALUMNI-HISTORICAL-AA": ClaimSpans("473037506d7054c068e68a2fac3e4680ad33ba5334077a3b28bbdc0e0cbf43c2", "Partnership announcement body", (
+    "IRSC-DC-ALUMNI-HISTORICAL-AA": ClaimSpans("bc59197b0f86fd52120339867978cb0bc16daae5f5b13961d147651d693968ff", "Partnership announcement body", (
         (265983, 266175, "2218c6e6a274d8ef854146ed42274ab4a304d7c33d43ddb9a55d9d4d90252426"),
     )),
 })
@@ -74,11 +77,32 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 
+def _typed_fingerprint(record):
+    def encode(value):
+        if isinstance(value, Enum):
+            return {"type": type(value).__name__, "name": value.name}
+        if type(value) is date:
+            return {"type": "date", "value": value.isoformat()}
+        if type(value) in (tp.Clause, tp.Term, tp.Checklist):
+            return {"type": type(value).__name__,
+                    "fields": {field.name: getattr(value, field.name) for field in fields(value)}}
+        raise TypeError(f"Unsupported fingerprint type: {type(value).__name__}")
+
+    return digest(json.dumps(record, sort_keys=True, separators=(",", ":"), default=encode).encode())
+
+
 def clause_fingerprint(clause):
-    """Canonical digest of the entire reviewed clause and its provenance."""
-    payload = json.dumps(asdict(clause), sort_keys=True, separators=(",", ":"),
-                         default=lambda value: value.name if isinstance(value, Enum) else value.isoformat())
-    return digest(payload.encode())
+    """Canonical, type-preserving digest of the entire reviewed clause and its provenance."""
+    if type(clause) is not tp.Clause:
+        raise ValueError("Expected a typed Clause")
+    return _typed_fingerprint(clause)
+
+
+def checklist_fingerprint(checklist):
+    """Bind every required course, alternative, controlling role reference and scope field."""
+    if type(checklist) is not tp.Checklist:
+        raise ValueError("Expected a typed Checklist")
+    return _typed_fingerprint(checklist)
 
 
 def _claims(registry, contacts, captures, reviewed_claims):
@@ -275,7 +299,8 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
             raise ValueError(f"{row['case_id']}.fact_hash: case facts do not match their digest")
         cases.append((row, _case_fields(row)))
         ids.add(row["case_id"])
-    registry = tp.default_registry() if registry is None else tp.Registry(registry.clauses, registry.checklists)
+    registry = tp.default_registry() if registry is None else tp.Registry(
+        tuple(map(replace, registry.clauses)), tuple(map(replace, registry.checklists)))
     admitted, issues = _claims(registry, contacts, dict(captures), dict(reviewed_claims))
     rows = [_case(row, fields, admitted, issues, registry) for row, fields in cases]
     bindings = {clause.clause_id: {"source_id": clause.source_id, "capture_sha256": clause.source_sha256,

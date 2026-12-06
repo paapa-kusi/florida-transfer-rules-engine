@@ -129,6 +129,25 @@ class ExactClauseEvidenceTests(unittest.TestCase):
         row = self.run_case(review=replace(self.review, clause_sha256=clause_fingerprint(unverified)))
         self.assertEqual(row["bound_clause_ids"], [])
 
+    def test_plain_values_cannot_be_injected_in_typed_clause_fields(self):
+        for field, value in (
+            ("scope", self.clause.scope.name), ("tense", self.clause.tense.name),
+            ("event_kind", self.clause.event_kind.name), ("term_kind", "ENTRY"), ("from_term", "Fall 2025"),
+            ("publication_date", CUTOFF), ("last_modified_date", CUTOFF), ("source_observed_date", CUTOFF),
+        ):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                replace(self.clause, **{field: value})
+        self.assertNotEqual(clause_fingerprint(self.clause), self.clause.source_sha256)
+
+    def test_injected_bad_date_is_rejected_before_capture_lookup(self):
+        invalid = replace(self.clause)
+        object.__setattr__(invalid, "source_observed_date", CUTOFF)
+        self.registry.clauses = (invalid,)
+        with patch.object(dev_adapter, "_claims") as lookup:
+            with self.assertRaisesRegex(ValueError, "source_observed_date"):
+                self.run_case()
+            lookup.assert_not_called()
+
     def test_call_uses_snapshots_of_inputs_even_if_caller_rebinds_them(self):
         reviews = {self.clause.clause_id: self.review}
         captures = {SOURCE: BODY}
