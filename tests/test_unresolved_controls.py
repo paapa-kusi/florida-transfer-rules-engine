@@ -35,7 +35,8 @@ class UnresolvedControlTests(unittest.TestCase):
         cls.registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
         cls.checklist = cls.candidate.tp.Checklist.from_json(cls.registry["checklists"][0])
 
-    def pair(self, role, active, facts, mode, *, copies=1, review_checklist=True, checklist_fields=None, **changes):
+    def pair(self, role, active, facts, mode, *, copies=1, review_checklist=True, checklist_fields=None,
+             control_changes=None, with_receipt=False, **changes):
         checklist_row = self.registry["checklists"][0] | (checklist_fields or {})
         checklist = self.candidate.tp.Checklist.from_json(checklist_row)
         selected = {row["role"]: row for row in self.registry["clauses"]}
@@ -47,7 +48,7 @@ class UnresolvedControlTests(unittest.TestCase):
         extra.update(changes)
         rows = []
         for key in active:
-            row = selected[key].copy()
+            row = selected[key] | (control_changes or {}).get(key, {})
             if any(item["clause_id"] == row["clause_id"] for item in rows):
                 row["clause_id"] += "-SYNTHETIC-TWIN"
             rows.append(row)
@@ -102,7 +103,8 @@ class UnresolvedControlTests(unittest.TestCase):
         registry = bridge.canonical(dict(self.registry, clauses=rows, checklists=[checklist_row]))
         predictions, receipt = bridge._build(raw, digest(raw), captures, registry, registry,
                                              self.candidate, self.baseline, reviews, **options)
-        return receipt["rows"][0]["candidate"], [doc["rows"][0]["output"] for doc in predictions.values()]
+        row = receipt["rows"][0]
+        return (row if with_receipt else row["candidate"]), [doc["rows"][0]["output"] for doc in predictions.values()]
 
     def test_removing_reviewed_applicable_authority_cannot_resolve_a_conflict(self):
         for role, active, facts, isolated in (
@@ -456,3 +458,24 @@ class UnresolvedControlTests(unittest.TestCase):
                 row, outputs = self.pair("AS_NONE", ("AS_NONE",), {}, "complete", **changes)
                 self.assertEqual(row["status"], "CREDENTIAL_OUTSIDE_ROUTE")
                 self.assertEqual(outputs[1]["cited_clause_ids"], ["IRSC-DC-LEGAL-AS-NONE-CURRENTLY"])
+
+    def test_shared_cutoff_gap_gates_legacy_even_when_the_remaining_rule_is_malformed(self):
+        for field in ("term_kind", "from_term"):
+            for mode, issue in (("omitted-plan", "CAPTURE_BYTES_MISSING"), ("digest", "CAPTURE_BYTES_MISMATCH")):
+                with self.subTest(field=field, mode=mode):
+                    row, outputs = self.pair("UF_PHY2_TERM_RULE", CHECKLIST_ROLES, UF, mode, with_receipt=True,
+                                             control_changes={"UF_PHY2_TERM_RULE": {field: None}})
+                    self.assert_unassessed(row["candidate"], outputs)
+                    self.assertEqual(row["candidate"]["source_issues"]["SYNTHETIC-EXTRA"], issue)
+                    self.assertIn(f"{UNAVAILABLE}:SYNTHETIC-EXTRA", row["candidate"]["output"]["qualifiers"])
+                    self.assertEqual(row["shared_bound_clause_ids"], row["candidate"]["bound_clause_ids"])
+                    self.assertEqual(row["unshared_bound_clause_ids"], [])
+                    self.assertEqual(row["baseline_input"]["case_id"], row["case_id"])
+                    self.assertIsNone(row["baseline_output"])
+                    self.assertEqual(row["baseline_skip_reason"], "SHARED_EXACT_AUTHORITY_UNAVAILABLE")
+
+        row, outputs = self.pair("UF_PHY2_TERM_RULE", CHECKLIST_ROLES, UF, "isolated", with_receipt=True)
+        self.assertEqual(row["baseline_output"]["status"], "MET")
+        self.assertEqual(row["candidate"]["output"]["status"], "MET")
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertNotIn("baseline_skip_reason", row)

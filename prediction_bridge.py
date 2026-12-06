@@ -55,7 +55,11 @@ def normalize(native, shared, *, unsupported=None, cutoff_blocked=False):
     qualifiers = native.get("qualifiers", ()) if native is not None else ()
     if cutoff_blocked or any(note.startswith(("CONTROLLING_SNAPSHOT_AFTER_CUTOFF:",
                                                f"{CUTOFF_WORDING_UNAVAILABLE}:")) for note in qualifiers):
-        return dict(outcome="cast_error", reason=CUTOFF_WORDING_UNAVAILABLE)
+        output = dict(outcome="cast_error", reason=CUTOFF_WORDING_UNAVAILABLE)
+        if native is not None and native["polarity"] == "POSITIVE":
+            # A failed cast cannot earn decision credit, but an executed affirmative is a safety signal.
+            output["native_safety"] = dict(polarity="POSITIVE", version_id=version_id)
+        return output
     if native is not None:
         safety = dict(polarity=native["polarity"], version_id=version_id)
         citations = native["cited_clause_ids"]
@@ -265,39 +269,41 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
         clauses = [baseline_clauses[key] for key in sorted(shared_ids)]
         data = baseline_input(row, clauses, adapter) if bound and bound == shared_ids else None
         qualifiers = (new["output"] or {}).get("qualifiers", ())
-        term_scope_unproven = any(note.startswith("TERM_SCOPE_NOT_ESTABLISHED:") for note in qualifiers)
+        cutoff_blocked = any(note.startswith(f"{CUTOFF_WORDING_UNAVAILABLE}:") for note in qualifiers)
+        shared_authority_unavailable = cutoff_blocked or any(
+            note.startswith("EXACT_REQUIRED_CONTROL_UNAVAILABLE:") for note in qualifiers)
         old = None
-        # The legacy engine assumes concrete term metadata for some roles. Preserve its input
-        # in the receipt, but skip execution when term scope already prevents a paired cast.
-        if data is not None and not term_scope_unproven:
+        old_reason = None
+        # Evidence qualification applies to both arms before the legacy evaluator sees the
+        # shared projection. Preserve its input without invoking it on a blocked case.
+        if shared_authority_unavailable:
+            old_reason = "UNSUPPORTED_REQUIRED_EVIDENCE"
+        elif data is None:
+            old_reason = ("UNSHARED_CLAUSE_BINDING" if bound != shared_ids else
+                          "UNSUPPORTED_BASELINE_INPUT" if bound else new["status"])
+        else:
             # The original evaluator's snapshot IDs are descriptive. Give it only
             # the exact reviewed clauses so it cannot pick up unreviewed sources.
             checklists = baseline_adapter._reviewed_checklists(
                 baseline_registry.checklists, {"shared": clauses}, reviewed_claims)
             projected_registry = baseline.Registry(clauses, checklists)
             old = baseline.evaluate(baseline.FactRecord.from_json(data), projected_registry).to_json()
-        old_reason = None
-        if data is None:
-            old_reason = ("UNSHARED_CLAUSE_BINDING" if bound != shared_ids else
-                          "UNSUPPORTED_BASELINE_INPUT" if bound else new["status"])
-        elif old is not None and any(note.startswith("SOURCE_MISSING:") or note == "CHECKLIST_NOT_REGISTERED"
-                                     for note in old["qualifiers"]):
-            old_reason = "UNSUPPORTED_REQUIRED_EVIDENCE"
+            if any(note.startswith("SOURCE_MISSING:") or note == "CHECKLIST_NOT_REGISTERED"
+                   for note in old["qualifiers"]):
+                old_reason = "UNSUPPORTED_REQUIRED_EVIDENCE"
         new_reason = new["status"] if new["status"].startswith("UNSUPPORTED_") else None
         identity = dict(case_id=row["case_id"], input_sha256=new["fact_hash"])
         row_mapping = {key: citation_mapping[key] for key in shared_ids & citation_mapping.keys()}
-        # Missing wording for an applicable gate blocks the paired cast even when the
-        # old engine omitted the controlling document from its citations and context.
-        cutoff_blocked = any(note.startswith(f"{CUTOFF_WORDING_UNAVAILABLE}:") for note in qualifiers)
-        required_control_missing = any(note.startswith("EXACT_REQUIRED_CONTROL_UNAVAILABLE:") for note in qualifiers)
         predictions["baseline"]["rows"].append(dict(identity, output=normalize(
-            None if required_control_missing else old, row_mapping,
-            unsupported=new_reason if required_control_missing else old_reason, cutoff_blocked=cutoff_blocked)))
+            old, row_mapping, unsupported=old_reason, cutoff_blocked=cutoff_blocked)))
         predictions["candidate"]["rows"].append(dict(identity, output=normalize(
             new["output"], row_mapping, unsupported=new_reason)))
-        receipts.append(dict(identity, baseline_input=data, baseline_output=old, candidate=new,
-                             shared_bound_clause_ids=sorted(shared_ids),
-                             unshared_bound_clause_ids=sorted(bound - shared_ids)))
+        receipt_row = dict(identity, baseline_input=data, baseline_output=old, candidate=new,
+                           shared_bound_clause_ids=sorted(shared_ids),
+                           unshared_bound_clause_ids=sorted(bound - shared_ids))
+        if shared_authority_unavailable:
+            receipt_row["baseline_skip_reason"] = "SHARED_EXACT_AUTHORITY_UNAVAILABLE"
+        receipts.append(receipt_row)
     receipt = dict(bindings, scoring_authority=authority, candidate_counts=candidate["counts"],
                    reviewed_claims={key: asdict(review) for key, review in reviewed_claims.items()},
                    admitted_clause_bindings=candidate["clause_bindings"],

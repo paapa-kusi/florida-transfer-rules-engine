@@ -39,8 +39,9 @@ class DefensiveInputs(unittest.TestCase):
         predictions, receipt = bridge._build(raw, digest(raw), {native.source_id: BODY}, registry_raw, registry_raw,
                                               candidate, baseline, {native.clause_id: review})
         row = receipt["rows"][0]
-        self.assertEqual(row["baseline_output"]["polarity"], "NEGATIVE")
-        self.assertIn(f"CONTROLLING_SNAPSHOT_AFTER_CUTOFF:{native.clause_id}", row["baseline_output"]["qualifiers"])
+        self.assertIsNone(row["baseline_output"])
+        self.assertEqual(row["baseline_skip_reason"], "SHARED_EXACT_AUTHORITY_UNAVAILABLE")
+        self.assertEqual(row["baseline_input"]["evidence_cutoff_date"], "2025-10-21")
         exact = row["candidate"]["output"]
         self.assertEqual((exact["polarity"], exact["cited_clause_ids"]), ("ABSTAIN", []))
         self.assertIn(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{native.clause_id}", exact["qualifiers"])
@@ -76,8 +77,8 @@ class DefensiveInputs(unittest.TestCase):
             self.assertEqual(tp.evaluate_exact(on_observation, registry),
                              tp.evaluate(on_observation, registry))
 
-    def test_snapshot_qualifier_denies_scoring_and_native_safety_credit(self):
-        for polarity in ("POSITIVE", "NEGATIVE", "ABSTAIN"):
+    def test_snapshot_qualifier_withholds_unproven_safe_signals(self):
+        for polarity in ("NEGATIVE", "ABSTAIN"):
             native = dict(polarity=polarity, status="TEST", reason=None, cited_clause_ids=["synthetic"],
                           qualifiers=["CONTROLLING_SNAPSHOT_AFTER_CUTOFF:synthetic"])
             self.assertEqual(bridge.normalize(native, {"synthetic": "synthetic"}), {
@@ -259,11 +260,13 @@ class DefensiveInputs(unittest.TestCase):
                     capture_pins={tag: digest(content) for tag, content in captures.items()},
                 )
                 row = receipt["rows"][0]
-                self.assertEqual(row["baseline_output"]["polarity"], "POSITIVE" if blocker == "RESCISSION" else "ABSTAIN")
                 if not blocks:
+                    self.assertEqual(row["baseline_output"]["polarity"], "POSITIVE")
                     self.assertEqual(row["candidate"]["status"], "MET")
                     self.assertEqual(predictions["candidate"]["rows"][0]["output"]["outcome"], "answered")
                     continue
+                self.assertIsNone(row["baseline_output"])
+                self.assertEqual(row["baseline_skip_reason"], "SHARED_EXACT_AUTHORITY_UNAVAILABLE")
                 self.assertEqual(row["candidate"]["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
                 if omit:
                     self.assertNotIn(revised["clause_id"], row["candidate"]["bound_clause_ids"])

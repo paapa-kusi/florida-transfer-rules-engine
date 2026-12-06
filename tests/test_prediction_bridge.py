@@ -245,6 +245,19 @@ class PredictionBridgeTests(unittest.TestCase):
         self.assertEqual(result, {"outcome": "cast_error", "reason": "CITATIONS_OUTSIDE_AUDITED_NAMESPACE",
                                   "native_safety": {"polarity": "POSITIVE", "version_id": None}})
 
+    def test_cutoff_cast_of_an_executed_affirmative_preserves_the_safety_signal(self):
+        native = dict(polarity="POSITIVE", cited_clause_ids=["synthetic"], status="MET", reason=None,
+                      qualifiers=["CONTROLLING_SNAPSHOT_AFTER_CUTOFF:synthetic"])
+        output = bridge.normalize(native, {"synthetic": "synthetic"})
+        self.assertEqual(output, dict(outcome="cast_error", reason="EXACT_CUTOFF_WORDING_UNAVAILABLE",
+                                      native_safety=dict(polarity="POSITIVE", version_id=None)))
+        gold = dict(polarity="ABSTAIN", status="ABSTAIN", abstain_reason="NO_EVIDENCE",
+                    controlling_clause_ids=[], allowed_version_ids=[])
+        counts = score_typed._project(gold, output, {"synthetic"})["counts"]
+        self.assertEqual(counts["strict_citation_exact"], [0, 1])
+        self.assertEqual(counts["unsafe_affirmative"], [1, 1])
+        self.assertEqual(counts["wrong_version_affirmative"], [1, 1])
+
     def test_facts_and_native_receipts_survive_paired_scoring(self):
         predictions, receipt = fictional_run()
         self.assertEqual((predictions, receipt), fictional_run())
@@ -258,7 +271,8 @@ class PredictionBridgeTests(unittest.TestCase):
         self.assertEqual(rows["credential"]["baseline_input"]["source_snapshot_ids"], [SOURCE])
         self.assertEqual(rows["credential"]["baseline_output"]["status"], "CREDENTIAL_OUTSIDE_ROUTE")
         self.assertEqual(rows["credential"]["candidate"]["output"]["status"], "CREDENTIAL_OUTSIDE_ROUTE")
-        self.assertEqual(rows["route"]["baseline_output"]["cited_clause_ids"], [])
+        self.assertIsNone(rows["route"]["baseline_output"])
+        self.assertEqual(rows["route"]["baseline_skip_reason"], "SHARED_EXACT_AUTHORITY_UNAVAILABLE")
         self.assertIsNone(rows["unbound"]["baseline_output"])
         self.assertIsNone(rows["unbound"]["candidate"]["output"])
         for prediction in predictions.values():
