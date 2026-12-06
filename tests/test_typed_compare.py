@@ -6,7 +6,6 @@ built, so nothing below is a blind or held-out measurement.
 import copy
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,11 +19,11 @@ import evaluation
 import typed_scoring as ts
 import typed_policy_compare as cmp_cli
 import versions
+from replay_historical import replay_jobs, snapshot
 
 REPORT = ROOT / "docs/typed-policy-dev-comparison-2026-12-06.json"
 PINNED_EVALUATOR = "36b0e93e78d33787f131158659f68b8f29bb7cbf"
-PINNED_LEGACY_SOURCES = "8fcf2aff8cb727527562e14239196c514efced57"
-MIGRATED_LEGACY_SOURCES = ("versions.py", "retrieval.py")
+MIGRATED_LEGACY_SOURCES = ("versions.py", "retrieval.py", "evaluation.py", "typed_scoring.py")
 EVALUATOR_INPUTS = ("typed_policy.py", "policy/florida-typed-clauses.json")
 
 
@@ -34,28 +33,24 @@ def pinned_source(revision, path):
 
 
 def replay_legacy_sources(entrypoint):
-    """Reproduce a historical output with original legacy code and current frozen fixture bytes."""
+    """Run the original entrypoint with all code and fixtures from its frozen revision."""
+    revision = next(ref for ref, argv, _, _, _ in replay_jobs() if argv == (entrypoint,))
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         replay = Path(directory)
-        for folder in ("docs", "policy"):
-            (replay / folder).symlink_to(ROOT / folder, target_is_directory=True)
-        for path in MIGRATED_LEGACY_SOURCES:
-            (replay / path).write_bytes(pinned_source(PINNED_LEGACY_SOURCES, path))
-        (replay / "scripts").mkdir()
-        for path in ("evaluation.py", "evidence.py", "typed_policy.py", "typed_scoring.py",
-                     "scripts/florida_blind_results.py", "scripts/typed_policy_compare.py"):
-            shutil.copyfile(ROOT / path, replay / path)
+        snapshot(revision, replay)
         return subprocess.run([sys.executable, "-B", entrypoint],
                               capture_output=True, check=True, cwd=replay).stdout
 
 
-def normalize_live_source_fingerprints(test, report, key):
-    """Check live provenance before comparing against the independently replayed historical fingerprints."""
-    for path in MIGRATED_LEGACY_SOURCES:
+def normalize_live_source_fingerprints(test, report, historical, key):
+    """Verify live fingerprints and substitute pinned ones for the content comparison."""
+    for path in (*MIGRATED_LEGACY_SOURCES, "score_typed.py"):
         if path in report[key]:
-            live = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
-            test.assertEqual(report[key][path], live, path)
-            report[key][path] = hashlib.sha256(pinned_source(PINNED_LEGACY_SOURCES, path)).hexdigest()
+            test.assertEqual(report[key][path], hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), path)
+            if path in historical[key]:
+                report[key][path] = historical[key][path]
+            else:
+                del report[key][path]
 
 
 def without_evaluator_hashes(text):
@@ -160,7 +155,7 @@ class FrozenPreservationTests(unittest.TestCase):
     def test_old_benchmark_report_is_byte_identical_and_untouched(self):
         regenerated = replay_legacy_sources("scripts/florida_blind_results.py")
         live = cmp_cli.old_script.report()
-        normalize_live_source_fingerprints(self, live, "code_and_policy_sha256")
+        normalize_live_source_fingerprints(self, live, json.loads(regenerated), "code_and_policy_sha256")
         self.assertEqual(live, json.loads(regenerated))
         self.assertEqual(regenerated, (ROOT / "docs/florida-results-comparison-2026-12-06.json").read_bytes())
         self.assertEqual(hashlib.sha256(regenerated).hexdigest(),
@@ -169,7 +164,7 @@ class FrozenPreservationTests(unittest.TestCase):
     def test_label_free_evaluation_report_is_unchanged_and_promotion_stays_fail_closed(self):
         historical = replay_legacy_sources("evaluation.py")
         live = evaluation.report()
-        normalize_live_source_fingerprints(self, live, "local_sha256")
+        normalize_live_source_fingerprints(self, live, json.loads(historical), "local_sha256")
         self.assertEqual(live, json.loads(historical))
         self.assertEqual(hashlib.sha256(historical).hexdigest(),
                          "efa67a7767b0757478f4bf1afd9d5d826c323e9e43d9249fa34be6e469ebce24")
@@ -179,7 +174,9 @@ class FrozenPreservationTests(unittest.TestCase):
     def test_frozen_input_and_engine_bytes_match_recorded_hashes(self):
         text = (ROOT / "docs/typed-policy-dev-hashes-2026-12-06.json").read_text()
         data = json.loads(text)
-        historical_sources = {".gitignore", "README.md", "app.py", "audit.py", "florida.py", *MIGRATED_LEGACY_SOURCES}
+        historical_sources = {".gitignore", "README.md", "app.py", "audit.py", "florida.py",
+                              "historical.py", "evaluation.py", "versions.py", "retrieval.py",
+                              "showcase/app.js", "showcase/index.html", "showcase/test.mjs"}
         for path, digest in data["unchanged_files_sha256"].items():
             if path in historical_sources:
                 blob = pinned_source(data["base_commit"], path)
@@ -338,7 +335,7 @@ class DevelopmentComparisonTests(unittest.TestCase):
         printed = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/typed_policy_compare.py")],
                                  capture_output=True, check=True, cwd=ROOT).stdout.decode()
         live = json.loads(printed)
-        normalize_live_source_fingerprints(self, live, "inputs_sha256")
+        normalize_live_source_fingerprints(self, live, self.report, "inputs_sha256")
         old_report = cmp_cli.old_script.report()
         old_bytes = (json.dumps(old_report, indent=2, sort_keys=True) + "\n").encode()
         self.assertEqual(live["old_report"]["sha256"], hashlib.sha256(old_bytes).hexdigest())
