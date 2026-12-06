@@ -140,3 +140,16 @@ class UnresolvedControlTests(unittest.TestCase):
     def test_malformed_contact_is_rejected_before_a_valid_control_can_answer(self):
         with self.assertRaisesRegex(ValueError, r"official_sources\[1\]\.bytes"):
             self.pair("UF_PHY2_TERM_RULE", CHECKLIST_ROLES, UF, "malformed-contact")
+
+    def test_unresolved_metadata_alone_cannot_supply_a_scorable_abstention(self):
+        for role, facts in (
+            ("PARTNER_TERM", dict(PARTNER_ROUTE, target_term=None)),
+            ("AS_NONE", {"question_as_of": "TARGET_TERM"}),
+        ):
+            with self.subTest(role=role):
+                row, outputs = self.pair(role, (), facts, "missing")
+                self.assertEqual(row["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+                self.assertIsNone(row["output"])
+                for output in outputs:
+                    self.assertEqual(output["outcome"], "unsupported")
+                    self.assertIsNone(output["polarity"])
