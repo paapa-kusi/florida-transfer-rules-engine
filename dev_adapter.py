@@ -104,7 +104,7 @@ def _case(row, admitted, issues, registry):
         raise ValueError("source_tags must contain unique nonempty strings")
     source_issues = {tag: issues.get(tag, "SOURCE_NOT_REGISTERED") for tag in tags
                      if tag not in admitted or tag in issues}
-    projected = {"case_id": row["case_id"], "source_issues": source_issues, "output": None}
+    projected = {"case_id": row["case_id"], "source_issues": source_issues, "bound_clause_ids": [], "output": None}
 
     def unsupported(reason):
         return {**projected, "status": reason}
@@ -144,11 +144,18 @@ def _case(row, admitted, issues, registry):
         "unmodeled_facts": data["unmodeled_context"], "source_snapshot_ids": sorted({c.source_id for c in clauses}),
         "course_statuses": {code: COURSE_STATES[status] for code, status in data["coursework"].items()},
     })
-    answer = tp.evaluate(fact, tp.Registry(clauses, registry.checklists))
+    projected["bound_clause_ids"] = sorted(clause.clause_id for clause in clauses)
+    scoped = tp.Registry(clauses, registry.checklists)
+    answer = tp.evaluate(fact, scoped)
+    visible = {clause.clause_id for role in {clause.role for clause in clauses} for clause in scoped.visible(fact, role)[0]}
+    cited = set(answer.cited_clause_ids)
+    context = set(answer.context_clause_ids)
+    context_only = {clause.clause_id for clause in clauses if clause.role in
+                    {"ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION", "RESCISSION"}}
+    if not (cited | context) <= visible or cited & context_only or (answer.polarity != "ABSTAIN" and not cited):
+        raise ValueError("The evaluator returned a result without exact, visible evidence for its cited roles")
     if any(note.startswith("SOURCE_MISSING:") for note in answer.qualifiers):
         return {**unsupported("UNSUPPORTED_REQUIRED_EVIDENCE"), "output": answer.to_json()}
-    if answer.polarity != "ABSTAIN" and not answer.cited_clause_ids:
-        raise ValueError("A decided result requires admitted controlling evidence")
     return {**projected, "status": answer.status.name, "output": answer.to_json()}
 
 

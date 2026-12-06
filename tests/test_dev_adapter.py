@@ -109,6 +109,24 @@ class ExactClauseEvidenceTests(unittest.TestCase):
         self.assertEqual((forged["status"], forged["output"]),
                          ("UNSUPPORTED_SYNTHETIC_OR_UNVERIFIED_ARTIFACT", None))
 
+    def test_issuer_publication_does_not_override_later_wording_modification(self):
+        partner = next(clause for clause in self.registry.clauses if clause.role == "PARTNER_TERM")
+        partner = replace(partner, source_sha256=digest(BODY))
+        contact = {**self.source, "source_id": OPTIONAL, "url": partner.source_url,
+                   "publication_date": "2025-10-20", "last_modified_date": "2025-10-21"}
+        spans = replace(self.review, role=partner.role)
+        for cutoff, status in (("2025-10-19", "ABSTAIN"), ("2025-10-20", "ABSTAIN"),
+                               ("2025-10-21", "PRELAUNCH_NOT_AVAILABLE")):
+            with self.subTest(cutoff=cutoff):
+                raw = packet(changes={"source_tags": [OPTIONAL], "question": "PARTNER_ROUTE",
+                                      "question_as_of": "TARGET_TERM", "target_term": "Summer 2025",
+                                      "evidence_cutoff_date": cutoff}, sources=[contact])
+                row = evaluate_packet(raw, {OPTIONAL: BODY}, expected_sha256=digest(raw),
+                                      registry=tp.Registry([partner]), reviewed_claims={partner.clause_id: spans})["rows"][0]
+                self.assertEqual(row["status"], status)
+                self.assertEqual(row["output"]["cited_clause_ids"],
+                                 [partner.clause_id] if cutoff == "2025-10-21" else [])
+
     def test_release_digest_and_facts_only_schema_are_required(self):
         with self.assertRaisesRegex(ValueError, "release digest"):
             self.run_case(expected="0" * 64)
