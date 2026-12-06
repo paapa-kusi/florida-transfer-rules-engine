@@ -204,6 +204,7 @@
       "course_list_clause_id": "UF-CLAS-CS-PREREQ-AND-LAB",
       "term_clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
       "list_complete": true,
+      "list_only_requirements": ["MAC2311", "MAC2312", "MAC2313", "PHYSICS_I"],
       "source_span": "Complete MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or 2048 w/ lab), and PHY2054 w/ lab (or 2049 w/ lab). [UF CLAS Transfer Center, Computer Science section, observed 2026-12-06; text from research_notes, REPORT_ONLY, not re-read for this change.] Starting with the Spring 2027 application term, PHY2054 w/ lab (or PHY2049 w/ lab) must also be completed prior to transfer. DESIGN: the lab of each alternative is the L course of the same number; a lab of the other number is not accepted. The page is undated, so the list is an as-observed list for the Spring 2027 application term onward and no earlier effective date is claimed. No GPA or grade cutoff is encoded: the page's 3.0 figures are 'typically ... to be competitive', not a stated minimum.",
       "requirements": [
         {"requirement_id": "MAC2311", "alternatives": [["MAC2311"]]},

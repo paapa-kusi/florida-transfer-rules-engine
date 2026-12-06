@@ -4,11 +4,15 @@ Scopes: UF CLAS residential Computer Science (Physics II with lab) and the IRSC 
 DirectConnect institution route. Every date and term is explicit. There is no parameter that
 chooses a policy version. Hypothetical facts only; no credit, eligibility or admission decision.
 """
+import hashlib
 import json
+import threading
+from collections import OrderedDict
 from dataclasses import dataclass, field, replace
 from datetime import date
 from enum import Enum
 from pathlib import Path
+from types import MappingProxyType
 
 REGISTRY_PATH = Path(__file__).parent / "policy/florida-typed-clauses.json"
 SEASONS = {"SPRING": 1, "SUMMER": 2, "FALL": 3}
@@ -359,7 +363,12 @@ class Clause:
 @dataclass(frozen=True)
 class Checklist:
     """An explicit required-course list. Each requirement lists its acceptable alternatives; an alternative is a
-    tuple of course codes that must all be complete. Nothing is paired across alternatives."""
+    tuple of course codes that must all be complete. Nothing is paired across alternatives.
+
+    list_only_requirements names requirements that the course-list clause settles without the term clause. It is
+    empty unless registered, and an empty set cites both clauses (fail closed). incomplete_alternatives names
+    requirements whose listed alternatives are not known to be all of them; such a requirement can never be
+    ruled out by missing courses, because an unlisted alternative could still satisfy it."""
     checklist_id: str
     scope: Scope
     subject: str
@@ -368,30 +377,89 @@ class Checklist:
     list_complete: bool
     requirements: tuple
     source_span: str
+    list_only_requirements: tuple = ()
+    incomplete_alternatives: tuple = ()
+
+    def __post_init__(self):
+        # Directly constructed checklists get the same checks as JSON ones. An empty requirement or alternative
+        # would otherwise read as vacuously ruled out (all([]) is true) or vacuously complete.
+        if not self.requirements:
+            raise ValueError("checklist needs at least one requirement")
+        names = []
+        for item in self.requirements:
+            if not isinstance(item, tuple) or len(item) != 2 or not isinstance(item[0], str) or not item[0]:
+                raise ValueError("requirement must be a (requirement_id, alternatives) pair")
+            name, alternatives = item
+            if not isinstance(alternatives, tuple) or not alternatives or any(not isinstance(alt, tuple) or not alt for alt in alternatives):
+                raise ValueError(f"{name}: requirement needs at least one non-empty alternative")
+            for alt in alternatives:
+                for code in alt:
+                    _course_code(code)
+                if len(set(alt)) != len(alt):
+                    raise ValueError(f"{name}: an alternative lists a course twice")
+            names.append(name)
+        if len(set(names)) != len(names):
+            raise ValueError("Duplicate requirement_id in checklist")
+        for field_name in ("list_only_requirements", "incomplete_alternatives"):
+            value = getattr(self, field_name)
+            if not isinstance(value, tuple) or any(item not in names for item in value) or len(set(value)) != len(value):
+                raise ValueError(f"{field_name} must name each known requirement at most once")
 
     @staticmethod
     def from_json(row):
         _exact_keys(row, ("checklist_id", "scope", "subject", "course_list_clause_id", "term_clause_id", "list_complete",
-                          "requirements", "source_span"), "checklist")
+                          "requirements", "source_span"), "checklist", optional=("list_only_requirements", "incomplete_alternatives"))
         if not isinstance(row["list_complete"], bool) or not isinstance(row["requirements"], list) or not row["requirements"]:
             raise ValueError("checklist needs a boolean list_complete and a non-empty requirements list")
         requirements = []
         for item in row["requirements"]:
             _exact_keys(item, ("requirement_id", "alternatives"), "requirement")
+            if not isinstance(item["alternatives"], list) or any(not isinstance(alt, list) for alt in item["alternatives"]):
+                raise ValueError("alternatives must be a list of lists of course codes")
             alternatives = tuple(tuple(_course_code(code) for code in alt) for alt in item["alternatives"])
             if not alternatives or any(not alt for alt in alternatives):
                 raise ValueError("requirement needs at least one non-empty alternative")
             requirements.append((item["requirement_id"], alternatives))
         if len({name for name, _ in requirements}) != len(requirements):
             raise ValueError("Duplicate requirement_id in checklist")
+        extra = {}
+        for key in ("list_only_requirements", "incomplete_alternatives"):
+            if key in row and (not isinstance(row[key], list) or any(not isinstance(i, str) for i in row[key])):
+                raise ValueError(f"{key} must be a list of requirement ids")
+            extra[key] = tuple(row.get(key, ()))
         return Checklist(row["checklist_id"], _enum(Scope, row["scope"]), row["subject"], row["course_list_clause_id"],
-                         row["term_clause_id"], row["list_complete"], tuple(requirements), row["source_span"])
+                         row["term_clause_id"], row["list_complete"], tuple(requirements), row["source_span"], **extra)
+
+
+@dataclass(frozen=True)
+class Artifact:
+    """Bytes of a pre-cutoff capture and the date they were captured. The evaluator recomputes the digest from
+    the bytes; a bare digest on a clause is never accepted. The capture date is an assertion of whoever builds
+    the Artifact: an explicit historical-artifact path must authenticate date and bytes (for example from an
+    archive with its own provenance) before constructing one. Nothing in this repository does so today."""
+    content: bytes
+    captured_date: date
+
+    def __post_init__(self):
+        if not isinstance(self.content, bytes) or not self.content or type(self.captured_date) is not date:
+            raise ValueError("Artifact needs non-empty bytes and a date")
+
+    @property
+    def sha256(self):
+        return hashlib.sha256(self.content).hexdigest()
 
 
 class Registry:
-    def __init__(self, clauses, checklists=()):
+    def __init__(self, clauses, checklists=(), artifacts=()):
         self.clauses = tuple(clauses)
         self.checklists = tuple(checklists)
+        by_hash = {}
+        for artifact in artifacts:
+            if not isinstance(artifact, Artifact):
+                raise ValueError("artifacts must be Artifact instances")
+            if by_hash.setdefault(artifact.sha256, artifact).captured_date != artifact.captured_date:
+                raise ValueError("The same artifact bytes carry two capture dates")
+        self._artifacts = MappingProxyType(by_hash)
         ids = [clause.clause_id for clause in self.clauses]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate clause_id in registry")
@@ -409,11 +477,46 @@ class Registry:
     def knows(self, scope, subject):
         return any((c.scope, c.subject) == (scope, subject) for c in self.clauses)
 
+    def verified_artifact(self, clause, cutoff):
+        """The authenticated pre-cutoff capture for this clause, or None. The digest must be recomputed from held
+        bytes, the capture must not precede the clause's publication, and it must not follow the cutoff."""
+        digest = clause.pre_cutoff_artifact_sha256
+        artifact = self._artifacts.get(digest) if isinstance(digest, str) else None
+        if artifact is None or artifact.captured_date > cutoff:
+            return None
+        if clause.publication_date is not None and artifact.captured_date < clause.publication_date:
+            return None
+        return artifact
+
+
+# Parsed registries are kept by exact file bytes, so a changed file can never be served stale, whatever its size or
+# timestamp. Only validated registries are stored. A cache hit builds a fresh Registry around the shared tuples of
+# frozen dataclasses, so a caller who rebinds an attribute on its copy cannot change what the next call sees.
+_CACHE_SIZE = 8
+_cache = OrderedDict()
+_cache_lock = threading.Lock()
+
+
+def _parse_registry(raw):
+    data = _strict(raw.decode("utf-8"))
+    return (tuple(Clause.from_json(row) for row in data["clauses"]),
+            tuple(Checklist.from_json(row) for row in data.get("checklists", ())))
+
 
 def default_registry():
-    data = _strict(REGISTRY_PATH.read_text())
-    return Registry((Clause.from_json(row) for row in data["clauses"]),
-                    (Checklist.from_json(row) for row in data.get("checklists", ())))
+    raw = REGISTRY_PATH.read_bytes()
+    with _cache_lock:
+        parsed = _cache.get(raw)
+        if parsed is not None:
+            _cache.move_to_end(raw)
+    if parsed is None:
+        registry = Registry(*_parse_registry(raw))  # raises before anything is stored
+        parsed = (registry.clauses, registry.checklists)
+        with _cache_lock:
+            _cache[raw] = parsed
+            while len(_cache) > _CACHE_SIZE:
+                _cache.popitem(last=False)
+    return Registry(*parsed)
 
 
 @dataclass(frozen=True)
@@ -446,21 +549,23 @@ class Output:
         }
 
 
-def _visibility(clause, cutoff):
-    """(usable, note). Published or observed by the cutoff, and not modified after it unless a verified
-    pre-cutoff artifact is registered. A modification date after the cutoff means the wording at the cutoff is unknown.
+def _visibility(clause, cutoff, registry):
+    """(usable, note). Published or observed by the cutoff, and not modified after it unless the registry holds an
+    authenticated pre-cutoff artifact for the clause (see Registry.verified_artifact; a digest alone is not one).
+    A modification date after the cutoff means the wording at the cutoff is unknown.
     The cutoff is always the fact's effective cutoff. A publication date anchors visibility; it does not move the
     separate observation date of the snapshot."""
     anchor = clause.publication_date or clause.source_observed_date
     if anchor > cutoff:
         return False, "SOURCE_NOT_YET_PUBLISHED" if clause.publication_date else "SOURCE_NOT_YET_OBSERVED"
-    if clause.last_modified_date and clause.last_modified_date > cutoff and clause.pre_cutoff_artifact_sha256 is None:
+    if clause.last_modified_date and clause.last_modified_date > cutoff \
+            and registry.verified_artifact(clause, cutoff) is None:
         return False, "SOURCE_MODIFIED_AFTER_CUTOFF"
     return True, None
 
 
-def _visible(clause, cutoff):
-    return _visibility(clause, cutoff)[0]
+def _visible(clause, cutoff, registry):
+    return _visibility(clause, cutoff, registry)[0]
 
 
 def _after_date(term, when):
@@ -488,7 +593,8 @@ class _Run:
         self.unevaluated = tuple(sorted(name for name, _ in fact.unmodeled_facts))
 
     def out(self, status, reason=None, cited=(), context=(), temporal="none", qualifiers=(), unsupported=(), text=""):
-        context = [c for c in context if c.clause_id not in cited]
+        # One entry per clause, never a controlling clause, whatever the caller assembled.
+        context = list({c.clause_id: c for c in context if c.clause_id not in cited}.values())
         qualifiers = tuple(qualifiers)
         by_id = {c.clause_id: c for c in self.registry.clauses}
         cutoff = self.fact.effective_cutoff
@@ -501,7 +607,7 @@ class _Run:
             qualifiers += ("EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE",)
         return Output(
             self.fact.case_id, status, reason, tuple(sorted(cited)), tuple(sorted(c.clause_id for c in context)),
-            tuple(sorted((c.clause_id, c.event_kind.name) for c in context)), temporal, qualifiers,
+            tuple(sorted((c.clause_id, c.event_kind.name) for c in context)), temporal, tuple(dict.fromkeys(qualifiers)),
             tuple(unsupported), self.unevaluated, text)
 
     def abstain(self, reason, qualifiers=(), unsupported=(), context=(), text=""):
@@ -510,7 +616,7 @@ class _Run:
     def clause(self, role):
         """Return (visible clause, qualifiers). A role missing from the registry is not evidence."""
         found = self.registry.find(self.fact.scope, self.fact.subject, role)
-        checks = [(c, _visibility(c, self.fact.effective_cutoff)) for c in found]
+        checks = [(c, _visibility(c, self.fact.effective_cutoff, self.registry)) for c in found]
         visible = [c for c, (ok, _) in checks if ok]
         if len(visible) > 1:
             raise _Conflict(role, visible)
@@ -522,7 +628,7 @@ class _Run:
 
     def context(self):
         return [c for role in CONTEXT_ROLES for c in self.registry.find(self.fact.scope, self.fact.subject, role)
-                if _visible(c, self.fact.effective_cutoff)]
+                if _visible(c, self.fact.effective_cutoff, self.registry)]
 
     def aligned(self, clause):
         return clause.source_observed_date == self.fact.observation_date
@@ -594,12 +700,26 @@ def _checklist(run, courses, rule, cited, notes):
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("CHECKLIST_NOT_REGISTERED",),
                            text="No registered checklist is bound to the visible course-list and term clauses.")
     states = {name: [_alternative_state(fact, alt) for alt in alternatives] for name, alternatives in checklist.requirements}
-    unmet = [name for name, found in states.items() if all(state == "RULED_OUT" for state in found)]
+    ruled_out = [name for name, found in states.items() if all(state == "RULED_OUT" for state in found)]
+    # Ruled out is only decisive when the listed alternatives are known to be all of them.
+    unmet = [name for name in ruled_out if name not in checklist.incomplete_alternatives]
     base = ("SELECTED_CHECK_ONLY", "COURSE_CHECKLIST_ONLY", "APPLICATION_TERM_RULE")
     if unmet:
+        # Least controlling set. A shortfall in a requirement the course list settles alone needs only that clause,
+        # and it is sufficient even when a term-dependent requirement is also short. Otherwise, or when the
+        # checklist does not say which requirements are list-only, both clauses control.
+        alone = [name for name in unmet if name in checklist.list_only_requirements]
+        if alone:
+            return run.out(Status.NOT_MET, cited=(courses.clause_id,), context=(rule,), temporal="application_term_rule",
+                           qualifiers=base + tuple(f"UNMET:{name}" for name in unmet) + notes,
+                           text="Every listed alternative for at least one required course has a missing component; the course list alone settles this "
+                                "negative, and the term clause is context. This is decisive for the course list only.")
         return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule",
                        qualifiers=base + tuple(f"UNMET:{name}" for name in unmet) + notes,
                        text="Every listed alternative for at least one required course has a missing component; this is decisive for the course list only.")
+    if ruled_out:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("ALTERNATIVES_NOT_KNOWN_COMPLETE",) + tuple(f"OPEN:{name}" for name in ruled_out),
+                           text="Every listed alternative is ruled out, but the alternatives are not known to be all of them, so this is not a negative.")
     if any("COMPLETE" not in found for found in states.values()):
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",),
                            text="At least one required course has no wholly complete listed alternative and none is ruled out.")
@@ -723,20 +843,20 @@ def _partner_route(run):
                        qualifiers=("RETROSPECTIVE_PARTNER_STATEMENT", "NO_EXACT_EFFECTIVE_DATE") + tuple(_stamp(partner, fact)),
                        text="The issuer states the partner term; earlier entry terms were not partner terms. No effective date is asserted.")
     if fact.target_term == partner.from_term:
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("ACTIVATION_DATE_UNKNOWN",), context=run.context() + [partner],
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("ACTIVATION_DATE_UNKNOWN",), context=run.context(),
                            text="Activation inside the partner term is not documented.")
     return _later_term_limit(run)
 
 
 def evaluate(fact, registry=None):
     """Evaluate one typed fact record against the clause registry. No policy-version override exists."""
-    run = _Run(fact, registry or default_registry())
+    run = _Run(fact, default_registry() if registry is None else registry)
     if fact.scope not in SUPPORTED_QUESTIONS or not run.registry.knows(fact.scope, fact.subject):
         return run.abstain(Reason.OUT_OF_SCOPE, ("SCOPE_OR_SUBJECT_NOT_MODELED",), text="No modeled rule covers this scope and subject.")
     if fact.question_as_of is AsOf.OBSERVATION_DATE and fact.observation_date > fact.effective_cutoff:
         return run.abstain(Reason.TEMPORAL_LIMIT, ("OBSERVATION_AFTER_EVIDENCE_CUTOFF",),
                            text="The snapshot was recorded after the effective evidence cutoff, so it cannot answer an observation-date question.")
-    rescissions = [c for c in run.registry.find(fact.scope, fact.subject, "RESCISSION") if _visible(c, fact.effective_cutoff)]
+    rescissions = [c for c in run.registry.find(fact.scope, fact.subject, "RESCISSION") if _visible(c, fact.effective_cutoff, run.registry)]
     if rescissions:
         return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
                            text="A visible rescission conflicts with the claims; none is inferred when absent.")

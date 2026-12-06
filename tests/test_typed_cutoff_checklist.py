@@ -14,6 +14,8 @@ import typed_policy as tp
 ROOT = Path(__file__).resolve().parents[1]
 EVAL = date(2026, 12, 6)
 BOTH_UF = ("UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", "UF-CLAS-CS-PREREQ-AND-LAB")
+LIST_ONLY, TERM_RULE = "UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+PINNED_AFTER = "8cda7b8828daf7e600d5c3ab89e305b9c1facc18"
 C = tp.CourseStatus
 ALL_CODES = ("MAC2311", "MAC2312", "MAC2313", "PHY2053", "PHY2053L", "PHY2048", "PHY2048L",
              "PHY2054", "PHY2054L", "PHY2049", "PHY2049L")
@@ -295,11 +297,13 @@ class RequiredCourseChecklistTests(unittest.TestCase):
                          (tp.Status.ABSTAIN, tp.Reason.INSUFFICIENT_EVIDENCE, ()))
 
     def test_decisive_missing_course_is_not_met_when_all_alternatives_are_ruled_out(self):
+        # Calculus and Physics I are settled by the course list alone: the term clause is context, not a control.
         out = self.evaluate(("MAC2311", "MAC2312") + TRACK_A[3:], statuses={"MAC2313": "MISSING"})
-        self.assertEqual((out.status, out.cited_clause_ids), (tp.Status.NOT_MET, BOTH_UF))
+        self.assertEqual((out.status, out.cited_clause_ids), (tp.Status.NOT_MET, (LIST_ONLY,)))
+        self.assertEqual(out.context_clause_ids, (TERM_RULE,))
         self.assertIn("UNMET:MAC2313", out.qualifiers)
         both_out = self.evaluate(TRACK_A[:3], statuses={"PHY2053": "MISSING", "PHY2048L": "MISSING"})
-        self.assertEqual(both_out.status, tp.Status.NOT_MET)
+        self.assertEqual((both_out.status, both_out.cited_clause_ids), (tp.Status.NOT_MET, (LIST_ONLY,)))
         self.assertIn("UNMET:PHYSICS_I", both_out.qualifiers)
 
     def test_one_alternative_ruled_out_and_another_open_is_not_a_negative(self):
@@ -318,7 +322,7 @@ class RequiredCourseChecklistTests(unittest.TestCase):
 
     def test_a_decisive_miss_stands_even_while_other_courses_are_open(self):
         out = self.evaluate(("MAC2311", "MAC2312"), statuses={"MAC2313": "MISSING", "PHY2054": "IN_PROGRESS"})
-        self.assertEqual((out.status, out.cited_clause_ids), (tp.Status.NOT_MET, BOTH_UF))
+        self.assertEqual((out.status, out.cited_clause_ids), (tp.Status.NOT_MET, (LIST_ONLY,)))
 
     def test_met_requires_a_list_known_complete(self):
         registry = tp.default_registry()
@@ -402,14 +406,31 @@ class RequiredCourseChecklistTests(unittest.TestCase):
 
 class DevelopmentBeforeAfterTests(unittest.TestCase):
     def test_committed_before_after_report_is_reproducible_and_after_matches_every_literal(self):
+        # The committed report records the evaluator as of its own commit. It is replayed against that pinned
+        # evaluator (loaded from git objects), not the working tree, which has since changed two NOT_MET citations.
         import subprocess
         import sys
+        import importlib.util
+        import tempfile
         sys.path.insert(0, str(ROOT / "scripts"))
         import historical_cutoff_dev as dev
         try:
-            report = dev.build()
+            directory = Path(tempfile.mkdtemp(prefix="typed-pinned-after-"))
+            (directory / "policy").mkdir()
+            for name in ("typed_policy.py", "policy/florida-typed-clauses.json"):
+                blob = subprocess.run(["git", "show", f"{PINNED_AFTER}:{name}"], capture_output=True, check=True, cwd=ROOT).stdout
+                (directory / name).write_bytes(blob)
+            spec = importlib.util.spec_from_file_location("typed_policy_pinned_after", directory / "typed_policy.py")
+            pinned = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = pinned
+            spec.loader.exec_module(pinned)
+            original, dev.after_module = dev.after_module, pinned
+            try:
+                report = dev.build()
+            finally:
+                dev.after_module = original
         except subprocess.CalledProcessError:
-            self.skipTest("base commit is not available in this checkout")
+            self.skipTest("pinned commits are not available in this checkout")
         committed = json.loads((ROOT / "docs/historical-cutoff-checklist-dev-2026-12-06.json").read_text())
         self.assertEqual(report, committed)
         self.assertEqual(report["label"], "DEVELOPMENT")

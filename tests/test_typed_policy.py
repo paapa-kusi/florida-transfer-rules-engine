@@ -160,10 +160,12 @@ class AuthorityHandlingTests(unittest.TestCase):
         self.assertEqual((out.status, out.cited_clause_ids), (tp.Status.PRELAUNCH_NOT_AVAILABLE, ("UCF-DC-LAUNCH-FALL2025",)))
 
     def test_only_a_verified_pre_cutoff_artifact_overrides_a_later_modification(self):
+        # No production row carries an artifact digest, and the default registry holds no artifact bytes.
         self.assertTrue(all(c.pre_cutoff_artifact_sha256 is None for c in self.registry.clauses))
         partner = next(c for c in self.registry.clauses if c.role == "PARTNER_TERM")
-        verified = dataclasses.replace(partner, pre_cutoff_artifact_sha256="a" * 64)
-        registry = tp.Registry([verified if c is partner else c for c in self.registry.clauses])
+        capture = tp.Artifact(b"SYNTHETIC pre-modification capture of the partner statement", date(2025, 10, 20))
+        verified = dataclasses.replace(partner, pre_cutoff_artifact_sha256=capture.sha256)
+        registry = tp.Registry([verified if c is partner else c for c in self.registry.clauses], artifacts=[capture])
         out = tp.evaluate(irsc(evaluation_date=date(2025, 10, 20), observation_date=date(2025, 10, 20)), registry)
         self.assertEqual(out.status, tp.Status.PRELAUNCH_NOT_AVAILABLE)
 
