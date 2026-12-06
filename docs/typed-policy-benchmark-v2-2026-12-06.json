@@ -1,0 +1,452 @@
+{
+  "amdahl_ceiling": {
+    "achieved_over_ceiling": 0.41157537350175005,
+    "ceiling_speedup": 11.028901505666218,
+    "definition": "ceiling if the per-call registry cost were zero, from the old engine's own loops",
+    "removable_share": 0.9093291385831818
+  },
+  "end_to_end_report_flow": {
+    "command": "python3 -B scripts/typed_policy_compare.py, run from a git-exported tree of each ref",
+    "output_bytes_identical": false,
+    "output_identical_after_masking_evaluator_hashes": true,
+    "output_sha256": {
+      "new": "c73f13074b79922e4f95e58e1eeade9e7e286a5f72527d99039638530fee6644",
+      "old": "84ba1b08a5f0f5f1257e882fbead52f7e0458322a70472988cd2e19a382d65b7"
+    },
+    "ratio_old_over_new": 0.9896980070641914,
+    "wall_s": {
+      "new": {
+        "max": 0.12653664100071182,
+        "median": 0.12000182899646461,
+        "min": 0.11810565400082851,
+        "n": 7
+      },
+      "old": {
+        "max": 0.12789292100205785,
+        "median": 0.11876557100185892,
+        "min": 0.11606476299493806,
+        "n": 7
+      }
+    }
+  },
+  "engines": {
+    "new": {
+      "cold": {
+        "first_call_after_facts_s": {
+          "max": 0.0009373499997309409,
+          "median": 0.0008860939997248352,
+          "min": 0.0008302860005642287,
+          "n": 7
+        },
+        "import_s": {
+          "max": 0.051499604000127874,
+          "median": 0.048752893999335356,
+          "min": 0.04816763899725629,
+          "n": 7
+        },
+        "modules_in_import_set": [
+          "_ast",
+          "_collections",
+          "_datetime",
+          "_functools",
+          "_json",
+          "_opcode",
+          "_opcode_metadata",
+          "_operator",
+          "_sre",
+          "_tokenize",
+          "_weakrefset",
+          "ast",
+          "collections",
+          "collections.abc",
+          "contextlib",
+          "copy",
+          "copyreg",
+          "dataclasses",
+          "datetime",
+          "dis",
+          "enum",
+          "fnmatch",
+          "functools",
+          "glob",
+          "grp",
+          "inspect",
+          "itertools",
+          "json",
+          "json.decoder",
+          "json.encoder",
+          "json.scanner",
+          "keyword",
+          "linecache",
+          "ntpath",
+          "opcode",
+          "operator",
+          "pathlib",
+          "pathlib._abc",
+          "pathlib._local",
+          "re",
+          "re._casefix",
+          "re._compiler",
+          "re._constants",
+          "re._parser",
+          "reprlib",
+          "token",
+          "tokenize",
+          "typed_policy",
+          "warnings",
+          "weakref"
+        ],
+        "modules_loaded_by_import": [
+          50
+        ],
+        "peak_rss_after_first_call_bytes": {
+          "max": 17211392,
+          "median": 16240640,
+          "min": 16048128,
+          "n": 7
+        },
+        "peak_rss_after_import_bytes": {
+          "max": 17133568,
+          "median": 16125952,
+          "min": 15937536,
+          "n": 7
+        },
+        "peak_rss_start_bytes": {
+          "max": 8785920,
+          "median": 8675328,
+          "min": 8540160,
+          "n": 7
+        },
+        "second_call_s": {
+          "max": 0.00015224000526359305,
+          "median": 0.00012412900105118752,
+          "min": 0.00011964100121986121,
+          "n": 7
+        }
+      },
+      "engine_only": {
+        "executable_lines_typed_policy_py": 704,
+        "files": {
+          "policy/florida-typed-clauses.json": 12084,
+          "typed_policy.py": 46466
+        },
+        "total_bytes": 58550
+      },
+      "evaluator_sha256": "2e5f6e0b62c9801082f1a1e4217daa80c36be5bf79c9efb13219d58a8ec1209c",
+      "explicit": {
+        "loop_s": {
+          "max": 0.0925492519963882,
+          "median": 0.043482700995809864,
+          "min": 0.03888842100423062,
+          "n": 7
+        },
+        "peak_rss_end_bytes": {
+          "max": 17104896,
+          "median": 16429056,
+          "min": 15323136,
+          "n": 7
+        },
+        "per_call_us": {
+          "max": 84.13568363308018,
+          "median": 39.529728178008966,
+          "min": 35.35311000384602,
+          "n": 7
+        }
+      },
+      "ref": "fee19aade97b9554368fd7caf30c1ed3151f2766",
+      "registry_sha256": "e5bd2a3a28dde50befbf2640743d8fc06246d365ede3bebc371bdb222fbc14b5",
+      "warm_default": {
+        "loop_s": {
+          "max": 0.1062629529988044,
+          "median": 0.09825796100631123,
+          "min": 0.09328534200176364,
+          "n": 7
+        },
+        "peak_rss_end_bytes": {
+          "max": 17108992,
+          "median": 16809984,
+          "min": 16269312,
+          "n": 7
+        },
+        "per_call_us": {
+          "max": 96.60268454436763,
+          "median": 89.32541909664657,
+          "min": 84.80485636523967,
+          "n": 7
+        }
+      }
+    },
+    "old": {
+      "cold": {
+        "first_call_after_facts_s": {
+          "max": 0.000555594997422304,
+          "median": 0.0005430359960882924,
+          "min": 0.00046767800085945055,
+          "n": 7
+        },
+        "import_s": {
+          "max": 0.05511451100028353,
+          "median": 0.04808828699606238,
+          "min": 0.04580475699913222,
+          "n": 7
+        },
+        "modules_in_import_set": [
+          "_ast",
+          "_collections",
+          "_datetime",
+          "_functools",
+          "_json",
+          "_opcode",
+          "_opcode_metadata",
+          "_operator",
+          "_sre",
+          "_tokenize",
+          "_weakrefset",
+          "ast",
+          "collections",
+          "collections.abc",
+          "contextlib",
+          "copy",
+          "copyreg",
+          "dataclasses",
+          "datetime",
+          "dis",
+          "enum",
+          "fnmatch",
+          "functools",
+          "glob",
+          "grp",
+          "inspect",
+          "itertools",
+          "json",
+          "json.decoder",
+          "json.encoder",
+          "json.scanner",
+          "keyword",
+          "linecache",
+          "ntpath",
+          "opcode",
+          "operator",
+          "pathlib",
+          "pathlib._abc",
+          "pathlib._local",
+          "re",
+          "re._casefix",
+          "re._compiler",
+          "re._constants",
+          "re._parser",
+          "reprlib",
+          "token",
+          "tokenize",
+          "typed_policy",
+          "warnings",
+          "weakref"
+        ],
+        "modules_loaded_by_import": [
+          50
+        ],
+        "peak_rss_after_first_call_bytes": {
+          "max": 16551936,
+          "median": 16089088,
+          "min": 15466496,
+          "n": 7
+        },
+        "peak_rss_after_import_bytes": {
+          "max": 16478208,
+          "median": 16011264,
+          "min": 15392768,
+          "n": 7
+        },
+        "peak_rss_start_bytes": {
+          "max": 8794112,
+          "median": 8626176,
+          "min": 8404992,
+          "n": 7
+        },
+        "second_call_s": {
+          "max": 0.00042958900303347036,
+          "median": 0.00042643999768188223,
+          "min": 0.00035753799602389336,
+          "n": 7
+        }
+      },
+      "engine_only": {
+        "executable_lines_typed_policy_py": 598,
+        "files": {
+          "policy/florida-typed-clauses.json": 12004,
+          "typed_policy.py": 37272
+        },
+        "total_bytes": 49276
+      },
+      "evaluator_sha256": "d02e5b6e98a04a5220847b6c78d6aa1f528eff0ad3b9911e84c83836ca6f63bf",
+      "explicit": {
+        "loop_s": {
+          "max": 0.04308316399692558,
+          "median": 0.040440557000692934,
+          "min": 0.038098181001259945,
+          "n": 7
+        },
+        "peak_rss_end_bytes": {
+          "max": 16752640,
+          "median": 16060416,
+          "min": 15769600,
+          "n": 7
+        },
+        "per_call_us": {
+          "max": 39.1665127244778,
+          "median": 36.764142727902666,
+          "min": 34.6347100011454,
+          "n": 7
+        }
+      },
+      "ref": "923dbf9d6e7f7806417b879b05b7a2f72a4f0977",
+      "registry_sha256": "a1c6ba81d1cf1a1b765f85b8701388ba1f55cd1b06cc30c31698f612f76ccd93",
+      "warm_default": {
+        "loop_s": {
+          "max": 0.46675169299851405,
+          "median": 0.4460149199949228,
+          "min": 0.4196979359985562,
+          "n": 7
+        },
+        "peak_rss_end_bytes": {
+          "max": 16912384,
+          "median": 16416768,
+          "min": 15925248,
+          "n": 7
+        },
+        "per_call_us": {
+          "max": 424.3197209077401,
+          "median": 405.46810908629345,
+          "min": 381.5435781805056,
+          "n": 7
+        }
+      }
+    }
+  },
+  "environment": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "platform": "macOS-26.6.2-x86_64-i386-64bit-Mach-O",
+    "python": "3.13.5",
+    "ru_maxrss_unit": "bytes on Darwin, kilobytes*1024 on Linux"
+  },
+  "label": "MEASURED on one machine, DEVELOPMENT inputs, descriptive only. Corrects the cold and RSS reading of docs/typed-policy-benchmark-2026-12-06.json (kept as history).",
+  "protocol": {
+    "child_imports_before_measurement": [
+      "sys",
+      "time",
+      "resource"
+    ],
+    "child_sha256": "1435ce30077cc5eb8e7607b92ea6cda4a9511d721d56ff5620e417af0bd192bd",
+    "end_to_end": true,
+    "facts_file": "docs/typed-fact-records-dev-2026-12-06.json",
+    "facts_sha256": "c2f710ab96fc44c0823fb321e0ce0f99f8a012abe7897ca7f09babb987ca3011",
+    "harness_sha256": "c343292d66b0aa19516ae91aa8c8cbeea7b06ffc62d8b35938f11e6c887945a2",
+    "iterations_per_trial": 1100,
+    "rss_note": "ru_maxrss is a process high-water mark sampled at the named points; start is the interpreter plus sys/time/resource.",
+    "trials": 7
+  },
+  "python_floor": {
+    "peak_rss_bytes": {
+      "max": 8470528,
+      "median": 8294400,
+      "min": 8228864,
+      "n": 7
+    },
+    "wall_s": {
+      "max": 0.03465827999752946,
+      "median": 0.03386674899957143,
+      "min": 0.03275912599929143,
+      "n": 7
+    }
+  },
+  "ratios_exact_from_medians": {
+    "cold_import_old_over_new": 0.9863678450907543,
+    "explicit_old_over_new": 0.9300378328519637,
+    "first_call_after_facts_old_over_new": 0.6128424255856886,
+    "new_warm_default_over_old_explicit": 2.429688616915628,
+    "second_call_old_over_new": 3.435458225479714,
+    "warm_default_old_over_new": 4.539224256508587
+  },
+  "static": {
+    "new": {
+      "evidence_dir_bytes_docs_reports_notes": 913156,
+      "executable_physical_lines": {
+        "javascript": 432,
+        "python": 4205
+      },
+      "logical_blob_bytes_by_category": {
+        "code": 294881,
+        "data": 594163,
+        "docs": 411528,
+        "generated_js": 80080,
+        "tests": 150549
+      },
+      "logical_blob_bytes_total": 1531201,
+      "ref": "fee19aade97b9554368fd7caf30c1ed3151f2766",
+      "test_methods_by_ast": 206,
+      "tracked_files": 92
+    },
+    "new_per_file_executable_python_lines": {
+      "app.py": 116,
+      "audit.py": 85,
+      "evaluation.py": 290,
+      "fixtures.py": 55,
+      "florida.py": 201,
+      "historical.py": 57,
+      "retrieval.py": 83,
+      "scripts/benchmark_child.py": 43,
+      "scripts/benchmark_typed_policy.py": 228,
+      "scripts/benchmark_typed_policy_v2.py": 158,
+      "scripts/florida_blind_results.py": 124,
+      "scripts/historical_cutoff_dev.py": 128,
+      "scripts/run_fresh_checklist_facts.py": 199,
+      "scripts/run_typed_holdout.py": 197,
+      "scripts/score_fresh_checklist.py": 593,
+      "scripts/score_typed_holdout.py": 426,
+      "scripts/typed_policy_compare.py": 226,
+      "showcase/export.py": 37,
+      "typed_policy.py": 704,
+      "typed_scoring.py": 78,
+      "versions.py": 177
+    },
+    "old": {
+      "evidence_dir_bytes_docs_reports_notes": 893983,
+      "executable_physical_lines": {
+        "javascript": 432,
+        "python": 3670
+      },
+      "logical_blob_bytes_by_category": {
+        "code": 257404,
+        "data": 587341,
+        "docs": 396221,
+        "generated_js": 80080,
+        "tests": 118071
+      },
+      "logical_blob_bytes_total": 1439117,
+      "ref": "923dbf9d6e7f7806417b879b05b7a2f72a4f0977",
+      "test_methods_by_ast": 173,
+      "tracked_files": 86
+    },
+    "old_per_file_executable_python_lines": {
+      "app.py": 116,
+      "audit.py": 85,
+      "evaluation.py": 290,
+      "fixtures.py": 55,
+      "florida.py": 201,
+      "historical.py": 57,
+      "retrieval.py": 83,
+      "scripts/florida_blind_results.py": 124,
+      "scripts/historical_cutoff_dev.py": 128,
+      "scripts/run_fresh_checklist_facts.py": 199,
+      "scripts/run_typed_holdout.py": 197,
+      "scripts/score_fresh_checklist.py": 593,
+      "scripts/score_typed_holdout.py": 426,
+      "scripts/typed_policy_compare.py": 226,
+      "showcase/export.py": 37,
+      "typed_policy.py": 598,
+      "typed_scoring.py": 78,
+      "versions.py": 177
+    }
+  }
+}
