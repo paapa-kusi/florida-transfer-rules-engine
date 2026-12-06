@@ -17,6 +17,19 @@ The governing requirements are the Task 1 brief and project operating rules. Eac
 - Ruling: Use unmodified standard MIT permission and warranty text with `Copyright (c) 2026 Transfer Pathway Auditor contributors` in the later local packaging task if no owner is named — use repository contributor attribution without inventing a person or organization — disclose the attribution and have the owner correct it before any external release if needed.
 - Ruling: Keep this plan's scoped ledger and all previous ledgers — the user's preservation and two-tracked-file scope supersede skill cleanup and generic handoff boilerplate — if a ledger with a different plan identity occupies this path, leave it untouched and rely on the tracked rulings until the coordinator resolves the path.
 
+## Independent review follow-up rulings
+
+- Ruling: Preserve the rule author's existing split of at least 40 development, at least 80 holdout and at least 120 genuinely new cases, with holdout at least development and disjoint families — the split was declared before labels or outputs and the source labeler is independent of tuning — changing it after access would invalidate the preregistration. Continue the same lane and keep exact facts out of this ledger.
+- Ruling: Preregister paired family-clustered percentile bootstrap, descriptive Wilson case intervals and the exact one-sided family unsafe bound for zero events — correlated variants can overstate precision and a zero-event bootstrap can give a degenerate interval — if sampling or cohort logic is wrong, use the pinned data to regenerate the report and retain the original receipt.
+- Ruling: Require zero unsafe affirmatives and wrong-version YES, no strict citation-exactness drop and no eligible decided coverage drop on paired preregistered cohorts — absolute safety counts and fixed comparisons prevent abstentions or shifting denominators from undermining the result — empty denominators leave the corresponding gate unverified, and improved coverage or the LOC target remains separate.
+- Ruling: Frame 50% as a measured product LOC target and show code, live registry and combined logical byte deltas — moving policy into data can shrink LOC without shrinking the product — a mistaken inventory classification requires a consistent remeasurement and an explicit migration note.
+- Ruling: Consider `e1bd7bcdcebb1aefa00976331f3867d2f99f4b87` only upon a passing independent roast recheck before migration — the revision changes the evaluated implementation and benchmark — premature adoption would invalidate the parity and size baseline. Preserve historical pins and record the replacement product measurements and receipts if approved.
+- Ruling: Use current CLI help and malformed receipts plus a before-edit valid parity matrix, and require a fresh spec and quality receipt per task — test counts alone cannot establish compatibility or fresh review — if a receipt used the wrong SHA, rerun it against the correct revision before migration or sign-off.
+- Ruling: Try offline temporary unpacking of cached browser packages only in the later verification task, using installed Chrome on a debugging pipe without ports — cache names do not establish dependency resolution and Lighthouse may need a port — report the exact dependency or pipe limitation and leave the check open if the real tool cannot run.
+- Ruling: Require explicit hosted full history or an equivalent immutable archive for historical pins and distinguish syntax, local execution, Actions semantics and hosted status — shallow checkout can hide missing replay evidence and local tools are partly unavailable — missing semantic or host evidence leaves that status unverified and supports no badge.
+- Ruling: Allow model inference once only in Task 8 after broad review, using approved available loopback-only prerequisites and pinning full digest, prompt, output schema, temperature 0 and exact command — LIST establishes inventory alone, and missing local semantic embeddings or other dependencies can invalidate the comparator — record the exact blocker and drop AI wording if the real run cannot proceed.
+- Ruling: Treat MIT attribution as provisional pending owner confirmation where needed and claim no public grant — local license drafting does not establish publication or ownership authority — an incorrect attribution must be corrected before external release.
+
 ## Shared file and interface scan
 
 | Tasks | Shared surface | Conflict check and resolution |
@@ -52,11 +65,11 @@ The governing requirements are the Task 1 brief and project operating rules. Eac
 
 | Task | Consistency check |
 | --- | --- |
-| 1 | Two tracked Markdown additions; baseline commands and ignored ledger substantiate preflight. Independent review remains pending. |
+| 1 | The task changes two tracked planning files. Baseline commands and ignored ledger substantiate preflight. Conditional review findings are addressed in this revision for fresh recheck. |
 | 2 | Freeze covers both gold and input plus overlap controls. Separate roles prevent prereveal tuning without blocking baseline inventory. |
 | 3 | Each consolidation affects a normal public entry point. Differential and negative tests precede removal of duplicate live logic. |
 | 4 | Each reported metric has a counted population and a testable relationship to evidence; generic score and formatted output share one object. |
 | 5 | Byte determinism applies to replay records. Benchmarks retain raw samples and timing dispersion. Archive changes preserve blob identity. |
 | 6 | Offline entry point is compatible with mobile verification against the exported file. Coverage and browser assertions exercise runtime behavior. |
-| 7 | Local workflow definitions run no hosted job in this task. Packaging uses only observed effects and records capability gaps. |
-| 8 | Review streak attaches to a single SHA. Workflow and local default-branch establishment follow completion checks and explicit authorization. |
+| 7 | Workflow definitions require full history or equivalent archives. Local syntax, semantic checks and hosted status have separate receipts. |
+| 8 | Review streak attaches to one SHA. The one authorized workflow and optional one-shot model run follow the broad gate and explicit authorization. Local main follows the required completion checks. |
