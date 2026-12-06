@@ -21,6 +21,8 @@ On the frozen 37-question holdout, Nomic and hybrid each found a referenced sour
 
 The local held-out generation comparison matched the reference response state on 1/37 questions closed-book and 6/37 with naive RAG. Neither arm has a human-adjudicated answer or safety score. [Local baseline report](docs/copilot/qa-baseline-holdout.md)
 
+The archived-catalog graph pilot recovered all prerequisite links on 8/8 source-backed probes, versus 6/8 after bounded lexical retrieval and 0/8 with direct lookup. The pilot uses 21 course entries across two editions and makes no student eligibility decisions. [Graph evaluation and intervals](docs/copilot/planner-evidence.md) · [Architecture decisions](docs/adr/README.md)
+
 ## Why
 
 The same coursework can meet different requirements across terms. A statewide transfer pathway, a named institution route, and a program prerequisite can also have different rules. A reviewer needs to see which question the tool answered, which clause governed it, and what evidence is still missing.
