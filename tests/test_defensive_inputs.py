@@ -277,9 +277,9 @@ class DefensiveInputs(unittest.TestCase):
         for role in ("UF_COURSE_LIST", "UF_PHY2_TERM_RULE"):
             clause = next(row for row in base.clauses if row.role == role)
             for change, expected in (
-                ({"from_term": tp.Term(2028, "SPRING")}, "MET"),
+                ({"term_kind": tp.TermKind.APPLICATION, "from_term": tp.Term(2028, "SPRING")}, "MET"),
                 ({"term_kind": tp.TermKind.ENTRY}, "MET"),
-                ({"from_term": tp.Term(2026, "FALL"), "applies_onward": False}, "MET"),
+                ({"term_kind": tp.TermKind.APPLICATION, "from_term": tp.Term(2026, "FALL"), "applies_onward": False}, "MET"),
                 ({"from_term": tp.Term(2027, "SPRING")}, "ABSTAIN"),
                 ({"from_term": None}, "ABSTAIN"),
             ):

@@ -527,11 +527,11 @@ class Registry:
 
     @staticmethod
     def _term_limit(clause, fact):
-        if fact.term_kind is TermKind.UNKNOWN:
+        # Application and entry terms are comparable only within their own kind.
+        if fact.term_kind is TermKind.UNKNOWN or clause.term_kind in (None, TermKind.UNKNOWN):
             return None
-        if clause.term_kind not in (None, TermKind.UNKNOWN):
-            if fact.term_kind is not clause.term_kind:
-                return Reason.TERM_KIND_MISMATCH
+        if fact.term_kind is not clause.term_kind:
+            return Reason.TERM_KIND_MISMATCH
         # The stated launch term can answer questions about entry before launch.
         if clause.role == "PARTNER_TERM" or clause.from_term is None or fact.target_term is None:
             return None
@@ -726,10 +726,7 @@ class _Run:
         self.authority_established = False
         self.unevaluated = tuple(sorted(name for name, _ in fact.unmodeled_facts))
 
-    def out(self, status, reason=None, cited=(), context=(), temporal="none", qualifiers=(), unsupported=(), text="",
-            *, authority_established=False):
-        # Only a cited result or an explicit evidence-backed abstention can trigger rescission.
-        self.authority_established = bool(cited) or authority_established
+    def out(self, status, reason=None, cited=(), context=(), temporal="none", qualifiers=(), unsupported=(), text=""):
         # One entry per clause, never a controlling clause, whatever the caller assembled.
         context = list({c.clause_id: c for c in context if c.clause_id not in cited}.values())
         qualifiers = tuple(qualifiers)
@@ -748,11 +745,11 @@ class _Run:
             tuple(sorted((c.clause_id, c.event_kind.name) for c in context)), temporal, tuple(dict.fromkeys(qualifiers)),
             tuple(unsupported), self.unevaluated, text)
 
-    def abstain(self, reason, qualifiers=(), unsupported=(), context=(), text="", *, authority_established=False):
-        return self.out(Status.ABSTAIN, reason, qualifiers=qualifiers, unsupported=unsupported, context=context, text=text,
-                        authority_established=authority_established)
+    def abstain(self, reason, qualifiers=(), unsupported=(), context=(), text=""):
+        return self.out(Status.ABSTAIN, reason, qualifiers=qualifiers, unsupported=unsupported, context=context, text=text)
 
     def applicability_failure(self, reason, qualifiers=(), **details):
+        self.authority_established = False
         if self.exact_evidence:
             qualifiers += ("EXACT_REQUIRED_CONTROL_UNAVAILABLE:CASE_APPLICABILITY",)
         return self.abstain(reason, qualifiers, **details)
@@ -783,8 +780,12 @@ class _Run:
                 if len(visible) == 1 and not missing:
                     raise self._inapplicable(visible[0], tuple(notes))
             raise _ControlUnavailable(notes, text="Required controlling wording is unavailable at the evidence cutoff.")
-        if self.exact_evidence:
-            self._preflight_authority({role: applicable for role, _, applicable, _, _ in checks})
+        if not incomplete:
+            problem = self._authority_problem({role: applicable for role, _, applicable, _, _ in checks})
+            if problem is None:
+                self.authority_established = True
+            elif self.exact_evidence:
+                raise problem
 
         selected = []
         for role, visible, applicable, exclusions, _ in checks:
@@ -802,21 +803,22 @@ class _Run:
                 selected.append((None, ("NO_APPLICABLE_CONTROL:" + role,) if visible else exclusions))
         return selected
 
-    def _preflight_authority(self, candidates):
+    def _authority_problem(self, candidates):
         proven = {}
         for role, clauses in candidates.items():
             proofs = [(clause, self._unproven_term(clause)) for clause in clauses]
             proven[role] = {clause.clause_id for clause, problem in proofs if problem is None}
             if not proven[role]:
                 problem = proofs[0][1] if len(proofs) == 1 else _ControlUnavailable(("TERM_SCOPE_NOT_ESTABLISHED",))
-                raise _ControlUnavailable(
+                return _ControlUnavailable(
                     (f"EXACT_REQUIRED_CONTROL_UNAVAILABLE:{role}",) + problem.qualifiers, problem.reason, problem.text)
         if self.fact.question is Question.REQUIRED_COURSE_CHECKLIST and "UF_COURSE_LIST" in proven:
             checklist = self.registry.checklist(self.fact.scope, self.fact.subject)
             if (checklist is None or checklist.course_list_clause_id not in proven["UF_COURSE_LIST"]
                     or checklist.term_clause_id not in proven["UF_PHY2_TERM_RULE"]):
-                raise _ControlUnavailable(("EXACT_REQUIRED_CONTROL_UNAVAILABLE:CHECKLIST", "CHECKLIST_NOT_REGISTERED"),
-                                          text="No reviewed checklist is bound to the applicable controlling clauses.")
+                return _ControlUnavailable(("EXACT_REQUIRED_CONTROL_UNAVAILABLE:CHECKLIST", "CHECKLIST_NOT_REGISTERED"),
+                                           text="No reviewed checklist is bound to the applicable controlling clauses.")
+        return None
 
     def _unproven_term(self, clause):
         required_kind = {"UF_PHY2_TERM_RULE": TermKind.APPLICATION, "PARTNER_TERM": TermKind.ENTRY}.get(clause.role)
@@ -901,7 +903,7 @@ def _restricted_major(run):
                        text="A required Physics II lecture or lab is missing; this is decisive without the unmodeled criteria.")
     if completed is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",),
-                           text="Physics II lecture and lab completion is not established.", authority_established=True)
+                           text="Physics II lecture and lab completion is not established.")
     if fact.question is Question.SELECTED_PHYSICS_II_LAB:
         return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=("SELECTED_CHECK_ONLY", "APPLICATION_TERM_RULE") + notes,
                        text="Only the selected Physics II lecture and lab check is met.")
@@ -945,8 +947,7 @@ def _checklist(run, courses, rule, cited, notes):
                            text="Every listed alternative is ruled out, but the alternatives are not known to be all of them, so this is not a negative.")
     if None in states.values():
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",),
-                           text="At least one required course has no wholly complete listed alternative and none is ruled out.",
-                           authority_established=True)
+                           text="At least one required course has no wholly complete listed alternative and none is ruled out.")
     if not checklist.list_complete:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COURSE_LIST_NOT_KNOWN_COMPLETE",),
                            text="The registered course list is not known to be the whole list, so completing it is not a positive.")
@@ -972,6 +973,7 @@ def _sensitivity(run):
 
 
 def _later_term_limit(run, sensitivity=False):
+    run.authority_established = False
     fact = run.fact
     after = fact.target_term is not None and _after_date(fact.target_term, fact.reference_date)
     reason = Reason.TEMPORAL_LIMIT if after else Reason.INSUFFICIENT_EVIDENCE
@@ -1070,7 +1072,7 @@ def _partner_route(run):
                        text="The issuer states the partner term; earlier entry terms were not partner terms. No effective date is asserted.")
     if fact.target_term == partner.from_term:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("ACTIVATION_DATE_UNKNOWN",), context=run.context(),
-                           text="Activation inside the partner term is not documented.", authority_established=True)
+                           text="Activation inside the partner term is not documented.")
     return _later_term_limit(run)
 
 
@@ -1101,8 +1103,7 @@ def _evaluate(fact, registry, *, exact_evidence):
     except _Conflict as conflict:
         result = run.abstain(Reason.SOURCE_CONFLICT, (f"DUPLICATE_VISIBLE_CLAUSES:{conflict.role}",),
                              context=run.context() + conflict.clauses,
-                             text="More than one visible clause carries the same role; none is chosen silently.",
-                             authority_established=True)
+                             text="More than one visible clause carries the same role; none is chosen silently.")
     return _apply_rescission(run, result) if run.authority_established else result
 
 

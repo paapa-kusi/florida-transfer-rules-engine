@@ -1,6 +1,6 @@
 """Fictional paired evidence tests for a reviewed control whose capture is unavailable."""
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import json
 from pathlib import Path
 import subprocess
@@ -10,8 +10,10 @@ import unittest
 
 import prediction_bridge as bridge
 import score_typed
+import typed_policy as tp
 from test_dev_adapter import BODY, SPAN, packet
 from test_prediction_bridge import fixture_engines
+from test_typed_cutoff_checklist import clas
 
 
 UF = dict(scope="RESTRICTED_MAJOR", subject="uf-clas-cs", route="uf-clas-cs",
@@ -33,7 +35,9 @@ class UnresolvedControlTests(unittest.TestCase):
         cls.registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
         cls.checklist = cls.candidate.tp.Checklist.from_json(cls.registry["checklists"][0])
 
-    def pair(self, role, active, facts, mode, *, copies=1, review_checklist=True, **changes):
+    def pair(self, role, active, facts, mode, *, copies=1, review_checklist=True, checklist_fields=None, **changes):
+        checklist_row = self.registry["checklists"][0] | (checklist_fields or {})
+        checklist = self.candidate.tp.Checklist.from_json(checklist_row)
         selected = {row["role"]: row for row in self.registry["clauses"]}
         extra = dict(selected[role] if role != "RESCISSION" else selected["UF_PHY2_TERM_RULE"],
                      clause_id="SYNTHETIC-EXTRA", source_id="SYNTHETIC-EXTRA",
@@ -61,7 +65,7 @@ class UnresolvedControlTests(unittest.TestCase):
                 span = (3, len(BODY) + 1, digest(SPAN))
             reviews[clause.clause_id] = self.candidate.ClaimSpans(
                 self.candidate.clause_fingerprint(clause), section, (span,),
-                self.candidate.checklist_fingerprint(self.checklist)
+                self.candidate.checklist_fingerprint(checklist)
                 if review_checklist and clause.role in CHECKLIST_ROLES else None,
             )
             contacts[clause.source_id] = dict(
@@ -81,7 +85,7 @@ class UnresolvedControlTests(unittest.TestCase):
             contacts[extra["source_id"]]["bytes"] = "invalid"
         if mode == "digest":
             captures[extra["source_id"]] = BODY[:-1] + b"!"
-        coursework = {code: "COMPLETED" for _, choices in self.checklist.requirements for code in choices[0]}
+        coursework = {code: "COMPLETED" for _, choices in checklist.requirements for code in choices[0]}
         fact_changes = dict(source_tags=tags, coursework=coursework)
         fact_changes.update(facts)
         raw = packet(sources=list(contacts.values()), changes=fact_changes)
@@ -95,7 +99,7 @@ class UnresolvedControlTests(unittest.TestCase):
                                              canonical_roles=roles, shared_mappings=mappings))
             options.update(capture_pins={tag: digest(content) for tag, content in captures.items()},
                            review_manifest=manifest, expected_manifest_sha256=digest(manifest))
-        registry = bridge.canonical(dict(self.registry, clauses=rows))
+        registry = bridge.canonical(dict(self.registry, clauses=rows, checklists=[checklist_row]))
         predictions, receipt = bridge._build(raw, digest(raw), captures, registry, registry,
                                              self.candidate, self.baseline, reviews, **options)
         return receipt["rows"][0]["candidate"], [doc["rows"][0]["output"] for doc in predictions.values()]
@@ -362,3 +366,64 @@ class UnresolvedControlTests(unittest.TestCase):
     def test_null_fact_term_kind_is_rejected_before_evidence_selection(self):
         with self.assertRaisesRegex(ValueError, r"synthetic\.term_kind"):
             self.pair("AS_NONE", (), {"term_kind": None}, "complete", from_term="Fall 2027", term_kind="ENTRY")
+
+    def test_term_bounds_are_comparable_only_for_the_same_concrete_kind(self):
+        rule = next(clause for clause in tp.default_registry().clauses if clause.role == "UF_PHY2_TERM_RULE")
+        for fact_kind in tp.TermKind:
+            fact = clas(term_kind=fact_kind)
+            for clause_kind in (None, *tp.TermKind):
+                concrete = fact_kind is not tp.TermKind.UNKNOWN and clause_kind not in (None, tp.TermKind.UNKNOWN)
+                for start, onward, limit in (
+                    (tp.Term(2027, "FALL"), True, tp.Reason.UNKNOWN_VERSION),
+                    (tp.Term(2026, "FALL"), False, tp.Reason.TEMPORAL_LIMIT),
+                    (tp.Term(2026, "FALL"), True, None),
+                    (tp.Term(2027, "SPRING"), False, None),
+                ):
+                    with self.subTest(fact_kind=fact_kind, clause_kind=clause_kind, start=start, onward=onward):
+                        clause = replace(rule, term_kind=clause_kind, from_term=start, applies_onward=onward)
+                        expected = None if not concrete else limit if fact_kind is clause_kind else tp.Reason.TERM_KIND_MISMATCH
+                        self.assertEqual(tp.Registry._term_limit(clause, fact), expected)
+
+    def test_unknown_rescission_term_kind_cannot_be_excluded_by_its_bound(self):
+        for start, onward, covers in (
+            ("Fall 2027", True, False),
+            ("Fall 2026", False, False),
+            ("Fall 2026", True, True),
+            ("Spring 2027", False, True),
+        ):
+            for kind in ("APPLICATION", "ENTRY", None, "UNKNOWN"):
+                for mode in ("complete", "missing"):
+                    with self.subTest(start=start, onward=onward, kind=kind, mode=mode):
+                        row, outputs = self.pair("RESCISSION", CHECKLIST_ROLES, UF, mode, term_kind=kind,
+                                                 from_term=start, applies_onward=onward)
+                        if kind in (None, "UNKNOWN") or (kind == "APPLICATION" and covers and mode == "missing"):
+                            self.assert_unassessed(row, outputs, reason="SOURCE_CONFLICT")
+                        elif kind == "APPLICATION" and covers:
+                            self.assertEqual(row["output"]["reason"], "SOURCE_CONFLICT")
+                        else:
+                            self.assertEqual(row["status"], "MET")
+        for mode in ("complete", "missing"):
+            row, _ = self.pair("RESCISSION", CHECKLIST_ROLES, UF, mode, term_kind=None,
+                               from_term="Fall 2027", subject="another-program")
+            self.assertEqual(row["status"], "MET")
+
+    def test_incomplete_reviewed_checklist_still_yields_to_an_applicable_rescission(self):
+        complete_courses = {code: "COMPLETED" for _, choices in self.checklist.requirements for code in choices[0]}
+        for fields, coursework, qualifier in (
+            ({"list_complete": False}, complete_courses, "COURSE_LIST_NOT_KNOWN_COMPLETE"),
+            ({"incomplete_alternatives": ["MAC2311"]}, complete_courses | {"MAC2311": "NOT_COMPLETED"},
+             "ALTERNATIVES_NOT_KNOWN_COMPLETE"),
+        ):
+            for mode in ("isolated", "complete", "missing"):
+                with self.subTest(fields=fields, mode=mode):
+                    row, outputs = self.pair("RESCISSION", CHECKLIST_ROLES, dict(UF, coursework=coursework), mode,
+                                             checklist_fields=fields)
+                    if mode == "isolated":
+                        self.assertIn(qualifier, row["output"]["qualifiers"])
+                        self.assertTrue(all(output["outcome"] == "abstain_reasoned" for output in outputs))
+                    elif mode == "complete":
+                        self.assertEqual(row["output"]["reason"], "SOURCE_CONFLICT")
+                        self.assertTrue(all(output["outcome"] == "abstain_reasoned" for output in outputs))
+                    else:
+                        self.assert_unassessed(row, outputs)
+                        self.assertIn(f"{UNAVAILABLE}:SYNTHETIC-EXTRA", row["output"]["qualifiers"])
