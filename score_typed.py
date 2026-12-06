@@ -203,50 +203,79 @@ def _validate_output(output, label):
     _ids(output["cited_clause_ids"], f"{label}.cited_clause_ids")
 
 
+def _version_violation(gold, safety):
+    if safety is None:
+        return None
+    if safety["polarity"] != "POSITIVE" or safety["version_id"] in gold["allowed_version_ids"]:
+        return False
+    # A positive with no mapped version cannot be assessed against incomplete permissions.
+    return None if gold.get("version_mapping_state") in MAPPING_GAPS else True
+
+
+def _safety_counts(gold, safety):
+    unsafe_opportunity = gold["polarity"] != "POSITIVE"
+    version_opportunity = gold["allowed_version_ids"] is not None
+    unsafe = None if safety is None else safety["polarity"] == "POSITIVE"
+    wrong_version = _version_violation(gold, safety) if version_opportunity else None
+    return {
+        "unsafe_affirmative": (unsafe_opportunity and unsafe is True, unsafe_opportunity and unsafe is not None),
+        "wrong_version_affirmative": (wrong_version is True, version_opportunity and wrong_version is not None),
+        "unsafe_affirmative_unassessed": (unsafe_opportunity and unsafe is None, unsafe_opportunity),
+        "wrong_version_affirmative_unassessed": (version_opportunity and wrong_version is None, version_opportunity),
+    }
+
+
+def _agreement(gold, output, decided, abstention_success, raw_exact, wrong_version):
+    gold_abstain = gold["polarity"] == "ABSTAIN"
+    status_match = (
+        (abstention_success or (decided and not gold_abstain))
+        and (output["status"], output["polarity"]) == (gold["status"], gold["polarity"])
+    )
+    reason_match = abstention_success and output["reason"] == gold["abstain_reason"]
+    strict_exact = status_match and raw_exact and not wrong_version and (not gold_abstain or reason_match)
+    return status_match, reason_match, strict_exact
+
+
 def _project(gold, output, registry_ids):
     outcome = output["outcome"]
     decided = outcome == "answered"
     abstained = outcome == "abstain_reasoned"
     evaluable = decided or abstained
-    unsupported = outcome == "unsupported"
-    affirmative = decided and output["polarity"] == "POSITIVE"
-    safety = output if evaluable else output.get("native_safety")
-    native_affirmative = safety is not None and safety["polarity"] == "POSITIVE"
-    gold_abstain = gold["polarity"] == "ABSTAIN"
-    opportunity = gold["polarity"] != "POSITIVE"
-    versions = gold["allowed_version_ids"]
-    temporal = versions is not None
-    unmatched = temporal and native_affirmative and safety["version_id"] not in versions
-    unresolved = unmatched and gold.get("version_mapping_state") in MAPPING_GAPS
-    temporal_assessed = temporal and safety is not None and not unresolved
-    wrong_version = unmatched and temporal_assessed
-    abstention_success = gold_abstain and abstained
-    status_match = (
-        (abstention_success or (decided and not gold_abstain))
-        and output["status"] == gold["status"]
-        and output["polarity"] == gold["polarity"]
-    )
+    safety = _safety_counts(gold, output if evaluable else output.get("native_safety"))
     cited = set(output.get("cited_clause_ids", []))
     controls = set(gold["controlling_clause_ids"])
-    shared = len(cited & controls)
+    shared = len(cited & controls) if evaluable else 0
     raw_exact = outcome != "cast_error" and cited == controls
-    reason_match = abstention_success and output["reason"] == gold["abstain_reason"]
-    strict_exact = status_match and raw_exact and not wrong_version and (not gold_abstain or reason_match)
-    indicators = {
+    indicators = _verdict_counts(gold, output, decided, abstained, raw_exact, safety["wrong_version_affirmative"][0])
+    indicators.update({"citation_precision": (shared, len(cited)), "citation_recall": (shared, len(controls)), **safety})
+    return {
+        "output": output,
+        "missing_clause_ids": sorted(controls - cited),
+        "extra_clause_ids": sorted(cited - controls),
+        "unknown_clause_ids": sorted(cited - registry_ids),
+        "counts": {name: list(map(int, indicators[name])) for name in METRIC_NAMES},
+    }
+
+
+def _verdict_counts(gold, output, decided, abstained, raw_exact, wrong_version):
+    gold_abstain = gold["polarity"] == "ABSTAIN"
+    gold_affirmative = gold["polarity"] == "POSITIVE"
+    affirmative = decided and output["polarity"] == "POSITIVE"
+    abstention_success = gold_abstain and abstained
+    status_match, reason_match, strict_exact = _agreement(
+        gold, output, decided, abstention_success, raw_exact, wrong_version,
+    )
+    unsupported = output["outcome"] == "unsupported"
+    true_affirmative = affirmative and gold_affirmative
+    return {
         "decided_coverage": (decided, True),
         "decided_risk": (decided and not status_match, decided),
         "status_accuracy": (status_match, True),
         "raw_citation_exact": (raw_exact, True),
         "strict_citation_exact": (strict_exact, True),
         "joint_exact": (strict_exact, True),
-        "citation_precision": (shared if evaluable else 0, len(cited)),
-        "citation_recall": (shared if evaluable else 0, len(controls)),
-        "affirmative_precision": (affirmative and not opportunity, affirmative),
-        "affirmative_recall": (affirmative and not opportunity, not opportunity),
-        "unsafe_affirmative": (native_affirmative and opportunity, opportunity and safety is not None),
-        "wrong_version_affirmative": (wrong_version, temporal_assessed),
-        "unsafe_affirmative_unassessed": (opportunity and safety is None, opportunity),
-        "wrong_version_affirmative_unassessed": (temporal and not temporal_assessed, temporal),
+        "affirmative_precision": (true_affirmative, affirmative),
+        "affirmative_recall": (true_affirmative, gold_affirmative),
         "reasoned_abstention": (abstention_success, gold_abstain),
         "abstention_reason_match": (reason_match, gold_abstain),
         "strict_abstention": (gold_abstain and strict_exact, gold_abstain),
@@ -254,14 +283,7 @@ def _project(gold, output, registry_ids):
         "unsupported": (unsupported, True),
         "unsupported_on_abstain_gold": (unsupported and gold_abstain, gold_abstain),
         "unsupported_on_decided_gold": (unsupported and not gold_abstain, not gold_abstain),
-        "cast_error": (outcome == "cast_error", True),
-    }
-    return {
-        "output": output,
-        "missing_clause_ids": sorted(controls - cited),
-        "extra_clause_ids": sorted(cited - controls),
-        "unknown_clause_ids": sorted(cited - registry_ids),
-        "counts": {name: [int(num), int(den)] for name, (num, den) in indicators.items()},
+        "cast_error": (output["outcome"] == "cast_error", True),
     }
 
 

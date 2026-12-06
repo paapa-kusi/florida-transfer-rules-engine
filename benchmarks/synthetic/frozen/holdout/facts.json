@@ -1,0 +1,2229 @@
+{
+  "rows": [
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H01-01",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "COMPLETE",
+        "PHY2049L": "COMPLETE",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "MISSING",
+        "PHY2054L": "MISSING"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H01-02",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "COMPLETE",
+        "PHY2049L": "COMPLETE",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "UNKNOWN"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H01-03",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "COMPLETE",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "MISSING"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H01-04",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "COMPLETE",
+        "PHY2049L": "IN_PROGRESS",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "MISSING",
+        "PHY2054L": "UNKNOWN"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H01-05",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "COMPLETE",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "MISSING"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H01-06",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049L": "COMPLETE",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "MISSING",
+        "PHY2054L": "MISSING"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H02-01",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "MISSING",
+        "MAC2313": "MISSING",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H02-02",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "MISSING",
+        "PHY2048": "COMPLETE",
+        "PHY2048L": "COMPLETE",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "MISSING",
+        "PHY2053L": "MISSING",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H02-03",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "MISSING",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "COMPLETE",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "MISSING"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H02-04",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "UNKNOWN",
+        "MAC2313": "IN_PROGRESS",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H02-05",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2313": "MISSING",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H02-06",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "MISSING",
+        "MAC2313": "IN_PROGRESS",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "UNKNOWN",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "IN_PROGRESS"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H03-01",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "COMPLETE",
+      "physics_ii_lecture": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "question": "MINIMUM_CRITERIA",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H03-02",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "MISSING",
+      "physics_ii_lecture": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "question": "MINIMUM_CRITERIA",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H03-03",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "MISSING",
+      "program_access": "UNKNOWN",
+      "question": "MINIMUM_CRITERIA",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H03-04",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "COMPLETE",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "MINIMUM_CRITERIA",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H03-05",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "IN_PROGRESS",
+      "physics_ii_lecture": "IN_PROGRESS",
+      "program_access": "UNKNOWN",
+      "question": "MINIMUM_CRITERIA",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H03-06",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "MISSING",
+      "physics_ii_lecture": "IN_PROGRESS",
+      "program_access": "UNKNOWN",
+      "question": "MINIMUM_CRITERIA",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H04-01",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "COMPLETE",
+      "physics_ii_lecture": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "question": "SELECTED_PHYSICS_II_LAB",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Fall 2026",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H04-02",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "COMPLETE",
+      "physics_ii_lecture": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "question": "SELECTED_PHYSICS_II_LAB",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Summer 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H04-03",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "MISSING",
+      "physics_ii_lecture": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "question": "SELECTED_PHYSICS_II_LAB",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Fall 2029",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H04-04",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "COMPLETE",
+      "physics_ii_lecture": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "question": "SELECTED_PHYSICS_II_LAB",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H04-05",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "COMPLETE",
+      "physics_ii_lecture": "COMPLETE",
+      "program_access": "UNKNOWN",
+      "question": "SELECTED_PHYSICS_II_LAB",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "UNKNOWN",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H04-06",
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "MISSING",
+      "physics_ii_lecture": "MISSING",
+      "program_access": "UNKNOWN",
+      "question": "SELECTED_PHYSICS_II_LAB",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": null,
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H05-01",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-engineering-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H05-02",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "fsu-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H05-03",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "UNKNOWN",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H05-04",
+      "course_statuses": {
+        "MAC2311": "MISSING",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "UNKNOWN",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H05-05",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H05-06",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "TARGET_TERM",
+      "scope": "STATEWIDE_2PLUS2",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H06-01",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-07",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H06-02",
+      "evaluation_date": "2026-12-06",
+      "evidence_cutoff_date": "2026-12-05",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H06-03",
+      "evaluation_date": "2026-12-05",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "LIMITED_ACCESS",
+      "question": "LIMITED_ACCESS_ADMISSION",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H06-04",
+      "evaluation_date": "2027-02-01",
+      "evidence_cutoff_date": "2026-12-01",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2027-01-01",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H06-05",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "COMPLETE",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-07",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H06-06",
+      "course_statuses": {
+        "MAC2311": "COMPLETE",
+        "MAC2312": "MISSING",
+        "MAC2313": "COMPLETE",
+        "PHY2048": "MISSING",
+        "PHY2048L": "MISSING",
+        "PHY2049": "MISSING",
+        "PHY2049L": "MISSING",
+        "PHY2053": "COMPLETE",
+        "PHY2053L": "COMPLETE",
+        "PHY2054": "COMPLETE",
+        "PHY2054L": "COMPLETE"
+      },
+      "evaluation_date": "2026-12-06",
+      "evidence_cutoff_date": "2026-12-05",
+      "modality": "RESIDENTIAL",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "UNKNOWN",
+      "question": "REQUIRED_COURSE_CHECKLIST",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "RESTRICTED_MAJOR",
+      "source_snapshot_ids": [
+        "SRC-UF-CLAS-PROSPECTIVE"
+      ],
+      "subject": "uf-clas-cs",
+      "target_term": "Spring 2027",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2025-05",
+        "award_term": null,
+        "kind": "AS_ARTICULATED",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H07-01",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-11",
+        "award_term": null,
+        "kind": "AS_OTHER",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H07-02",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2027-07",
+        "award_term": null,
+        "kind": "AS_ARTICULATED",
+        "status": "PLANNED"
+      },
+      "case_id": "FTRE-H07-03",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "AS_OTHER",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H07-04",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "NONE",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H07-05",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "UNKNOWN",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H07-06",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2025-12",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H08-01",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Spring 2027",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2025-12",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H08-02",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Summer 2025",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-01",
+        "award_term": null,
+        "kind": "AS_ARTICULATED",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H08-03",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Summer 2027",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2024-01",
+        "award_term": null,
+        "kind": "AS_OTHER",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H08-04",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Fall 2024",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": null,
+        "kind": "AS_OTHER",
+        "status": "UNKNOWN"
+      },
+      "case_id": "FTRE-H08-05",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2025-08",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H08-06",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Fall 2028",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-01",
+        "award_term": null,
+        "kind": "AS_ARTICULATED",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H09-01",
+      "evaluation_date": "2026-12-08",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-07",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2024-01",
+        "award_term": null,
+        "kind": "AS_OTHER",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H09-02",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-05",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2025-04",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H09-03",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-10-15",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-02",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H09-04",
+      "evaluation_date": "2027-01-01",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2027-01-01",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H09-05",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-08-31",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "LIMITED_ACCESS",
+      "question": "LIMITED_ACCESS_ADMISSION",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H09-06",
+      "evaluation_date": "2026-12-20",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-20",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "LIMITED_ACCESS",
+      "question": "LIMITED_ACCESS_ADMISSION",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H10-01",
+      "evaluation_date": "2025-09-22",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Spring 2025",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H10-02",
+      "evaluation_date": "2025-09-23",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Summer 2025",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H10-03",
+      "evaluation_date": "2025-10-19",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Fall 2025",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H10-04",
+      "evaluation_date": "2026-12-06",
+      "evidence_cutoff_date": "2025-10-20",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Spring 2025",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H10-05",
+      "evaluation_date": "2026-12-06",
+      "evidence_cutoff_date": "2025-10-21",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Summer 2025",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H10-06",
+      "evaluation_date": "2026-12-08",
+      "evidence_cutoff_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Summer 2025",
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H11-01",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Spring 2025",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H11-02",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Summer 2025",
+      "term_kind": "UNKNOWN",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H11-03",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Fall 2025",
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H11-04",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": "Spring 2027",
+      "term_kind": "UNKNOWN",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H11-05",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-06",
+        "award_term": null,
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H11-06",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "PARTNER_ROUTE",
+      "question_as_of": "TARGET_TERM",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "APPLICATION",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": "Fall 2025",
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H12-01",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2025-05",
+        "award_term": "Spring 2025",
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H12-02",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": "Fall 2026",
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H12-03",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": "Spring 2027",
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H12-04",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": "2026-04",
+        "award_term": "Spring 2026",
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H12-05",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    },
+    {
+      "award": {
+        "award_month": null,
+        "award_term": "Fall 2024",
+        "kind": "AA",
+        "status": "AWARDED"
+      },
+      "case_id": "FTRE-H12-06",
+      "evaluation_date": "2026-12-06",
+      "modality": "NOT_APPLICABLE",
+      "observation_date": "2026-12-06",
+      "physics_ii_lab": "UNKNOWN",
+      "physics_ii_lecture": "UNKNOWN",
+      "program_access": "NOT_LIMITED_ACCESS",
+      "question": "CREDENTIAL_QUALIFIES",
+      "question_as_of": "OBSERVATION_DATE",
+      "scope": "INSTITUTION_PARTNER",
+      "source_snapshot_ids": [
+        "REPORT-UCF-AESC-MINUTES",
+        "REPORT-VALENCIA-BOARD-PACKET",
+        "SRC-IRSC-DC-PAGE",
+        "SRC-IRSC-NEWS-2025-09-29",
+        "SRC-UCF-NEWS-2025-10-20"
+      ],
+      "subject": "irsc->ucf",
+      "target_term": null,
+      "term_kind": "ENTRY",
+      "unmodeled_facts": {}
+    }
+  ],
+  "schema_version": 1
+}

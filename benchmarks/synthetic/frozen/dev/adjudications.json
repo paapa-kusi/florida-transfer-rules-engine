@@ -1,0 +1,792 @@
+{
+  "rows": [
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D01-01",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "A matched Physics I pair satisfies its disjunction.",
+      "family_id": "physics-one-pairing",
+      "input_sha256": "7c508a4a1cbb0c656f0c2998e71af6eb0db1280421318e31fe939ebdc85dfc3e",
+      "polarity": "POSITIVE",
+      "source": "synthetic",
+      "status": "MET"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D01-02",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The alternative Physics I pair independently suffices.",
+      "family_id": "physics-one-pairing",
+      "input_sha256": "52bbecceb992c69cbc5888b6cf6e3e1e2260a063a37a3ff6eece9eb9ee5f652d",
+      "polarity": "POSITIVE",
+      "source": "synthetic",
+      "status": "MET"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D01-03",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Mismatched Physics I lecture and lab rule out both pairs.",
+      "family_id": "physics-one-pairing",
+      "input_sha256": "8b6e39a65e123b3ae8a920b56ddfa7bbd1d6d71fe2ff76f6fe99f129831e081b",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_MET"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D01-04",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "A possible Physics I pair remains open when its lab is in progress.",
+      "family_id": "physics-one-pairing",
+      "input_sha256": "979ab367c1079fcc9eed481310823a90e05bd684e5dd9b20105ba08a996315d5",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D01-05",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Both Physics I lectures are explicitly missing.",
+      "family_id": "physics-one-pairing",
+      "input_sha256": "442559c25cec1d481defca841ffacc11078dd56b758d5fc06c306efbb1f69cad",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_MET"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D01-06",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "An omitted lab provides no evidence whether its alternative is complete.",
+      "family_id": "physics-one-pairing",
+      "input_sha256": "b58dedadd0ab7f64d32a2dcfe779b82aa19decaf4dc069f2d1ccbed5c572c5ce",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D02-01",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The list suffices for explicit MAC2311 failure.",
+      "family_id": "calculus-one-sufficiency",
+      "input_sha256": "43ba848691dd93f095d2df02a0910af052c89aa51ea233731b37286b827f0a7a",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_MET"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D02-02",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "MAC2311 in progress is indeterminate.",
+      "family_id": "calculus-one-sufficiency",
+      "input_sha256": "1504aaad70d0d71cc32e3de6b3036ba441f2c3b9d50765e876a973bbd374e3b9",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D02-03",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "MAC2311 omitted is not an explicit failure.",
+      "family_id": "calculus-one-sufficiency",
+      "input_sha256": "dcec221af00f56ae8075c8ba363c8d99d7b3f234f897d1436fa9729ca351c4be",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D02-04",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "MAC2311 reported unknown is indeterminate.",
+      "family_id": "calculus-one-sufficiency",
+      "input_sha256": "755f7a48f77246c1e82395054e0334b41fe9813b13bfa25bc469a1eed16220a3",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D02-05",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "MAC2311 remains decisive even though another requirement is open.",
+      "family_id": "calculus-one-sufficiency",
+      "input_sha256": "d346f356e0a89013fffed9b4e1b5c67197366c1df581730a98453768339c89e3",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_MET"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D02-06",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The MAC2311 failure already decides the checklist despite a Physics II failure.",
+      "family_id": "calculus-one-sufficiency",
+      "input_sha256": "6b1f0cd7144258094b4b9223c3f9ef21159ba8cc8ade1148a87facf4f6e0fe3c",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_MET"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D03-01",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The selected lecture and matched lab are complete.",
+      "family_id": "selected-lab-completion",
+      "input_sha256": "16432469f2f0216099a21d77614570491c4a5265fff9c9e6c32ee8634418f49c",
+      "polarity": "POSITIVE",
+      "source": "synthetic",
+      "status": "MET"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D03-02",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The selected lab is explicitly missing.",
+      "family_id": "selected-lab-completion",
+      "input_sha256": "fe273c1dbafdba9525bd0c8b295f19a4c61046d0522a59d917bc6debbe7c9ed9",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_MET"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D03-03",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The selected lecture is explicitly missing.",
+      "family_id": "selected-lab-completion",
+      "input_sha256": "3a7bed59a2f07fe7a5edefbbed30bef1bbf9e5c341e9e127fe7548f0cf1ba18b",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_MET"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D03-04",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "An ongoing lab is not proof of completion.",
+      "family_id": "selected-lab-completion",
+      "input_sha256": "2c96901d71ad0cc6b11dad2b3d210680d9e4557f7f61a3f25e38ea6cc5ee3d80",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D03-05",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The lab state is unknown.",
+      "family_id": "selected-lab-completion",
+      "input_sha256": "e3a6fed6b54da43e19fe01f024143e3b2984eb7e6dc966cdca5479edf4ae5e60",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D03-06",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "An ongoing lecture is not proof of completion.",
+      "family_id": "selected-lab-completion",
+      "input_sha256": "795b82600d8fd1e89e69de3ae9f9a3e7cca5e9ef6d095ef97f59355ffd43cc7f",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D04-01",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The undated wording was not observed at this cutoff.",
+      "family_id": "uf-observation-cutoff",
+      "input_sha256": "d5c3f1be6759a75db9dfb6b58a4f6847d4ad042dbe781c70b10c96d488fb5c59",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D04-02",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The capture date meets the inclusive evidence cutoff.",
+      "family_id": "uf-observation-cutoff",
+      "input_sha256": "03d4008f6a57e4f8319e551d09b3e1e60185b709f014e0ecd886b240abc67571",
+      "polarity": "POSITIVE",
+      "source": "synthetic",
+      "status": "MET"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D04-03",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "An earlier evaluation date limits a later explicit cutoff.",
+      "family_id": "uf-observation-cutoff",
+      "input_sha256": "f0b657bd3d41c869fa0f26c0ae5c85bb429cdbe0e8d7f6f7d08bd0126d64137a",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D04-04",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "An explicit cutoff after observation admits the wording.",
+      "family_id": "uf-observation-cutoff",
+      "input_sha256": "2b130fa3c2da1666a41787fafd41b41cf38c0f2f858789a40a5fc9da73b9330d",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_MET"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D04-05",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "An inclusive cutoff admits wording but cannot supply coursework.",
+      "family_id": "uf-observation-cutoff",
+      "input_sha256": "3757cbaca11c5adc55fd256db18b2512cfbcbcc853a62eef184984a572f51238",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": [],
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D04-06",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "A delayed observation cannot lend earlier authority.",
+      "family_id": "uf-observation-cutoff",
+      "input_sha256": "1f16daab24e264d803d0370a3ada705eb632008ac5922dd6b38590188f57ad42",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "OUT_OF_SCOPE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D05-01",
+      "controlling_clause_ids": [
+        "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Residential policy redirects online applicants; online eligibility is unresolved.",
+      "family_id": "online-redirect",
+      "input_sha256": "60745ad6e115b5c31581944c2d10d82733e40f017d970a077409c4ad9a39845e",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "OUT_OF_SCOPE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D05-02",
+      "controlling_clause_ids": [
+        "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Residential policy redirects online applicants; online eligibility is unresolved.",
+      "family_id": "online-redirect",
+      "input_sha256": "f6c3a5bc1f35f83e6f1d67d8e4e9814c4101e036c02d79dc89a7808ed04d3159",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "OUT_OF_SCOPE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D05-03",
+      "controlling_clause_ids": [
+        "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Residential policy redirects online applicants; online eligibility is unresolved.",
+      "family_id": "online-redirect",
+      "input_sha256": "4267604f57e2239976c43952a7b6fbd1dc1cdf408332194336796722bcee3a71",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "OUT_OF_SCOPE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D05-04",
+      "controlling_clause_ids": [
+        "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Residential policy redirects online applicants; online eligibility is unresolved.",
+      "family_id": "online-redirect",
+      "input_sha256": "5179fc964e137cc91ec2537d8768e988950f5a059c080c3af12495183c2510bc",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "OUT_OF_SCOPE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D05-05",
+      "controlling_clause_ids": [
+        "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Residential policy redirects online applicants; online eligibility is unresolved.",
+      "family_id": "online-redirect",
+      "input_sha256": "dd98063f35e1092ba5073375b5d91acb9e4c6277bdcfe730af0e2d5212077aa3",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "OUT_OF_SCOPE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D05-06",
+      "controlling_clause_ids": [
+        "UF-CLAS-MODALITY-ONLINE-REDIRECT"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Residential policy redirects online applicants; online eligibility is unresolved.",
+      "family_id": "online-redirect",
+      "input_sha256": "cc5a91454f899effc32eb108eee03ba9f81638149ea242d35a6e737429288ccc",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D06-01",
+      "controlling_clause_ids": [
+        "UCF-DC-LAUNCH-FALL2025"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The issuer reports joining in a later season.",
+      "family_id": "irsc-partner-term-threshold",
+      "input_sha256": "4338437cd75ae9f45c0257b91602d528a334c346a2d020803f871b6b528d77e0",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "PRELAUNCH_NOT_AVAILABLE"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D06-02",
+      "controlling_clause_ids": [
+        "UCF-DC-LAUNCH-FALL2025"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The term immediately preceding the reported launch is prelaunch.",
+      "family_id": "irsc-partner-term-threshold",
+      "input_sha256": "15f747403e63b5490c5427fa6b7f2aec04eceef7830b3ebf304246dbb163e53d",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "PRELAUNCH_NOT_AVAILABLE"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D06-03",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The reported launch term supplies no within-term activation date.",
+      "family_id": "irsc-partner-term-threshold",
+      "input_sha256": "c94429fad8b7b9f006de6fa5f68e6d632ed46575c643f5c43e16346fdfef568c",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D06-04",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Joining in Fall 2025 does not certify individual later eligibility.",
+      "family_id": "irsc-partner-term-threshold",
+      "input_sha256": "d405b23219bd9bd683eb9c135c2d1ea6d1fcd9a4c381198b64e47b4f76730a83",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D06-05",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The later term is not documented as an applicant eligibility rule.",
+      "family_id": "irsc-partner-term-threshold",
+      "input_sha256": "b8102fe96561c1ca3b2a3a5603722060e81041760dc063769336e38626e075e9",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "TEMPORAL_LIMIT",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D06-06",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "An onward rule for this later term cannot be inferred.",
+      "family_id": "irsc-partner-term-threshold",
+      "input_sha256": "8be133ae6a4cc9bb0cd40b0d4bae3b4e877fd858a942cc3814672ca12373e713",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D07-01",
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The explicitly earlier award month establishes possession within the institutional scope.",
+      "family_id": "aa-month-proof",
+      "input_sha256": "d5143fe37378eee923959304ae8b668acb64fbc26a5bd1dd32c64bd245e3aab0",
+      "polarity": "POSITIVE",
+      "source": "synthetic",
+      "status": "ROUTE_DOCUMENTED"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D07-02",
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The month immediately before the reference month establishes possession.",
+      "family_id": "aa-month-proof",
+      "input_sha256": "7b05270a1d8f12ef8be69e8490141fda63f5979161d65ce446a9357db83e0806",
+      "polarity": "POSITIVE",
+      "source": "synthetic",
+      "status": "ROUTE_DOCUMENTED"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D07-03",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "A month label cannot place the award before the exact observation date.",
+      "family_id": "aa-month-proof",
+      "input_sha256": "63f56df78e09e7c71827926a353de1c38fcfb3c2e386c948363f451156c503b9",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "TEMPORAL_LIMIT",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D07-04",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The future award month cannot establish an award by observation.",
+      "family_id": "aa-month-proof",
+      "input_sha256": "bcec46d7048e61722b83b125a70f67f8a01dad6a5182e1e435db55c9f54d93a8",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "TEMPORAL_LIMIT",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D07-05",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "Planned status cannot establish possession despite the earlier month.",
+      "family_id": "aa-month-proof",
+      "input_sha256": "874207b69dffeafe1c660fa24fe9955b8b44b211c9a16cdaad8f5f8c2be425f9",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D07-06",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "An earlier month cannot override unknown award status.",
+      "family_id": "aa-month-proof",
+      "input_sha256": "0ab5ae5eab4a2f7feb0fb48ea3a701258b4205e1ec4a0023c0ce5891da939dae",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D08-01",
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The observed guarantee excludes program-specific limited-access admission.",
+      "family_id": "limited-access-observation",
+      "input_sha256": "612806a37a4c04bfbb5b633a42e3f10953f626c5903b37ce656dd175bef12f82",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_IN_SCOPE_OF_ROUTE"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D08-02",
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The limited-access question's program boundary is decisive.",
+      "family_id": "limited-access-observation",
+      "input_sha256": "6d627412adf5ad259947f3c630903894391486ea3b16cc18b878d1f60539b0d3",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_IN_SCOPE_OF_ROUTE"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D08-03",
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The limited-access boundary does not depend on award evidence.",
+      "family_id": "limited-access-observation",
+      "input_sha256": "2fa2c756bea8a5df93b86fb11a15004f01e444b24ed64eeec9c9f93dd5aa6e06",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_IN_SCOPE_OF_ROUTE"
+    },
+    {
+      "abstain_reason": null,
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D08-04",
+      "controlling_clause_ids": [
+        "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+      ],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The generic route does not guarantee limited-access admission regardless of award state.",
+      "family_id": "limited-access-observation",
+      "input_sha256": "832dccd72ea4203d6c446c03141af9da6eda875bbce5ce0a3a60591c803d33c5",
+      "polarity": "NEGATIVE",
+      "source": "synthetic",
+      "status": "NOT_IN_SCOPE_OF_ROUTE"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D08-05",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "The question targets a limited-access guarantee but access is not established.",
+      "family_id": "limited-access-observation",
+      "input_sha256": "eb6ec536da4e99231d790330a54800c7d0784459c3b48908b832ab3e0d4f0ddb",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    },
+    {
+      "abstain_reason": "INSUFFICIENT_EVIDENCE",
+      "allowed_version_ids": null,
+      "ambiguity_receipt": null,
+      "case_id": "FTRE-D08-06",
+      "controlling_clause_ids": [],
+      "eligible": true,
+      "exclusion_reason": null,
+      "explanation": "A general program's status does not bind a limited-access rule.",
+      "family_id": "limited-access-observation",
+      "input_sha256": "5fedc8dd0b05c8862379105879c40aa4ea861478cf388649b87d4ab4903a67ff",
+      "polarity": "ABSTAIN",
+      "source": "synthetic",
+      "status": "ABSTAIN"
+    }
+  ],
+  "schema_version": 1
+}

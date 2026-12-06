@@ -1,0 +1,22 @@
+{
+  "authoring_script_sha256": "01a0c246149b0db7c821a2727683061cfb565b2fe1821e8bbbf8ba64a40652d4",
+  "baseline_revision": "0f3b83ca05ba7f5b5d429006a6c4a442c19ff81a",
+  "purpose": "synthetic native evaluator conformance, never applicant outcomes",
+  "registry_sha256": "e5bd2a3a28dde50befbf2640743d8fc06246d365ede3bebc371bdb222fbc14b5",
+  "splits": {
+    "dev": {
+      "adjudications_sha256": "a24d180e402325218f6898ba2158ae790ae0f3fad2b38dd2b3322551dd0f8a6b",
+      "cases": 48,
+      "facts_sha256": "92c75cd0fbf861801492b088051cdd9a57b95574f1cdecc255c2bf7cdd374d99",
+      "families": 8,
+      "gold_sha256": "4a18a1f10b198a3b09e7ceaaaabf3db5ba48aabc585a3be91553c013aa36fc84"
+    },
+    "holdout": {
+      "adjudications_sha256": "ddf157d28d27c56cf03b082f5de786e9354feaba3fc32d4815237d3577e75778",
+      "cases": 72,
+      "facts_sha256": "4a22e64c11eafcab8a47ddfdc307ff12119a39af9e7f0a9f2c4b4cf23870e546",
+      "families": 12,
+      "gold_sha256": "142410b32af06bbae239ff91aee5e8c78b545dd4d5c7e65610ee18da70472e42"
+    }
+  }
+}

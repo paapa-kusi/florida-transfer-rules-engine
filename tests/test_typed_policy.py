@@ -6,7 +6,7 @@ import dataclasses
 import inspect
 import json
 import unittest
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import typed_policy as tp
@@ -41,6 +41,20 @@ def irsc(**changes):
 
 def without_role(registry, role):
     return tp.Registry([c for c in registry.clauses if c.role != role])
+
+
+class FactDateTests(unittest.TestCase):
+    def test_required_dates_are_validated_at_construction(self):
+        for field in ("evaluation_date", "observation_date"):
+            for malformed in (None, "2026-12-06", datetime(2026, 12, 6)):
+                with self.subTest(field=field, malformed=malformed), self.assertRaisesRegex(ValueError, field):
+                    clas(**{field: malformed})
+
+    def test_later_observation_is_kept_but_never_widens_cutoff(self):
+        earlier = date(2026, 12, 3)
+        fact = clas(evaluation_date=earlier, observation_date=EVAL)
+        self.assertEqual(fact.observation_date, EVAL)
+        self.assertEqual(fact.reference_date, earlier)
 
 
 class LabCitationTests(unittest.TestCase):

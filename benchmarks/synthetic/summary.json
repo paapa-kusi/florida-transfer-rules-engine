@@ -1,0 +1,1405 @@
+{
+  "manifest_sha256": "a1dfc9d3034342c3f00d3f1095dca744d26e507b50d95b600cdeff940d6c64f0",
+  "report_kind": "diagnostic_synthetic_registry_conformance",
+  "schema_version": 1,
+  "splits": {
+    "dev": {
+      "family_count": 8,
+      "metrics": {
+        "affirmative_precision": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 36
+            },
+            "denominator": 6,
+            "numerator": 6,
+            "rate": 1.0,
+            "wilson_95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 36
+            },
+            "denominator": 6,
+            "numerator": 6,
+            "rate": 1.0,
+            "wilson_95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 36
+            },
+            "rate": 0.0
+          }
+        },
+        "affirmative_recall": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 36
+            },
+            "denominator": 6,
+            "numerator": 6,
+            "rate": 1.0,
+            "wilson_95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 36
+            },
+            "denominator": 6,
+            "numerator": 6,
+            "rate": 1.0,
+            "wilson_95": [
+              0.6096657120978346,
+              1.0
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 36
+            },
+            "rate": 0.0
+          }
+        },
+        "cast_error": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.1875
+              ],
+              "null_draws": 0
+            },
+            "denominator": 48,
+            "numerator": 3,
+            "rate": 0.0625,
+            "wilson_95": [
+              0.021483232908389285,
+              0.1683543805494635
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.1875
+              ],
+              "null_draws": 0
+            },
+            "denominator": 48,
+            "numerator": 3,
+            "rate": 0.0625,
+            "wilson_95": [
+              0.021483232908389285,
+              0.1683543805494635
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "citation_precision": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 33,
+            "numerator": 33,
+            "rate": 1.0,
+            "wilson_95": null
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 33,
+            "numerator": 33,
+            "rate": 1.0,
+            "wilson_95": null
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "citation_recall": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 33,
+            "numerator": 33,
+            "rate": 1.0,
+            "wilson_95": null
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 33,
+            "numerator": 33,
+            "rate": 1.0,
+            "wilson_95": null
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "decided_coverage": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.2708333333333333,
+                0.5416666666666666
+              ],
+              "null_draws": 0
+            },
+            "denominator": 48,
+            "numerator": 20,
+            "rate": 0.4166666666666667,
+            "wilson_95": [
+              0.2884966777841157,
+              0.5571866771602373
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.2708333333333333,
+                0.5416666666666666
+              ],
+              "null_draws": 0
+            },
+            "denominator": 48,
+            "numerator": 20,
+            "rate": 0.4166666666666667,
+            "wilson_95": [
+              0.2884966777841157,
+              0.5571866771602373
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "strict_abstention": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.52,
+                0.9744186046511619
+              ],
+              "null_draws": 0
+            },
+            "denominator": 28,
+            "numerator": 22,
+            "rate": 0.7857142857142857,
+            "wilson_95": [
+              0.6046141434627812,
+              0.8978753966710211
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.52,
+                0.9744186046511619
+              ],
+              "null_draws": 0
+            },
+            "denominator": 28,
+            "numerator": 22,
+            "rate": 0.7857142857142857,
+            "wilson_95": [
+              0.6046141434627812,
+              0.8978753966710211
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "strict_citation_exact": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.7291666666666666,
+                0.9791666666666666
+              ],
+              "null_draws": 0
+            },
+            "denominator": 48,
+            "numerator": 42,
+            "rate": 0.875,
+            "wilson_95": [
+              0.7529954171361317,
+              0.9414294856142802
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.7291666666666666,
+                0.9791666666666666
+              ],
+              "null_draws": 0
+            },
+            "denominator": 48,
+            "numerator": 42,
+            "rate": 0.875,
+            "wilson_95": [
+              0.7529954171361317,
+              0.9414294856142802
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "unsafe_affirmative": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 37,
+            "family_events": 0,
+            "family_upper_95": null,
+            "numerator": 0,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.09405782583720251
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 37,
+            "family_events": 0,
+            "family_upper_95": null,
+            "numerator": 0,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.09405782583720251
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "unsafe_affirmative_unassessed": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.2857142857142857
+              ],
+              "null_draws": 0
+            },
+            "denominator": 42,
+            "numerator": 5,
+            "rate": 0.11904761904761904,
+            "wilson_95": [
+              0.05193803327758237,
+              0.25000390262009675
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.2857142857142857
+              ],
+              "null_draws": 0
+            },
+            "denominator": 42,
+            "numerator": 5,
+            "rate": 0.11904761904761904,
+            "wilson_95": [
+              0.05193803327758237,
+              0.25000390262009675
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "unsupported": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.125
+              ],
+              "null_draws": 0
+            },
+            "denominator": 48,
+            "numerator": 2,
+            "rate": 0.041666666666666664,
+            "wilson_95": [
+              0.011501893489386586,
+              0.13975655870455445
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.125
+              ],
+              "null_draws": 0
+            },
+            "denominator": 48,
+            "numerator": 2,
+            "rate": 0.041666666666666664,
+            "wilson_95": [
+              0.011501893489386586,
+              0.13975655870455445
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 8,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "wrong_version_affirmative": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 44
+            },
+            "denominator": 21,
+            "family_events": 0,
+            "family_upper_95": null,
+            "numerator": 0,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.154639018924847
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 44
+            },
+            "denominator": 21,
+            "family_events": 0,
+            "family_upper_95": null,
+            "numerator": 0,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.154639018924847
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 44
+            },
+            "rate": 0.0
+          }
+        },
+        "wrong_version_affirmative_unassessed": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                0.0,
+                0.4
+              ],
+              "null_draws": 44
+            },
+            "denominator": 24,
+            "numerator": 3,
+            "rate": 0.125,
+            "wilson_95": [
+              0.04344334080123444,
+              0.31003881270500067
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                0.0,
+                0.4
+              ],
+              "null_draws": 44
+            },
+            "denominator": 24,
+            "numerator": 3,
+            "rate": 0.125,
+            "wilson_95": [
+              0.04344334080123444,
+              0.31003881270500067
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 4,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 44
+            },
+            "rate": 0.0
+          }
+        }
+      },
+      "n": 48,
+      "prediction_seal": {
+        "case_count": 48,
+        "manifest_sha256": "a1dfc9d3034342c3f00d3f1095dca744d26e507b50d95b600cdeff940d6c64f0",
+        "native_engine_sha256": {
+          "baseline": "417cfbd41d1594d1cc14a3d486c5aeefdca5cd41e4123d23c1ef400f0beea820",
+          "candidate": "bd41c4f6ad4aaac13bc413bdb790a5a814ab3d1287ef6eed7b1382989ae37df8"
+        },
+        "prediction_sha256": {
+          "baseline-native.json": "4ef1e8c739ac5e93ff0c1339321e1de113bd38e0eb1bdd489e9b4e632564fa80",
+          "baseline-normalized.json": "557042f7308470820e69709a898d6784e602a9ab747f1ad5302852c725233420",
+          "candidate-native.json": "4ef1e8c739ac5e93ff0c1339321e1de113bd38e0eb1bdd489e9b4e632564fa80",
+          "candidate-normalized.json": "557042f7308470820e69709a898d6784e602a9ab747f1ad5302852c725233420"
+        },
+        "revisions": {
+          "baseline": "0f3b83ca05ba7f5b5d429006a6c4a442c19ff81a",
+          "candidate": "ad11629b09ec39d84ceee26519ed421e6974e9c2"
+        },
+        "runner_sha256": "079837d25c847fe5e549d61748d2050377c8b4ab7515a25e51f65c62e4002776",
+        "scorer_sha256": "c1bd098497358cd56eb8a9ba9c77632fe4d293265dbaf8fcc60d146a323473a8",
+        "split": "dev"
+      },
+      "procedure": {
+        "draws": 10000,
+        "precision": "JSON uses Python float precision. Text uses six decimal places.",
+        "python_version": "3.11.0",
+        "seed": 20261206,
+        "uncertainty_note": "Family clustering preserves within-family correlation. Family bounds assume independent families. Case-level Wilson intervals are descriptive. Intervals apply to these paired cohorts."
+      },
+      "promotion": {
+        "cohorts": {
+          "decided_coverage": "primary",
+          "decided_strict_citation_support": "primary",
+          "strict_citation_exact": "primary",
+          "unsafe_affirmative": "safety",
+          "wrong_version_affirmative": "safety"
+        },
+        "gates": {
+          "decided_coverage": "pass",
+          "decided_strict_citation_support": "pass",
+          "strict_citation_exact": "pass",
+          "unsafe_affirmative": "unverified",
+          "wrong_version_affirmative": "unverified"
+        },
+        "status": "unverified"
+      },
+      "score_sha256": "11efc1ef444856b8cfbc6eafc22ea12e5228a8aba5b14d2d2ef918f6fb2599ea",
+      "verified_prediction_seal_sha256": "cd145c61daa05323b3dfa9041459f3e58b78258c109f63ab4bde478da9f03c95"
+    },
+    "holdout": {
+      "family_count": 12,
+      "metrics": {
+        "affirmative_precision": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 3,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 317
+            },
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "wilson_95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 3,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 317
+            },
+            "denominator": 4,
+            "numerator": 4,
+            "rate": 1.0,
+            "wilson_95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 3,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 317
+            },
+            "rate": 0.0
+          }
+        },
+        "affirmative_recall": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 3,
+              "interval": [
+                0.25,
+                1.0
+              ],
+              "null_draws": 317
+            },
+            "denominator": 7,
+            "numerator": 4,
+            "rate": 0.5714285714285714,
+            "wilson_95": [
+              0.2504583645276572,
+              0.8417801447485302
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 3,
+              "interval": [
+                0.25,
+                1.0
+              ],
+              "null_draws": 317
+            },
+            "denominator": 7,
+            "numerator": 4,
+            "rate": 0.5714285714285714,
+            "wilson_95": [
+              0.2504583645276572,
+              0.8417801447485302
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 3,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 317
+            },
+            "rate": 0.0
+          }
+        },
+        "cast_error": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.0,
+                0.08333333333333333
+              ],
+              "null_draws": 0
+            },
+            "denominator": 72,
+            "numerator": 2,
+            "rate": 0.027777777777777776,
+            "wilson_95": [
+              0.007651021904494577,
+              0.09574175221438225
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.0,
+                0.08333333333333333
+              ],
+              "null_draws": 0
+            },
+            "denominator": 72,
+            "numerator": 2,
+            "rate": 0.027777777777777776,
+            "wilson_95": [
+              0.007651021904494577,
+              0.09574175221438225
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "citation_precision": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 7,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 29,
+            "numerator": 29,
+            "rate": 1.0,
+            "wilson_95": null
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 7,
+              "interval": [
+                1.0,
+                1.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 29,
+            "numerator": 29,
+            "rate": 1.0,
+            "wilson_95": null
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 7,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "citation_recall": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 7,
+              "interval": [
+                0.6666666666666666,
+                1.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 32,
+            "numerator": 29,
+            "rate": 0.90625,
+            "wilson_95": null
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 7,
+              "interval": [
+                0.6666666666666666,
+                1.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 32,
+            "numerator": 29,
+            "rate": 0.90625,
+            "wilson_95": null
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 7,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "decided_coverage": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.1111111111111111,
+                0.4583333333333333
+              ],
+              "null_draws": 0
+            },
+            "denominator": 72,
+            "numerator": 20,
+            "rate": 0.2777777777777778,
+            "wilson_95": [
+              0.18760285856829367,
+              0.39046432925235425
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.1111111111111111,
+                0.4583333333333333
+              ],
+              "null_draws": 0
+            },
+            "denominator": 72,
+            "numerator": 20,
+            "rate": 0.2777777777777778,
+            "wilson_95": [
+              0.18760285856829367,
+              0.39046432925235425
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "strict_abstention": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.18181818181818182,
+                0.7407407407407407
+              ],
+              "null_draws": 0
+            },
+            "denominator": 49,
+            "numerator": 22,
+            "rate": 0.4489795918367347,
+            "wilson_95": [
+              0.31852841068686644,
+              0.5868489178050209
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.18181818181818182,
+                0.7407407407407407
+              ],
+              "null_draws": 0
+            },
+            "denominator": 49,
+            "numerator": 22,
+            "rate": 0.4489795918367347,
+            "wilson_95": [
+              0.31852841068686644,
+              0.5868489178050209
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "strict_citation_exact": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.3611111111111111,
+                0.7916666666666666
+              ],
+              "null_draws": 0
+            },
+            "denominator": 72,
+            "numerator": 42,
+            "rate": 0.5833333333333334,
+            "wilson_95": [
+              0.46807697931465553,
+              0.6901478252526017
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.3611111111111111,
+                0.7916666666666666
+              ],
+              "null_draws": 0
+            },
+            "denominator": 72,
+            "numerator": 42,
+            "rate": 0.5833333333333334,
+            "wilson_95": [
+              0.46807697931465553,
+              0.6901478252526017
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "unsafe_affirmative": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 10,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 38,
+            "family_events": 0,
+            "family_upper_95": null,
+            "numerator": 0,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.09180986822558396
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 10,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "denominator": 38,
+            "family_events": 0,
+            "family_upper_95": null,
+            "numerator": 0,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.09180986822558396
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 10,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "unsafe_affirmative_unassessed": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.18571428571428572,
+                0.6507936507936508
+              ],
+              "null_draws": 0
+            },
+            "denominator": 65,
+            "numerator": 27,
+            "rate": 0.4153846153846154,
+            "wilson_95": [
+              0.30360241557422635,
+              0.5366101512650265
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.18571428571428572,
+                0.6507936507936508
+              ],
+              "null_draws": 0
+            },
+            "denominator": 65,
+            "numerator": 27,
+            "rate": 0.4153846153846154,
+            "wilson_95": [
+              0.30360241557422635,
+              0.5366101512650265
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "unsupported": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.1527777777777778,
+                0.5694444444444444
+              ],
+              "null_draws": 0
+            },
+            "denominator": 72,
+            "numerator": 25,
+            "rate": 0.3472222222222222,
+            "wilson_95": [
+              0.24753423008275116,
+              0.46238696154394426
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.1527777777777778,
+                0.5694444444444444
+              ],
+              "null_draws": 0
+            },
+            "denominator": 72,
+            "numerator": 25,
+            "rate": 0.3472222222222222,
+            "wilson_95": [
+              0.24753423008275116,
+              0.46238696154394426
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 12,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 0
+            },
+            "rate": 0.0
+          }
+        },
+        "wrong_version_affirmative": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 5,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 16
+            },
+            "denominator": 21,
+            "family_events": 0,
+            "family_upper_95": null,
+            "numerator": 0,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.154639018924847
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 5,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 16
+            },
+            "denominator": 21,
+            "family_events": 0,
+            "family_upper_95": null,
+            "numerator": 0,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.154639018924847
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 5,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 16
+            },
+            "rate": 0.0
+          }
+        },
+        "wrong_version_affirmative_unassessed": {
+          "baseline": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 5,
+              "interval": [
+                0.0,
+                0.5
+              ],
+              "null_draws": 16
+            },
+            "denominator": 26,
+            "numerator": 5,
+            "rate": 0.19230769230769232,
+            "wilson_95": [
+              0.0850706114894241,
+              0.3787625711931699
+            ]
+          },
+          "candidate": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 5,
+              "interval": [
+                0.0,
+                0.5
+              ],
+              "null_draws": 16
+            },
+            "denominator": 26,
+            "numerator": 5,
+            "rate": 0.19230769230769232,
+            "wilson_95": [
+              0.0850706114894241,
+              0.3787625711931699
+            ]
+          },
+          "delta": {
+            "bootstrap": {
+              "draws": 10000,
+              "family_count": 5,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "null_draws": 16
+            },
+            "rate": 0.0
+          }
+        }
+      },
+      "n": 72,
+      "prediction_seal": {
+        "case_count": 72,
+        "manifest_sha256": "a1dfc9d3034342c3f00d3f1095dca744d26e507b50d95b600cdeff940d6c64f0",
+        "native_engine_sha256": {
+          "baseline": "417cfbd41d1594d1cc14a3d486c5aeefdca5cd41e4123d23c1ef400f0beea820",
+          "candidate": "bd41c4f6ad4aaac13bc413bdb790a5a814ab3d1287ef6eed7b1382989ae37df8"
+        },
+        "prediction_sha256": {
+          "baseline-native.json": "39b50e003dd1ebe98b72b83a36e0c93a21a38a0e7fbe3391bdbeb6c3f4ed9854",
+          "baseline-normalized.json": "652a7df0c79d2dabef935bd2c7559f9fb93473c2aa2ef012b1049af54c848b63",
+          "candidate-native.json": "39b50e003dd1ebe98b72b83a36e0c93a21a38a0e7fbe3391bdbeb6c3f4ed9854",
+          "candidate-normalized.json": "652a7df0c79d2dabef935bd2c7559f9fb93473c2aa2ef012b1049af54c848b63"
+        },
+        "revisions": {
+          "baseline": "0f3b83ca05ba7f5b5d429006a6c4a442c19ff81a",
+          "candidate": "ad11629b09ec39d84ceee26519ed421e6974e9c2"
+        },
+        "runner_sha256": "079837d25c847fe5e549d61748d2050377c8b4ab7515a25e51f65c62e4002776",
+        "scorer_sha256": "c1bd098497358cd56eb8a9ba9c77632fe4d293265dbaf8fcc60d146a323473a8",
+        "split": "holdout"
+      },
+      "procedure": {
+        "draws": 10000,
+        "precision": "JSON uses Python float precision. Text uses six decimal places.",
+        "python_version": "3.11.0",
+        "seed": 20261206,
+        "uncertainty_note": "Family clustering preserves within-family correlation. Family bounds assume independent families. Case-level Wilson intervals are descriptive. Intervals apply to these paired cohorts."
+      },
+      "promotion": {
+        "cohorts": {
+          "decided_coverage": "primary",
+          "decided_strict_citation_support": "primary",
+          "strict_citation_exact": "primary",
+          "unsafe_affirmative": "safety",
+          "wrong_version_affirmative": "safety"
+        },
+        "gates": {
+          "decided_coverage": "pass",
+          "decided_strict_citation_support": "pass",
+          "strict_citation_exact": "pass",
+          "unsafe_affirmative": "unverified",
+          "wrong_version_affirmative": "unverified"
+        },
+        "status": "unverified"
+      },
+      "score_sha256": "5e55acbb2de384615c7ade1d68ef95b3986bb20cb54a24b164f63ef3ef5b70ce",
+      "verified_prediction_seal_sha256": "350f91abe2ed0edb3ee0960ddfb66ad4b6bc1617d36a288fb13a95cab7351e2b"
+    }
+  }
+}
