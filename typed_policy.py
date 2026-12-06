@@ -244,8 +244,8 @@ def _course_code(code):
 class Award:
     kind: AwardKind
     status: AwardStatus
-    award_month: str = None
-    award_term: Term = None
+    award_month: str | None = None
+    award_term: Term | None = None
 
     def __post_init__(self):
         parse_month(self.award_month)
@@ -266,7 +266,7 @@ class FactRecord:
     modality: Modality
     question: Question
     term_kind: TermKind
-    target_term: Term = None
+    target_term: Term | None = None
     question_as_of: AsOf
     evaluation_date: date
     observation_date: date
@@ -278,7 +278,7 @@ class FactRecord:
     source_snapshot_ids: tuple = ()
     # Optional. The last date the evidence may be drawn from. The effective cutoff is the earlier of this and
     # evaluation_date. observation_date is only the date the snapshot was recorded and may follow either cutoff.
-    evidence_cutoff_date: date = None
+    evidence_cutoff_date: date | None = None
     # Optional course-by-course statuses for the required-course checklist. A code that is absent is UNKNOWN.
     course_statuses: tuple = ()
 
@@ -556,7 +556,7 @@ class Registry:
 # timestamp. Only validated registries are stored. A cache hit builds a fresh Registry around the shared tuples of
 # frozen dataclasses, so a caller who rebinds an attribute on its copy cannot change what the next call sees.
 _CACHE_SIZE = 8
-_cache = OrderedDict()
+_cache: OrderedDict[bytes, tuple[tuple[Clause, ...], tuple[Checklist, ...]]] = OrderedDict()
 _cache_lock = _thread.allocate_lock()  # same acquire/release semantics as threading.Lock without importing threading
 
 
@@ -600,7 +600,7 @@ def default_registry():
 class Output:
     case_id: str
     status: Status
-    reason: Reason = None
+    reason: Reason | None = None
     cited_clause_ids: tuple = ()
     context_clause_ids: tuple = ()
     context_authority: tuple = ()
@@ -609,7 +609,7 @@ class Output:
     unsupported_fields: tuple = ()
     unevaluated_fields: tuple = ()
     explanation: str = ""
-    observation_sensitivity: dict = None
+    observation_sensitivity: dict | None = None
 
     @property
     def polarity(self):
