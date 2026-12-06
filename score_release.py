@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import ExitStack
+import fcntl
 from hashlib import sha256
 import json
 import os
@@ -206,6 +207,10 @@ def _open_release_root(path):
         info = os.fstat(root_fd)
         if info.st_uid != os.geteuid() or info.st_mode & 0o077:
             raise ValueError("Release root must be private and owned by the invoking custodian")
+        try:
+            fcntl.flock(root_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise BlockingIOError("Release root already has an active custodian") from error
         return root_fd
     except BaseException:
         os.close(root_fd)

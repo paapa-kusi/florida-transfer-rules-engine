@@ -7,7 +7,7 @@ python3 -I -S -B score_release.py /canonical/private-root/release.json /canonica
   --manifest-sha256 REVIEWER_SUPPLIED_SHA256
 ```
 
-Place the manifest in an existing canonical directory owned by the invoking custodian with no group or other access. Use the physical path with no symlink in its ancestry. The output must be a new direct child of that directory. Input paths are relative to the manifest directory. Use regular single-link files and canonical relative paths. Symlinks, traversal, duplicate paths and duplicate capture source IDs are rejected. The release command reads only the listed capture files. Run it on a local filesystem with atomic directory rename and directory sync support.
+Place the manifest in an existing canonical directory owned by the invoking custodian with no group or other access. Use the physical path with no symlink in its ancestry. The output must be a new direct child of that directory. Input paths are relative to the manifest directory. Use regular single-link files and canonical relative paths. Symlinks, traversal, duplicate paths and duplicate capture source IDs are rejected. The release command reads only the listed capture files. Run it on a local filesystem with atomic directory rename, directory sync and advisory directory lock support. The wrapper holds an exclusive directory lock during each invocation and rejects a second active custodian.
 
 ## Manifest v1
 

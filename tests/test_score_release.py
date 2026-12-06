@@ -2,6 +2,7 @@
 
 import copy
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -248,6 +249,15 @@ class ReleaseTests(unittest.TestCase):
         self.out = self.root / "nested" / "out"
         with self.assertRaisesRegex(ValueError, "direct child"):
             self.run_release()
+        self.assertFalse(list(self.root.glob(".release-attempt-*")))
+
+    def test_release_root_rejects_a_second_active_custodian(self):
+        root_fd = release._open_release_root(self.root)
+        try:
+            with self.assertRaisesRegex(BlockingIOError, "active custodian"):
+                self.run_release()
+        finally:
+            os.close(root_fd)
         self.assertFalse(list(self.root.glob(".release-attempt-*")))
 
     def test_symlinked_input_and_reused_output_are_rejected(self):
