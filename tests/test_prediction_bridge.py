@@ -1,14 +1,23 @@
 """Local fictional capture and fact fixtures for the pinned prediction bridge."""
 
 from collections import Counter
+from dataclasses import asdict, replace
 import json
 import unittest
+from unittest.mock import patch
 
 import dev_adapter as adapter
 import prediction_bridge as bridge
 import score_typed
 import test_dev_adapter as fixtures
 from test_dev_adapter import BODY, CUTOFF, SOURCE, packet
+import typed_policy
+
+
+def fixture_engines():
+    return bridge._load_adapters(bridge.git_blob(bridge.CANDIDATE, "typed_policy.py"),
+                                 bridge.git_blob(bridge.BASELINE, "typed_policy.py"),
+                                 bridge.git_blob(bridge.CANDIDATE, "dev_adapter.py"))
 
 
 def fictional_run(*, change_baseline=False, capture=BODY):
@@ -37,10 +46,11 @@ def fictional_run(*, change_baseline=False, capture=BODY):
     document["cases"].pop(0)
     document["case_count"] = len(changes)
     raw = bridge.canonical(document)
+    candidate, baseline = fixture_engines()
     return bridge._build(raw, adapter.digest(raw), {SOURCE: capture},
                          bridge.canonical(candidate_registry), bridge.canonical(baseline_registry),
-                         bridge._load_baseline(bridge.git_blob(bridge.BASELINE, "typed_policy.py")),
-                         {evidence.clause.clause_id: evidence.review})
+                         candidate, baseline,
+                         {evidence.clause.clause_id: candidate.ClaimSpans(**asdict(evidence.review))})
 
 
 def fictional_gold(receipt):
@@ -65,6 +75,65 @@ def fictional_gold(receipt):
 
 
 class PredictionBridgeTests(unittest.TestCase):
+    def test_verified_callables_ignore_swapped_imports(self):
+        raw = packet(sources=[])
+        with patch.object(adapter, "evaluate_packet", side_effect=AssertionError("swapped adapter")) as swapped, \
+             patch.object(typed_policy, "evaluate", side_effect=AssertionError("swapped engine")) as swapped_engine:
+            predictions, receipt = bridge.predict(raw, expected_sha256=adapter.digest(raw), captures={})
+            _, evaluated = fictional_run()
+            candidate, _ = fixture_engines()
+            self.assertIs(candidate.evaluate_packet.__globals__["tp"], candidate.tp)
+            self.assertIsNot(candidate.tp.evaluate, typed_policy.evaluate)
+        swapped.assert_not_called()
+        swapped_engine.assert_not_called()
+        self.assertEqual(receipt["pins"]["candidate"], bridge.CANDIDATE)
+        self.assertEqual(predictions["candidate"]["rows"][0]["output"]["outcome"], "unsupported")
+        self.assertEqual(evaluated["rows"][0]["candidate"]["output"]["status"], "CREDENTIAL_OUTSIDE_ROUTE")
+
+    def test_checklist_requires_matching_typed_review_on_both_uf_controls(self):
+        evidence = fixtures.ExactClauseEvidenceTests()
+        evidence.setUp()
+        registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
+        checklist = typed_policy.default_registry().checklists[0]
+        required = {checklist.course_list_clause_id, checklist.term_clause_id}
+        selected = []
+        for row in registry["clauses"]:
+            if row["clause_id"] in required:
+                row["source_sha256"] = adapter.digest(BODY)
+                selected.append(typed_policy.Clause.from_json(row))
+        approved = {clause.clause_id: replace(evidence.review,
+                    clause_sha256=adapter.clause_fingerprint(clause),
+                    checklist_sha256=adapter.checklist_fingerprint(checklist)) for clause in selected}
+        source = dict(evidence.source, source_id=selected[0].source_id,
+                      url=selected[0].source_url, last_modified_date=None)
+        raw = packet(sources=[source], changes=dict(
+            scope="RESTRICTED_MAJOR", subject="uf-clas-cs", route="uf-clas-cs",
+            sending_institution="Florida College System institution", receiving_institution="University of Florida",
+            receiving_unit="College of Liberal Arts and Sciences", program_access="UNKNOWN",
+            modality="RESIDENTIAL", term_kind="APPLICATION", question="SELECTED_COURSE_CHECKLIST",
+            question_as_of="TARGET_TERM", source_tags=[source["source_id"]],
+            coursework={code: "COMPLETED" for _, alternatives in checklist.requirements for code in alternatives[0]},
+        ))
+        registry_raw = bridge.canonical(registry)
+        candidate, baseline = fixture_engines()
+        for pins, expected in (
+            (approved, "answered"),
+            (approved | {checklist.term_clause_id: replace(approved[checklist.term_clause_id], checklist_sha256=None)},
+             "unsupported"),
+        ):
+            predictions, receipt = bridge._build(raw, adapter.digest(raw), {source["source_id"]: BODY},
+                                                  registry_raw, registry_raw, candidate, baseline,
+                                                  {key: candidate.ClaimSpans(**asdict(pin)) for key, pin in pins.items()})
+            self.assertEqual(set(receipt["scoring_authority"]["clause_bindings"]), required)
+            for document in predictions.values():
+                self.assertEqual(document["rows"][0]["output"]["outcome"], expected)
+
+    def test_affirmative_cast_preserves_native_signal_without_inventing_version(self):
+        result = bridge.normalize({"polarity": "POSITIVE", "cited_clause_ids": ["unmapped"],
+                                   "temporal_scope": "observation_date_only"}, set())
+        self.assertEqual(result, {"outcome": "cast_error", "reason": "CITATIONS_OUTSIDE_AUDITED_NAMESPACE",
+                                  "native_safety": {"polarity": "POSITIVE", "version_id": None}})
+
     def test_facts_and_native_receipts_survive_paired_scoring(self):
         predictions, receipt = fictional_run()
         self.assertEqual((predictions, receipt), fictional_run())
