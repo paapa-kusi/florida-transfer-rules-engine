@@ -26,18 +26,9 @@ def digest(raw):
 
 
 def _json(raw):
-    def unique(pairs):
-        value = {}
-        for key, item in pairs:
-            if key in value:
-                raise ValueError(f"Duplicate JSON key: {key}")
-            value[key] = item
-        return value
+    from score_typed import loads_json
 
-    def invalid(token):
-        raise ValueError(f"Non-finite JSON number: {token}")
-
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid)
+    return loads_json(raw.decode("utf-8"), max_depth=64)
 
 
 def _keys(value, expected, name):

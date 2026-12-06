@@ -129,7 +129,8 @@ ROLE_KINDS = {
 CLAUSE_KEYS = ("clause_id", "source_id", "source_url", "source_sha256", "scope", "subject", "role", "event_kind", "tense",
                "term_kind", "from_term", "applies_onward", "publication_date", "last_modified_date", "source_observed_date",
                "pre_cutoff_artifact_sha256", "provenance_status", "summary")
-CONTEXT_ROLES = ("PARTNER_TERM", "ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION")
+CONTEXT_ONLY_ROLES = ("ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION", "RESCISSION")
+CONTEXT_ROLES = ("PARTNER_TERM", *CONTEXT_ONLY_ROLES[:-1])
 SUPPORTED_QUESTIONS = {
     Scope.RESTRICTED_MAJOR: {Question.MINIMUM_CRITERIA, Question.SELECTED_PHYSICS_II_LAB, Question.REQUIRED_COURSE_CHECKLIST},
     Scope.INSTITUTION_PARTNER: {Question.PARTNER_ROUTE, Question.CREDENTIAL_QUALIFIES, Question.LIMITED_ACCESS_ADMISSION},
@@ -167,7 +168,8 @@ class Term:
 
 def parse_term(text):
     parts = text.split(" ") if isinstance(text, str) else []
-    if len(parts) != 2 or not parts[1].isdigit() or parts[0].upper() not in SEASONS or parts[0] != parts[0].title():
+    if (len(parts) != 2 or len(parts[1]) != 4 or not parts[1].isascii() or not parts[1].isdigit()
+            or parts[0].upper() not in SEASONS or parts[0] != parts[0].title()):
         raise ValueError(f"Term must look like 'Spring 2027': {text!r}")
     return Term(int(parts[1]), parts[0].upper())
 
@@ -185,7 +187,7 @@ def parse_date(text):
 def parse_month(text):
     if text is None:
         return None
-    if not isinstance(text, str) or len(text) != 7 or text[4] != "-" or not (text[:4] + text[5:]).isdigit() or not 1 <= int(text[5:]) <= 12:
+    if not isinstance(text, str) or len(text) != 7 or not text.isascii() or text[4] != "-" or not (text[:4] + text[5:]).isdigit() or not 1 <= int(text[5:]) <= 12:
         raise ValueError(f"Month must be YYYY-MM: {text!r}")
     return (int(text[:4]), int(text[5:]))
 
@@ -248,7 +250,9 @@ class Award:
     award_term: Term | None = None
 
     def __post_init__(self):
-        parse_month(self.award_month)
+        month = parse_month(self.award_month)
+        if month is not None and self.award_term is not None and month[0] != self.award_term.year:
+            raise ValueError("award_month and award_term must name the same calendar year")
 
     @staticmethod
     def from_json(data):
@@ -288,10 +292,10 @@ class FactRecord:
         if self.evidence_cutoff_date is not None and type(self.evidence_cutoff_date) is not date:
             raise ValueError("evidence_cutoff_date must be a date or None")
         statuses = self.course_statuses.items() if isinstance(self.course_statuses, dict) else self.course_statuses
-        pairs = tuple(sorted((_course_code(code), status) for code, status in statuses))
+        pairs = tuple((_course_code(code), status) for code, status in statuses)
         if any(not isinstance(status, CourseStatus) for _, status in pairs) or len({code for code, _ in pairs}) != len(pairs):
             raise ValueError("course_statuses must map each course code once to a CourseStatus")
-        object.__setattr__(self, "course_statuses", pairs)
+        object.__setattr__(self, "course_statuses", tuple(sorted(pairs)))
 
     @property
     def effective_cutoff(self):
@@ -377,6 +381,8 @@ class Clause:
         for field in ("clause_id", "source_id", "source_url", "subject", "role", "provenance_status", "summary"):
             if type(getattr(self, field)) is not str:
                 raise ValueError(f"Clause {field} must be a string")
+        if self.role not in CONTEXT_ONLY_ROLES and not self.source_id.strip():
+            raise ValueError("Clause source_id is required for controlling evidence")
         if self.source_sha256 is not None and not _is_sha256(self.source_sha256):
             raise ValueError("Clause source_sha256 must be null or 64 lowercase hex characters")
 
@@ -646,8 +652,9 @@ class _Conflict(Exception):
 
 
 class _Run:
-    def __init__(self, fact, registry):
+    def __init__(self, fact, registry, *, exact_evidence=False):
         self.fact, self.registry = fact, registry
+        self.exact_evidence = exact_evidence
         self.unevaluated = tuple(sorted(name for name, _ in fact.unmodeled_facts))
 
     def out(self, status, reason=None, cited=(), context=(), temporal="none", qualifiers=(), unsupported=(), text=""):
@@ -658,7 +665,8 @@ class _Run:
         cutoff = self.fact.effective_cutoff
         # The clause's own snapshot date, not the fact's, decides. Controlling and context clauses are labeled apart.
         qualifiers += tuple(f"CONTROLLING_SNAPSHOT_AFTER_CUTOFF:{i}" for i in sorted(cited)
-                            if i in by_id and by_id[i].source_observed_date > cutoff)
+                            if i in by_id and by_id[i].source_observed_date > cutoff
+                            and self.registry.verified_artifact(by_id[i], cutoff) is None)
         qualifiers += tuple(f"CONTEXT_SNAPSHOT_AFTER_CUTOFF:{c.clause_id}" for c in sorted(context, key=lambda c: c.clause_id)
                             if c.source_observed_date > cutoff)
         if self.fact.effective_cutoff < self.fact.evaluation_date:
@@ -671,9 +679,20 @@ class _Run:
     def abstain(self, reason, qualifiers=(), unsupported=(), context=(), text=""):
         return self.out(Status.ABSTAIN, reason, qualifiers=qualifiers, unsupported=unsupported, context=context, text=text)
 
+    def missing_cutoff_wording(self, clauses):
+        if not self.exact_evidence:
+            return ()
+        cutoff = self.fact.effective_cutoff
+        return tuple(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{clause.clause_id}" for clause in clauses
+                     if clause.source_observed_date > cutoff
+                     and self.registry.verified_artifact(clause, cutoff) is None)
+
     def clause(self, role):
         """Return (visible clause, qualifiers). A role missing from the registry is not evidence."""
         visible, exclusions = self.registry.visible(self.fact, role)
+        missing = self.missing_cutoff_wording(visible)
+        if missing:
+            return None, missing
         if len(visible) > 1:
             raise _Conflict(role, visible)
         if visible:
@@ -729,6 +748,13 @@ def _restricted_major(run):
     if fact.target_term < rule.from_term:
         return run.abstain(Reason.UNKNOWN_VERSION, (f"BEFORE_{rule.from_term.label().replace(' ', '_').upper()}",),
                            text="The modeled rule starts at a later term; earlier terms are outside this slice.")
+    if courses.term_kind is not None and courses.term_kind is not fact.term_kind:
+        return run.abstain(Reason.TERM_KIND_MISMATCH, ("COURSE_LIST_TERM_KIND_MISMATCH",))
+    if courses.from_term is not None:
+        if fact.target_term < courses.from_term:
+            return run.abstain(Reason.UNKNOWN_VERSION, ("BEFORE_COURSE_LIST_FIRST_TERM",))
+        if fact.target_term > courses.from_term and not courses.applies_onward:
+            return run.abstain(Reason.TEMPORAL_LIMIT, ("COURSE_LIST_NOT_STATED_ONWARD",))
     cited = (courses.clause_id, rule.clause_id)
     notes = tuple(dict.fromkeys(_stamp(courses, fact) + _stamp(rule, fact)))
     if not rule.applies_onward and fact.target_term > rule.from_term:
@@ -808,7 +834,8 @@ def _present_tense(run, role):
 def _sensitivity(run):
     """What the same facts would give if asked as of the observation date. Informational only, never scored."""
     # Same guarded entry point as a direct observation-date question, so the cutoff guard cannot be bypassed.
-    alt = evaluate(replace(run.fact, question_as_of=AsOf.OBSERVATION_DATE), run.registry)
+    alt = evaluate(replace(run.fact, question_as_of=AsOf.OBSERVATION_DATE), run.registry,
+                   exact_evidence=run.exact_evidence)
     return {"scored": False, "status": alt.status.name, "reason": alt.reason.name if alt.reason else None,
             "cited_clause_ids": list(alt.cited_clause_ids), "qualifiers": list(alt.qualifiers),
             "note": "Observation-date reading of the same facts. It is not the question asked and is not scored."}
@@ -832,11 +859,11 @@ def _award_state(fact):
         return "FUTURE"
     if award.status is not AwardStatus.AWARDED:
         return "UNKNOWN"
-    month = parse_month(award.award_month)
-    if month is not None:
-        return "AWARDED_BY_OBSERVATION" if month < (fact.reference_date.year, fact.reference_date.month) else "UNKNOWN"
     if award.award_term is not None and _after_date(award.award_term, fact.reference_date):
         return "FUTURE"
+    month = parse_month(award.award_month)
+    if month is not None and month < (fact.reference_date.year, fact.reference_date.month):
+        return "AWARDED_BY_OBSERVATION"
     return "UNKNOWN"
 
 
@@ -915,15 +942,18 @@ def _partner_route(run):
     return _later_term_limit(run)
 
 
-def evaluate(fact, registry=None):
-    """Evaluate one typed fact record against the clause registry. No policy-version override exists."""
-    run = _Run(fact, default_registry() if registry is None else registry)
+def evaluate(fact, registry=None, *, exact_evidence=False):
+    """Evaluate typed facts. Exact mode requires cutoff wording; compatibility mode labels later snapshots."""
+    run = _Run(fact, default_registry() if registry is None else registry, exact_evidence=exact_evidence)
     if fact.scope not in SUPPORTED_QUESTIONS or not run.registry.knows(fact.scope, fact.subject):
         return run.abstain(Reason.OUT_OF_SCOPE, ("SCOPE_OR_SUBJECT_NOT_MODELED",), text="No modeled rule covers this scope and subject.")
     if fact.question_as_of is AsOf.OBSERVATION_DATE and fact.observation_date > fact.effective_cutoff:
         return run.abstain(Reason.TEMPORAL_LIMIT, ("OBSERVATION_AFTER_EVIDENCE_CUTOFF",),
                            text="The snapshot was recorded after the effective evidence cutoff, so it cannot answer an observation-date question.")
     rescissions, _ = run.registry.visible(fact, "RESCISSION")
+    missing = run.missing_cutoff_wording(rescissions)
+    if missing:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, missing, context=run.context() + rescissions)
     if rescissions:
         return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
                            text="A visible rescission conflicts with the claims; none is inferred when absent.")

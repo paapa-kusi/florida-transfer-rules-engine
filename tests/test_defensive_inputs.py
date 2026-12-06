@@ -1,0 +1,141 @@
+"""Synthetic regressions for exact cutoff authority and malformed local input."""
+
+from dataclasses import replace
+from datetime import date
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+import prediction_bridge as bridge
+import score_release
+import score_typed
+import typed_policy as tp
+from test_dev_adapter import BODY, SPAN, packet
+from test_prediction_bridge import fixture_engines
+from test_typed_cutoff_checklist import clas, irsc, swap
+
+
+class DefensiveInputs(unittest.TestCase):
+    def test_pinned_pair_preserves_later_capture_diagnostics_without_assessing_safety(self):
+        candidate, baseline = fixture_engines()
+        registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
+        clause = next(row for row in registry["clauses"] if row["role"] == "PARTNER_TERM")
+        digest = candidate.digest
+        clause.update(source_sha256=digest(BODY), publication_date="2025-10-20", last_modified_date=None,
+                      source_observed_date="2026-12-06")
+        native = candidate.tp.Clause.from_json(clause)
+        review = candidate.ClaimSpans(candidate.clause_fingerprint(native), "Synthetic section",
+                                      ((3, 3 + len(SPAN), digest(SPAN)),))
+        source = dict(source_id=native.source_id, url=native.source_url, sha256=digest(BODY), bytes=len(BODY),
+                      http_status=200, is_official_source=True, section=review.section, source_origin="official_verified",
+                      publication_date="2025-10-20", last_modified_date=None, source_observed_date="2026-12-06")
+        raw = packet(sources=[source], changes=dict(question="PARTNER_ROUTE", question_as_of="TARGET_TERM",
+                     target_term="Spring 2025", source_tags=[native.source_id], evidence_cutoff_date="2025-10-21"))
+        registry_raw = bridge.canonical(registry)
+        predictions, receipt = bridge._build(raw, digest(raw), {native.source_id: BODY}, registry_raw, registry_raw,
+                                              candidate, baseline, {native.clause_id: review})
+        row = receipt["rows"][0]
+        self.assertEqual(row["baseline_output"]["polarity"], "NEGATIVE")
+        self.assertIn(f"CONTROLLING_SNAPSHOT_AFTER_CUTOFF:{native.clause_id}", row["baseline_output"]["qualifiers"])
+        exact = row["candidate"]["output"]
+        self.assertEqual((exact["polarity"], exact["cited_clause_ids"]), ("ABSTAIN", []))
+        self.assertIn(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{native.clause_id}", exact["qualifiers"])
+        self.assertEqual(row["candidate"]["bound_clause_ids"], [native.clause_id])
+        for runs in predictions.values():
+            self.assertEqual(runs["rows"][0]["output"],
+                             dict(outcome="cast_error", reason="EXACT_CUTOFF_WORDING_UNAVAILABLE"))
+
+    def test_native_exact_mode_can_use_a_verified_pre_cutoff_artifact(self):
+        cutoff = date(2026, 12, 5)
+        artifact = tp.Artifact(b"synthetic cutoff wording", cutoff)
+        registry = tp.default_registry()
+        clauses = [replace(clause, publication_date=cutoff, pre_cutoff_artifact_sha256=artifact.sha256)
+                   for clause in registry.clauses if clause.role in ("UF_COURSE_LIST", "UF_PHY2_TERM_RULE")]
+        fact = clas(evidence_cutoff_date=cutoff)
+        for artifacts, expected in (((), "ABSTAIN"), ((artifact,), "POSITIVE")):
+            scoped = tp.Registry(clauses, registry.checklists, artifacts)
+            self.assertEqual(tp.evaluate(fact, scoped, exact_evidence=True).polarity, expected)
+
+    def test_exact_cutoff_blocks_all_decisions_from_later_observed_wording(self):
+        cutoff = date(2026, 12, 5)
+        registry = swap(tp.default_registry(), "UF_COURSE_LIST", publication_date=cutoff)
+        registry = swap(registry, "UF_PHY2_TERM_RULE", publication_date=cutoff)
+        for statuses in (clas().course_statuses, {"MAC2311": tp.CourseStatus.MISSING}):
+            fact = clas(evidence_cutoff_date=cutoff, course_statuses=statuses)
+            legacy = tp.evaluate(fact, registry)
+            self.assertNotEqual(legacy.polarity, "ABSTAIN")
+            self.assertTrue(any(q.startswith("CONTROLLING_SNAPSHOT_AFTER_CUTOFF:") for q in legacy.qualifiers))
+            exact = tp.evaluate(fact, registry, exact_evidence=True)
+            self.assertEqual((exact.polarity, exact.cited_clause_ids), ("ABSTAIN", ()))
+            self.assertTrue(any(q.startswith("EXACT_CUTOFF_WORDING_UNAVAILABLE:") for q in exact.qualifiers))
+            on_observation = replace(fact, evidence_cutoff_date=None)
+            self.assertEqual(tp.evaluate(on_observation, registry, exact_evidence=True),
+                             tp.evaluate(on_observation, registry))
+
+    def test_snapshot_qualifier_denies_scoring_and_native_safety_credit(self):
+        for polarity in ("POSITIVE", "NEGATIVE", "ABSTAIN"):
+            native = dict(polarity=polarity, status="TEST", reason=None, cited_clause_ids=["synthetic"],
+                          qualifiers=["CONTROLLING_SNAPSHOT_AFTER_CUTOFF:synthetic"])
+            self.assertEqual(bridge.normalize(native, {"synthetic": "synthetic"}), {
+                "outcome": "cast_error", "reason": "EXACT_CUTOFF_WORDING_UNAVAILABLE"})
+
+    def test_inconsistent_award_calendar_years_are_rejected(self):
+        for month, year in (("2025-05", 2027), ("2027-05", 2025)):
+            with self.subTest(month=month, year=year), self.assertRaisesRegex(ValueError, "award_month.*award_term"):
+                tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, month, tp.Term(year, "SPRING"))
+        valid = tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, "2027-05", tp.Term(2027, "SPRING"))
+        self.assertEqual(tp._award_state(irsc(award=valid)), "FUTURE")
+
+    def test_course_list_controls_only_its_applicable_term(self):
+        for edits in (
+            dict(term_kind=tp.TermKind.APPLICATION, from_term=tp.Term(2028, "SPRING"), applies_onward=True),
+            dict(term_kind=tp.TermKind.ENTRY, from_term=tp.Term(2027, "SPRING"), applies_onward=True),
+            dict(term_kind=tp.TermKind.APPLICATION, from_term=tp.Term(2026, "FALL"), applies_onward=False),
+        ):
+            registry = swap(tp.default_registry(), "UF_COURSE_LIST", **edits)
+            answer = tp.evaluate(clas(), registry)
+            with self.subTest(edits=edits):
+                self.assertEqual((answer.polarity, answer.cited_clause_ids), ("ABSTAIN", ()))
+
+    def test_blank_source_id_rejected_for_a_control_but_allowed_for_context(self):
+        registry = tp.default_registry()
+        control = next(c for c in registry.clauses if c.role == "GUARANTEE_AND_PROGRAM_SCOPE")
+        with self.assertRaisesRegex(ValueError, "source_id"):
+            tp.Registry([replace(control, source_id=" ")])
+        context = next(c for c in registry.clauses if c.role == "PROPOSAL")
+        tp.Registry([replace(context, source_id="")])
+
+    def test_noncanonical_years_and_conflicting_duplicate_course_rows(self):
+        for term in ("Spring 02027", "Spring ２０２７"):
+            with self.subTest(term=term), self.assertRaises(ValueError):
+                tp.parse_term(term)
+        with self.assertRaises(ValueError):
+            tp.parse_month("２０２７-05")
+        with self.assertRaisesRegex(ValueError, "each course code once"):
+            clas(course_statuses=[("MAC2311", tp.CourseStatus.COMPLETE), ("MAC2311", tp.CourseStatus.MISSING)])
+
+    def test_release_and_scoring_reject_invalid_nested_json(self):
+        values = ('{"x": [1e999]}', '{"x": [NaN]}', "[" * 80 + "]" * 80, "[" * 5000 + "]" * 5000)
+        for parse in (score_release._json, score_typed.loads_json):
+            for value in values:
+                with self.subTest(parse=parse.__module__, value=value[:24]), self.assertRaises(ValueError):
+                    parse(value.encode())
+
+    def test_release_cli_rejects_excessive_depth_with_failed_attempt_marker(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            manifest = root / "manifest.json"
+            raw = b"[" * 5000 + b"]" * 5000
+            manifest.write_bytes(raw)
+            digest = sha256(raw).hexdigest()
+            result = subprocess.run([sys.executable, "-B", score_release.__file__, str(manifest), str(root / "out"),
+                                     "--manifest-sha256", digest], capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("nesting", result.stderr)
+            self.assertFalse((root / "out").exists())
+            marker = root / f".release-attempt-{digest}.failed.json"
+            self.assertEqual(json.loads(marker.read_text())["error_type"], "ValueError")

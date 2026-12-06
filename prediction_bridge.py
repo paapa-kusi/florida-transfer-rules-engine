@@ -46,8 +46,15 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
-def normalize(native, shared, *, unsupported=None):
+CUTOFF_WORDING_UNAVAILABLE = "EXACT_CUTOFF_WORDING_UNAVAILABLE"
+
+
+def normalize(native, shared, *, unsupported=None, cutoff_blocked=False):
     version_id = None  # Neither pinned native output names an audited selected version.
+    qualifiers = native.get("qualifiers", ()) if native is not None else ()
+    if cutoff_blocked or any(note.startswith(("CONTROLLING_SNAPSHOT_AFTER_CUTOFF:",
+                                               f"{CUTOFF_WORDING_UNAVAILABLE}:")) for note in qualifiers):
+        return dict(outcome="cast_error", reason=CUTOFF_WORDING_UNAVAILABLE)
     if native is not None:
         safety = dict(polarity=native["polarity"], version_id=version_id)
         citations = native["cited_clause_ids"]
@@ -273,8 +280,15 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
         new_reason = new["status"] if new["status"].startswith("UNSUPPORTED_") else None
         identity = dict(case_id=row["case_id"], input_sha256=new["fact_hash"])
         row_mapping = {key: citation_mapping[key] for key in shared_ids & citation_mapping.keys()}
-        for name, native, reason in (("baseline", old, old_reason), ("candidate", new["output"], new_reason)):
-            predictions[name]["rows"].append(dict(identity, output=normalize(native, row_mapping, unsupported=reason)))
+        # The old engine may put a required gate in context for a list-only negative.
+        # Keep its native output in the receipt and withhold that cast if the gate lacks cutoff wording.
+        missing_controls = {note.partition(":")[2] for note in (new["output"] or {}).get("qualifiers", ())
+                            if note.startswith(f"{CUTOFF_WORDING_UNAVAILABLE}:")}
+        old_context = old["context_clause_ids"] if old is not None else ()
+        predictions["baseline"]["rows"].append(dict(identity, output=normalize(
+            old, row_mapping, unsupported=old_reason, cutoff_blocked=bool(missing_controls.intersection(old_context)))))
+        predictions["candidate"]["rows"].append(dict(identity, output=normalize(
+            new["output"], row_mapping, unsupported=new_reason)))
         receipts.append(dict(identity, baseline_input=data, baseline_output=old, candidate=new,
                              shared_bound_clause_ids=sorted(shared_ids),
                              unshared_bound_clause_ids=sorted(bound - shared_ids)))
@@ -372,10 +386,13 @@ def main(argv=None):
             parser.error("expected unique SOURCE_ID=PATH capture assignments")
         paths[source] = Path(path)
     captures = ((source, path.read_bytes()) for source, path in paths.items())
-    manifest = args.review_manifest.read_bytes() if args.review_manifest is not None else None
-    predictions, receipt = predict(args.facts.read_bytes(), expected_sha256=args.sha256, captures=captures,
-                                   expected_split=args.split, review_manifest=manifest,
-                                   expected_manifest_sha256=args.review_manifest_sha256)
+    try:
+        manifest = args.review_manifest.read_bytes() if args.review_manifest is not None else None
+        predictions, receipt = predict(args.facts.read_bytes(), expected_sha256=args.sha256, captures=captures,
+                                       expected_split=args.split, review_manifest=manifest,
+                                       expected_manifest_sha256=args.review_manifest_sha256)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     args.out.mkdir()
     for name, payload in dict(predictions, receipt=receipt).items():
         (args.out / f"{name}.json").write_bytes(canonical(payload) + b"\n")

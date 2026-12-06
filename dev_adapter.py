@@ -266,7 +266,7 @@ def _case(row, fields, admitted, issues, checklists):
     fact = tp.FactRecord(**fields, source_snapshot_ids=tuple(sorted({clause.source_id for clause in clauses})))
     projected["bound_clause_ids"] = sorted(clause.clause_id for clause in clauses)
     scoped = tp.Registry(clauses, checklists)
-    answer = tp.evaluate(fact, scoped)
+    answer = tp.evaluate(fact, scoped, exact_evidence=True)
     visible = {clause.clause_id for role in {clause.role for clause in clauses} for clause in scoped.visible(fact, role)[0]}
     cited = set(answer.cited_clause_ids)
     context = set(answer.context_clause_ids)
@@ -278,8 +278,8 @@ def _case(row, fields, admitted, issues, checklists):
     if answer.observation_sensitivity is not None:
         # Preserve the informational reading while keeping its evidence out of this question's receipt.
         output["observation_sensitivity"] = {**answer.observation_sensitivity, "cited_clause_ids": [], "qualifiers": []}
-    status = ("UNSUPPORTED_REQUIRED_EVIDENCE" if any(note.startswith("SOURCE_MISSING:") or note == "CHECKLIST_NOT_REGISTERED"
-                                                     for note in answer.qualifiers)
+    status = ("UNSUPPORTED_REQUIRED_EVIDENCE" if any(note.startswith(("SOURCE_MISSING:", "EXACT_CUTOFF_WORDING_UNAVAILABLE:"))
+                                                     or note == "CHECKLIST_NOT_REGISTERED" for note in answer.qualifiers)
               else answer.status.name)
     return {**projected, "status": status, "output": output}
 
@@ -438,8 +438,11 @@ def main(argv=None):
             parser.error("capture options require unique SOURCE_ID=PATH bindings")
         capture_paths[source] = Path(path)
     captures = ((source, path.read_bytes()) for source, path in capture_paths.items())
-    print(json.dumps(evaluate_packet(args.facts.read_bytes(), captures, expected_sha256=args.sha256),
-                     indent=2, sort_keys=True))
+    try:
+        result = evaluate_packet(args.facts.read_bytes(), captures, expected_sha256=args.sha256)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

@@ -592,7 +592,7 @@ def _unique_json_object(pairs):
     return result
 
 
-def loads_json(raw):
+def loads_json(raw, *, max_depth=MAX_JSON_DEPTH):
     try:
         document = json.loads(raw, object_pairs_hook=_unique_json_object)
     except RecursionError as error:
@@ -601,12 +601,14 @@ def loads_json(raw):
     pending = [(document, 1)]
     while pending:
         value, depth = pending.pop()
-        if depth > MAX_JSON_DEPTH:
-            raise ValueError(f"JSON nesting exceeds the schema depth limit of {MAX_JSON_DEPTH}")
+        if depth > max_depth:
+            raise ValueError(f"JSON nesting exceeds the schema depth limit of {max_depth}")
         if isinstance(value, dict):
             pending.extend((item, depth + 1) for item in value.values())
         elif isinstance(value, list):
             pending.extend((item, depth + 1) for item in value)
+        elif type(value) is float and not math.isfinite(value):
+            raise ValueError("Non-finite JSON number")
     return document
 
 
