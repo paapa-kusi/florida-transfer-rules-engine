@@ -37,7 +37,8 @@ function timeline(...events) {
 }
 
 function announce(...outcomes) {
-  $("announcement").textContent = outcomes.map(({status, reason}) => status + ". " + reason).join(" ");
+  $("announcement").textContent = outcomes.map(({heading, status, reason}) =>
+    (heading ? heading + ". " : "") + status + ". " + reason).join(" ");
 }
 
 function unavailable() {
@@ -130,6 +131,7 @@ function linkedSource(source) {
 
 function showVersions() {
   const record = data.versions.cases[$("version-case").value];
+  $("version-selection").textContent = record?.label || "";
   if (!record) return unavailable();
   const inputLabels = {term:"Term or snapshot", origin:"Origin college", credential:"Awarded credential",
     physics_ii:"Physics II + lab", other_prereqs:"Other prerequisites"};
@@ -176,9 +178,11 @@ function showPair() {
   const inputs = el("dl");
   inputs.append(pair("Origin", "Santa Fe College (hypothetical)"), pair("Destination", "UF CLAS Computer Science"),
     pair("Physics II + lab", pairData.facts.physics_ii), pair("Other prerequisites", pairData.facts.other_prereqs));
-  const panels = Object.entries(pairData.terms).map(([term, output]) => {
+  const terms = Object.entries(pairData.terms).map(([term, output]) =>
+    [term === "fall-2026" ? "Fall 2026" : "Spring 2027", output]);
+  const panels = terms.map(([heading, output]) => {
     const panel = el("section", undefined, "florida-level");
-    panel.append(el("h3", term === "fall-2026" ? "Fall 2026" : "Spring 2027"));
+    panel.append(el("h3", heading));
     for (const [title, part] of [["Selected major prerequisite", output.screen], ["Credit / equivalence", output.credit],
       ["Applicant eligibility", output.eligibility], ["Actual admission", output.admission]]) {
       panel.append(el("h4", title), badge(part.status), el("p", part.reason, "fine"));
@@ -189,7 +193,7 @@ function showPair() {
     ...[...new Set(Object.values(pairData.sources).map(({date}) => date))].map((date) =>
       [date, "Public advising source observed · publication date unknown"]),
     [pairData.retrospective_observation.observed_on, "Retrospective observation"]);
-  announce(...Object.values(pairData.terms).map(({screen}) => screen));
+  announce(...terms.map(([heading, {screen}]) => ({heading, ...screen})));
   const scope = pairData.structured_scope;
   const before = el("section", undefined, "florida-level");
   const frame = el("dl");
@@ -233,6 +237,7 @@ function showPair() {
 function showRetrieval() {
   const bench = data.retrieval;
   const selected = bench.cases.find(({id}) => id === $("retrieval-case").value);
+  $("retrieval-selection").textContent = selected?.query || "";
   if (!selected) return unavailable();
   const ids = [...new Set([...selected.scoped.applicable, ...selected.scoped.context_only])];
   timeline(...(ids.length
@@ -266,15 +271,46 @@ function showRetrieval() {
   $("evidence").replaceChildren(...proof);
 }
 
+// Keep native options short. The selected case's full exported wording is shown below it.
+const shortLabels = {
+  "fall-complete": "CLAS CS · Fall Physics II",
+  "spring-complete": "CLAS CS · Spring Physics II",
+  "irsc-limited": "IRSC → UCF · limited access",
+  "valencia-limited": "Valencia → UCF · limited access",
+  "rollout-unknown": "IRSC → UCF · rollout date",
+  "engineering-mismatch": "Engineering CS · Physics II",
+  "clas-fall": "CLAS Fall · missing Physics II",
+  "clas-fall-incomplete": "CLAS Fall · other courses missing",
+  "clas-fall-unknown": "CLAS Fall · other courses unknown",
+  "clas-spring": "CLAS Spring · missing Physics II",
+  "clas-spring-ok": "CLAS Spring · Physics II present",
+  "clas-term-unknown": "CLAS · term unknown",
+  "irsc-before": "IRSC · Spring 2025 A.A.",
+  "irsc-current-aa": "IRSC · Dec 2026 A.A.",
+  "irsc-current-as": "IRSC · Dec 2026 A.S.",
+  "irsc-rollout": "IRSC · Fall 2025 rollout",
+  "valencia-current-aa": "Valencia · A.A.",
+  "valencia-current-as": "Valencia · articulated A.S.",
+  "valencia-unknown": "Valencia · credential unknown",
+  "cps-aa-not-awarded": "Engineering CS · no A.A. yet",
+  "cps-check-met": "Engineering CS · check met",
+  "cps-lab-failed": "Engineering CS · lab below C",
+  "cps-lab-unknown": "Engineering CS · lab unknown",
+  "cps-too-few": "Engineering CS · tracking gap",
+  "econ-calculus-alternate": "Economics · alternate calculus",
+  "econ-stats-missing": "Economics · statistics missing",
+  "econ-stats-unknown": "Economics · statistics unknown",
+};
+
 function versionContext() {
   for (const item of data.retrieval.cases) {
-    const option = el("option", item.query);
+    const option = el("option", shortLabels[item.id] || item.query);
     option.value = item.id;
     $("retrieval-case").append(option);
   }
   $("retrieval-case").value = "irsc-limited";
   for (const [id, record] of Object.entries(data.versions.cases)) {
-    const item = el("option", record.label);
+    const item = el("option", shortLabels[id] || record.label);
     item.value = id;
     $("version-case").append(item);
   }
@@ -283,6 +319,7 @@ function versionContext() {
 
 function showFlorida() {
   const record = data.florida.cases[$("florida-case").value];
+  $("florida-selection").textContent = record?.label || "";
   if (!record) return unavailable();
   const unresolvedChecks = record.screen.checks.filter(({status}) => status === "Unknown");
   announce(record.statewide, {
@@ -335,7 +372,7 @@ function showFlorida() {
 function floridaContext() {
   const options = $("florida-case");
   for (const [id, record] of Object.entries(data.florida.cases)) {
-    const item = el("option", record.label);
+    const item = el("option", shortLabels[id] || record.label);
     item.value = id;
     options.append(item);
   }

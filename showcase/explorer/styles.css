@@ -65,7 +65,9 @@ h4 { font-size: .88rem; margin-top: .8rem; }
 .control-card label { display: block; min-width: 0; font-size: .85rem; font-weight: 700; }
 select { display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: .25rem; padding: .5rem; border: 1px solid var(--control); border-radius: .35rem; background: var(--panel); color: var(--ink); font: inherit; text-overflow: ellipsis; }
 .control-help { align-self: end; margin: 0; color: var(--muted); font-size: .84rem; }
-.control-grid > .control-help:only-child, #retrieval-case { width: 100%; }
+.control-grid > .control-help:only-child { grid-column: 1 / -1; }
+.selection:empty { display: none; }
+#retrieval-controls, #version-controls, #florida-controls { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
 .result-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: .9rem; }
 .verdict { border-top: 4px solid var(--accent); }
 .evidence-panels { display: grid; gap: .85rem; min-width: 0; }

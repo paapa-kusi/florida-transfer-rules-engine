@@ -26,24 +26,26 @@
     </div>
     <form id="controls" class="control-card" hidden>
       <div class="control-lead"><label for="mode">Case collection</label>
-        <select id="mode"><option value="florida">Florida · Santa Fe to UF</option><option value="pair">Florida · UF CLAS CS by term</option><option value="versions">Florida · policy changes</option><option value="retrieval">Florida · evidence retrieval</option><option value="audit">Fictional date and college lab</option><option value="historical">Historical Cal-GETC course</option></select>
+        <select id="mode"><option value="florida">Florida · Santa Fe to UF</option><option value="pair">UF CLAS CS by term</option><option value="versions">Florida policy changes</option><option value="retrieval">Florida evidence retrieval</option><option value="audit">Fictional date &amp; college</option><option value="historical">Historical Cal-GETC</option></select>
       </div>
       <div id="retrieval-controls" class="control-grid" hidden>
-        <label for="retrieval-case">Public policy question<select id="retrieval-case"></select></label>
+        <label for="retrieval-case">Public policy question<select id="retrieval-case" aria-describedby="retrieval-selection"></select></label>
+        <p id="retrieval-selection" class="control-help selection"></p>
       </div>
       <div id="pair-controls" class="control-grid" hidden>
         <p class="control-help">Santa Fe College → UF CLAS Computer Science with identical fictitious facts: Physics II + lab missing, other prerequisites complete. The term changes while the coursework stays fixed. The December 6 retrospective observation has its own date and provenance.</p>
       </div>
       <div id="version-controls" class="control-grid" hidden>
-        <label for="version-case">Hypothetical policy case<select id="version-case"></select></label>
+        <label for="version-case">Hypothetical policy case<select id="version-case" aria-describedby="version-selection"></select></label>
+        <p id="version-selection" class="control-help selection"></p>
       </div>
       <div id="florida-controls" class="control-grid" hidden>
-        <label for="florida-case">Hypothetical applicant<select id="florida-case"></select></label>
-        <p class="control-help">Policy snapshot from December 3, 2026.</p>
+        <label for="florida-case">Hypothetical applicant<select id="florida-case" aria-describedby="florida-selection"></select></label>
+        <p id="florida-selection" class="control-help selection"></p>
       </div>
       <div id="audit-controls" class="control-grid" hidden>
-        <label for="audit-date">Policy date<select id="audit-date"><option value="2025-08-31">Aug 31, 2025 · before</option><option selected value="2025-09-01">Sep 1, 2025 · boundary</option><option value="2025-10-01">Oct 1, 2025 · conflict</option><option value="2025-10-02">Oct 2, 2025 · conflict ends</option></select></label>
-        <label for="college">Receiving college<select id="college"><option value="Letters-and-Science">Letters &amp; Science</option><option value="Legacy-college">Legacy college (fictional)</option><option value="Other-college">No matched policy</option></select></label>
+        <label for="audit-date">Policy date (2025)<select id="audit-date"><option value="2025-08-31">Aug 31 · before</option><option selected value="2025-09-01">Sep 1 · boundary</option><option value="2025-10-01">Oct 1 · conflict</option><option value="2025-10-02">Oct 2 · conflict ends</option></select></label>
+        <label for="college">Receiving college<select id="college"><option value="Letters-and-Science">Letters &amp; Science</option><option value="Legacy-college">Legacy college</option><option value="Other-college">No matched policy</option></select></label>
         <label for="continuity">Enrollment continuity<select id="continuity"><option value="no">Not continuous</option><option value="yes">Continuous</option><option selected value="unknown">Unknown</option></select></label>
       </div>
       <div id="historical-controls" class="control-grid" hidden>

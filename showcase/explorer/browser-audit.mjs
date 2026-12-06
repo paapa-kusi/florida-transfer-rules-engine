@@ -26,6 +26,75 @@ const cases = [
   ["audit", /Insufficient evidence.*continuity is unknown/s],
   ["historical", /Contributes/],
 ];
+const legacyIndex = new URL("../index.html", index).href;
+const legacyScript = "showcase/app.js";
+const explorerScript = "showcase/explorer/explorer.js";
+const coverageRuns = [];
+const coverageRanges = new Map();
+
+// Take a precise, detailed V8 sample before leaving each document. Match exact
+// product script URLs so axe, fixture data, and browser helpers stay out.
+async function instrument(page) {
+  const session = await page.context().newCDPSession(page);
+  await session.send("Profiler.enable");
+  await session.send("Profiler.startPreciseCoverage", { callCount: true, detailed: true });
+  return async (scriptUrl, sourcePath, configuration, entryState) => {
+    const { result } = await session.send("Profiler.takePreciseCoverage");
+    const script = result.find(({url}) => url === scriptUrl);
+    assert.ok(script, `Missing V8 sample for ${configuration} ${entryState} ${sourcePath}`);
+    coverageRuns.push({sourcePath, configuration, entryState});
+    const ranges = coverageRanges.get(sourcePath) ?? new Map();
+    for (const {ranges: functionRanges} of script.functions) {
+      for (const { startOffset, endOffset, count } of functionRanges) {
+        const key = startOffset + ":" + endOffset;
+        const previous = ranges.get(key);
+        ranges.set(key, {startOffset, endOffset, executed: count > 0 || Boolean(previous?.executed)});
+      }
+    }
+    coverageRanges.set(sourcePath, ranges);
+  };
+}
+
+async function verifySelectorLabels(page, mode) {
+  const collection = {florida: "florida", versions: "version", retrieval: "retrieval"}[mode];
+  if (collection) {
+    const options = page.locator("#" + collection + "-case");
+    const selection = page.locator("#" + collection + "-selection");
+    const original = await options.inputValue();
+    const records = await page.evaluate((mode) => {
+      const cases = globalThis.transferDemo[mode].cases;
+      return mode === "retrieval" ? cases.map(({id, query}) => [id, query])
+        : Object.entries(cases).map(([id, {label}]) => [id, label]);
+    }, mode);
+    assert.equal(await options.getAttribute("aria-describedby"), collection + "-selection");
+    for (const [id, fullLabel] of records) {
+      await options.selectOption(id);
+      assert.equal(await selection.innerText(), fullLabel);
+      assert.equal(await selection.isVisible(), true);
+      assert.ok(await selection.evaluate((node) => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const box = node.getBoundingClientRect();
+        return [...range.getClientRects()].every(({left, right, bottom}) =>
+          left >= box.left - 1 && right <= box.right + 1 && bottom <= box.bottom + 1);
+      }), `Full label exceeds its box for ${mode} / ${id}`);
+    }
+    await options.selectOption(original);
+  }
+  assert.deepEqual(await page.locator("#controls select:visible").evaluateAll((selects) => {
+    const canvas = document.createElement("canvas").getContext("2d");
+    return selects.flatMap((select) => {
+      const style = getComputedStyle(select);
+      canvas.font = style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
+      const available = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 20;
+      const labels = [...select.options].map(({text}) => text);
+      return labels.filter((label, i) =>
+        labels.indexOf(label) !== i || canvas.measureText(label).width > available)
+        .map((label) => ({select: select.id, label, available}));
+    });
+  }), [], `Clipped or duplicate native option in ${mode}`);
+}
+
 const fixture = await mkdtemp(join(tmpdir(), "transfer-ui-fixtures-"));
 let browser;
 try {
@@ -37,9 +106,11 @@ try {
     // Keep the HTML placeholder for loading and run the actual error branch without data.js.
     if (state === "error") await cp(join(site, "explorer.js"), join(dest, "explorer.js"));
   }
+  const legacyError = join(fixture, "legacy-error");
+  await mkdir(legacyError);
+  for (const asset of ["index.html", "styles.css", "app.js"]) await cp(join(site, "..", asset), join(legacyError, asset));
   browser = await chromium.launch({ executablePath: chrome, headless: true });
-  const report = { chromium: browser.version(), transport: "pipe", playwrightVersion, axeVersion, cases: [], keyboard: [] };
-  const coverage = [];
+  const report = { chromium: browser.version(), transport: "pipe", playwrightVersion, axeVersion, cases: [], keyboard: [], selectorChecks: [] };
   for (const [width, height] of viewports) {
     for (const colorScheme of ["light", "dark"]) {
       const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme });
@@ -47,8 +118,10 @@ try {
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      const instrument = width === 390 && colorScheme === "light";
-      if (instrument) await page.coverage.startJSCoverage({resetOnNavigation: false});
+      const takeCoverage = await instrument(page);
+      const configuration = width + "-" + colorScheme;
+      const sampleExplorer = (state) => takeCoverage(new URL("explorer.js", page.url()).href,
+        explorerScript, configuration, state);
 
       const check = async (state, verdict, { capture = true } = {}) => {
         const id = width + "-" + state + (colorScheme === "dark" ? "-dark" : "");
@@ -94,6 +167,7 @@ try {
         assert.ok(await disclosure.evaluate((node) => node.matches(":focus-visible")));
         await page.keyboard.press("Enter");
         assert.ok(await disclosure.evaluate((node) => node.parentElement.open));
+        await sampleExplorer("keyboard");
         await page.reload();
         report.keyboard.push({width, skipDestination: "main", focus: "mode", outline, openedFixture: true});
       }
@@ -101,13 +175,23 @@ try {
       for (const [mode, verdict] of cases) {
         await page.locator("#mode").selectOption(mode);
         assert.ok(await page.locator("#timeline li").count());
+        await verifySelectorLabels(page, mode);
+        report.selectorChecks.push({configuration, mode});
+        if (mode === "pair") {
+          assert.match(await page.locator('[role="status"][aria-atomic="true"]').textContent(),
+            /^Fall 2026\. Transition review\..*Spring 2027\. Selected check not met\./s);
+        }
         await check(mode, verdict, {capture: colorScheme === "light" || mode === "florida"});
       }
       await page.locator("#historical-case").selectOption("missing");
       assert.match(await page.locator("#announcement").textContent(), /Insufficient evidence/);
+      await check("historical-missing", /Insufficient evidence/, {capture: false});
+      await page.locator("#historical-case").selectOption("mismatched");
+      assert.match(await page.locator("#announcement").textContent(), /Does not establish area/);
+      await check("historical-mismatched", /Does not establish area/, {capture: false});
       await page.locator("#mode").selectOption("versions");
       await page.locator("#version-case").selectOption("irsc-rollout");
-      assert.match(await page.locator("#verdict").innerText(), /Unknown policy version/);
+      await check("irsc-unknown", /Unknown policy version/, {capture: false});
       await page.locator("#mode").selectOption("audit");
       await page.locator("#college").selectOption("Other-college");
       assert.match(await page.locator("#announcement").textContent(), /Receiving breadth policy is missing/);
@@ -119,33 +203,43 @@ try {
       });
       await check("empty", /No result is available/, {capture: colorScheme === "light"});
       await page.locator("#mode").selectOption("retrieval");
+      assert.match(await page.locator("#retrieval-case option:checked").textContent(), /limited access/);
+      assert.match(await page.locator("#retrieval-selection").innerText(), /limited-access program$/);
       const source = page.locator("#evidence a").first();
       assert.equal(new URL(await source.getAttribute("href")).protocol, "https:");
       await check("long", /limited-access program/, {capture: colorScheme === "light"});
       await source.evaluate((node) => node.append(" " + "LongCitationToken".repeat(25)));
       await check("long-stress", /limited-access program/, {capture: false});
 
+      await sampleExplorer("explorer-cases");
       await page.goto(index);
       await page.locator("#florida-case").selectOption("cps-lab-unknown");
       assert.match(await page.locator("#announcement").textContent(), /Applies.*Insufficient evidence.*PHY 2048L.*unknown/s);
       assert.match(await page.locator("#evidence").innerText(), /uf-cise-cps/);
+      await check("unknown-lab", /Insufficient evidence.*PHY 2048L.*Unknown/s, {capture: false});
       if (width === 1440 && colorScheme === "light") {
         await page.screenshot({path: join(output, "hero.png"), scale: "css"});
       }
       await page.locator("#florida-case").selectOption("other-date");
-      assert.match(await page.locator("#verdict").innerText(), /Outside verified snapshot/);
+      await check("outside-snapshot", /Outside verified snapshot/, {capture: false});
       assert.match(await page.locator("#evidence").innerText(), /uf-clas-economics/);
+      await sampleExplorer("florida-exceptions");
       for (const state of ["loading", "error"]) {
         await page.goto(pathToFileURL(join(fixture, state, "index.html")).href);
         assert.equal(await page.locator("#controls").isVisible(), false);
         await check("forced-" + state, state === "loading" ? /Loading local fixture/ : /Local data could not load/,
           {capture: colorScheme === "light"});
       }
-      if (instrument) {
-        const entries = await page.coverage.stopJSCoverage();
-        coverage.push(...entries.filter(({url}) => url === new URL("explorer.js", index).href)
-          .map(({functions}) => ({sourcePath: "showcase/explorer/explorer.js", functions})));
+      await sampleExplorer("missing-data");
+      await page.goto(legacyIndex);
+      for (const [mode, verdict] of cases) {
+        await page.locator("#mode").selectOption(mode);
+        assert.match(await page.locator("#verdict").innerText(), verdict);
       }
+      await takeCoverage(new URL("app.js", legacyIndex).href, legacyScript, configuration, "legacy-cases");
+      await page.goto(pathToFileURL(join(legacyError, "index.html")).href);
+      assert.match(await page.locator("#verdict").innerText(), /Local data could not load/);
+      await takeCoverage(new URL("app.js", page.url()).href, legacyScript, configuration, "missing-data");
       assert.deepEqual(errors, []);
       await context.close();
     }
@@ -165,11 +259,18 @@ try {
     if (!url.startsWith(base) || !Object.hasOwn(contentTypes, name)) return route.abort();
     await route.fulfill({ contentType: contentTypes[name], body: await readFile(join(site, name)) });
   });
+  const sampleProject = await instrument(pages);
   await pages.goto(base + "index.html");
   assert.match(await pages.locator("#verdict").innerText(), /Selected check met/);
   assert.equal(await pages.locator(".result-grid").evaluate((node) => getComputedStyle(node).display), "grid");
   report.projectSubpath = "Intercepted HTTPS subpath passed with local files";
   await writeFile(join(output, "findings.json"), JSON.stringify(report, null, 2) + "\n");
+  await sampleProject(base + "explorer.js", explorerScript, "intercepted-project-subpath", "explorer-default");
+  const scripts = [...coverageRanges].map(([sourcePath, samples]) => {
+    const ranges = [...samples.values()].sort((a, b) => a.startOffset - b.startOffset || a.endOffset - b.endOffset);
+    return {sourcePath, executedRanges: ranges.filter(({executed}) => executed).length, totalRanges: ranges.length, ranges};
+  });
+  const coverage = {metric: "Chrome V8 precise source-range union", runs: coverageRuns, scripts};
   await writeFile(join(output, "explorer-v8-coverage.json"), JSON.stringify(coverage, null, 2) + "\n");
   console.log(`Passed ${report.cases.length} Playwright / axe checks in Chrome ${report.chromium}.`);
 } finally {
