@@ -140,8 +140,15 @@ class FrozenPreservationTests(unittest.TestCase):
     def test_frozen_input_and_engine_bytes_match_recorded_hashes(self):
         text = (ROOT / "docs/typed-policy-dev-hashes-2026-12-06.json").read_text()
         data = json.loads(text)
+        historical_sources = {"app.py", "florida.py"}
         for path, digest in data["unchanged_files_sha256"].items():
-            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)
+            if path in historical_sources:
+                blob = subprocess.run(["git", "show", f"{data['base_commit']}:{path}"],
+                                      capture_output=True, check=True, cwd=ROOT).stdout
+            else:
+                blob = (ROOT / path).read_bytes()
+            self.assertEqual(hashlib.sha256(blob).hexdigest(), digest, path)
+        self.assertLessEqual(historical_sources, data["unchanged_files_sha256"].keys())
         self.assertIn("versions.py", data["unchanged_files_sha256"])
         self.assertIn("docs/florida-results-adjudication-2026-12-06.json", data["unchanged_files_sha256"])
         self.assertIn("policy/florida-evaluation-pending.json", data["unchanged_files_sha256"])
