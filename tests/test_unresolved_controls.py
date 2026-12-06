@@ -242,3 +242,15 @@ class UnresolvedControlTests(unittest.TestCase):
             self.assertEqual(counts["strict_abstention"], [0, 1])
             self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
             self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])
+
+    def test_admissible_rule_still_controls_when_a_known_later_rule_is_supplied(self):
+        for publication, status, reason in (
+            ("2026-12-06", "ABSTAIN", "SOURCE_CONFLICT"),
+            ("2026-12-07", "MET", None),
+        ):
+            with self.subTest(publication=publication):
+                row, outputs = self.pair("UF_PHY2_TERM_RULE", CHECKLIST_ROLES, UF, "complete",
+                                         publication_date=publication)
+                self.assertEqual(row["status"], status)
+                self.assertEqual(row["output"]["reason"], reason)
+                self.assertEqual(outputs[1]["outcome"], "answered" if status == "MET" else "abstain_reasoned")
