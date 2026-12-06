@@ -21,3 +21,5 @@ The publicized comparison requires three complete runs per question and method f
 The estimated cost multiplies the per-call input and output token allowances by list rates. Recalculate from the final frozen requests, count any billable reasoning inside the output allowance, and cap total calls and output tokens in the runner. Input token limits include schema and service overhead. A smaller approved cohort costs less. This forecast excludes any future course-equivalency LLM runs and follows the listed short-context rates for GPT-6.2 Sol and Claude Opus 5.5. [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) · [Claude model documentation](https://platform.claude.com/docs/en/models/overview)
 
 Provider access, permitted request inputs and spending require explicit owner approval. Adjudication and a passing rights audit come before any paid run.
+
+Run the offline request-shape and cost check with `python3 -B -m benchmarks.copilot.frontier`. It sends no requests and does not read API keys.

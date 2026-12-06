@@ -80,6 +80,13 @@ class CopilotQAScoringTest(unittest.TestCase):
         self.assertEqual(report["groups"]["fictional-source-a"]["n"], 2)
         self.assertEqual(report["target_years"]["2092"]["n"], 1)
 
+    def test_disjoint_safety_coverage_cannot_yield_a_paired_interval(self):
+        base = [replace(row, unsafe=None) if index >= 4 else row for index, row in enumerate(self.baseline)]
+        candidate = [replace(row, unsafe=None) if index < 4 else row for index, row in enumerate(self.candidate)]
+        metric = self._score(base, candidate)["metrics"]["unsafe"]
+        self.assertEqual(metric["delta"]["jointly_assessed_groups"], 0)
+        self.assertIsNone(metric["delta"]["bootstrap"]["interval"])
+
     def test_first_k_counts_only_the_predeclared_runs(self):
         report = self._score(self.baseline, self.candidate)
         self._assert_metric(report, "pass^1", (2, 3), (2, 3))

@@ -244,10 +244,19 @@ def _metrics(paired_counts, draws=None):
             "delta": {"rate": delta, "percentage_points": delta * 100 if delta is not None else None},
         }
         if draws is not None:
-            for key, interval in zip((*METHODS, "delta"), _bootstrap(counts, columns, draws)):
-                report[key]["bootstrap"] = interval
+            _attach_intervals(report, counts, columns, draws)
         metrics[name] = report
     return metrics
+
+
+def _attach_intervals(report, counts, columns, draws):
+    baseline, candidate, delta = _bootstrap(counts, columns, draws)
+    shared = sum(bool(left and right) for left, right in zip(columns[1], columns[3]))
+    if shared < 2:
+        delta["interval"] = None
+    report["baseline"]["bootstrap"] = baseline
+    report["candidate"]["bootstrap"] = candidate
+    report["delta"].update(bootstrap=delta, jointly_assessed_groups=shared)
 
 
 def _pair(baseline, candidate):

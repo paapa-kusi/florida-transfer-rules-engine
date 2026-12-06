@@ -35,7 +35,7 @@ The course equivalency benchmark has no admitted corpus, explicit negatives, or 
 
 ## Local generation pilot
 
-The pinned Qwen2.5 model generated both arms for the first eight ordered development questions. All eight are from UF. Both arms returned valid response objects for all eight. This pilot measures the response disposition against the shared label and wall-clock generation latency on one machine.
+With the runner pinned at `01aa1f3`, the Qwen2.5 model generated both arms for the first eight ordered development questions. All eight are from UF. Both arms returned valid response objects for all eight. This pilot measures the response disposition against the shared label and wall-clock generation latency on one machine.
 
 | Method | Disposition agreement, Wilson 95% interval | p50 | p95 |
 | --- | ---: | ---: | ---: |
