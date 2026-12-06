@@ -229,7 +229,7 @@ class ExactClauseEvidenceTests(unittest.TestCase):
         spans = replace(self.review, clause_sha256=clause_fingerprint(partner))
         for cutoff, status, qualifier in (
             ("2025-10-19", "ABSTAIN", "SOURCE_NOT_YET_PUBLISHED"),
-            ("2025-10-20", "ABSTAIN", "SOURCE_MODIFIED_AFTER_CUTOFF"),
+            ("2025-10-20", "UNSUPPORTED_REQUIRED_EVIDENCE", "SOURCE_MODIFIED_AFTER_CUTOFF"),
             ("2025-10-21", "UNSUPPORTED_REQUIRED_EVIDENCE", f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{partner.clause_id}"),
             (CUTOFF, "PRELAUNCH_NOT_AVAILABLE", None),
         ):

@@ -189,7 +189,8 @@ def parse_date(text):
 def parse_month(text):
     if text is None:
         return None
-    if not isinstance(text, str) or len(text) != 7 or not text.isascii() or text[4] != "-" or not (text[:4] + text[5:]).isdigit() or not 1 <= int(text[5:]) <= 12:
+    if (not isinstance(text, str) or len(text) != 7 or not text.isascii() or text[4] != "-"
+            or not (text[:4] + text[5:]).isdigit() or text[:4] == "0000" or not 1 <= int(text[5:]) <= 12):
         raise ValueError(f"Month must be YYYY-MM: {text!r}")
     return (int(text[:4]), int(text[5:]))
 
@@ -517,14 +518,43 @@ class Registry:
         return [c for c in self.clauses if (c.scope, c.subject, c.role) == (scope, subject, role)]
 
     def visible(self, fact, role):
-        visible, exclusions = [], []
+        visible, exclusions, _ = self._evidence(fact, role)
+        return visible, exclusions
+
+    @staticmethod
+    def _potentially_applies(clause, fact):
+        if clause.role not in ("RESCISSION", "UF_COURSE_LIST", "UF_PHY2_TERM_RULE"):
+            return True
+        if (clause.term_kind not in (None, TermKind.UNKNOWN)
+                and fact.term_kind not in (TermKind.UNKNOWN, clause.term_kind)):
+            return False
+        if clause.from_term is None or fact.target_term is None:
+            return True
+        return fact.target_term == clause.from_term or (clause.applies_onward and fact.target_term > clause.from_term)
+
+    def _evidence(self, fact, role, *, require_exact=False, rescission_gate=False):
+        """Keep unavailable controlling wording distinct from a source outside the cutoff."""
+        visible, exclusions, missing = [], [], []
+        cutoff = fact.effective_cutoff
         for clause in self.find(fact.scope, fact.subject, role):
-            usable, note = self._visibility(clause, fact.effective_cutoff)
+            applicable = self._potentially_applies(clause, fact)
+            if rescission_gate and not applicable:
+                continue
+            usable, note = self._visibility(clause, cutoff)
+            if applicable and (require_exact or rescission_gate):
+                revised = note == "SOURCE_MODIFIED_AFTER_CUTOFF"
+                later_capture = (require_exact and usable and clause.source_observed_date > cutoff
+                                 and self.verified_artifact(clause, cutoff) is None)
+                if revised or later_capture:
+                    if revised:
+                        missing.append(note)
+                    missing.append(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{clause.clause_id}")
+                    continue
             if usable:
                 visible.append(clause)
             elif note not in exclusions:
                 exclusions.append(note)
-        return visible, tuple(exclusions)
+        return visible, tuple(exclusions), tuple(dict.fromkeys(missing))
 
     def _visibility(self, clause, cutoff):
         """(usable, note). Published or observed by the cutoff, and not modified after it unless the registry holds an
@@ -681,18 +711,9 @@ class _Run:
     def abstain(self, reason, qualifiers=(), unsupported=(), context=(), text=""):
         return self.out(Status.ABSTAIN, reason, qualifiers=qualifiers, unsupported=unsupported, context=context, text=text)
 
-    def missing_cutoff_wording(self, clauses):
-        if not self.exact_evidence:
-            return ()
-        cutoff = self.fact.effective_cutoff
-        return tuple(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{clause.clause_id}" for clause in clauses
-                     if clause.source_observed_date > cutoff
-                     and self.registry.verified_artifact(clause, cutoff) is None)
-
     def clause(self, role):
         """Return (visible clause, qualifiers). A role missing from the registry is not evidence."""
-        visible, exclusions = self.registry.visible(self.fact, role)
-        missing = self.missing_cutoff_wording(visible)
+        visible, exclusions, missing = self.registry._evidence(self.fact, role, require_exact=self.exact_evidence)
         if missing:
             return None, missing
         if len(visible) > 1:
@@ -958,10 +979,10 @@ def _evaluate(fact, registry, *, exact_evidence):
     if fact.question_as_of is AsOf.OBSERVATION_DATE and fact.observation_date > fact.effective_cutoff:
         return run.abstain(Reason.TEMPORAL_LIMIT, ("OBSERVATION_AFTER_EVIDENCE_CUTOFF",),
                            text="The snapshot was recorded after the effective evidence cutoff, so it cannot answer an observation-date question.")
-    rescissions, _ = run.registry.visible(fact, "RESCISSION")
-    missing = run.missing_cutoff_wording(rescissions)
+    rescissions, _, missing = run.registry._evidence(fact, "RESCISSION", require_exact=exact_evidence, rescission_gate=True)
     if missing:
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, missing, context=run.context() + rescissions)
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, missing, context=run.context() + rescissions,
+                           text="An applicable rescission exists, but its wording at the evidence cutoff is unavailable.")
     if rescissions:
         return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
                            text="A visible rescission conflicts with the claims; none is inferred when absent.")

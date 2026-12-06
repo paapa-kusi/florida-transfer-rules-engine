@@ -147,3 +147,100 @@ class DefensiveInputs(unittest.TestCase):
             self.assertFalse((root / "out").exists())
             marker = root / f".release-attempt-{digest}.failed.json"
             self.assertEqual(json.loads(marker.read_text())["error_type"], "ValueError")
+
+    def test_year_zero_cannot_establish_a_route_award(self):
+        for make_award in (
+            lambda: tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, "0000-05"),
+            lambda: tp.Award.from_json(json.loads(
+                '{"kind":"AA","status":"AWARDED","award_month":"0000-05","award_term":null}')),
+        ):
+            with self.subTest(make_award=make_award), self.assertRaisesRegex(ValueError, "YYYY-MM"):
+                make_award()
+
+    def test_rescission_uncertainty_is_limited_to_the_applicable_scope_and_term(self):
+        cutoff = date(2026, 12, 6)
+        base = tp.default_registry()
+        course = next(clause for clause in base.clauses if clause.role == "UF_COURSE_LIST")
+        artifact = tp.Artifact(b"synthetic rescission captured at cutoff", cutoff)
+        rescission = replace(course, clause_id="SYNTHETIC-RESCISSION", role="RESCISSION",
+                             event_kind=tp.EventKind.RESCISSION, term_kind=tp.TermKind.APPLICATION,
+                             from_term=tp.Term(2027, "SPRING"), publication_date=date(2026, 12, 4),
+                             last_modified_date=date(2026, 12, 7), source_observed_date=date(2026, 12, 8),
+                             pre_cutoff_artifact_sha256=artifact.sha256)
+        for changes, artifacts, status, reason, missing in (
+            ({}, (), "ABSTAIN", "INSUFFICIENT_EVIDENCE", True),
+            ({}, (artifact,), "ABSTAIN", "SOURCE_CONFLICT", False),
+            ({"publication_date": date(2026, 12, 7)}, (), "MET", None, False),
+            ({"scope": tp.Scope.INSTITUTION_PARTNER}, (), "MET", None, False),
+            ({"subject": "fictional-other-program"}, (), "MET", None, False),
+            ({"from_term": tp.Term(2027, "FALL")}, (), "MET", None, False),
+            ({"from_term": tp.Term(2026, "FALL")}, (), "MET", None, False),
+            ({"term_kind": tp.TermKind.ENTRY, "last_modified_date": None}, (), "MET", None, False),
+        ):
+            with self.subTest(changes=changes, artifacts=artifacts):
+                registry = tp.Registry((*base.clauses, replace(rescission, **changes)), base.checklists, artifacts)
+                answer = tp.evaluate_exact(clas(evidence_cutoff_date=cutoff), registry)
+                self.assertEqual((answer.status.name, answer.reason.name if answer.reason else None), (status, reason))
+                self.assertEqual(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{rescission.clause_id}" in answer.qualifiers,
+                                 missing)
+                if missing:
+                    self.assertIn("SOURCE_MODIFIED_AFTER_CUTOFF", answer.qualifiers)
+                    self.assertEqual((answer.cited_clause_ids, answer.context_clause_ids), ((), ()))
+
+    def test_pinned_pair_never_scores_a_case_with_unknown_cutoff_wording(self):
+        candidate, baseline = fixture_engines()
+        registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
+        checklist = tp.default_registry().checklists[0]
+        cutoff = "2026-12-06"
+        controls = {checklist.course_list_clause_id, checklist.term_clause_id}
+        selected = [row for row in registry["clauses"] if row["clause_id"] in controls]
+        for blocker in ("RESCISSION", "UF_PHY2_TERM_RULE"):
+            with self.subTest(blocker=blocker):
+                rows = [row.copy() for row in selected]
+                revised = rows[1]
+                if blocker == "RESCISSION":
+                    revised = dict(revised, clause_id="SYNTHETIC-RESCISSION", role=blocker,
+                                   event_kind=blocker, source_id="SYNTHETIC-REVISION")
+                    rows.append(revised)
+                else:
+                    revised["source_id"] = "SYNTHETIC-REVISION"
+                revised.update(publication_date="2026-12-05", last_modified_date="2026-12-07",
+                               source_observed_date="2026-12-08")
+                marker = f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{revised['clause_id']}"
+                digest = candidate.digest
+                sources, reviews = {}, {}
+                for row in rows:
+                    row["source_sha256"] = digest(BODY)
+                    clause = candidate.tp.Clause.from_json(row)
+                    review = candidate.ClaimSpans(
+                        candidate.clause_fingerprint(clause), "Synthetic section", ((3, 3 + len(SPAN), digest(SPAN)),),
+                        candidate.checklist_fingerprint(candidate.tp.Checklist.from_json(registry["checklists"][0]))
+                        if clause.clause_id in controls else None,
+                    )
+                    reviews[clause.clause_id] = review
+                    sources[clause.source_id] = dict(
+                        source_id=clause.source_id, url=clause.source_url, sha256=digest(BODY), bytes=len(BODY),
+                        http_status=200, is_official_source=True, section=review.section, source_origin="official_verified",
+                        publication_date=row["publication_date"], last_modified_date=row["last_modified_date"],
+                        source_observed_date=row["source_observed_date"],
+                    )
+                raw = packet(sources=list(sources.values()), changes=dict(
+                    scope="RESTRICTED_MAJOR", subject="uf-clas-cs", route="uf-clas-cs",
+                    sending_institution="Florida College System institution", receiving_institution="University of Florida",
+                    receiving_unit="College of Liberal Arts and Sciences", program_access="UNKNOWN",
+                    modality="RESIDENTIAL", term_kind="APPLICATION", question="SELECTED_COURSE_CHECKLIST",
+                    question_as_of="TARGET_TERM", source_tags=list(sources), evidence_cutoff_date=cutoff,
+                    coursework={code: "COMPLETED" for _, alternatives in checklist.requirements for code in alternatives[0]},
+                ))
+                registry_raw = bridge.canonical(dict(registry, clauses=rows))
+                predictions, receipt = bridge._build(
+                    raw, digest(raw), dict.fromkeys(sources, BODY), registry_raw, registry_raw, candidate, baseline, reviews,
+                )
+                row = receipt["rows"][0]
+                self.assertEqual(row["baseline_output"]["polarity"], "POSITIVE" if blocker == "RESCISSION" else "ABSTAIN")
+                self.assertEqual(row["candidate"]["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+                self.assertIn(revised["clause_id"], row["candidate"]["bound_clause_ids"])
+                self.assertIn(marker, row["candidate"]["output"]["qualifiers"])
+                for runs in predictions.values():
+                    self.assertEqual(runs["rows"][0]["output"],
+                                     dict(outcome="cast_error", reason="EXACT_CUTOFF_WORDING_UNAVAILABLE"))

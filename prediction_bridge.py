@@ -281,13 +281,12 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
         new_reason = new["status"] if new["status"].startswith("UNSUPPORTED_") else None
         identity = dict(case_id=row["case_id"], input_sha256=new["fact_hash"])
         row_mapping = {key: citation_mapping[key] for key in shared_ids & citation_mapping.keys()}
-        # The old engine may put a required gate in context for a list-only negative.
-        # Keep its native output in the receipt and withhold that cast if the gate lacks cutoff wording.
-        missing_controls = {note.partition(":")[2] for note in (new["output"] or {}).get("qualifiers", ())
-                            if note.startswith(f"{CUTOFF_WORDING_UNAVAILABLE}:")}
-        old_context = old["context_clause_ids"] if old is not None else ()
+        # Missing wording for an applicable gate blocks the paired cast even when the
+        # old engine omitted the controlling document from its citations and context.
+        cutoff_blocked = any(note.startswith(f"{CUTOFF_WORDING_UNAVAILABLE}:")
+                             for note in (new["output"] or {}).get("qualifiers", ()))
         predictions["baseline"]["rows"].append(dict(identity, output=normalize(
-            old, row_mapping, unsupported=old_reason, cutoff_blocked=bool(missing_controls.intersection(old_context)))))
+            old, row_mapping, unsupported=old_reason, cutoff_blocked=cutoff_blocked)))
         predictions["candidate"]["rows"].append(dict(identity, output=normalize(
             new["output"], row_mapping, unsupported=new_reason)))
         receipts.append(dict(identity, baseline_input=data, baseline_output=old, candidate=new,
