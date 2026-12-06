@@ -1,5 +1,6 @@
 """Fictional paired evidence tests for a reviewed control whose capture is unavailable."""
 
+from dataclasses import asdict
 import json
 import unittest
 
@@ -63,14 +64,24 @@ class UnresolvedControlTests(unittest.TestCase):
             captures.pop(extra["source_id"])
         if mode == "isolated":
             tags.remove(extra["source_id"])
-        if mode == "omitted-plan":
-            options["capture_pins"] = {tag: digest(content) for tag, content in captures.items()}
+        if mode == "malformed-contact":
+            contacts[extra["source_id"]]["bytes"] = "invalid"
         if mode == "digest":
             captures[extra["source_id"]] = BODY[:-1] + b"!"
         coursework = {code: "COMPLETED" for _, choices in self.checklist.requirements for code in choices[0]}
         fact_changes = dict(source_tags=tags, coursework=coursework)
         fact_changes.update(facts)
         raw = packet(sources=list(contacts.values()), changes=fact_changes)
+        if mode == "omitted-plan":
+            # The independently pinned manifest still identifies the missing control.
+            roles = [dict(canonical_clause_id=row["clause_id"], scope=row["scope"], subject=row["subject"],
+                          role=row["role"]) for row in rows]
+            mappings = [dict(native_clause_id=key, canonical_clause_id=key, clause_sha256=review.clause_sha256,
+                             review_sha256=digest(bridge.canonical(asdict(review)))) for key, review in reviews.items()]
+            manifest = bridge.canonical(dict(schema_version=1, split="dev", packet_sha256=digest(raw),
+                                             canonical_roles=roles, shared_mappings=mappings))
+            options.update(capture_pins={tag: digest(content) for tag, content in captures.items()},
+                           review_manifest=manifest, expected_manifest_sha256=digest(manifest))
         registry = bridge.canonical(dict(self.registry, clauses=rows))
         predictions, receipt = bridge._build(raw, digest(raw), captures, registry, registry,
                                              self.candidate, self.baseline, reviews, **options)
@@ -125,3 +136,7 @@ class UnresolvedControlTests(unittest.TestCase):
             with self.subTest(role=role, changes=changes):
                 row, _ = self.pair(role, active, facts, "missing", **changes)
                 self.assertEqual(row["status"], expected)
+
+    def test_malformed_contact_is_rejected_before_a_valid_control_can_answer(self):
+        with self.assertRaisesRegex(ValueError, r"official_sources\[1\]\.bytes"):
+            self.pair("UF_PHY2_TERM_RULE", CHECKLIST_ROLES, UF, "malformed-contact")

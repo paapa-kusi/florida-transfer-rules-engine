@@ -99,7 +99,13 @@ class ExactClauseEvidenceTests(unittest.TestCase):
         ):
             with self.subTest(changes=changes, sources=sources, captures=captures):
                 result = self.run_case(changes=changes, sources=sources, captures=captures)
-                self.assertEqual((result["status"], result["output"]), (reason, None))
+                self.assertEqual(result["status"], reason)
+                if captures is None:
+                    self.assertIsNone(result["output"])
+                else:
+                    self.assertEqual(result["output"]["cited_clause_ids"], [])
+                    self.assertIn(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{self.clause.clause_id}",
+                                  result["output"]["qualifiers"])
 
     def test_claim_span_must_match_bytes_and_clause_role(self):
         for review in (replace(self.review, spans=((3, 5, digest(SPAN)),)),
