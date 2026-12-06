@@ -2,6 +2,10 @@
 
 from dataclasses import asdict
 import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 import prediction_bridge as bridge
@@ -29,7 +33,7 @@ class UnresolvedControlTests(unittest.TestCase):
         cls.registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
         cls.checklist = cls.candidate.tp.Checklist.from_json(cls.registry["checklists"][0])
 
-    def pair(self, role, active, facts, mode, **changes):
+    def pair(self, role, active, facts, mode, *, copies=1, **changes):
         selected = {row["role"]: row for row in self.registry["clauses"]}
         extra = dict(selected[role] if role != "RESCISSION" else selected["UF_PHY2_TERM_RULE"],
                      clause_id="SYNTHETIC-EXTRA", source_id="SYNTHETIC-EXTRA",
@@ -37,7 +41,15 @@ class UnresolvedControlTests(unittest.TestCase):
         if role == "RESCISSION":
             extra.update(role="RESCISSION", event_kind="RESCISSION")
         extra.update(changes)
-        rows = [selected[key].copy() for key in active] + [extra]
+        rows = []
+        for key in active:
+            row = selected[key].copy()
+            if any(item["clause_id"] == row["clause_id"] for item in rows):
+                row["clause_id"] += "-SYNTHETIC-TWIN"
+            rows.append(row)
+        rows.append(extra)
+        if copies > 1:
+            rows.append(dict(extra, clause_id="SYNTHETIC-SECOND-EXTRA"))
         digest = self.candidate.digest
         contacts, reviews = {}, {}
         for row in rows:
@@ -153,3 +165,80 @@ class UnresolvedControlTests(unittest.TestCase):
                 for output in outputs:
                     self.assertEqual(output["outcome"], "unsupported")
                     self.assertIsNone(output["polarity"])
+
+    def test_lone_control_outside_term_or_term_kind_cannot_be_cited(self):
+        for role, facts, wrong_kind in (
+            ("MODALITY_REDIRECT", dict(UF, modality="ONLINE"), "ENTRY"),
+            ("GUARANTEE_AND_PROGRAM_SCOPE", LIMITED, "APPLICATION"),
+        ):
+            for changes in ({"term_kind": wrong_kind},
+                            {"from_term": "Fall 2027", "applies_onward": True},
+                            {"from_term": "Fall 2026", "applies_onward": False}):
+                with self.subTest(role=role, changes=changes):
+                    row, _ = self.pair(role, (), facts, "complete", **changes)
+                    self.assertEqual(row["output"]["polarity"], "ABSTAIN")
+                    self.assertEqual(row["output"]["cited_clause_ids"], [])
+
+    def test_unavailable_required_control_dominates_other_role_conflicts(self):
+        for count in (0, 1, 2):
+            active = ("UF_COURSE_LIST",) * count
+            for mode, edits, cutoff_note in (
+                ("missing", {}, UNAVAILABLE),
+                ("digest", {}, UNAVAILABLE),
+                ("complete", {"publication_date": "2026-12-07"}, "SOURCE_NOT_YET_PUBLISHED"),
+                ("complete", {"publication_date": None, "source_observed_date": "2026-12-07"},
+                 "SOURCE_NOT_YET_OBSERVED"),
+                ("complete", {"source_observed_date": "2026-12-07"}, UNAVAILABLE),
+            ):
+                with self.subTest(active=count, mode=mode, edits=edits):
+                    row, outputs = self.pair("UF_PHY2_TERM_RULE", active, UF, mode, **edits)
+                    self.assertEqual(row["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+                    self.assertEqual(row["output"]["cited_clause_ids"], [])
+                    self.assertTrue(any(note.startswith(cutoff_note) for note in row["output"]["qualifiers"]))
+                    for output in outputs:
+                        counts = score_typed._project(GOLD, output, set())["counts"]
+                        self.assertEqual(counts["strict_abstention"], [0, 1])
+                        self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
+                        self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])
+
+    def test_existing_output_directory_is_a_controlled_cli_error(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            raw = packet(sources=[])
+            facts = root / "facts.json"
+            facts.write_bytes(raw)
+            destination = root / "existing"
+            destination.mkdir()
+            original = destination / "original.txt"
+            original.write_bytes(b"existing content")
+            result = subprocess.run(
+                [sys.executable, "-B", str(bridge.ROOT / "prediction_bridge.py"), str(facts), str(destination),
+                 "--sha256", self.candidate.digest(raw)], capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("exists", result.stderr.lower())
+            self.assertEqual(list(destination.iterdir()), [original])
+            self.assertEqual(original.read_bytes(), b"existing content")
+
+    def test_two_late_controls_cannot_turn_a_cutoff_gap_into_conflict_credit(self):
+        for details in ({"publication_date": "2026-12-07"},
+                        {"publication_date": None, "source_observed_date": "2026-12-07"}):
+            with self.subTest(details=details):
+                row, outputs = self.pair("UF_PHY2_TERM_RULE", ("UF_COURSE_LIST",), UF, "complete",
+                                         copies=2, **details)
+                self.assertEqual(row["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+                for output in outputs:
+                    counts = score_typed._project(GOLD, output, set())["counts"]
+                    self.assertEqual(counts["strict_abstention"], [0, 1])
+                    self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
+                    self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])
+
+    def test_required_control_gap_dominates_a_verified_rescission(self):
+        row, outputs = self.pair("RESCISSION", ("UF_COURSE_LIST",), UF, "complete")
+        self.assertEqual(row["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
+        self.assertIn("EXACT_REQUIRED_CONTROL_UNAVAILABLE:UF_PHY2_TERM_RULE", row["output"]["qualifiers"])
+        for output in outputs:
+            counts = score_typed._project(GOLD, output, set())["counts"]
+            self.assertEqual(counts["strict_abstention"], [0, 1])
+            self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
+            self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])

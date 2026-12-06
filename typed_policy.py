@@ -526,16 +526,23 @@ class Registry:
         return visible, exclusions
 
     @staticmethod
-    def _potentially_applies(clause, fact):
-        if clause.role in ("AS_NONE", "GUARANTEE_AND_PROGRAM_SCOPE") and clause.source_observed_date != fact.observation_date:
-            return False
+    def _term_limit(clause, fact):
         if (clause.term_kind not in (None, TermKind.UNKNOWN)
                 and fact.term_kind not in (TermKind.UNKNOWN, clause.term_kind)):
-            return False
+            return Reason.TERM_KIND_MISMATCH
         # The stated launch term can answer questions about entry before launch.
         if clause.role == "PARTNER_TERM" or clause.from_term is None or fact.target_term is None:
-            return True
-        return fact.target_term == clause.from_term or (clause.applies_onward and fact.target_term > clause.from_term)
+            return None
+        if fact.target_term < clause.from_term:
+            return Reason.UNKNOWN_VERSION
+        if not clause.applies_onward and fact.target_term > clause.from_term:
+            return Reason.TEMPORAL_LIMIT
+        return None
+
+    def _potentially_applies(self, clause, fact):
+        if clause.role in ("AS_NONE", "GUARANTEE_AND_PROGRAM_SCOPE") and clause.source_observed_date != fact.observation_date:
+            return False
+        return self._term_limit(clause, fact) is None
 
     def _evidence(self, fact, role, *, require_exact=False, rescission_gate=False):
         """Keep unavailable controlling wording distinct from a source outside the cutoff."""
@@ -555,7 +562,8 @@ class Registry:
                 continue
             usable, note = self._visibility(clause, cutoff)
             if applicable and (require_exact or rescission_gate):
-                unavailable = note in ("SOURCE_MODIFIED_AFTER_CUTOFF", "ARCHIVE_NOT_AVAILABLE_AT_CUTOFF")
+                unavailable = (note in ("SOURCE_MODIFIED_AFTER_CUTOFF", "ARCHIVE_NOT_AVAILABLE_AT_CUTOFF")
+                               or (require_exact and note == "SOURCE_NOT_YET_OBSERVED"))
                 # An undated reviewed source can be unresolved without proving availability.
                 missing_capture = unverified and note != "SOURCE_NOT_YET_PUBLISHED"
                 later_capture = (require_exact and usable and clause.source_observed_date > cutoff
@@ -699,6 +707,11 @@ def _stamp(clause, fact):
     return notes
 
 
+class _ControlUnavailable(Exception):
+    def __init__(self, qualifiers, reason=Reason.INSUFFICIENT_EVIDENCE, text=""):
+        self.qualifiers, self.reason, self.text = qualifiers, reason, text
+
+
 class _Conflict(Exception):
     def __init__(self, role, clauses):
         self.role, self.clauses = role, clauses
@@ -733,19 +746,68 @@ class _Run:
         return self.out(Status.ABSTAIN, reason, qualifiers=qualifiers, unsupported=unsupported, context=context, text=text)
 
     def clause(self, role):
-        """Return (visible clause, qualifiers). A role missing from the registry is not evidence."""
-        visible, exclusions, missing = self.registry._evidence(self.fact, role, require_exact=self.exact_evidence)
-        if missing:
-            return None, missing
-        if len(visible) > 1:
-            visible = [clause for clause in visible if self.registry._potentially_applies(clause, self.fact)]
-            if not visible:
-                return None, ("NO_APPLICABLE_CONTROL:" + role,)
-            if len(visible) > 1:
-                raise _Conflict(role, visible)
-        if visible:
-            return visible[0], ()
-        return None, exclusions or ("SOURCE_MISSING:" + role,)
+        return self.controls(role)[0]
+
+    def controls(self, *roles):
+        """Check every required role before choosing a clause or reporting a conflict."""
+        checks = []
+        for role in roles:
+            visible, exclusions, missing = self.registry._evidence(self.fact, role, require_exact=self.exact_evidence)
+            applicable = [clause for clause in visible if self.registry._potentially_applies(clause, self.fact)]
+            checks.append((role, visible, applicable, exclusions or ("SOURCE_MISSING:" + role,), missing))
+        incomplete = [(role, visible, exclusions, missing)
+                      for role, visible, applicable, exclusions, missing in checks if missing or not applicable]
+        if self.exact_evidence and incomplete:
+            notes = []
+            for role, visible, exclusions, missing in incomplete:
+                if missing:
+                    notes.extend(missing)
+                else:
+                    notes.append(f"EXACT_REQUIRED_CONTROL_UNAVAILABLE:{role}")
+                    if not visible:
+                        notes.extend(exclusions)
+            if len(incomplete) == 1:
+                _, visible, _, missing = incomplete[0]
+                if len(visible) == 1 and not missing:
+                    raise self._inapplicable(visible[0], tuple(notes))
+            raise _ControlUnavailable(notes, text="Required controlling wording is unavailable at the evidence cutoff.")
+
+        selected = []
+        for role, visible, applicable, exclusions, _ in checks:
+            if len(applicable) > 1:
+                raise _Conflict(role, applicable)
+            if applicable:
+                selected.append((applicable[0], ()))
+            elif len(visible) == 1:
+                raise self._inapplicable(visible[0])
+            else:
+                selected.append((None, ("NO_APPLICABLE_CONTROL:" + role,) if visible else exclusions))
+        return selected
+
+    def _inapplicable(self, clause, qualifiers=()):
+        role = clause.role
+        reason = self.registry._term_limit(clause, self.fact)
+        if reason is None:
+            return _ControlUnavailable(qualifiers + ("OBSERVATION_DATE_MISMATCH",),
+                                       text="A present-tense page supports only the date it was observed.")
+        if role == "PARTNER_TERM" or (role == "UF_PHY2_TERM_RULE" and clause.term_kind is not TermKind.APPLICATION):
+            return _ControlUnavailable(qualifiers + ("RULE_TERM_NOT_ESTABLISHED",))
+        if reason is Reason.TERM_KIND_MISMATCH:
+            if role == "UF_COURSE_LIST":
+                return _ControlUnavailable(qualifiers + ("COURSE_LIST_TERM_KIND_MISMATCH",), reason)
+            return _ControlUnavailable(qualifiers + (f"RULE_KEYED_TO_{clause.term_kind.name}_TERM",), reason,
+                                       "The rule is keyed to a different kind of term; the kind is not inferred.")
+        if reason is Reason.UNKNOWN_VERSION:
+            if role == "UF_COURSE_LIST":
+                return _ControlUnavailable(qualifiers + ("BEFORE_COURSE_LIST_FIRST_TERM",), reason)
+            return _ControlUnavailable(qualifiers + (f"BEFORE_{clause.from_term.label().replace(' ', '_').upper()}",),
+                                       reason, "The modeled rule starts at a later term; earlier terms are outside this slice.")
+        if role == "UF_COURSE_LIST":
+            return _ControlUnavailable(qualifiers + ("COURSE_LIST_NOT_STATED_ONWARD",), reason)
+        text = "The rule is not stated to continue past its first term."
+        if _after_date(self.fact.target_term, self.fact.reference_date):
+            text = "The rule is not stated to continue past its first term and the target term follows the observation."
+        return _ControlUnavailable(qualifiers + ("RULE_NOT_STATED_ONWARD",), reason, text)
 
     def context(self):
         return [c for role in CONTEXT_ROLES for c in self.registry.visible(self.fact, role)[0]]
@@ -774,8 +836,7 @@ def _restricted_major(run):
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("MODALITY_NOT_ESTABLISHED",), text="Residential modality is not established.")
     if fact.question not in SUPPORTED_QUESTIONS[Scope.RESTRICTED_MAJOR]:
         return run.unsupported_question()
-    courses, notes_a = run.clause("UF_COURSE_LIST")
-    rule, notes_b = run.clause("UF_PHY2_TERM_RULE")
+    (courses, notes_a), (rule, notes_b) = run.controls("UF_COURSE_LIST", "UF_PHY2_TERM_RULE")
     if courses is None or rule is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes_a + notes_b, text="The controlling clauses are not visible at the evaluation date.")
     if rule.from_term is None or rule.term_kind is not TermKind.APPLICATION:
@@ -785,21 +846,10 @@ def _restricted_major(run):
                            text="The rule is keyed to a different kind of term; the kind is not inferred.")
     if fact.target_term is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("TARGET_TERM_MISSING",))
-    if fact.target_term < rule.from_term:
-        return run.abstain(Reason.UNKNOWN_VERSION, (f"BEFORE_{rule.from_term.label().replace(' ', '_').upper()}",),
-                           text="The modeled rule starts at a later term; earlier terms are outside this slice.")
     if courses.term_kind is not None and courses.term_kind is not fact.term_kind:
         return run.abstain(Reason.TERM_KIND_MISMATCH, ("COURSE_LIST_TERM_KIND_MISMATCH",))
-    if courses.from_term is not None:
-        if fact.target_term < courses.from_term:
-            return run.abstain(Reason.UNKNOWN_VERSION, ("BEFORE_COURSE_LIST_FIRST_TERM",))
-        if fact.target_term > courses.from_term and not courses.applies_onward:
-            return run.abstain(Reason.TEMPORAL_LIMIT, ("COURSE_LIST_NOT_STATED_ONWARD",))
     cited = (courses.clause_id, rule.clause_id)
     notes = tuple(dict.fromkeys(_stamp(courses, fact) + _stamp(rule, fact)))
-    if not rule.applies_onward and fact.target_term > rule.from_term:
-        return run.abstain(Reason.TEMPORAL_LIMIT, ("RULE_NOT_STATED_ONWARD",), text="The rule is not stated to continue past its first term and the target term follows the observation."
-                           if _after_date(fact.target_term, fact.reference_date) else "The rule is not stated to continue past its first term.")
     if _after_date(fact.target_term, fact.reference_date):
         notes += ("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED",)
     if fact.question is Question.REQUIRED_COURSE_CHECKLIST:
@@ -865,9 +915,6 @@ def _present_tense(run, role):
     clause, notes = run.clause(role)
     if clause is None:
         return None, run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes, context=run.context())
-    if clause.source_observed_date != run.fact.observation_date:
-        return None, run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("OBSERVATION_DATE_MISMATCH",), context=run.context(),
-                                 text="A present-tense page supports only the date it was observed.")
     return clause, None
 
 
@@ -1008,13 +1055,17 @@ def _evaluate(fact, registry, *, exact_evidence):
     if missing:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, missing, context=run.context() + rescissions,
                            text="An applicable rescission lacks verified wording at the evidence cutoff.")
-    if rescissions:
-        return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
-                           text="A visible rescission conflicts with the claims; none is inferred when absent.")
-    try:
-        if fact.scope is Scope.RESTRICTED_MAJOR:
-            return _restricted_major(run)
-        return _institution_partner(run)
-    except _Conflict as conflict:
-        return run.abstain(Reason.SOURCE_CONFLICT, (f"DUPLICATE_VISIBLE_CLAUSES:{conflict.role}",), context=run.context() + conflict.clauses,
-                           text="More than one visible clause carries the same role; none is chosen silently.")
+    if not rescissions or exact_evidence:
+        try:
+            result = _restricted_major(run) if fact.scope is Scope.RESTRICTED_MAJOR else _institution_partner(run)
+        except _ControlUnavailable as unavailable:
+            context = run.context() if fact.scope is Scope.INSTITUTION_PARTNER else ()
+            return run.abstain(unavailable.reason, unavailable.qualifiers, context=context, text=unavailable.text)
+        except _Conflict as conflict:
+            result = run.abstain(Reason.SOURCE_CONFLICT, (f"DUPLICATE_VISIBLE_CLAUSES:{conflict.role}",),
+                                 context=run.context() + conflict.clauses,
+                                 text="More than one visible clause carries the same role; none is chosen silently.")
+        if not rescissions:
+            return result
+    return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
+                       text="A visible rescission conflicts with the claims; none is inferred when absent.")

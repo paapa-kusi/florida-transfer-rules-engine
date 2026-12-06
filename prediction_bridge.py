@@ -284,10 +284,12 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
         row_mapping = {key: citation_mapping[key] for key in shared_ids & citation_mapping.keys()}
         # Missing wording for an applicable gate blocks the paired cast even when the
         # old engine omitted the controlling document from its citations and context.
-        cutoff_blocked = any(note.startswith(f"{CUTOFF_WORDING_UNAVAILABLE}:")
-                             for note in (new["output"] or {}).get("qualifiers", ()))
+        qualifiers = (new["output"] or {}).get("qualifiers", ())
+        cutoff_blocked = any(note.startswith(f"{CUTOFF_WORDING_UNAVAILABLE}:") for note in qualifiers)
+        required_control_missing = any(note.startswith("EXACT_REQUIRED_CONTROL_UNAVAILABLE:") for note in qualifiers)
         predictions["baseline"]["rows"].append(dict(identity, output=normalize(
-            old, row_mapping, unsupported=old_reason, cutoff_blocked=cutoff_blocked)))
+            None if required_control_missing else old, row_mapping,
+            unsupported=new_reason if required_control_missing else old_reason, cutoff_blocked=cutoff_blocked)))
         predictions["candidate"]["rows"].append(dict(identity, output=normalize(
             new["output"], row_mapping, unsupported=new_reason)))
         receipts.append(dict(identity, baseline_input=data, baseline_output=old, candidate=new,
@@ -395,11 +397,11 @@ def main(argv=None):
         predictions, receipt = predict(args.facts.read_bytes(), expected_sha256=args.sha256, captures=captures,
                                        expected_split=args.split, review_manifest=manifest,
                                        expected_manifest_sha256=args.review_manifest_sha256)
+        args.out.mkdir()
+        for name, payload in dict(predictions, receipt=receipt).items():
+            (args.out / f"{name}.json").write_bytes(canonical(payload) + b"\n")
     except (ValueError, OSError) as error:
         parser.error(str(error))
-    args.out.mkdir()
-    for name, payload in dict(predictions, receipt=receipt).items():
-        (args.out / f"{name}.json").write_bytes(canonical(payload) + b"\n")
 
 
 if __name__ == "__main__":

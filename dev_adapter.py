@@ -308,7 +308,8 @@ def _case(row, fields, admitted, issues, checklists, unresolved, archives, archi
         # Preserve the informational reading while keeping its evidence out of this question's receipt.
         output["observation_sensitivity"] = {**answer.observation_sensitivity, "cited_clause_ids": [], "qualifiers": []}
     required_evidence_missing = missing_wording or any(
-        note.startswith("SOURCE_MISSING:") or note == "CHECKLIST_NOT_REGISTERED" for note in answer.qualifiers)
+        note.startswith(("SOURCE_MISSING:", "EXACT_REQUIRED_CONTROL_UNAVAILABLE:")) or note == "CHECKLIST_NOT_REGISTERED"
+        for note in answer.qualifiers)
     status = "UNSUPPORTED_REQUIRED_EVIDENCE" if required_evidence_missing else answer.status.name
     return {**projected, "status": status, "output": output}
 
