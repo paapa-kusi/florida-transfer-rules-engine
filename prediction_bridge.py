@@ -164,9 +164,45 @@ def _reviewed_mapping(manifest, native, baseline, reviews, adapter, baseline_ada
     return roles, MappingProxyType(mapping)
 
 
+def _validate_capture_plan(packet, pins, registry, reviews, adapter):
+    """Require a reviewed registry contact for every release-approved capture."""
+    if not pins:
+        return
+    contacts = packet.get("official_sources")
+    if not isinstance(contacts, list):
+        raise ValueError("Expected an official source list")
+    checked = {}
+    for index, contact in enumerate(contacts):
+        adapter._validate_contact(contact, index)
+        key = contact["source_id"]
+        if key in checked:
+            raise ValueError("Duplicate official source contact")
+        checked[key] = contact
+    approved = {}
+    for clause in registry.clauses:
+        review = reviews.get(clause.clause_id)
+        if (review is None or not review.spans or clause.provenance_status != "FROZEN_PACKET"
+                or review.clause_sha256 != adapter.clause_fingerprint(clause)):
+            continue
+        key = clause.source_id
+        item = checked.get(key)
+        if item is not None and (
+            item["url"], item["sha256"], item["section"], item["publication_date"],
+            item["last_modified_date"], item["source_observed_date"], item["source_origin"],
+            item["is_official_source"], item["http_status"],
+        ) == (
+            clause.source_url, clause.source_sha256, review.section, adapter._iso(clause.publication_date),
+            adapter._iso(clause.last_modified_date), adapter._iso(clause.source_observed_date),
+            "official_verified", True, 200,
+        ):
+            approved[key] = clause.source_sha256
+    if any(approved.get(key) != pin for key, pin in pins.items()):
+        raise ValueError("Capture plan contains an unreviewed or mismatched source")
+
+
 def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
            baseline_adapter, reviewed_claims, *, expected_split="dev",
-           review_manifest=None, expected_manifest_sha256=None):
+           review_manifest=None, expected_manifest_sha256=None, capture_pins=None):
     tp = adapter.tp
     baseline = baseline_adapter.tp
     packet, adapter_raw, manifest = _packet_view(raw, expected_sha256, expected_split, review_manifest,
@@ -178,6 +214,8 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
         candidate_clauses = {clause.clause_id: clause for clause in candidate_registry.clauses}
         roles, mapping = _reviewed_mapping(manifest, candidate_clauses, baseline_clauses,
                                           reviewed_claims, adapter, baseline_adapter)
+    if capture_pins is not None:
+        _validate_capture_plan(packet, capture_pins, candidate_registry, reviewed_claims, adapter)
     captured = {}
 
     def capture_snapshot():
@@ -188,6 +226,12 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
     adapter_sha256 = adapter.digest(adapter_raw)
     candidate = adapter.evaluate_packet(adapter_raw, capture_snapshot(), expected_sha256=adapter_sha256,
                                         registry=candidate_registry, reviewed_claims=reviewed_claims)
+    capture_digests = {key: adapter.digest(value) for key, value in sorted(captured.items())}
+    if capture_pins is not None and (
+        capture_digests != capture_pins or
+        {binding["source_id"] for binding in candidate["clause_bindings"].values()} != capture_pins.keys()
+    ):
+        raise ValueError("Capture bytes or reviewed span admission did not match the release plan")
     shared = {key for key, binding in candidate["clause_bindings"].items()
               if key in baseline_clauses
               and binding["clause_sha256"] == baseline_adapter.clause_fingerprint(baseline_clauses[key])}
@@ -237,7 +281,7 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
     receipt = dict(bindings, scoring_authority=authority, candidate_counts=candidate["counts"],
                    reviewed_claims={key: asdict(review) for key, review in reviewed_claims.items()},
                    admitted_clause_bindings=candidate["clause_bindings"],
-                   capture_sha256={key: adapter.digest(value) for key, value in sorted(captured.items())},
+                   capture_sha256=capture_digests,
                    native_registry_sha256=dict(baseline=adapter.digest(baseline_raw),
                                                candidate=adapter.digest(candidate_raw)),
                    rows=receipts)
@@ -273,25 +317,41 @@ def _load_adapters(candidate_source, baseline_source, adapter_source):
             _load_verified(adapter_source, "dev_adapter.py", policy=baseline))
 
 
-def predict(raw, *, expected_sha256, captures, expected_split="dev",
-            review_manifest=None, expected_manifest_sha256=None):
-    """Run exact local revisions. The prediction API accepts no label data."""
+def _engine_sources():
     sources = {path: git_blob(CANDIDATE, path) for path in ("dev_adapter.py", "typed_policy.py", REGISTRY)}
     for path, pinned in sources.items():
         if (ROOT / path).read_bytes() != pinned:
             raise ValueError(f"Candidate file differs from its pin: {path}")
-    baseline_source = git_blob(BASELINE, "typed_policy.py")
-    baseline_raw = git_blob(BASELINE, REGISTRY)
+    return sources, git_blob(BASELINE, "typed_policy.py"), git_blob(BASELINE, REGISTRY)
+
+
+def _engine_pins(material):
+    sources, baseline_source, baseline_raw = material
+
+    def digest(raw):
+        return sha256(raw).hexdigest()
+    return dict(pins=dict(baseline=BASELINE, candidate=CANDIDATE),
+                native_code_sha256=dict(baseline=digest(baseline_source), candidate=digest(sources["typed_policy.py"]),
+                                        adapter=digest(sources["dev_adapter.py"])),
+                native_registry_sha256=dict(baseline=digest(baseline_raw), candidate=digest(sources[REGISTRY])))
+
+
+def predict(raw, *, expected_sha256, captures, expected_split="dev",
+            review_manifest=None, expected_manifest_sha256=None,
+            expected_engine_pins=None, capture_pins=None):
+    """Run exact local revisions. The prediction API accepts no label data."""
+    material = _engine_sources()
+    pins = _engine_pins(material)
+    if expected_engine_pins is not None and pins != expected_engine_pins:
+        raise ValueError("Evaluator or registry release pins do not match")
+    sources, baseline_source, baseline_raw = material
     adapter, baseline_adapter = _load_adapters(sources["typed_policy.py"], baseline_source,
                                                sources["dev_adapter.py"])
     predictions, receipt = _build(raw, expected_sha256, captures, sources[REGISTRY],
                                   baseline_raw, adapter, baseline_adapter, adapter.REVIEWED_CLAIMS,
                                   expected_split=expected_split, review_manifest=review_manifest,
-                                  expected_manifest_sha256=expected_manifest_sha256)
-    receipt["pins"] = dict(baseline=BASELINE, candidate=CANDIDATE)
-    receipt["native_code_sha256"] = dict(baseline=sha256(baseline_source).hexdigest(),
-                                        candidate=sha256(sources["typed_policy.py"]).hexdigest(),
-                                        adapter=sha256(sources["dev_adapter.py"]).hexdigest())
+                                  expected_manifest_sha256=expected_manifest_sha256, capture_pins=capture_pins)
+    receipt.update(pins)
     return predictions, receipt
 
 

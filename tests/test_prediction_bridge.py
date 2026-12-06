@@ -20,7 +20,7 @@ def fixture_engines():
                                  bridge.git_blob(bridge.CANDIDATE, "dev_adapter.py"))
 
 
-def fictional_run(*, change_baseline=False, capture=BODY, review_manifest_edit=None):
+def fictional_run(*, change_baseline=False, capture=BODY, review_manifest_edit=None, pinned_capture=False):
     evidence = fixtures.ExactClauseEvidenceTests()
     evidence.setUp()
     candidate_registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
@@ -64,6 +64,8 @@ def fictional_run(*, change_baseline=False, capture=BODY, review_manifest_edit=N
                        expected_manifest_sha256=adapter.digest(manifest_raw))
     raw = bridge.canonical(document)
     candidate, baseline = fixture_engines()
+    if pinned_capture:
+        options["capture_pins"] = {SOURCE: adapter.digest(BODY)}
     return bridge._build(raw, adapter.digest(raw), {SOURCE: capture},
                          bridge.canonical(candidate_registry), bridge.canonical(baseline_registry),
                          candidate, baseline,
@@ -130,7 +132,7 @@ class PredictionBridgeTests(unittest.TestCase):
             manifest["canonical_roles"].append(dict(canonical_clause_id="fictional-uf-control",
                 scope="RESTRICTED_MAJOR", subject="uf-clas-cs", role="UF_COURSE_LIST"))
 
-        predictions, receipt = fictional_run(review_manifest_edit=include_unmapped_role)
+        predictions, receipt = fictional_run(review_manifest_edit=include_unmapped_role, pinned_capture=True)
         authority = receipt["scoring_authority"]
         self.assertEqual(set(authority["verified_shared_mapping"]), {bridge.IRSC_AS})
         self.assertIn("fictional-uf-control", authority["canonical_roles"])

@@ -34,6 +34,8 @@ verify the pinned fixture, scoring authority, case inputs, native registries
 and the mappings from native evidence to shared clause and version IDs.
 The scorer compares reported digests for alignment. Matching declarations
 alone cannot authenticate the pinned bytes or establish mapping correctness.
+This command reports diagnostic metric gates. Artifact custody is assessed
+by the separate release command.
 
 The primary split contains fixed eligible unambiguous cases. Promotion checks
 status-and-citation exactness and decided coverage there. Its safety split
@@ -483,6 +485,7 @@ def score(gold, baseline, candidate):
         by_family[case["gold"]["family_id"]][scope].append(case)
     return {
         "schema_version": 1, **{key: gold[key] for key in BINDINGS},
+        "report_kind": "diagnostic_metrics",
         "procedure": {
             "python_version": platform.python_version(), "seed": SEED, "draws": DRAWS,
             "precision": "JSON uses Python float precision. Text uses six decimal places.",
@@ -523,7 +526,7 @@ def render_text(result):
         f"Paired score  n={result['n']}  Python {procedure['python_version']}  "
         f"draws={procedure['draws']}  seed={procedure['seed']}",
         procedure["uncertainty_note"],
-        f"promotion\t{result['promotion']['status']}",
+        f"promotion\t{result['promotion']['status']}\tdiagnostic metrics only",
         f"version mapping gaps\t{_text_cell(result['version_mapping_gaps'])}",
         f"original safety opportunities\t{_text_cell(result['splits']['safety']['safety_opportunities'])}",
     ]
@@ -575,9 +578,9 @@ def _unique_json_object(pairs):
     return result
 
 
-def _read_json(path):
+def loads_json(raw):
     try:
-        document = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+        document = json.loads(raw, object_pairs_hook=_unique_json_object)
     except RecursionError as error:
         raise ValueError("JSON nesting exceeds the parser depth limit") from error
     # Python versions can accept different nesting depths in the decoder.
@@ -591,6 +594,10 @@ def _read_json(path):
         elif isinstance(value, list):
             pending.extend((item, depth + 1) for item in value)
     return document
+
+
+def _read_json(path):
+    return loads_json(path.read_text(encoding="utf-8"))
 
 
 def main(argv=None):
