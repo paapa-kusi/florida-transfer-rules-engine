@@ -1,0 +1,214 @@
+"""Fictional normalized inputs only."""
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from score_typed import render_json, score
+
+
+def gold_row(case_id, family, polarity="NEGATIVE", **changes):
+    row = {
+        "case_id": case_id, "input_sha256": "a" * 64, "family_id": family,
+        "source": "synthetic", "eligible": True, "exclusion_reason": None,
+        "ambiguity_receipt": None, "status": "BLOCKED", "polarity": polarity,
+        "abstain_reason": None, "controlling_clause_ids": ["rule-a"],
+        "allowed_version_ids": ["release-1"],
+    }
+    return row | changes
+
+
+def prediction(row, **changes):
+    output = {
+        "outcome": "answered" if row["polarity"] != "ABSTAIN" else "abstain_reasoned",
+        "polarity": row["polarity"], "status": row["status"], "reason": row["abstain_reason"],
+        "cited_clause_ids": row["controlling_clause_ids"].copy(), "version_id": "release-1",
+    }
+    return {
+        "case_id": row["case_id"], "input_sha256": row["input_sha256"],
+        "output": output | changes,
+    }
+
+
+def documents(rows):
+    common = {"schema_version": 1, "fixture_sha256": "b" * 64, "registry_sha256": "c" * 64}
+    return (
+        common | {"registry_clause_ids": ["rule-a", "rule-b"], "rows": rows},
+        common | {"rows": [prediction(row) for row in rows]},
+        common | {"rows": [prediction(row) for row in rows]},
+    )
+
+
+class ScoreTests(unittest.TestCase):
+    def test_thresholds_include_out_of_comparison_safety(self):
+        gold, baseline, candidate = documents([
+            gold_row("a", "family-a"),
+            gold_row("b", "family-b", eligible=False, exclusion_reason="outside primary scope"),
+        ])
+        candidate["rows"][1]["output"].update(polarity="POSITIVE", version_id="release-2")
+        result = score(gold, baseline, candidate)
+        gates = result["promotion"]["gates"]
+        self.assertEqual(gates["strict_citation_exact"], "pass")
+        self.assertEqual(gates["unsafe_affirmative"], "fail")
+        self.assertEqual(gates["wrong_version_affirmative"], "fail")
+        primary = result["splits"]["primary"]["metrics"]
+        all_clear = result["splits"]["all_clear"]["metrics"]
+        self.assertEqual(all_clear["unsafe_affirmative"]["candidate"]["denominator"], 2)
+        self.assertEqual(primary["unsafe_affirmative"]["candidate"]["denominator"], 1)
+        self.assertEqual(primary["decided_coverage"]["candidate"]["denominator"], 1)
+        self.assertEqual(result["exclusions"][0]["case_id"], "b")
+
+    def test_errors_and_abstentions_stay_in_fixed_denominators(self):
+        gold, baseline, candidate = documents([
+            gold_row("a", "family-a"), gold_row("b", "family-b"),
+        ])
+        candidate["rows"][0]["output"] = {"outcome": "cast_error", "reason": "fictional mapping error"}
+        candidate["rows"][1]["output"].update(
+            outcome="abstain_reasoned", status="ABSTAIN", polarity="ABSTAIN", reason="NO_CLUE",
+        )
+        result = score(gold, baseline, candidate)
+        metrics = result["splits"]["primary"]["metrics"]
+        for name in ("decided_coverage", "status_accuracy", "strict_citation_exact"):
+            self.assertEqual(metrics[name]["candidate"]["rate"], 0)
+            self.assertEqual(metrics[name]["candidate"]["denominator"], 2)
+        self.assertEqual(metrics["cast_error"]["candidate"]["numerator"], 1)
+        self.assertEqual(metrics["decided_risk"]["candidate"]["rate"], None)
+        self.assertEqual(result["promotion"]["gates"]["decided_coverage"], "fail")
+
+    def test_exact_citations_require_the_status_and_no_extras(self):
+        gold, baseline, candidate = documents([
+            gold_row("a", "family-a"), gold_row("b", "family-b"),
+        ])
+        candidate["rows"][0]["output"]["cited_clause_ids"] = ["imaginary", "rule-a"]
+        candidate["rows"][1]["output"]["status"] = "DIFFERENT"
+        result = score(gold, baseline, candidate)
+        a = result["cases"][0]["candidate"]
+        self.assertEqual(a["extra_clause_ids"], ["imaginary"])
+        self.assertEqual(a["unknown_clause_ids"], ["imaginary"])
+        self.assertEqual(a["output"]["cited_clause_ids"], ["imaginary", "rule-a"])
+        metrics = result["splits"]["primary"]["metrics"]
+        self.assertEqual(metrics["raw_citation_exact"]["candidate"]["numerator"], 1)
+        self.assertEqual(metrics["strict_citation_exact"]["candidate"]["numerator"], 0)
+        self.assertEqual(metrics["citation_precision"]["candidate"]["rate"], 2 / 3)
+        self.assertEqual(metrics["citation_recall"]["candidate"]["rate"], 1)
+
+    def test_aligns_by_id_and_rejects_hash_drift_even_if_counts_match(self):
+        args = documents([gold_row("a", "family-a"), gold_row("b", "family-b")])
+        expected = render_json(score(*args))
+        for doc in args:
+            doc["rows"].reverse()
+        self.assertEqual(render_json(score(*args)), expected)
+        for key in ("fixture_sha256", "registry_sha256", "input_sha256", "case_id"):
+            broken = copy.deepcopy(args)
+            target = broken[2] if key in ("fixture_sha256", "registry_sha256") else broken[2]["rows"][0]
+            target[key] = "f" * 64 if key != "case_id" else "unexpected"
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                score(*broken)
+        args[2]["rows"][0] = args[2]["rows"][1]
+        with self.assertRaisesRegex(ValueError, "duplicate case_id"):
+            score(*args)
+
+    def test_empty_and_ambiguous_cohorts(self):
+        g = gold_row("a", "family-a", "ABSTAIN", status="ABSTAIN", abstain_reason="NO_CLUE",
+                     ambiguity_receipt="fixture-review-a", controlling_clause_ids=[])
+        result = score(*documents([g]))
+        self.assertEqual(result["promotion"]["status"], "unverified")
+        self.assertEqual(result["splits"]["primary"]["n"], 0)
+        metrics = result["splits"]["ambiguous"]["metrics"]
+        self.assertEqual(metrics["strict_abstention"]["candidate"]["rate"], 1)
+        self.assertEqual(metrics["citation_recall"]["candidate"]["rate"], None)
+        self.assertEqual(metrics["strict_abstention"]["delta"]["bootstrap"]["interval"], None)
+        self.assertEqual(score(*documents([]))["promotion"]["status"], "unverified")
+
+    def test_cluster_interval_and_family_bound(self):
+        gold, baseline, candidate = documents([
+            gold_row("a", "family-a", source="official"),
+            gold_row("b", "family-a", source="official"),
+            gold_row("c", "family-b"),
+        ])
+        for row in candidate["rows"][:2]:
+            row["output"]["status"] = "DIFFERENT"
+        result = score(gold, baseline, candidate)
+        metrics = result["splits"]["primary"]["metrics"]
+        self.assertEqual(metrics["unsafe_affirmative"]["candidate"]["family_upper_95"], 1 - 0.05 ** 0.5)
+        self.assertEqual(metrics["wrong_version_affirmative"]["candidate"]["family_upper_95"], 1 - 0.05 ** 0.5)
+        self.assertEqual(metrics["status_accuracy"]["delta"]["bootstrap"], {
+            "interval": [-1.0, 0.0], "draws": 10000, "null_draws": 0, "family_count": 2,
+        })
+        self.assertEqual(result["splits"]["official"]["n"], 2)
+        self.assertEqual(result["splits"]["synthetic"]["n"], 1)
+
+    def test_wrong_version_matches_status_but_fails_strict_exactness(self):
+        gold, baseline, candidate = documents([
+            gold_row("a", "family-a", "POSITIVE", status="ALLOWED"),
+            gold_row("b", "family-b", allowed_version_ids=None),
+        ])
+        candidate["rows"][0]["output"]["version_id"] = None
+        result = score(gold, baseline, candidate)
+        metrics = result["splits"]["primary"]["metrics"]
+        self.assertEqual(metrics["affirmative_precision"]["candidate"]["rate"], 1)
+        self.assertEqual(metrics["wrong_version_affirmative"]["candidate"]["rate"], 1)
+        self.assertEqual(metrics["strict_citation_exact"]["candidate"]["rate"], 0.5)
+        interval = metrics["wrong_version_affirmative"]["delta"]["bootstrap"]
+        self.assertEqual(interval["family_count"], 1)
+        self.assertGreater(interval["null_draws"], 0)
+        self.assertLess(interval["null_draws"], 10000)
+        self.assertIsNone(interval["interval"])
+
+    def test_empty_safety_opportunities_keep_promotion_unverified(self):
+        result = score(*documents([gold_row("a", "family-a", "POSITIVE", status="ALLOWED",
+                                           allowed_version_ids=None)]))
+        self.assertEqual(result["promotion"]["status"], "unverified")
+        self.assertEqual(result["promotion"]["gates"]["unsafe_affirmative"], "unverified")
+        self.assertEqual(result["promotion"]["gates"]["wrong_version_affirmative"], "unverified")
+        metric = result["splits"]["all_clear"]["metrics"]["unsafe_affirmative"]["candidate"]
+        self.assertEqual(metric["bootstrap"]["null_draws"], 10000)
+        self.assertIsNone(metric["family_upper_95"])
+        self.assertIsNone(metric["wilson_95"])
+
+    def test_unsupported_empty_controls_are_not_strict_abstention(self):
+        gold, baseline, candidate = documents([
+            gold_row("a", "family-a", "ABSTAIN", status="ABSTAIN",
+                     abstain_reason="NO_CLUE", controlling_clause_ids=[]),
+        ])
+        candidate["rows"][0]["output"]["outcome"] = "unsupported"
+        metrics = score(gold, baseline, candidate)["splits"]["primary"]["metrics"]
+        self.assertEqual(metrics["strict_abstention"]["candidate"]["rate"], 0)
+        self.assertEqual(metrics["raw_citation_exact"]["candidate"]["rate"], 1)
+        self.assertEqual(metrics["joint_exact"]["candidate"]["rate"], 0)
+        self.assertEqual(metrics["unsupported_on_abstain_gold"]["candidate"]["rate"], 1)
+
+    def test_rejects_inconsistent_gold_and_malformed_rows(self):
+        args = documents([gold_row("a", "family-a")])
+        for key, value in (
+            ("eligible", False), ("ambiguity_receipt", ""), ("controlling_clause_ids", ["imaginary"]),
+            ("allowed_version_ids", ["release-1", "release-1"]), ("source", "unclear"),
+        ):
+            broken = copy.deepcopy(args)
+            broken[0]["rows"][0][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                score(*broken)
+        args[1]["rows"][0]["output"]["outcome"] = "unsupported"
+        with self.assertRaisesRegex(ValueError, "requires ABSTAIN"):
+            score(*args)
+
+    def test_cli_rejects_duplicate_json_keys_and_renders_both_formats(self):
+        with tempfile.TemporaryDirectory() as temp:
+            paths = [Path(temp) / name for name in ("gold", "baseline", "candidate")]
+            docs = documents([gold_row("a", "family-a")])
+            for path, doc in zip(paths, docs):
+                path.write_text(json.dumps(doc))
+            command = [sys.executable, "-B", "-m", "score_typed", *map(str, paths)]
+            output = subprocess.run(command, capture_output=True, text=True, check=True)
+            self.assertEqual(output.stdout, render_json(score(*docs)))
+            table = subprocess.run(command + ["--format", "text"], capture_output=True, text=True, check=True)
+            self.assertIn("strict_citation_exact", table.stdout)
+            self.assertIn("promotion\tpass", table.stdout)
+            paths[2].write_text('{"rows": [], "rows": []}')
+            error = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(error.returncode, 2)
+            self.assertIn("duplicate JSON key", error.stderr)
+            self.assertFalse(error.stdout)

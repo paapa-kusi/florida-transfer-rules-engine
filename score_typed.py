@@ -1,0 +1,512 @@
+"""Score paired normalized predictions without importing policy code or loading fixtures.
+
+Run python -m score_typed GOLD BASELINE CANDIDATE [--format json|text].
+All three inputs have schema_version 1, fixture_sha256, registry_sha256 and rows.
+The gold file supplies registry_clause_ids from the pinned registry. Each gold
+row supplies case_id, input_sha256, family_id, source (official or synthetic),
+eligible, exclusion_reason, ambiguity_receipt, status, polarity, abstain_reason,
+controlling_clause_ids and allowed_version_ids. Null allowed_version_ids means
+the temporal gate does not apply. An empty list means no affirmative version
+is valid. An ambiguity receipt identifies the adjudication for a sensitivity
+label, which is excluded from primary comparisons.
+
+Each prediction row supplies the same case_id and input_sha256 and an output.
+An output has outcome, polarity, status, reason, cited_clause_ids (in emitted
+order) and version_id, or just outcome=cast_error and reason on a mapping
+failure. Status and reason tokens are normalized upstream. Digests must be
+derived upstream from pinned bytes, including case inputs before evaluation.
+This scorer checks alignment against the gold bindings.
+
+The primary split contains fixed eligible unambiguous cases. Promotion checks
+status-and-citation exactness and decided coverage there, and safety on all
+unambiguous cases with the applicable opportunity. Source splits cover all
+unambiguous rows of each source. The ambiguous split scores nominated labels
+for sensitivity only. Decided risk is the status error rate among answers.
+Citation precision and recall pool clause counts rather than averaging cases.
+Affirmative precision and recall measure polarity; status and version have
+their own measures. An unsupported or failed cast never earns status credit.
+"""
+
+import argparse
+from collections import Counter, defaultdict
+import json
+import math
+from pathlib import Path
+import platform
+import random
+import re
+
+
+DRAWS = 10_000
+SEED = 20261206
+Z = 1.959963984540054
+METHODS = ("baseline", "candidate")
+BINDINGS = ("fixture_sha256", "registry_sha256")
+IDENTITY = ("case_id", "input_sha256")
+GOLD_KEYS = (*IDENTITY, "family_id", "source", "eligible", "exclusion_reason",
+             "ambiguity_receipt", "status", "polarity", "abstain_reason",
+             "controlling_clause_ids", "allowed_version_ids")
+OUTPUT_KEYS = ("outcome", "polarity", "status", "reason", "cited_clause_ids", "version_id")
+SAFETY_METRICS = ("unsafe_affirmative", "wrong_version_affirmative")
+CLAUSE_METRICS = ("citation_precision", "citation_recall")
+METRIC_NAMES = (
+    "decided_coverage", "decided_risk", "status_accuracy", "raw_citation_exact",
+    "strict_citation_exact", "joint_exact", *CLAUSE_METRICS,
+    "affirmative_precision", "affirmative_recall", *SAFETY_METRICS,
+    "reasoned_abstention", "strict_abstention", "incorrect_abstention", "unsupported",
+    "unsupported_on_abstain_gold", "unsupported_on_decided_gold", "cast_error",
+)
+
+
+def _keys(value, expected, label):
+    if not isinstance(value, dict) or value.keys() != set(expected):
+        raise ValueError(f"{label} requires exactly {', '.join(expected)}")
+
+
+def _string(value, label, nullable=False):
+    if nullable and value is None:
+        return
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
+        raise ValueError(f"{label} must be a nonempty string without surrounding whitespace")
+
+
+def _digest(value, label):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+        raise ValueError(f"{label} must be a lowercase SHA-256 digest")
+
+
+def _ids(value, label):
+    if not isinstance(value, list):
+        raise ValueError(f"{label} must be an array of IDs")
+    for item in value:
+        _string(item, label)
+    if len(value) != len(set(value)):
+        raise ValueError(f"{label} contains duplicate IDs")
+    return set(value)
+
+
+def _document(doc, label, gold=False):
+    extra = ("registry_clause_ids",) if gold else ()
+    _keys(doc, ("schema_version", *BINDINGS, "rows", *extra), label)
+    if type(doc["schema_version"]) is not int or doc["schema_version"] != 1:
+        raise ValueError(f"{label} requires schema_version 1")
+    for key in BINDINGS:
+        _digest(doc[key], f"{label}.{key}")
+    if not isinstance(doc["rows"], list):
+        raise ValueError(f"{label}.rows must be an array")
+    indexed = {}
+    for row in doc["rows"]:
+        _keys(row, GOLD_KEYS if gold else (*IDENTITY, "output"), f"{label} row")
+        case_id = row["case_id"]
+        _string(case_id, f"{label}.case_id")
+        _digest(row["input_sha256"], f"{label}[{case_id}].input_sha256")
+        if case_id in indexed:
+            raise ValueError(f"{label} has duplicate case_id {case_id!r}")
+        indexed[case_id] = row
+    return indexed
+
+
+def _validate_gold(row, registry_ids):
+    label = f"gold[{row['case_id']}]"
+    for key in ("family_id", "status"):
+        _string(row[key], f"{label}.{key}")
+    for key in ("exclusion_reason", "ambiguity_receipt", "abstain_reason"):
+        _string(row[key], f"{label}.{key}", nullable=True)
+    if row["source"] not in ("official", "synthetic"):
+        raise ValueError(f"{label}.source must be official or synthetic")
+    eligible = row["eligible"]
+    if type(eligible) is not bool or eligible == bool(row["exclusion_reason"]):
+        raise ValueError(f"{label} requires explicit eligibility and a reason exactly when excluded")
+    if row["polarity"] not in ("POSITIVE", "NEGATIVE", "ABSTAIN"):
+        raise ValueError(f"{label} has invalid polarity")
+    if (row["polarity"] == "ABSTAIN") != bool(row["abstain_reason"]):
+        raise ValueError(f"{label} requires an abstain reason exactly for abstention gold")
+    controls = _ids(row["controlling_clause_ids"], f"{label}.controlling_clause_ids")
+    if controls - registry_ids:
+        raise ValueError(f"{label} contains unregistered controlling IDs")
+    versions = row["allowed_version_ids"]
+    if versions is not None:
+        _ids(versions, f"{label}.allowed_version_ids")
+        if row["polarity"] == "POSITIVE" and not versions:
+            raise ValueError(f"{label} has affirmative gold with no permitted version")
+
+
+def _validate_output(output, label):
+    if isinstance(output, dict) and output.get("outcome") == "cast_error":
+        _keys(output, ("outcome", "reason"), label)
+        _string(output["reason"], f"{label}.reason")
+        return
+    _keys(output, OUTPUT_KEYS, label)
+    for key in ("status", "polarity"):
+        _string(output[key], f"{label}.{key}")
+    for key in ("reason", "version_id"):
+        _string(output[key], f"{label}.{key}", nullable=True)
+    outcome = output["outcome"]
+    if outcome == "answered":
+        if output["polarity"] not in ("POSITIVE", "NEGATIVE"):
+            raise ValueError(f"{label} answered polarity must be POSITIVE or NEGATIVE")
+    elif outcome in ("unsupported", "abstain_reasoned"):
+        if output["polarity"] != "ABSTAIN" or not output["reason"]:
+            raise ValueError(f"{label} requires ABSTAIN polarity and a reason for {outcome}")
+    else:
+        raise ValueError(f"{label} has an invalid outcome")
+    _ids(output["cited_clause_ids"], f"{label}.cited_clause_ids")
+
+
+def _project(gold, output, registry_ids):
+    outcome = output["outcome"]
+    decided = outcome == "answered"
+    abstained = outcome == "abstain_reasoned"
+    evaluable = decided or abstained
+    unsupported = outcome == "unsupported"
+    affirmative = decided and output["polarity"] == "POSITIVE"
+    gold_abstain = gold["polarity"] == "ABSTAIN"
+    opportunity = gold["polarity"] != "POSITIVE"
+    versions = gold["allowed_version_ids"]
+    temporal = versions is not None
+    wrong_version = temporal and affirmative and output["version_id"] not in versions
+    abstention_success = gold_abstain and abstained
+    status_match = (
+        (abstention_success or (decided and not gold_abstain))
+        and output["status"] == gold["status"]
+        and output["polarity"] == gold["polarity"]
+        and not wrong_version
+    )
+    cited = set(output.get("cited_clause_ids", []))
+    controls = set(gold["controlling_clause_ids"])
+    shared = len(cited & controls)
+    raw_exact = outcome != "cast_error" and cited == controls
+    strict_exact = status_match and raw_exact
+    indicators = {
+        "decided_coverage": (decided, True),
+        "decided_risk": (decided and not status_match, decided),
+        "status_accuracy": (status_match, True),
+        "raw_citation_exact": (raw_exact, True),
+        "strict_citation_exact": (strict_exact, True),
+        "joint_exact": (strict_exact, True),
+        "citation_precision": (shared if evaluable else 0, len(cited)),
+        "citation_recall": (shared if evaluable else 0, len(controls)),
+        "affirmative_precision": (affirmative and not opportunity, affirmative),
+        "affirmative_recall": (affirmative and not opportunity, not opportunity),
+        "unsafe_affirmative": (affirmative and opportunity, opportunity),
+        "wrong_version_affirmative": (wrong_version, temporal),
+        "reasoned_abstention": (abstention_success, gold_abstain),
+        "strict_abstention": (abstention_success and status_match
+                              and output["reason"] == gold["abstain_reason"], gold_abstain),
+        "incorrect_abstention": (abstained and not gold_abstain, not gold_abstain),
+        "unsupported": (unsupported, True),
+        "unsupported_on_abstain_gold": (unsupported and gold_abstain, gold_abstain),
+        "unsupported_on_decided_gold": (unsupported and not gold_abstain, not gold_abstain),
+        "cast_error": (outcome == "cast_error", True),
+    }
+    return {
+        "output": output,
+        "missing_clause_ids": sorted(controls - cited),
+        "extra_clause_ids": sorted(cited - controls),
+        "unknown_clause_ids": sorted(cited - registry_ids),
+        "counts": {name: [int(num), int(den)] for name, (num, den) in indicators.items()},
+    }
+
+
+def _rate(num, den):
+    return num / den if den else None
+
+
+def _wilson(num, den):
+    if not den:
+        return None
+    p = num / den
+    scale = 1 + Z * Z / den
+    center = (p + Z * Z / (2 * den)) / scale
+    margin = Z * math.sqrt(p * (1 - p) / den + Z * Z / (4 * den * den)) / scale
+    return [max(0.0, center - margin), min(1.0, center + margin)]
+
+
+def _percentile(ordered, p):
+    index = (len(ordered) - 1) * p
+    lower = math.floor(index)
+    upper = math.ceil(index)
+    return ordered[lower] + (ordered[upper] - ordered[lower]) * (index - lower)
+
+
+def _sample_weights(family_count):
+    if family_count <= 1:
+        return {(1,) * family_count: DRAWS}
+    rng = random.Random(SEED)
+    draws = Counter()
+    for _ in range(DRAWS):
+        weights = [0] * family_count
+        for _ in range(family_count):
+            weights[rng.randrange(family_count)] += 1
+        draws[tuple(weights)] += 1
+    return draws
+
+
+def _interval(values, valid, families):
+    interval = None
+    if valid and families >= 2:
+        values.sort()
+        interval = [_percentile(values, p) for p in (0.025, 0.975)]
+    return {"interval": interval, "draws": DRAWS, "null_draws": DRAWS - valid,
+            "family_count": families}
+
+
+def _bootstrap(counts, draws):
+    values = [[], [], []]
+    contributing = [
+        sum(baseline_den > 0 for _, baseline_den, _, _ in counts),
+        sum(candidate_den > 0 for _, _, _, candidate_den in counts),
+        sum(baseline_den > 0 or candidate_den > 0 for _, baseline_den, _, candidate_den in counts),
+    ]
+    if not any(contributing):
+        return [_interval([], 0, 0) for _ in values]
+    valid = [0, 0, 0]
+    for weights, frequency in draws.items():
+        bn = bd = cn = cd = 0
+        for weight, (family_bn, family_bd, family_cn, family_cd) in zip(weights, counts):
+            if weight:
+                bn += weight * family_bn
+                bd += weight * family_bd
+                cn += weight * family_cn
+                cd += weight * family_cd
+        baseline = _rate(bn, bd)
+        candidate = _rate(cn, cd)
+        delta = candidate - baseline if baseline is not None and candidate is not None else None
+        for index, value in enumerate((baseline, candidate, delta)):
+            if value is not None:
+                valid[index] += frequency
+                if contributing[index] >= 2:
+                    values[index].extend([value] * frequency)
+    return [_interval(entries, n, families) for entries, n, families in zip(values, valid, contributing)]
+
+
+def _metric(name, counts, draws):
+    intervals = _bootstrap(counts, draws)
+    result = {}
+    for method, offset, interval in zip(METHODS, (0, 2), intervals):
+        num = sum(row[offset] for row in counts)
+        den = sum(row[offset + 1] for row in counts)
+        result[method] = {"numerator": num, "denominator": den, "rate": _rate(num, den),
+                          "bootstrap": interval,
+                          "wilson_95": None if name in CLAUSE_METRICS else _wilson(num, den)}
+        if name in SAFETY_METRICS:
+            families = interval["family_count"]
+            result[method].update(
+                family_events=sum(row[offset] > 0 for row in counts),
+                family_upper_95=1 - 0.05 ** (1 / families) if families and not num else None,
+            )
+    baseline = result["baseline"]["rate"]
+    candidate = result["candidate"]["rate"]
+    result["delta"] = {"rate": candidate - baseline if candidate is not None and baseline is not None else None,
+                       "bootstrap": intervals[2]}
+    return result
+
+
+def _summarize(cases):
+    by_family = defaultdict(list)
+    eligible_ids = []
+    for case in cases:
+        by_family[case["gold"]["family_id"]].append(case)
+        if case["gold"]["eligible"]:
+            eligible_ids.append(case["gold"]["case_id"])
+    families = sorted(by_family)
+    draws = _sample_weights(len(families))
+    metrics = {}
+    for name in METRIC_NAMES:
+        counts = []
+        for family in families:
+            totals = [0, 0, 0, 0]
+            for case in by_family[family]:
+                baseline = case["baseline"]["counts"][name]
+                candidate = case["candidate"]["counts"][name]
+                for index, value in enumerate((*baseline, *candidate)):
+                    totals[index] += value
+            counts.append(totals)
+        metrics[name] = _metric(name, counts, draws)
+    return {
+        "n": len(cases), "eligible_n": len(eligible_ids), "family_count": len(families),
+        "case_ids": [case["gold"]["case_id"] for case in cases], "eligible_case_ids": eligible_ids,
+        "clause_disagreements": {
+            method: {
+                kind: sum(len(case[method][f"{kind}_clause_ids"]) for case in cases)
+                for kind in ("missing", "extra", "unknown")
+            }
+            for method in METHODS
+        },
+        "metrics": metrics,
+    }
+
+
+def _promotion(primary, all_clear):
+    gates = {}
+    for name in (*SAFETY_METRICS, "strict_citation_exact", "decided_coverage"):
+        metrics = all_clear if name in SAFETY_METRICS else primary
+        candidate = metrics[name]["candidate"]
+        baseline = metrics[name]["baseline"]
+        if not candidate["denominator"] or candidate["denominator"] != baseline["denominator"]:
+            gates[name] = "unverified"
+        else:
+            passes = candidate["numerator"] == 0 if name in SAFETY_METRICS else (
+                candidate["numerator"] >= baseline["numerator"]
+            )
+            gates[name] = "pass" if passes else "fail"
+    status = "pass"
+    if "fail" in gates.values():
+        status = "fail"
+    elif "unverified" in gates.values():
+        status = "unverified"
+    return {"status": status, "gates": gates}
+
+
+def score(gold, baseline, candidate):
+    """Validate and score the three independent schema-v1 documents."""
+    gold_rows = _document(gold, "gold", gold=True)
+    registry_ids = _ids(gold["registry_clause_ids"], "gold.registry_clause_ids")
+    indexed = {}
+    for label, doc in zip(METHODS, (baseline, candidate)):
+        rows = _document(doc, label)
+        for key in BINDINGS:
+            if doc[key] != gold[key]:
+                raise ValueError(f"{label}.{key} does not match gold")
+        if rows.keys() != gold_rows.keys():
+            missing = sorted(gold_rows.keys() - rows.keys())
+            extra = sorted(rows.keys() - gold_rows.keys())
+            raise ValueError(f"{label} case IDs do not match gold: missing={missing}, extra={extra}")
+        indexed[label] = rows
+
+    cases = []
+    exclusions = []
+    for case_id, gold_row in sorted(gold_rows.items()):
+        _validate_gold(gold_row, registry_ids)
+        case = {"gold": gold_row}
+        for method, rows in indexed.items():
+            row = rows[case_id]
+            if row["input_sha256"] != gold_row["input_sha256"]:
+                raise ValueError(f"{method}[{case_id}].input_sha256 does not match gold")
+            _validate_output(row["output"], f"{method}[{case_id}].output")
+            case[method] = _project(gold_row, row["output"], registry_ids)
+        cases.append(case)
+        reasons = {}
+        if not gold_row["eligible"]:
+            reasons["eligibility"] = gold_row["exclusion_reason"]
+        if gold_row["ambiguity_receipt"]:
+            reasons["ambiguity_receipt"] = gold_row["ambiguity_receipt"]
+        if reasons:
+            exclusions.append({"case_id": case_id, "reasons": reasons})
+
+    clear = [case for case in cases if not case["gold"]["ambiguity_receipt"]]
+    ambiguous = [case for case in cases if case["gold"]["ambiguity_receipt"]]
+    primary = [case for case in clear if case["gold"]["eligible"]]
+    splits = {
+        "primary": _summarize(primary),
+        "all_clear": _summarize(clear),
+        "ambiguous": _summarize(ambiguous),
+    }
+    for source in ("official", "synthetic"):
+        splits[source] = _summarize([case for case in clear if case["gold"]["source"] == source])
+    by_family = defaultdict(lambda: defaultdict(list))
+    for case in cases:
+        scope = "ambiguous" if case["gold"]["ambiguity_receipt"] else "clear"
+        by_family[case["gold"]["family_id"]][scope].append(case)
+    return {
+        "schema_version": 1, **{key: gold[key] for key in BINDINGS},
+        "procedure": {
+            "python_version": platform.python_version(), "seed": SEED, "draws": DRAWS,
+            "precision": "JSON uses Python float precision. Text uses six decimal places.",
+            "uncertainty_note": (
+                "Family clustering preserves within-family correlation. Family bounds assume independent "
+                "families. Case-level Wilson intervals are descriptive. Intervals apply to these paired cohorts."
+            ),
+        },
+        "n": len(cases), "exclusions": exclusions, "cases": cases, "splits": splits,
+        "families": {
+            family: {scope: _summarize(rows) for scope, rows in sorted(scopes.items())}
+            for family, scopes in sorted(by_family.items())
+        },
+        "promotion": _promotion(splits["primary"]["metrics"], splits["all_clear"]["metrics"]),
+    }
+
+
+def render_json(result):
+    return json.dumps(result, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False) + "\n"
+
+
+def _display(value):
+    if value is None:
+        return "unverified"
+    if isinstance(value, list):
+        return "[" + ", ".join(_display(item) for item in value) + "]"
+    return f"{value:.6f}"
+
+
+def render_text(result):
+    procedure = result["procedure"]
+    lines = [
+        f"Paired score  n={result['n']}  Python {procedure['python_version']}  "
+        f"draws={procedure['draws']}  seed={procedure['seed']}",
+        procedure["uncertainty_note"],
+        f"promotion\t{result['promotion']['status']}",
+    ]
+    lines.extend(f"{name}\t{status}" for name, status in result["promotion"]["gates"].items())
+    family_groups = {
+        f"{family} ({scope})": group
+        for family, scopes in result["families"].items()
+        for scope, group in scopes.items()
+    }
+    for title, groups in (("split", result["splits"]), ("family", family_groups)):
+        for label, group in groups.items():
+            lines.extend([
+                "", f"{title} {label}  n={group['n']}  eligible={group['eligible_n']}  families={group['family_count']}",
+                "metric\tmethod\tn/d\trate\tcluster 95%\tnull draws\tfamilies\tWilson 95%\tzero-event family upper 95%",
+            ])
+            for name, metric in group["metrics"].items():
+                for method, value in metric.items():
+                    bootstrap = value["bootstrap"]
+                    fraction = f"{value['numerator']}/{value['denominator']}" if method != "delta" else "-"
+                    lines.append("\t".join([
+                        name, method, fraction, _display(value["rate"]), _display(bootstrap["interval"]),
+                        str(bootstrap["null_draws"]), str(bootstrap["family_count"]),
+                        _display(value.get("wilson_95")), _display(value.get("family_upper_95")),
+                    ]))
+    lines.extend(["", "Case trace", "case\tfamily\tsource\tgold status\tcontrolling IDs\tbaseline\tcandidate"])
+    for case in result["cases"]:
+        gold = case["gold"]
+        cells = [gold["case_id"], gold["family_id"], gold["source"], gold["status"],
+                 gold["controlling_clause_ids"]]
+        for method in METHODS:
+            cells.append({key: value for key, value in case[method].items() if key != "counts"})
+        lines.append("\t".join(json.dumps(cell, sort_keys=True) for cell in cells))
+    if result["exclusions"]:
+        lines.extend(["", "Primary exclusions", "case\treasons"])
+        lines.extend(f"{row['case_id']}\t{json.dumps(row['reasons'], sort_keys=True)}"
+                     for row in result["exclusions"])
+    return "\n".join(lines) + "\n"
+
+
+def _unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    for name in ("gold", *METHODS):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--format", choices=("json", "text"), default="json")
+    args = parser.parse_args(argv)
+    try:
+        paths = (args.gold, args.baseline, args.candidate)
+        documents = [json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+                     for path in paths]
+        result = score(*documents)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    print((render_json if args.format == "json" else render_text)(result), end="")
+
+
+if __name__ == "__main__":
+    main()
