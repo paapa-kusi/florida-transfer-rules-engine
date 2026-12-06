@@ -46,6 +46,7 @@ spring-2027 | Selected check not met | uf-clas-cs-required
 | --- | --- |
 | [`app.py`](app.py), [`versions.py`](versions.py), [`retrieval.py`](retrieval.py) | CLI, term-specific checks, and retrieval comparisons |
 | [`typed_policy.py`](typed_policy.py), [`policy/florida-typed-clauses.json`](policy/florida-typed-clauses.json) | Structured policy checks and the curated clause registry |
+| [evidence.py](evidence.py) | Shared rule matching and evidence thresholds for typed, snapshot and fixture decisions |
 | [`dev_adapter.py`](dev_adapter.py), [`prediction_bridge.py`](prediction_bridge.py), [`score_typed.py`](score_typed.py) | Capture validation, pinned prediction, and scoring |
 | [`showcase/export.py`](showcase/export.py), [`showcase/explorer/`](showcase/explorer/) | CLI export and static explorer |
 
@@ -70,6 +71,8 @@ python3 -B evaluation.py
 python3 -B scripts/replay_historical.py
 ```
 
+The consolidated evaluator reproduced all 120 native and normalized synthetic predictions. See the [consolidation measurements](docs/engineering/consolidation.md) for the code-size and complexity checks.
+
 The comparison reports the wrong-version counts under `independent_review.metrics`. Historical replay checks pinned outputs against their recorded digests.
 
 ## Development
@@ -84,9 +87,9 @@ Run the [Python suite](tests/) with `python3 -B -m unittest discover -s tests`. 
 
 ## Roadmap
 
-1. Check every declared coursework state against the pinned adapter using synthetic schema fixtures.
-2. Extend the clause registry with reviewed source captures and migrate legacy checks while preserving fixture outputs.
-3. Freeze a new set of synthetic case families for independent evaluation of exact status, controlling clauses, coverage, and safety.
+1. Add authenticated archival captures and explicit scope and date roles before migrating legacy evidence into the typed authority registry.
+2. Expand the independent synthetic case families for unsupported inputs and capture boundaries.
+3. Measure screen-reader behavior and Lighthouse on the published explorer.
 
 ## License
 

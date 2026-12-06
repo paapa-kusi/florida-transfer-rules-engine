@@ -164,6 +164,7 @@ class FrozenPreservationTests(unittest.TestCase):
     def test_label_free_evaluation_report_is_unchanged_and_promotion_stays_fail_closed(self):
         historical = replay_legacy_sources("evaluation.py")
         live = evaluation.report()
+        self.assertIn("score_typed.py", live["local_sha256"])
         normalize_live_source_fingerprints(self, live, json.loads(historical), "local_sha256")
         self.assertEqual(live, json.loads(historical))
         self.assertEqual(hashlib.sha256(historical).hexdigest(),
@@ -335,6 +336,8 @@ class DevelopmentComparisonTests(unittest.TestCase):
         printed = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/typed_policy_compare.py")],
                                  capture_output=True, check=True, cwd=ROOT).stdout.decode()
         live = json.loads(printed)
+        for path in EVALUATOR_INPUTS:
+            self.assertEqual(live["inputs_sha256"][path], hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), path)
         normalize_live_source_fingerprints(self, live, self.report, "inputs_sha256")
         old_report = cmp_cli.old_script.report()
         old_bytes = (json.dumps(old_report, indent=2, sort_keys=True) + "\n").encode()

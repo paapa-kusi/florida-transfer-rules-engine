@@ -1,0 +1,43 @@
+{
+  "baseline_a20b9aa": {
+    "files": 23,
+    "physical_lines": 5695,
+    "bytes": 298141
+  },
+  "candidate": {
+    "files": 23,
+    "physical_lines": 5682,
+    "bytes": 286959
+  },
+  "python_max_cc": 10,
+  "python_over_cap": [],
+  "javascript_over_cap": [],
+  "paths": [
+    "app.py",
+    "audit.py",
+    "dev_adapter.py",
+    "evaluation.py",
+    "evidence.py",
+    "fixtures.py",
+    "florida.py",
+    "historical.py",
+    "prediction_bridge.py",
+    "retrieval.py",
+    "score_release.py",
+    "score_typed.py",
+    "showcase/app.js",
+    "showcase/explorer/explorer.js",
+    "showcase/explorer/index.html",
+    "showcase/explorer/styles.css",
+    "showcase/export.py",
+    "showcase/index.html",
+    "showcase/shared.js",
+    "showcase/styles.css",
+    "typed_policy.py",
+    "typed_scoring.py",
+    "versions.py"
+  ],
+  "retired_paths": [
+    "scripts/probe_task4_dev_schema.py"
+  ]
+}
