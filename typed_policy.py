@@ -7,15 +7,15 @@ chooses a policy version. Hypothetical facts only; no credit, eligibility or adm
 import _thread
 import json
 from math import isfinite
-import os
 from collections import OrderedDict
 from dataclasses import dataclass, field, replace
 from datetime import date
 from enum import Enum
+from functools import total_ordering
 from pathlib import Path
 from types import MappingProxyType
 
-from evidence import evidence_all, requirement_states
+from evidence import ANY, decide, evidence_all, irsc_excludes_credential, matches, prerequisite_state, requirement_states
 
 REGISTRY_PATH = Path(__file__).parent / "policy/florida-typed-clauses.json"
 SEASONS = {"SPRING": 1, "SUMMER": 2, "FALL": 3}
@@ -134,6 +134,7 @@ ROLE_KINDS = {
 CLAUSE_KEYS = ("clause_id", "source_id", "source_url", "source_sha256", "scope", "subject", "role", "event_kind", "tense",
                "term_kind", "from_term", "applies_onward", "publication_date", "last_modified_date", "source_observed_date",
                "pre_cutoff_artifact_sha256", "provenance_status", "summary")
+REQUIRED_TERM_KINDS = {"UF_PHY2_TERM_RULE": TermKind.APPLICATION, "PARTNER_TERM": TermKind.ENTRY}
 CONTEXT_ONLY_ROLES = ("ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION", "RESCISSION")
 CONTEXT_ROLES = ("PARTNER_TERM", *CONTEXT_ONLY_ROLES[:-1])
 SUPPORTED_QUESTIONS = {
@@ -142,6 +143,7 @@ SUPPORTED_QUESTIONS = {
 }
 
 
+@total_ordering
 @dataclass(frozen=True)
 class Term:
     year: int
@@ -157,15 +159,6 @@ class Term:
 
     def __lt__(self, other):
         return self.order < other.order
-
-    def __le__(self, other):
-        return self.order <= other.order
-
-    def __gt__(self, other):
-        return self.order > other.order
-
-    def __ge__(self, other):
-        return self.order >= other.order
 
     def label(self):
         return f"{self.season.title()} {self.year}"
@@ -358,6 +351,15 @@ def load_facts(text):
     return [FactRecord.from_json(row) for row in data["facts"]]
 
 
+def _unique(values, message):
+    if len(set(values)) != len(values):
+        raise ValueError(message)
+
+
+def _valid_field(value, kind, optional):
+    return type(value) is kind or (optional and value is None)
+
+
 @dataclass(frozen=True)
 class Clause:
     clause_id: str
@@ -383,16 +385,14 @@ class Clause:
         required = {"scope": Scope, "event_kind": EventKind, "tense": Tense, "source_observed_date": date,
                     "applies_onward": bool}
         optional = {"term_kind": TermKind, "from_term": Term, "publication_date": date, "last_modified_date": date}
-        for field, kind in required.items():
-            if type(getattr(self, field)) is not kind:
-                raise ValueError(f"Clause {field} must be {kind.__name__}")
-        for field, kind in optional.items():
+        strings = ("clause_id", "source_id", "source_url", "subject", "role", "provenance_status", "summary")
+        for field, kind in (*required.items(), *((field, str) for field in strings), *optional.items()):
             value = getattr(self, field)
-            if value is not None and type(value) is not kind:
-                raise ValueError(f"Clause {field} must be {kind.__name__} or None")
-        for field in ("clause_id", "source_id", "source_url", "subject", "role", "provenance_status", "summary"):
-            if type(getattr(self, field)) is not str:
-                raise ValueError(f"Clause {field} must be a string")
+            if _valid_field(value, kind, field in optional):
+                continue
+            label = "a string" if kind is str else kind.__name__
+            suffix = " or None" if field in optional else ""
+            raise ValueError(f"Clause {field} must be {label}{suffix}")
         if self.role not in CONTEXT_ONLY_ROLES and not self.source_id.strip():
             raise ValueError("Clause source_id is required for controlling evidence")
         if self.source_sha256 is not None and not _is_sha256(self.source_sha256):
@@ -440,50 +440,67 @@ class Checklist:
         # would otherwise read as vacuously ruled out (all([]) is true) or vacuously complete.
         if not isinstance(self.list_complete, bool):
             raise ValueError("list_complete must be true or false")
-        if not isinstance(self.scope, Scope) or any(not isinstance(v, str) or not v for v in (
-                self.checklist_id, self.subject, self.course_list_clause_id, self.term_clause_id)) or not isinstance(self.source_span, str):
+        identity = (self.checklist_id, self.subject, self.course_list_clause_id, self.term_clause_id)
+        if not isinstance(self.scope, Scope) or not all(map(_nonempty_string, identity)) or not isinstance(self.source_span, str):
             raise ValueError("checklist identity fields must be a Scope and non-empty strings")
         if not isinstance(self.requirements, tuple) or not self.requirements:
             raise ValueError("checklist needs a tuple of at least one requirement")
-        names = []
-        for item in self.requirements:
-            if not isinstance(item, tuple) or len(item) != 2 or not isinstance(item[0], str) or not item[0]:
-                raise ValueError("requirement must be a (requirement_id, alternatives) pair")
-            name, alternatives = item
-            if not isinstance(alternatives, tuple) or not alternatives or any(not isinstance(alt, tuple) or not alt for alt in alternatives):
-                raise ValueError(f"{name}: requirement needs at least one non-empty alternative")
-            for alt in alternatives:
-                for code in alt:
-                    _course_code(code)
-                if len(set(alt)) != len(alt):
-                    raise ValueError(f"{name}: an alternative lists a course twice")
-            names.append(name)
-        if len(set(names)) != len(names):
-            raise ValueError("Duplicate requirement_id in checklist")
-        for field_name in ("list_only_requirements", "incomplete_alternatives"):
-            value = getattr(self, field_name)
-            if not isinstance(value, tuple) or any(item not in names for item in value) or len(set(value)) != len(value):
-                raise ValueError(f"{field_name} must name each known requirement at most once")
+        names = [_validate_requirement(item) for item in self.requirements]
+        _unique(names, "Duplicate requirement_id in checklist")
+        for field in _CHECKLIST_OPTIONAL:
+            _validate_requirement_ids(field, getattr(self, field), names)
 
     @staticmethod
     def from_json(row):
         _exact_keys(row, ("checklist_id", "scope", "subject", "course_list_clause_id", "term_clause_id", "list_complete",
-                          "requirements", "source_span"), "checklist", optional=("list_only_requirements", "incomplete_alternatives"))
+                          "requirements", "source_span"), "checklist", optional=_CHECKLIST_OPTIONAL)
         if not isinstance(row["requirements"], list):
             raise ValueError("checklist requirements must be a list")
-        requirements = []
-        for item in row["requirements"]:
-            _exact_keys(item, ("requirement_id", "alternatives"), "requirement")
-            if not isinstance(item["alternatives"], list) or any(not isinstance(alt, list) for alt in item["alternatives"]):
-                raise ValueError("alternatives must be a list of lists of course codes")
-            requirements.append((item["requirement_id"], tuple(map(tuple, item["alternatives"]))))
-        extra = {}
-        for key in ("list_only_requirements", "incomplete_alternatives"):
-            if key in row and (not isinstance(row[key], list) or any(not isinstance(i, str) for i in row[key])):
-                raise ValueError(f"{key} must be a list of requirement ids")
-            extra[key] = tuple(row.get(key, ()))
         return Checklist(row["checklist_id"], _enum(Scope, row["scope"]), row["subject"], row["course_list_clause_id"],
-                         row["term_clause_id"], row["list_complete"], tuple(requirements), row["source_span"], **extra)
+                         row["term_clause_id"], row["list_complete"], tuple(map(_parse_requirement, row["requirements"])),
+                         row["source_span"], **{key: _parse_requirement_ids(row, key) for key in _CHECKLIST_OPTIONAL})
+
+
+_CHECKLIST_OPTIONAL = ("list_only_requirements", "incomplete_alternatives")
+
+
+def _nonempty_string(value):
+    return isinstance(value, str) and bool(value)
+
+
+def _validate_requirement(item):
+    if not isinstance(item, tuple) or len(item) != 2 or not _nonempty_string(item[0]):
+        raise ValueError("requirement must be a (requirement_id, alternatives) pair")
+    name, alternatives = item
+    if not isinstance(alternatives, tuple) or not alternatives:
+        raise ValueError(f"{name}: requirement needs at least one non-empty alternative")
+    for alt in alternatives:
+        if not isinstance(alt, tuple) or not alt:
+            raise ValueError(f"{name}: requirement needs at least one non-empty alternative")
+        for code in alt:
+            _course_code(code)
+        _unique(alt, f"{name}: an alternative lists a course twice")
+    return name
+
+
+def _validate_requirement_ids(field, value, names):
+    if not isinstance(value, tuple) or any(item not in names for item in value) or len(set(value)) != len(value):
+        raise ValueError(f"{field} must name each known requirement at most once")
+
+
+def _parse_requirement(item):
+    _exact_keys(item, ("requirement_id", "alternatives"), "requirement")
+    alternatives = item["alternatives"]
+    if not isinstance(alternatives, list) or any(not isinstance(alt, list) for alt in alternatives):
+        raise ValueError("alternatives must be a list of lists of course codes")
+    return item["requirement_id"], tuple(map(tuple, alternatives))
+
+
+def _parse_requirement_ids(row, key):
+    values = row.get(key, [])
+    if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+        raise ValueError(f"{key} must be a list of requirement ids")
+    return tuple(values)
 
 
 @dataclass(frozen=True)
@@ -505,6 +522,10 @@ class Artifact:
         return hashlib.sha256(self.content).hexdigest()
 
 
+def _exclude_inapplicable(applicable, rescission_gate, unverified):
+    return (rescission_gate or unverified) and not applicable
+
+
 class Registry:
     def __init__(self, clauses, checklists=(), artifacts=(), *, unresolved_controls=(),
                  archive_only=(), reviewed_archive_ids=None):
@@ -521,14 +542,17 @@ class Registry:
                 raise ValueError("The same artifact bytes carry two capture dates")
         self._artifacts = MappingProxyType(by_hash)
         ids = [clause.clause_id for clause in self.clauses]
-        if len(ids) != len(set(ids)):
-            raise ValueError("Duplicate clause_id in registry")
+        _unique(ids, "Duplicate clause_id in registry")
         for clause in self.clauses:
             if ROLE_KINDS.get(clause.role) != clause.event_kind:
                 raise ValueError(f"{clause.clause_id}: role {clause.role} cannot carry authority {clause.event_kind.name}")
 
     def find(self, scope, subject, role):
-        return [c for c in self.clauses if (c.scope, c.subject, c.role) == (scope, subject, role)]
+        return self._find(self.clauses, scope, subject, role)
+
+    @staticmethod
+    def _find(clauses, scope, subject, role):
+        return [c for c in clauses if matches((scope, subject, role), (c.scope, c.subject, c.role))]
 
     def visible(self, fact, role):
         visible, exclusions, _ = self._evidence(fact, role)
@@ -560,54 +584,53 @@ class Registry:
         visible, exclusions, missing = [], [], []
         cutoff = fact.effective_cutoff
         clauses = self.find(fact.scope, fact.subject, role)
-        unresolved = set()
-        if require_exact or rescission_gate:
-            for clause in self._unresolved_controls:
-                if (clause.scope, clause.subject, clause.role) == (fact.scope, fact.subject, role):
-                    clauses.append(clause)
-                    unresolved.add(clause.clause_id)
+        check_wording = require_exact or rescission_gate
+        pending = self._find(self._unresolved_controls, fact.scope, fact.subject, role) if check_wording else ()
+        clauses.extend(pending)
+        unresolved = {c.clause_id for c in pending}
         for clause in clauses:
             applicable = self._potentially_applies(clause, fact)
             unverified = clause.clause_id in unresolved
-            if (rescission_gate or unverified) and not applicable:
+            if _exclude_inapplicable(applicable, rescission_gate, unverified):
                 continue
             usable, note = self._visibility(clause, cutoff)
-            if applicable and (require_exact or rescission_gate):
-                unavailable = (note in ("SOURCE_MODIFIED_AFTER_CUTOFF", "ARCHIVE_NOT_AVAILABLE_AT_CUTOFF")
-                               or (require_exact and note == "SOURCE_NOT_YET_OBSERVED"))
-                # An undated reviewed source can be unresolved without proving availability.
-                missing_capture = unverified and note != "SOURCE_NOT_YET_PUBLISHED"
-                later_capture = (require_exact and usable and clause.source_observed_date > cutoff
-                                 and self.verified_artifact(clause, cutoff) is None)
-                if unavailable or missing_capture or later_capture:
-                    if unavailable:
-                        missing.append(note)
-                    missing.append(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{clause.clause_id}")
-                    continue
-            if usable:
+            unavailable = self._missing_wording(clause, cutoff, note, require_exact, unverified) if (applicable, check_wording) == (True, True) else ()
+            if unavailable:
+                missing.extend(unavailable)
+            elif usable:
                 visible.append(clause)
             elif note not in exclusions:
                 exclusions.append(note)
         return visible, tuple(exclusions), tuple(dict.fromkeys(missing))
 
+    def _missing_wording(self, clause, cutoff, note, require_exact, unverified):
+        marker = f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{clause.clause_id}"
+        unavailable = ("SOURCE_MODIFIED_AFTER_CUTOFF", "ARCHIVE_NOT_AVAILABLE_AT_CUTOFF")
+        if note in unavailable or (require_exact and note == "SOURCE_NOT_YET_OBSERVED"):
+            return note, marker
+        if unverified and note != "SOURCE_NOT_YET_PUBLISHED":
+            return (marker,)
+        if require_exact and note is None and self._later_unverified_snapshot(clause, cutoff):
+            return (marker,)
+        return ()
+
+    def _later_unverified_snapshot(self, clause, cutoff):
+        return clause.source_observed_date > cutoff and self.verified_artifact(clause, cutoff) is None
+
     def _visibility(self, clause, cutoff):
-        """(usable, note). Published or observed by the cutoff, and not modified after it unless the registry holds an
-        authenticated pre-cutoff artifact for the clause (see verified_artifact; a digest alone is not one).
-        A modification date after the cutoff means the wording at the cutoff is unknown.
-        The cutoff is always the fact's effective cutoff. A verified artifact can establish availability without an
-        issuer publication date. A known later publication still excludes the clause."""
-        if clause.publication_date is not None and clause.publication_date > cutoff:
+        """Authenticate availability at the cutoff using dates or a verified capture."""
+        published = clause.publication_date
+        if published is not None and published > cutoff:
             return False, "SOURCE_NOT_YET_PUBLISHED"
-        if clause.publication_date is None and clause.source_observed_date > cutoff \
-                and self.verified_artifact(clause, cutoff) is None:
+        if self.verified_artifact(clause, cutoff) is not None:
+            return True, None
+        if published is None and clause.source_observed_date > cutoff:
             return False, "SOURCE_NOT_YET_OBSERVED"
-        if clause.clause_id in self._archive_only and self.verified_artifact(clause, cutoff) is None:
+        if clause.clause_id in self._archive_only:
             return False, "ARCHIVE_NOT_AVAILABLE_AT_CUTOFF"
-        if clause.last_modified_date and clause.last_modified_date > cutoff \
-                and self.verified_artifact(clause, cutoff) is None:
+        if clause.last_modified_date and clause.last_modified_date > cutoff:
             return False, "SOURCE_MODIFIED_AFTER_CUTOFF"
         return True, None
-
 
     def checklist(self, scope, subject):
         found = [c for c in self.checklists if (c.scope, c.subject) == (scope, subject)]
@@ -623,11 +646,9 @@ class Registry:
         if self._reviewed_archive_ids is not None and clause.clause_id not in self._reviewed_archive_ids:
             return None
         artifact = self._artifacts.get(digest) if isinstance(digest, str) else None
-        if artifact is None or artifact.captured_date > cutoff:
-            return None
-        if clause.publication_date is not None and artifact.captured_date < clause.publication_date:
-            return None
-        return artifact
+        if artifact and (clause.publication_date or date.min) <= artifact.captured_date <= cutoff:
+            return artifact
+        return None
 
 
 # Parsed registries are kept by exact file bytes, so a changed file can never be served stale, whatever its size or
@@ -645,32 +666,23 @@ def _parse_registry(raw):
 
 
 def _read_bytes(path):
-    """The whole file, read to EOF. Plain os calls: the per-call file read is the only cost left on a cache hit."""
-    fd = os.open(path, os.O_RDONLY)
-    try:
-        chunks = []
-        while chunk := os.read(fd, 1 << 16):
-            chunks.append(chunk)
-    finally:
-        os.close(fd)
-    return b"".join(chunks)
+    with open(path, "rb") as handle:
+        return handle.read()
 
 
 def default_registry():
     raw = _read_bytes(REGISTRY_PATH)
     with _cache_lock:
-        parsed = _cache.get(raw)
-        if parsed is not None:
+        if raw in _cache:
             _cache.move_to_end(raw)
-    if parsed is None:
-        registry = Registry(*_parse_registry(raw))  # raises before anything is stored
-        parsed = (registry.clauses, registry.checklists)
-        with _cache_lock:
-            # Another thread may have stored the same bytes while this one parsed. Keep that entry, refresh it as most recent.
-            parsed = _cache.setdefault(raw, parsed)
-            _cache.move_to_end(raw)
-            while len(_cache) > _CACHE_SIZE:
-                _cache.popitem(last=False)
+            return Registry(*_cache[raw])
+    registry = Registry(*_parse_registry(raw))
+    with _cache_lock:
+        # Parsing is outside the lock. Prefer a concurrently stored entry and refresh its recency.
+        parsed = _cache.setdefault(raw, (registry.clauses, registry.checklists))
+        _cache.move_to_end(raw)
+        while len(_cache) > _CACHE_SIZE:
+            _cache.popitem(last=False)
     return Registry(*parsed)
 
 
@@ -705,17 +717,15 @@ class Output:
 
 
 def _after_date(term, when):
-    """True only when the whole term is certainly later than the date; terms carry no calendar dates here."""
+    # Terms carry no calendar dates. Only a later year proves the entire term follows the date.
     return term.year > when.year
 
 
-def _stamp(clause, fact):
-    notes = []
-    if clause.publication_date is None:
-        notes.append("PUBLICATION_DATE_UNKNOWN")
-    if clause.tense is Tense.PRESENT_TENSE:
-        notes.append("PRESENT_TENSE_SOURCE")
-    return notes
+def _stamp(clause):
+    return tuple(note for included, note in (
+        (clause.publication_date is None, "PUBLICATION_DATE_UNKNOWN"),
+        (clause.tense is Tense.PRESENT_TENSE, "PRESENT_TENSE_SOURCE"),
+    ) if included)
 
 
 class _ControlUnavailable(Exception):
@@ -740,20 +750,22 @@ class _Run:
         # One entry per clause, never a controlling clause, whatever the caller assembled.
         context = list({c.clause_id: c for c in context if c.clause_id not in cited}.values())
         qualifiers = tuple(qualifiers)
-        by_id = {c.clause_id: c for c in self.registry.clauses}
-        cutoff = self.fact.effective_cutoff
-        # The clause's own snapshot date, not the fact's, decides. Controlling and context clauses are labeled apart.
-        qualifiers += tuple(f"CONTROLLING_SNAPSHOT_AFTER_CUTOFF:{i}" for i in sorted(cited)
-                            if i in by_id and by_id[i].source_observed_date > cutoff
-                            and self.registry.verified_artifact(by_id[i], cutoff) is None)
-        qualifiers += tuple(f"CONTEXT_SNAPSHOT_AFTER_CUTOFF:{c.clause_id}" for c in sorted(context, key=lambda c: c.clause_id)
-                            if c.source_observed_date > cutoff)
-        if self.fact.effective_cutoff < self.fact.evaluation_date:
-            qualifiers += ("EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE",)
+        qualifiers += self._snapshot_notes(cited, context)
         return Output(
             self.fact.case_id, status, reason, tuple(sorted(cited)), tuple(sorted(c.clause_id for c in context)),
             tuple(sorted((c.clause_id, c.event_kind.name) for c in context)), temporal, tuple(dict.fromkeys(qualifiers)),
             tuple(unsupported), self.unevaluated, text)
+
+    def _snapshot_notes(self, cited, context):
+        cutoff = self.fact.effective_cutoff
+        controls = sorted(self.registry.clauses, key=lambda c: c.clause_id)
+        notes = [f"CONTROLLING_SNAPSHOT_AFTER_CUTOFF:{c.clause_id}" for c in controls
+                 if c.clause_id in cited and self.registry._later_unverified_snapshot(c, cutoff)]
+        notes.extend(f"CONTEXT_SNAPSHOT_AFTER_CUTOFF:{c.clause_id}" for c in sorted(context, key=lambda c: c.clause_id)
+                     if c.source_observed_date > cutoff)
+        if cutoff < self.fact.evaluation_date:
+            notes.append("EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE")
+        return tuple(notes)
 
     def abstain(self, reason, qualifiers=(), unsupported=(), context=(), text=""):
         return self.out(Status.ABSTAIN, reason, qualifiers=qualifiers, unsupported=unsupported, context=context, text=text)
@@ -772,43 +784,42 @@ class _Run:
 
     def controls(self, *roles):
         """Check every required role before choosing a clause or reporting a conflict."""
-        checks = []
-        for role in roles:
-            visible, exclusions, missing = self.registry._evidence(self.fact, role, require_exact=self.exact_evidence)
-            applicable = [clause for clause in visible if self.registry._potentially_applies(clause, self.fact)]
-            checks.append((role, visible, applicable, exclusions or ("SOURCE_MISSING:" + role,), missing))
+        checks = [self._control(role) for role in roles]
         incomplete = [(role, visible, exclusions, missing)
                       for role, visible, applicable, exclusions, missing in checks if missing or not applicable]
         if self.exact_evidence and incomplete:
-            notes = []
-            for role, visible, exclusions, missing in incomplete:
-                if missing:
-                    notes.extend(missing)
-                else:
-                    notes.append(f"EXACT_REQUIRED_CONTROL_UNAVAILABLE:{role}")
-                    if not visible:
-                        notes.extend(exclusions)
-            if len(incomplete) == 1:
-                _, visible, _, missing = incomplete[0]
-                if len(visible) == 1 and not missing:
-                    raise self._inapplicable(visible[0], tuple(notes))
-            raise _ControlUnavailable(notes, text="Required controlling wording is unavailable at the evidence cutoff.")
+            self._reject_incomplete(incomplete)
         candidates = {role: applicable for role, _, applicable, _, _ in checks}
         self._require_term_scope(candidates)
         if not incomplete:
             self.authority_established = self._bind_checklist(candidates)
+        return [self._select_control(*check[:4]) for check in checks]
 
-        selected = []
-        for role, visible, applicable, exclusions, _ in checks:
-            if len(applicable) > 1:
-                raise _Conflict(role, applicable)
-            if applicable:
-                selected.append((applicable[0], ()))
-            elif len(visible) == 1:
-                raise self._inapplicable(visible[0])
-            else:
-                selected.append((None, ("NO_APPLICABLE_CONTROL:" + role,) if visible else exclusions))
-        return selected
+    def _control(self, role):
+        visible, exclusions, missing = self.registry._evidence(self.fact, role, require_exact=self.exact_evidence)
+        applicable = [c for c in visible if self.registry._potentially_applies(c, self.fact)]
+        return role, visible, applicable, exclusions or ("SOURCE_MISSING:" + role,), missing
+
+    def _reject_incomplete(self, incomplete):
+        notes = []
+        for role, visible, exclusions, missing in incomplete:
+            notes.extend(missing or (f"EXACT_REQUIRED_CONTROL_UNAVAILABLE:{role}",))
+            if not missing and not visible:
+                notes.extend(exclusions)
+        if len(incomplete) == 1:
+            _, visible, _, missing = incomplete[0]
+            if len(visible) == 1 and not missing:
+                raise self._inapplicable(visible[0], tuple(notes))
+        raise _ControlUnavailable(notes, text="Required controlling wording is unavailable at the evidence cutoff.")
+
+    def _select_control(self, role, visible, applicable, exclusions):
+        if len(applicable) > 1:
+            raise _Conflict(role, applicable)
+        if applicable:
+            return applicable[0], ()
+        if len(visible) == 1:
+            raise self._inapplicable(visible[0])
+        return None, ("NO_APPLICABLE_CONTROL:" + role,) if visible else exclusions
 
     def _require_term_scope(self, candidates):
         for role, clauses in candidates.items():
@@ -826,9 +837,8 @@ class _Run:
         if self.fact.question is not Question.REQUIRED_COURSE_CHECKLIST or "UF_COURSE_LIST" not in candidates:
             return True
         checklist = self.registry.checklist(self.fact.scope, self.fact.subject)
-        if checklist is not None and all(any(c.clause_id == clause_id for c in candidates[role])
-                                         for role, clause_id in (("UF_COURSE_LIST", checklist.course_list_clause_id),
-                                                                 ("UF_PHY2_TERM_RULE", checklist.term_clause_id))):
+        if checklist and all(any(c.clause_id == clause_id for c in candidates[role]) for role, clause_id in (
+                ("UF_COURSE_LIST", checklist.course_list_clause_id), ("UF_PHY2_TERM_RULE", checklist.term_clause_id))):
             self.checklist = checklist
             return True
         if self.exact_evidence:
@@ -837,16 +847,10 @@ class _Run:
         return False
 
     def _unproven_term(self, clause):
-        required_kind = {"UF_PHY2_TERM_RULE": TermKind.APPLICATION, "PARTNER_TERM": TermKind.ENTRY}.get(clause.role)
-        if required_kind is not None and (clause.term_kind is not required_kind or clause.from_term is None):
-            return _ControlUnavailable(("RULE_TERM_NOT_ESTABLISHED",))
-        if clause.term_kind is TermKind.UNKNOWN or (clause.from_term is not None and clause.term_kind is None):
+        if _unproven_clause_term(clause):
             return _ControlUnavailable(("RULE_TERM_NOT_ESTABLISHED",))
         if clause.term_kind is not None and self.fact.term_kind is TermKind.UNKNOWN:
-            if clause.role == "UF_COURSE_LIST":
-                return _ControlUnavailable(("COURSE_LIST_TERM_KIND_MISMATCH",), Reason.TERM_KIND_MISMATCH)
-            return _ControlUnavailable((f"RULE_KEYED_TO_{clause.term_kind.name}_TERM",), Reason.TERM_KIND_MISMATCH,
-                                       "The rule is keyed to a different kind of term; the kind is not inferred.")
+            return _term_kind_mismatch(clause)
         if clause.from_term is not None and self.fact.target_term is None:
             return _ControlUnavailable(("TARGET_TERM_MISSING",))
         return None
@@ -857,13 +861,10 @@ class _Run:
         if reason is None:
             return _ControlUnavailable(qualifiers + ("OBSERVATION_DATE_MISMATCH",),
                                        text="A present-tense page supports only the date it was observed.")
-        if role == "PARTNER_TERM" or (role == "UF_PHY2_TERM_RULE" and clause.term_kind is not TermKind.APPLICATION):
+        if role == "PARTNER_TERM" or (role in REQUIRED_TERM_KINDS and clause.term_kind is not REQUIRED_TERM_KINDS[role]):
             return _ControlUnavailable(qualifiers + ("RULE_TERM_NOT_ESTABLISHED",))
         if reason is Reason.TERM_KIND_MISMATCH:
-            if role == "UF_COURSE_LIST":
-                return _ControlUnavailable(qualifiers + ("COURSE_LIST_TERM_KIND_MISMATCH",), reason)
-            return _ControlUnavailable(qualifiers + (f"RULE_KEYED_TO_{clause.term_kind.name}_TERM",), reason,
-                                       "The rule is keyed to a different kind of term; the kind is not inferred.")
+            return _term_kind_mismatch(clause, qualifiers)
         if reason is Reason.UNKNOWN_VERSION:
             if role == "UF_COURSE_LIST":
                 return _ControlUnavailable(qualifiers + ("BEFORE_COURSE_LIST_FIRST_TERM",), reason)
@@ -885,6 +886,21 @@ class _Run:
                                           text="The question or its required facts are outside this evaluator's modeled input.")
 
 
+def _unproven_clause_term(clause):
+    required = REQUIRED_TERM_KINDS.get(clause.role)
+    if required is not None:
+        return clause.term_kind is not required or clause.from_term is None
+    return clause.term_kind is TermKind.UNKNOWN or (clause.from_term is not None and clause.term_kind is None)
+
+
+def _term_kind_mismatch(clause, qualifiers=()):
+    reason = Reason.TERM_KIND_MISMATCH
+    if clause.role == "UF_COURSE_LIST":
+        return _ControlUnavailable(qualifiers + ("COURSE_LIST_TERM_KIND_MISMATCH",), reason)
+    return _ControlUnavailable(qualifiers + (f"RULE_KEYED_TO_{clause.term_kind.name}_TERM",), reason,
+                               "The rule is keyed to a different kind of term; the kind is not inferred.")
+
+
 def course_completion(statuses):
     """Combine required components using complete, missing and indeterminate evidence."""
     return evidence_all([COURSE_EVIDENCE.get(status) for status in statuses])
@@ -895,7 +911,7 @@ def _restricted_major(run):
     if fact.modality is Modality.ONLINE:
         redirect = run.required_clause("MODALITY_REDIRECT", "Online modality is stated but its redirect clause is not visible.")
         return run.out(Status.ABSTAIN, Reason.OUT_OF_SCOPE, cited=(redirect.clause_id,), temporal="term_rule",
-                       qualifiers=_stamp(redirect, fact), text="The residential rule does not establish online criteria.")
+                       qualifiers=_stamp(redirect), text="The residential rule does not establish online criteria.")
     if fact.modality is not Modality.RESIDENTIAL:
         return run.applicability_failure(Reason.INSUFFICIENT_EVIDENCE, ("MODALITY_NOT_ESTABLISHED",),
                                          text="Residential modality is not established.")
@@ -905,66 +921,73 @@ def _restricted_major(run):
     if fact.target_term is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("TARGET_TERM_MISSING",))
     cited = (courses.clause_id, rule.clause_id)
-    notes = tuple(dict.fromkeys(_stamp(courses, fact) + _stamp(rule, fact)))
+    notes = tuple(dict.fromkeys(_stamp(courses) + _stamp(rule)))
     if _after_date(fact.target_term, fact.reference_date):
         notes += ("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED",)
     if fact.question is Question.REQUIRED_COURSE_CHECKLIST:
         return _checklist(run, courses, rule, cited, notes)
-    completed = course_completion((fact.physics_ii_lecture, fact.physics_ii_lab))
-    if completed is False:
-        return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule", qualifiers=("APPLICATION_TERM_RULE",) + notes,
-                       text="A required Physics II lecture or lab is missing; this is decisive without the unmodeled criteria.")
-    if completed is None:
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",),
-                           text="Physics II lecture and lab completion is not established.")
-    if fact.question is Question.SELECTED_PHYSICS_II_LAB:
-        return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=("SELECTED_CHECK_ONLY", "APPLICATION_TERM_RULE") + notes,
-                       text="Only the selected Physics II lecture and lab check is met.")
-    return run.unsupported_question()
+    return _physics_requirement(run, cited, notes)
+
+
+def _physics_requirement(run, cited, notes):
+    fact = run.fact
+    state = prerequisite_state(course_completion((fact.physics_ii_lecture, fact.physics_ii_lab)))
+    status, qualifiers, text = decide((
+        (("missing", ANY), (Status.NOT_MET, (), "A required Physics II lecture or lab is missing; this is decisive without the unmodeled criteria.")),
+        (("unknown", ANY), (Status.ABSTAIN, ("COMPLETION_NOT_ESTABLISHED",), "Physics II lecture and lab completion is not established.")),
+        (("complete", Question.SELECTED_PHYSICS_II_LAB), (Status.MET, ("SELECTED_CHECK_ONLY",), "Only the selected Physics II lecture and lab check is met.")),
+        ((ANY, ANY), (None, (), "")),
+    ), state, fact.question)
+    if status is None:
+        return run.unsupported_question()
+    if status is Status.ABSTAIN:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, qualifiers, text=text)
+    return run.out(status, cited=cited, temporal="application_term_rule",
+                   qualifiers=qualifiers + ("APPLICATION_TERM_RULE",) + notes, text=text)
+
+
+_CHECKLIST_SCOPE = ("SELECTED_CHECK_ONLY", "COURSE_CHECKLIST_ONLY", "APPLICATION_TERM_RULE")
 
 
 def _checklist(run, courses, rule, cited, notes):
-    """Selected check only: the explicit required-course list. It never answers MINIMUM_CRITERIA and never reads GPA,
-    credit, grade or admission facts. A requirement is met by one wholly complete alternative, ruled out when every
-    listed alternative has a missing component, and open otherwise."""
-    fact = run.fact
     checklist = run.checklist
     if checklist is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("CHECKLIST_NOT_REGISTERED",),
                            text="No registered checklist is bound to the visible course-list and term clauses.")
-    states = requirement_states(checklist.requirements, lambda code: COURSE_EVIDENCE.get(fact.course_status(code)))
-    ruled_out = [name for name, completed in states.items() if completed is False]
-    # Ruled out is only decisive when the listed alternatives are known to be all of them.
+    states = requirement_states(checklist.requirements, lambda code: COURSE_EVIDENCE.get(run.fact.course_status(code)))
+    ruled_out = [name for name, complete in states.items() if complete is False]
     unmet = [name for name in ruled_out if name not in checklist.incomplete_alternatives]
-    base = ("SELECTED_CHECK_ONLY", "COURSE_CHECKLIST_ONLY", "APPLICATION_TERM_RULE")
     if unmet:
-        # Least controlling set. A shortfall in a requirement the course list settles alone needs only that clause,
-        # and it is sufficient even when a term-dependent requirement is also short. Otherwise, or when the
-        # checklist does not say which requirements are list-only, both clauses control.
-        alone = [name for name in unmet if name in checklist.list_only_requirements]
-        if alone:
-            # Only the course list is controlling, so only its own notes are unprefixed. The term clause's notes and the
-            # application-term gate it enforced are reported as that context clause's, never as controlling.
-            rule_notes = _stamp(rule, fact) + (["FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"] if "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED" in notes else [])
-            return run.out(Status.NOT_MET, cited=(courses.clause_id,), context=(rule,), temporal="application_term_rule",
-                           qualifiers=base[:2] + tuple(f"UNMET:{name}" for name in unmet) + tuple(_stamp(courses, fact))
-                           + (f"CONTEXT:{rule.clause_id}:APPLICATION_TERM_RULE",) + tuple(f"CONTEXT:{rule.clause_id}:{n}" for n in rule_notes),
-                           text="Every listed alternative for at least one required course has a missing component; the course list alone settles this "
-                                "negative, and the term clause is context. This is decisive for the course list only.")
+        return _checklist_shortfall(run, courses, rule, cited, notes, unmet)
+    qualifiers, text = decide((
+        ((True, ANY, ANY), (("ALTERNATIVES_NOT_KNOWN_COMPLETE",) + tuple(f"OPEN:{name}" for name in ruled_out),
+                            "Every listed alternative is ruled out, but the alternatives are not known to be all of them, so this is not a negative.")),
+        ((False, True, ANY), (("COMPLETION_NOT_ESTABLISHED",),
+                              "At least one required course has no wholly complete listed alternative and none is ruled out.")),
+        ((False, False, False), (("COURSE_LIST_NOT_KNOWN_COMPLETE",),
+                                 "The registered course list is not known to be the whole list, so completing it is not a positive.")),
+        ((False, False, True), ((), "Every course on the explicit required-course list is complete. No GPA, grade, credit or admission result is determined.")),
+    ), bool(ruled_out), None in states.values(), checklist.list_complete)
+    if qualifiers:
+        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, qualifiers, text=text)
+    return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=_CHECKLIST_SCOPE + notes, text=text)
+
+
+def _checklist_shortfall(run, courses, rule, cited, notes, unmet):
+    # A list-only shortfall needs only the course-list clause. Preserve the term gate as context.
+    failures = tuple(f"UNMET:{name}" for name in unmet)
+    text = "Every listed alternative for at least one required course has a missing component; "
+    if set(unmet).isdisjoint(run.checklist.list_only_requirements):
         return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule",
-                       qualifiers=base + tuple(f"UNMET:{name}" for name in unmet) + notes,
-                       text="Every listed alternative for at least one required course has a missing component; this is decisive for the course list only.")
-    if ruled_out:
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("ALTERNATIVES_NOT_KNOWN_COMPLETE",) + tuple(f"OPEN:{name}" for name in ruled_out),
-                           text="Every listed alternative is ruled out, but the alternatives are not known to be all of them, so this is not a negative.")
-    if None in states.values():
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COMPLETION_NOT_ESTABLISHED",),
-                           text="At least one required course has no wholly complete listed alternative and none is ruled out.")
-    if not checklist.list_complete:
-        return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("COURSE_LIST_NOT_KNOWN_COMPLETE",),
-                           text="The registered course list is not known to be the whole list, so completing it is not a positive.")
-    return run.out(Status.MET, cited=cited, temporal="application_term_rule", qualifiers=base + notes,
-                   text="Every course on the explicit required-course list is complete. No GPA, grade, credit or admission result is determined.")
+                       qualifiers=_CHECKLIST_SCOPE + failures + notes,
+                       text=text + "this is decisive for the course list only.")
+    rule_notes = ["APPLICATION_TERM_RULE", *_stamp(rule)]
+    if "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED" in notes:
+        rule_notes.append("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED")
+    context = tuple(f"CONTEXT:{rule.clause_id}:{note}" for note in rule_notes)
+    return run.out(Status.NOT_MET, cited=(courses.clause_id,), context=(rule,), temporal="application_term_rule",
+                   qualifiers=_CHECKLIST_SCOPE[:2] + failures + _stamp(courses) + context,
+                   text=text + "the course list alone settles this negative, and the term clause is context. This is decisive for the course list only.")
 
 
 def _sensitivity(run):
@@ -1009,48 +1032,61 @@ def _award_state(fact):
     return "UNKNOWN"
 
 
+_PARTNER_OBSERVATION = {
+    "limited": ("GUARANTEE_AND_PROGRAM_SCOPE", Status.NOT_IN_SCOPE_OF_ROUTE,
+                ("LIMITED_ACCESS_BOUNDARY", "PROGRAM_OUTCOME_UNKNOWN"),
+                "The route guarantee does not establish admission to a limited-access program; the program outcome is unknown."),
+    "excluded": ("AS_NONE", Status.CREDENTIAL_OUTSIDE_ROUTE, (),
+                 "As of the observation date no IRSC A.S. program qualifies. Nothing is said about a later award or application."),
+    "awarded": ("GUARANTEE_AND_PROGRAM_SCOPE", Status.ROUTE_DOCUMENTED,
+                ("LIMITED_ACCESS_BOUNDARY", "CONSISTENT_WITH_UNIVERSITY_POLICY"),
+                "The A.A. falls within the stated route scope as of the observation date. This is not admission."),
+}
+
+
 def _institution_partner(run):
     fact = run.fact
     limited = fact.program_access is ProgramAccess.LIMITED_ACCESS
-    if fact.question is Question.LIMITED_ACCESS_ADMISSION or (fact.question is Question.CREDENTIAL_QUALIFIES and limited):
-        if not limited:
-            return run.applicability_failure(Reason.INSUFFICIENT_EVIDENCE, ("PROGRAM_ACCESS_NOT_ESTABLISHED",),
-                                             context=run.context())
-        if fact.question_as_of is AsOf.TARGET_TERM:
-            return _later_term_limit(run, sensitivity=True)
-        clause = run.required_clause("GUARANTEE_AND_PROGRAM_SCOPE")
-        return run.out(Status.NOT_IN_SCOPE_OF_ROUTE, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
-                       qualifiers=("LIMITED_ACCESS_BOUNDARY", "PROGRAM_OUTCOME_UNKNOWN") + tuple(_stamp(clause, fact)),
-                       text="The route guarantee does not establish admission to a limited-access program; the program outcome is unknown.")
-    if fact.question is Question.CREDENTIAL_QUALIFIES:
-        return _credential(run)
-    return _partner_route(run)
+    action = decide((
+        ((Question.PARTNER_ROUTE, ANY, ANY), "partner"),
+        ((Question.LIMITED_ACCESS_ADMISSION, False, ANY), "access-unknown"),
+        ((ANY, ANY, False), "later"),
+        ((ANY, True, True), "limited"),
+        ((ANY, False, True), "credential"),
+    ), fact.question, limited, fact.question_as_of is AsOf.OBSERVATION_DATE)
+    if action == "access-unknown":
+        return run.applicability_failure(Reason.INSUFFICIENT_EVIDENCE, ("PROGRAM_ACCESS_NOT_ESTABLISHED",), context=run.context())
+    if action == "later":
+        return _later_term_limit(run, sensitivity=True)
+    if action == "limited":
+        return _partner_observation(run, action)
+    return {"partner": _partner_route, "credential": _credential}[action](run)
+
+
+def _partner_observation(run, outcome, *, notes=()):
+    role, status, qualifiers, text = _PARTNER_OBSERVATION[outcome]
+    clause = run.required_clause(role)
+    return run.out(status, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
+                   qualifiers=notes + qualifiers + _stamp(clause), text=text)
 
 
 def _credential(run):
     fact = run.fact
     kind = fact.award.kind
-    if fact.question_as_of is not AsOf.OBSERVATION_DATE:
-        return _later_term_limit(run, sensitivity=True)
-    if kind in (AwardKind.AS_ARTICULATED, AwardKind.AS_OTHER):
-        clause = run.required_clause("AS_NONE")
-        notes = ["FUTURE_AWARD_CLAIM"] if _award_state(fact) == "FUTURE" or (
-            fact.award.award_term is not None and _after_date(fact.award.award_term, fact.reference_date)) else []
-        return run.out(Status.CREDENTIAL_OUTSIDE_ROUTE, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
-                       qualifiers=tuple(notes) + tuple(_stamp(clause, fact)),
-                       text="As of the observation date no IRSC A.S. program qualifies. Nothing is said about a later award or application.")
-    if kind is AwardKind.AA:
-        state = _award_state(fact)
-        if state == "FUTURE":
-            return run.abstain(Reason.TEMPORAL_LIMIT, ("FUTURE_AWARD_CLAIM",), context=run.context(),
-                               text="A credential not yet awarded cannot qualify at the observation date.")
-        if state != "AWARDED_BY_OBSERVATION":
-            return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("AWARD_NOT_ESTABLISHED",), context=run.context())
-        clause = run.required_clause("GUARANTEE_AND_PROGRAM_SCOPE")
-        return run.out(Status.ROUTE_DOCUMENTED, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
-                       qualifiers=("LIMITED_ACCESS_BOUNDARY", "CONSISTENT_WITH_UNIVERSITY_POLICY") + tuple(_stamp(clause, fact)),
-                       text="The A.A. falls within the stated route scope as of the observation date. This is not admission.")
-    return run.applicability_failure(Reason.INSUFFICIENT_EVIDENCE, ("CREDENTIAL_NOT_ESTABLISHED",), context=run.context())
+    if isinstance(kind, AwardKind) and irsc_excludes_credential(kind.name.lower().replace("_", "-")):
+        term = fact.award.award_term
+        future = _award_state(fact) == "FUTURE" or (term is not None and _after_date(term, fact.reference_date))
+        return _partner_observation(run, "excluded", notes=("FUTURE_AWARD_CLAIM",) if future else ())
+    if kind is not AwardKind.AA:
+        return run.applicability_failure(Reason.INSUFFICIENT_EVIDENCE, ("CREDENTIAL_NOT_ESTABLISHED",), context=run.context())
+    state = _award_state(fact)
+    if state == "AWARDED_BY_OBSERVATION":
+        return _partner_observation(run, "awarded")
+    reason, qualifier, text = decide((
+        (("FUTURE",), (Reason.TEMPORAL_LIMIT, "FUTURE_AWARD_CLAIM", "A credential not yet awarded cannot qualify at the observation date.")),
+        ((ANY,), (Reason.INSUFFICIENT_EVIDENCE, "AWARD_NOT_ESTABLISHED", "")),
+    ), state)
+    return run.abstain(reason, (qualifier,), context=run.context(), text=text)
 
 
 def _partner_route(run):
@@ -1064,7 +1100,7 @@ def _partner_route(run):
     if fact.target_term < partner.from_term:
         return run.out(Status.PRELAUNCH_NOT_AVAILABLE, cited=(partner.clause_id,), context=run.context(),
                        temporal="entry_term_before_partner_term",
-                       qualifiers=("RETROSPECTIVE_PARTNER_STATEMENT", "NO_EXACT_EFFECTIVE_DATE") + tuple(_stamp(partner, fact)),
+                       qualifiers=("RETROSPECTIVE_PARTNER_STATEMENT", "NO_EXACT_EFFECTIVE_DATE") + _stamp(partner),
                        text="The issuer states the partner term; earlier entry terms were not partner terms. No effective date is asserted.")
     if fact.target_term == partner.from_term:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("ACTIVATION_DATE_UNKNOWN",), context=run.context(),
@@ -1086,7 +1122,7 @@ def _evaluate(fact, registry, *, exact_evidence):
     run = _Run(fact, registry, exact_evidence=exact_evidence)
     if fact.scope not in SUPPORTED_QUESTIONS or not run.registry.knows(fact.scope, fact.subject):
         return run.abstain(Reason.OUT_OF_SCOPE, ("SCOPE_OR_SUBJECT_NOT_MODELED",), text="No modeled rule covers this scope and subject.")
-    if fact.question_as_of is AsOf.OBSERVATION_DATE and fact.observation_date > fact.effective_cutoff:
+    if (fact.question_as_of, fact.observation_date > fact.effective_cutoff) == (AsOf.OBSERVATION_DATE, True):
         return run.abstain(Reason.TEMPORAL_LIMIT, ("OBSERVATION_AFTER_EVIDENCE_CUTOFF",),
                            text="The snapshot was recorded after the effective evidence cutoff, so it cannot answer an observation-date question.")
     if fact.question not in SUPPORTED_QUESTIONS[fact.scope]:

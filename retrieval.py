@@ -6,6 +6,8 @@ import math
 from pathlib import Path
 import re
 
+from evidence import ANY, decide, matches
+
 from versions import CLAS_TERM_SOURCES, IRSC_ROLLOUT, ROUTE_GUARANTEE, ROUTE_SNAPSHOTS, SOURCES, directconnect_scope
 
 # Each rule is keyed by named pathway/program, target term, and student question.
@@ -47,38 +49,38 @@ def lexical_rank(query):
 
 
 def scoped(question):
-    key = (question["lane"], question["term"], question["stage"])
+    lane, term, stage = (question[field] for field in ("lane", "term", "stage"))
     origin = question.get("origin")
-    applicable = [source for source, (*scope, campus) in RULE_SCOPES.items()
-                  if tuple(scope) == key and (campus is None or campus == origin)]
-    evidence_kind, evidence = directconnect_scope(key[1], origin) if key[0] == "directconnect" else ("unknown", ())
-    if evidence_kind == "snapshot":
-        context = evidence[:1]
-    elif evidence_kind == "rollout-context":
-        context = evidence
-    elif ROUTE_GUARANTEE in applicable:
+    applicable = [source for source, (*key, campus) in RULE_SCOPES.items()
+                  if matches((*key, ANY if campus is None else campus), (lane, term, stage, origin))]
+    kind, evidence = directconnect_scope(term, origin) if lane == "directconnect" else ("unknown", ())
+    context = decide((
+        (("snapshot", ANY), evidence[:1]),
+        (("rollout-context", ANY), evidence),
+        ((ANY, True), (ROUTE_GUARANTEE,)),
+        ((ANY, False), ()),
+    ), kind, ROUTE_GUARANTEE in applicable)
+    if ROUTE_GUARANTEE in context:
         applicable.remove(ROUTE_GUARANTEE)
-        context = (ROUTE_GUARANTEE,)
-    else:
-        context = ()
-    if applicable and key[2] == "limited-access":
-        explanation = "UCF's published institutional route does not answer admission to a limited-access program."
-    elif applicable:
-        explanation = "Program and target term match the published prerequisite clause. This is not an admission decision."
-    elif ROUTE_GUARANTEE in context:
-        explanation = (
-            "Origin is missing or outside this retrieval slice's supported origin scope. "
-            "UCF's published limited-access caveat is context only. No controlling clause applied; "
-            "institutional route eligibility and program admission are not determined."
-        )
-    elif context:
-        explanation = "The board decision and launch give rollout context, not a verified operative cutoff. No controlling clause applied."
-    else:
-        explanation = "No rule matches the requested program, stage and term in this retrieval slice. Do not borrow another program's rule."
+    explanation = decide((
+        ((True, "limited-access", ANY), "UCF's published institutional route does not answer admission to a limited-access program."),
+        ((True, ANY, ANY), "Program and target term match the published prerequisite clause. This is not an admission decision."),
+        ((False, ANY, "caveat"), "Origin is missing or outside this retrieval slice's supported origin scope. UCF's published limited-access caveat is context only. No controlling clause applied; institutional route eligibility and program admission are not determined."),
+        ((False, ANY, "rollout"), "The board decision and launch give rollout context, not a verified operative cutoff. No controlling clause applied."),
+        ((False, ANY, "none"), "No rule matches the requested program, stage and term in this retrieval slice. Do not borrow another program's rule."),
+    ), bool(applicable), stage, _context_kind(context))
     return {"applicable": applicable, "context_only": list(context), "explanation": explanation}
 
 
+def _context_kind(context):
+    if ROUTE_GUARANTEE in context:
+        return "caveat"
+    return "rollout" if context else "none"
+
+
 def demo():
+    from score_typed import compare_citations
+
     folder = Path(__file__).parent / "policy"
     cases = json.loads((folder / "florida-retrieval-boundaries.json").read_text())
     labels = json.loads((folder / "florida-retrieval-labels.json").read_text())
@@ -91,8 +93,9 @@ def demo():
         question.update({"scoped": match, "bm25_top1": rank[:1], "expected": sorted(expected)})
         for name, hits in (("scoped", match["applicable"]), ("bm25", rank[:1])):
             state = scores[name]
-            state["exact"] += set(hits) == expected
-            state["nonauthoritative_promotions"] += len(set(hits) - expected)
+            citations = compare_citations(hits, expected)
+            state["exact"] += citations.exact
+            state["nonauthoritative_promotions"] += len(citations.extra)
             state["failed_abstentions"] += not expected and bool(hits)
     used = {source for question in cases for source in
             (*question["scoped"]["applicable"], *question["scoped"]["context_only"], *question["bm25_top1"])}

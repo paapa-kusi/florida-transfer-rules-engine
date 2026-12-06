@@ -22,7 +22,7 @@ set("historical-case", "matching");
 const context = createContext({
   document: { createElement: () => new Node(), getElementById: (id) => ids.get(id) },
 });
-for (const name of ["data.js", "app.js"]) {
+for (const name of ["data.js", "shared.js", "app.js"]) {
   runInContext(readFileSync(new URL(name, import.meta.url), "utf8"), context, {filename: name});
 }
 const update = ids.get("controls").listeners.change;

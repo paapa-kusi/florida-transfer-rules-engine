@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 assets=(
-  showcase/index.html showcase/styles.css showcase/data.js showcase/app.js
+  showcase/index.html showcase/styles.css showcase/data.js showcase/shared.js showcase/app.js
   showcase/explorer/index.html showcase/explorer/styles.css showcase/explorer/explorer.js
 )
 for asset in "${assets[@]}"; do

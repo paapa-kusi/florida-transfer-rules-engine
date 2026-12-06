@@ -87,7 +87,17 @@ def _validate_manifest(manifest, manifest_name):
         raise ValueError("Unknown release split")
     for key in ("bridge_sha256", "scorer_sha256", "authority_sha256"):
         _pin(manifest[key])
-    engines = manifest["engine_pins"]
+    _validate_engine_pins(manifest["engine_pins"])
+    if not isinstance(manifest["cases"], dict) or not isinstance(manifest["captures"], list):
+        raise ValueError("Expected case hash object and exact capture list")
+    for case_id, input_sha256 in manifest["cases"].items():
+        _id(case_id)
+        _pin(input_sha256)
+
+    _validate_assets(manifest, manifest_name)
+
+
+def _validate_engine_pins(engines):
     _keys(engines, ("pins", "native_code_sha256", "native_registry_sha256"), "engine pins")
     for key in ("pins", "native_code_sha256", "native_registry_sha256"):
         fields = ("baseline", "candidate", "adapter") if key == "native_code_sha256" else ("baseline", "candidate")
@@ -98,12 +108,9 @@ def _validate_manifest(manifest, manifest_name):
                     raise ValueError("Expected an exact evaluator commit ID")
             else:
                 _pin(pin)
-    if not isinstance(manifest["cases"], dict) or not isinstance(manifest["captures"], list):
-        raise ValueError("Expected case hash object and exact capture list")
-    for case_id, input_sha256 in manifest["cases"].items():
-        _id(case_id)
-        _pin(input_sha256)
 
+
+def _validate_assets(manifest, manifest_name):
     def path_key(name):
         return unicodedata.normalize("NFC", name).casefold()
 
@@ -187,16 +194,20 @@ def _verified_files(directory, digests):
         os.close(fd)
 
 
+def _durable_write(stream, raw):
+    with stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
 def _publish(directory, name, files, *, before_rename=None):
     checksums = {filename: digest(raw) for filename, raw in files.items()}
     with TemporaryDirectory(prefix=".staged-", dir=directory) as temporary:
         staged = Path(temporary) / name
         staged.mkdir()
         for filename, raw in files.items():
-            with (staged / filename).open("xb") as stream:
-                stream.write(raw)
-                stream.flush()
-                os.fsync(stream.fileno())
+            _durable_write((staged / filename).open("xb"), raw)
         _verified_files(staged, checksums)
         _sync_directory(staged)
         if before_rename is not None:
@@ -235,10 +246,7 @@ def _open_release_root(path):
 def _write_marker(root_fd, name, payload):
     raw = (json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
     fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=root_fd)
-    with os.fdopen(fd, "wb") as stream:
-        stream.write(raw)
-        stream.flush()
-        os.fsync(stream.fileno())
+    _durable_write(os.fdopen(fd, "wb"), raw)
     os.fsync(root_fd)
 
 
@@ -302,7 +310,11 @@ def _run(root_fd, manifest_name, manifest, out, expected_sha256):
             manifest["facts"]["sha256"], manifest["authority_sha256"]
         ) or _case_hashes(document["rows"], "input_sha256") != manifest["cases"]:
             raise ValueError("Predictions or receipt do not align with the release")
+    sealed, sealed_hashes = _seal_predictions(out, root_fd, bridge, predictions, receipt, manifest, expected_sha256)
+    return _publish_score(root_fd, out, scorer, bridge, sealed, sealed_hashes, authority, manifest, expected_sha256)
 
+
+def _seal_predictions(out, root_fd, bridge, predictions, receipt, manifest, expected_sha256):
     def encode(value):
         return bridge.canonical(value) + b"\n"
 
@@ -314,8 +326,10 @@ def _run(root_fd, manifest_name, manifest, out, expected_sha256):
     os.fsync(root_fd)
     sealed_dir = out / "predictions"
     sealed_hashes = _publish(out, "predictions", artifacts | {"seal.json": encode(seal)})
-    sealed = _verified_files(sealed_dir, sealed_hashes)
+    return _verified_files(sealed_dir, sealed_hashes), sealed_hashes
 
+
+def _publish_score(root_fd, out, scorer, bridge, sealed, sealed_hashes, authority, manifest, expected_sha256):
     gold_raw = _read_input(root_fd, manifest["gold"])
     gold = scorer.loads_json(gold_raw.decode("utf-8"))
     if not isinstance(gold, dict) or scorer._ids(gold.get("registry_clause_ids"), "gold.registry_clause_ids") != (
@@ -327,8 +341,8 @@ def _run(root_fd, manifest_name, manifest, out, expected_sha256):
     custody = dict(schema_version=1, status="custody_verified", custody_verified=True, release_sha256=expected_sha256,
                    prediction_seal_sha256=sealed_hashes["seal.json"], gold_sha256=digest(gold_raw),
                    score_sha256=digest(result))
-    _publish(out, "result", {"score.json": result, "custody.json": encode(custody)},
-             before_rename=lambda: _verified_files(sealed_dir, sealed_hashes))
+    _publish(out, "result", {"score.json": result, "custody.json": bridge.canonical(custody) + b"\n"},
+             before_rename=lambda: _verified_files(out / "predictions", sealed_hashes))
     return custody
 
 

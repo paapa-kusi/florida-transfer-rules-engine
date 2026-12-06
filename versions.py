@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from evidence import ANY, decide, irsc_excludes_credential, prerequisite_state
+
 SOURCES = json.loads((Path(__file__).parent / "policy/florida-versions.json").read_text())
 CLAS_TERM_SOURCES = {"fall-2026": "uf-clas-cs-transition", "spring-2027": "uf-clas-cs-required"}
 CLAS_TERMS = (*CLAS_TERM_SOURCES, "unknown")
@@ -19,13 +21,11 @@ def directconnect_scope(term, origin):
         return "unsupported", ()
     if term == "dec-2026":
         return "snapshot", ROUTE_SNAPSHOTS[origin]
-    if origin == "irsc":
-        if term == "spring-2025":
-            return "pre-partner", IRSC_ROLLOUT[:1]
-        if term == "fall-2025":
-            return "rollout-context", IRSC_ROLLOUT
-    return "unknown", ()
-
+    return decide((
+        (("spring-2025", "irsc"), ("pre-partner", IRSC_ROLLOUT[:1])),
+        (("fall-2025", "irsc"), ("rollout-context", IRSC_ROLLOUT)),
+        ((ANY, ANY), ("unknown", ())),
+    ), term, origin)
 
 
 def result(status, reason, *sources):
@@ -64,16 +64,12 @@ def event_status(stage, observed_on):
 
 
 _CLAS_RESULTS = {
-    True: ("Selected check met", "Physics II with lab is documented; other program requirements are not decided here."),
-    None: ("Insufficient evidence", "Physics II and lab completion is not established."),
-    False: ("Selected check not met", "Physics II with lab is not complete and no documented exception applies to these inputs."),
+    "complete": ("Selected check met", "Physics II with lab is documented; other program requirements are not decided here."),
+    "unknown": ("Insufficient evidence", "Physics II and lab completion is not established."),
+    "missing": ("Selected check not met", "Physics II with lab is not complete and no documented exception applies to these inputs."),
+    "review": ("Transition review", "UF CLAS describes possible Fall-only flexibility on Physics II with lab when the other prerequisites are complete. Refer for review."),
+    "other-unknown": ("Insufficient evidence", "Other prerequisites are not confirmed; cannot establish whether Fall-only flexibility can apply."),
 }
-_CLAS_TRANSITION = {
-    True: ("Transition review", "UF CLAS describes possible Fall-only flexibility on Physics II with lab when the other prerequisites are complete. Refer for review."),
-    None: ("Insufficient evidence", "Other prerequisites are not confirmed; cannot establish whether Fall-only flexibility can apply."),
-    False: _CLAS_RESULTS[False],
-}
-
 
 def _legacy_completion(reported):
     # Legacy fields assert completion of the whole course group, including any required lab.
@@ -85,10 +81,31 @@ def _legacy_clas_screen(case, version):
     if source is None:
         return result("Unknown policy version", "No verified local version matches the supplied target term.")
     complete = _legacy_completion(case["physics_ii"])
-    if complete is False and version == "fall-2026":
-        # This legacy label denotes the incoming cohort. A referral is not an application-term rule or a pass.
-        return result(*_CLAS_TRANSITION[_legacy_completion(case["other_prereqs"])], source)
-    return result(*_CLAS_RESULTS[complete], source)
+    # Fall labels an incoming cohort. Review is a referral.
+    transition = (complete, version) == (False, "fall-2026")
+    others = _legacy_completion(case["other_prereqs"]) if transition else None
+    return result(*_CLAS_RESULTS[prerequisite_state(complete, transition=transition, other_prerequisites=others)], source)
+
+
+def _directconnect_route(case, version):
+    origin = case.get("origin")
+    kind, evidence = directconnect_scope(version, origin)
+    if kind != "snapshot":
+        status, reason = decide((
+            (("unsupported",), ("Unsupported policy scope", "No local DirectConnect rule matches this origin; another institution's rule cannot establish this route.")),
+            (("pre-partner",), ("Not in documented partner scope", "The subsequent membership amendment identifies IRSC as a new partner. Other transfer routes are not evaluated.")),
+            ((ANY,), ("Unknown policy version", "No verified operative membership and credential snapshot for this period; a board or announcement date is not an effective date.")),
+        ), kind)
+        return result(status, reason, *(evidence if kind == "pre-partner" else ()))
+    credential = case["credential"]
+    if origin == "irsc" and irsc_excludes_credential(credential):
+        return result("Credential outside documented route", "Current IRSC criteria say no IRSC A.S. programs qualify. The launch notice used broader wording.", evidence[0], IRSC_ROLLOUT[1], evidence[1])
+    status, reason = decide((
+        ((True, ANY), ("Institution route documented", "The supplied hypothetical awarded credential supports the named UCF route, subject to university policy. Neither term nor major is guaranteed.")),
+        ((False, "unknown"), ("Insufficient evidence", "A qualifying awarded credential is not established.")),
+        ((False, ANY), ("Credential outside documented route", "The documented route requires a qualifying awarded credential; other transfer routes are not evaluated.")),
+    ), credential in {"aa", "as-articulated"}, credential)
+    return result(status, reason, *evidence)
 
 
 def audit(case, latest=False):
@@ -100,39 +117,19 @@ def audit(case, latest=False):
         equivalence = case.get("equivalence", "unknown")
         if equivalence not in EQUIVALENCE:
             raise ValueError("equivalence must be unknown, synthetic-established or synthetic-none")
-        credit = result(*EQUIVALENCE[equivalence], )
+        credit = result(*EQUIVALENCE[equivalence])
         eligibility = result("Eligibility unknown", "Whether this applicant qualifies for any UF review or flexibility is not established by the supplied facts.")
         screen = _legacy_clas_screen(case, version)
     elif lane == "directconnect":
-        origin = case.get("origin")
         version = "dec-2026" if latest else term
         screen = result("Not evaluated", "DirectConnect is an institutional route, not admission to a specific program.")
-        evidence_kind, evidence = directconnect_scope(version, origin)
-        if evidence_kind == "unsupported":
-            route = result("Unsupported policy scope", "No local DirectConnect rule matches this origin; another institution's rule cannot establish this route.")
-        elif evidence_kind == "pre-partner":
-            route = result("Not in documented partner scope", "The subsequent membership amendment identifies IRSC as a new partner. Other transfer routes are not evaluated.", *evidence)
-        elif evidence_kind != "snapshot":
-            route = result("Unknown policy version", "No verified operative membership and credential snapshot for this period; a board or announcement date is not an effective date.")
-        elif origin == "irsc" and case["credential"] in {"as-articulated", "as-other"}:
-            current, guarantee = evidence
-            route = result("Credential outside documented route", "Current IRSC criteria say no IRSC A.S. programs qualify. The launch notice used broader wording.", current, IRSC_ROLLOUT[1], guarantee)
-        else:
-            credential = case["credential"]
-            if credential in {"aa", "as-articulated"}:
-                route = result("Institution route documented", "The supplied hypothetical awarded credential supports the named UCF route, subject to university policy. Neither term nor major is guaranteed.", *evidence)
-            elif credential == "unknown":
-                route = result("Insufficient evidence", "A qualifying awarded credential is not established.", *evidence)
-            else:
-                route = result("Credential outside documented route", "The documented route requires a qualifying awarded credential; other transfer routes are not evaluated.", *evidence)
+        route = _directconnect_route(case, version)
     else:
         version = term
-        route = result("Unsupported policy scope", "No local rule matches the supplied pathway or receiving program.")
-        screen = result("Unsupported policy scope", "No local rule matches the supplied pathway or receiving program.")
-    return {"route": route, "screen": screen,
-            "credit": credit, "eligibility": eligibility,
-            "admission": result("Not determined", "This auditor cannot confirm university or program admission."),
-            "basis": version}
+        unsupported = ("Unsupported policy scope", "No local rule matches the supplied pathway or receiving program.")
+        route, screen = result(*unsupported), result(*unsupported)
+    return {"route": route, "screen": screen, "credit": credit, "eligibility": eligibility,
+            "admission": result("Not determined", "This auditor cannot confirm university or program admission."), "basis": version}
 
 
 def clas(term, physics_ii, other_prereqs, equivalence="unknown"):
@@ -145,6 +142,8 @@ def ucf(term, origin, credential):
 
 
 def demo():
+    from score_typed import compare_citations
+
     records = json.loads((Path(__file__).parent / "policy/florida-regressions.json").read_text())
     counts = {method: {"exact": 0, "wrong_route_claims": 0, "version_leaks": 0} for method in ("qualified", "latest_only")}
     cases = {}
@@ -154,7 +153,7 @@ def demo():
         for method, scores in counts.items():
             answer = audit(case, method == "latest_only")
             focus = answer["screen" if case["lane"] == "uf-clas-cs" else "route"]
-            scores["exact"] += focus["status"] == row["expected_status"] and set(focus["sources"]) == set(row["expected_sources"])
+            scores["exact"] += focus["status"] == row["expected_status"] and compare_citations(focus["sources"], row["expected_sources"]).exact
             scores["wrong_route_claims"] += focus["status"] == "Institution route documented" and row["expected_status"] != focus["status"]
             scores["version_leaks"] += answer["basis"] != case["term"] and bool(focus["sources"])
             cases[row["id"]]["outputs"][method] = answer

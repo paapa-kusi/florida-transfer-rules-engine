@@ -16,6 +16,6 @@ Parentheses show 95% percentile intervals from 10,000 paired resamples of scenar
 
 The holdout produced 25 unsupported outcomes and two cast errors. These correspond to adjudicated abstentions and earn zero strict abstention credit. Three other holdout cases expected an affirmative based on earlier award evidence and received a reasoned abstention. Citation recall was 29/32 on the holdout, with a family interval of 66.7–100%. Promotion remains unverified. The data tests conformance to the pinned registry and selected adjudications. Live source authentication, admission, transfer credit and real applicant outcomes are outside the benchmark.
 
-A prediction-only replay at `8fd09a1` matched all 120 native and normalized predictions byte for byte. The [parity receipt](parity-8fd09a1.json) records that check.
+A prediction-only replay at `8fd09a1` matched all 120 native and normalized predictions byte for byte. The [parity receipt](parity-8fd09a1.json) records that check. The consolidated evaluator at [3ff6643](parity-3ff6643.json) reproduced the same output hashes. The original scores and intervals apply to those identical predictions.
 
 The [aggregate receipt](summary.json) binds the [frozen inputs and gold](frozen/manifest.json), evaluator commits, prediction seals and scorer. See the [protocol](PROTOCOL.md) for case construction and the [replay instructions](RUN.md) for independent reproduction.

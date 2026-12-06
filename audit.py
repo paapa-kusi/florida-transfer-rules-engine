@@ -3,6 +3,8 @@
 from dataclasses import asdict, dataclass
 from datetime import date
 
+from evidence import ANY, decide
+
 
 @dataclass(frozen=True)
 class Edge:
@@ -48,11 +50,9 @@ class EvidenceGraph:
 
 def resolve(edges):
     values = {edge.object for edge in edges}
-    if not values:
-        return None, "missing"
-    if len(values) > 1:
-        return None, "conflicting"
-    return values.pop(), None
+    if len(values) == 1:
+        return values.pop(), None
+    return None, "conflicting" if values else "missing"
 
 
 def evaluate(receiving_edges, origin_edges, certification, continuity):
@@ -60,26 +60,24 @@ def evaluate(receiving_edges, origin_edges, certification, continuity):
     policy, issue = resolve(receiving_edges)
     if issue:
         return "Insufficient evidence", f"Receiving breadth policy is {issue}."
-    if policy == "legacy-only":
-        if certification == "legacy":
-            return "Satisfied", "Receiving policy accepts the stated legacy certification."
-        return "Not satisfied", "Receiving policy requires a legacy certification for this route."
-    if policy != "calgetc-or-eligible-legacy":
-        return "Insufficient evidence", "Receiving breadth policy is unsupported."
-    if certification == "calgetc":
-        return "Satisfied", "Receiving policy accepts the stated Cal-GETC certification."
-    if certification == "none":
-        return "Not satisfied", "The case asserts there is no certification."
+    verdict = decide((
+        (("legacy-only", "legacy"), ("Satisfied", "Receiving policy accepts the stated legacy certification.")),
+        (("legacy-only", ANY), ("Not satisfied", "Receiving policy requires a legacy certification for this route.")),
+        (("calgetc-or-eligible-legacy", "calgetc"), ("Satisfied", "Receiving policy accepts the stated Cal-GETC certification.")),
+        (("calgetc-or-eligible-legacy", "none"), ("Not satisfied", "The case asserts there is no certification.")),
+        (("calgetc-or-eligible-legacy", ANY), None),
+        ((ANY, ANY), ("Insufficient evidence", "Receiving breadth policy is unsupported.")),
+    ), policy, certification)
+    if verdict is not None:
+        return verdict
     origin_rule, issue = resolve(origin_edges)
-    if issue:
-        return "Insufficient evidence", f"Origin catalog eligibility rule is {issue}."
-    if origin_rule != "legacy-if-continuous":
-        return "Insufficient evidence", "Origin catalog eligibility rule is unsupported."
-    if continuity == "unknown":
-        return "Insufficient evidence", "Origin catalog continuity is unknown."
-    if continuity == "no":
-        return "Not satisfied", "The case fails the origin continuity condition for legacy certification."
-    return "Satisfied", "The stated legacy certification and origin continuity meet the receiving breadth route."
+    return decide((
+        ((True, ANY, ANY), ("Insufficient evidence", f"Origin catalog eligibility rule is {issue}.")),
+        ((False, False, ANY), ("Insufficient evidence", "Origin catalog eligibility rule is unsupported.")),
+        ((False, True, "unknown"), ("Insufficient evidence", "Origin catalog continuity is unknown.")),
+        ((False, True, "no"), ("Not satisfied", "The case fails the origin continuity condition for legacy certification.")),
+        ((False, True, ANY), ("Satisfied", "The stated legacy certification and origin continuity meet the receiving breadth route.")),
+    ), bool(issue), origin_rule == "legacy-if-continuous", continuity)
 
 
 def audit(graph, as_of, origin, campus, college, certification, continuity):

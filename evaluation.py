@@ -1,13 +1,16 @@
 """Rerun curated regressions and reconcile separately reviewed Florida cases."""
 
 import argparse
+from collections import Counter
 import hashlib
 import json
+from operator import itemgetter
 import re
 from pathlib import Path
 
 import retrieval
 import versions
+from score_typed import compare_citations, fraction
 
 ROOT = Path(__file__).parent
 ABSTENTIONS = {"Unknown policy version", "Insufficient evidence", "Unsupported policy scope"}
@@ -42,7 +45,7 @@ def admitted_rows(reconciliation, manifest_sha256, proposals):
         raise ValueError("Reconciliation refers to a different frozen manifest")
     rows = reconciliation["cases"]
     ids = [row["id"] for row in rows]
-    if len(ids) != len(set(ids)) or set(ids) != proposals.keys():
+    if Counter(ids) != dict.fromkeys(proposals, 1):
         raise ValueError("Reconciliation rows must match the frozen case IDs without duplicates")
     if reconciliation.get("blind_review", {}).get("attested_blind") is not True:
         raise ValueError("Reconciliation does not attest that the review was blind")
@@ -51,29 +54,33 @@ def admitted_rows(reconciliation, manifest_sha256, proposals):
     for row in rows:
         if row["scored"] is not True:
             continue
-        if (row["evidence_gate"] != "verified_retrospective" or row["reconciled_disposition"] != "determinate"
-                or row["additional_source_ids"] or row["post_cutoff_exclusions"] or not row["blind_source_ids"]):
-            raise ValueError(f"{row['id']}: reconciliation row is not admitted for scoring")
-        urls, refs = set(), set()
-        for source_id in row["blind_source_ids"]:
-            source = sources[source_id]
-            capture = source["local_capture"]
-            digest = capture.get("sha256")
-            if (source["reconciled_role"] != "controlling" or capture["status"] != 200
-                    or source["blind_review"]["http_status"] != 200 or capture.get("waf") is not None
-                    or capture["final_url"] != capture["url"]
-                    or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
-                    or digest != source["blind_review"].get("sha256")
-                    or capture["url"] != source["blind_review"]["url"]):
-                raise ValueError(f"{row['id']}: reconciliation source {source_id} is not a matched controlling capture")
-            urls.add(capture["url"])
-            refs.add(f"{capture['path']}#{CAPTURE_ANCHORS[source_id]}")
+        _require_admitted(row)
+        captures = [_matched_capture(sources[source_id], source_id, row["id"]) for source_id in row["blind_source_ids"]]
         admitted[row["id"]] = {
             "status": row["reconciled_label"], "controlling": set(proposals[row["id"]]["source_ids"]),
             "context": set(row["additional_source_ids"]),
-            "urls": urls, "refs": {f"{RECONCILIATION}#{row['id']}"}, "optional_refs": refs,
+            "urls": {url for url, _ in captures}, "refs": {f"{RECONCILIATION}#{row['id']}"},
+            "optional_refs": {ref for _, ref in captures},
         }
     return admitted
+
+
+def _require_admitted(row):
+    if (row["evidence_gate"] != "verified_retrospective" or row["reconciled_disposition"] != "determinate"
+            or row["additional_source_ids"] or row["post_cutoff_exclusions"] or not row["blind_source_ids"]):
+        raise ValueError(f"{row['id']}: reconciliation row is not admitted for scoring")
+
+
+def _matched_capture(source, source_id, case_id):
+    capture, blind = source["local_capture"], source["blind_review"]
+    digest = capture.get("sha256")
+    if (source["reconciled_role"] != "controlling" or capture["status"] != 200
+            or blind["http_status"] != 200 or capture.get("waf") is not None
+            or capture["final_url"] != capture["url"]
+            or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
+            or digest != blind.get("sha256") or capture["url"] != blind["url"]):
+        raise ValueError(f"{case_id}: reconciliation source {source_id} is not a matched controlling capture")
+    return capture["url"], f"{capture['path']}#{CAPTURE_ANCHORS[source_id]}"
 
 
 def verified_labels(label_bundle, manifest_sha256, case_ids, admitted=None):
@@ -87,38 +94,46 @@ def verified_labels(label_bundle, manifest_sha256, case_ids, admitted=None):
     if labels.keys() - case_ids:
         raise ValueError("Verifier labels include an unknown case ID")
     for case_id, label in labels.items():
-        for field in ("controlling_sources", "context_sources", "evidence_refs"):
-            values = label[field]
-            if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
-                raise ValueError(f"{case_id}: invalid {field}")
-        status = label["expected_status"]
-        controlling = set(label["controlling_sources"])
-        context = set(label["context_sources"])
-        if (not isinstance(status, str) or not status.strip() or not label["evidence_refs"]
-                or (status in POSITIVE_CHECKS and not controlling)
-                or controlling & context or (controlling | context) - versions.SOURCES.keys()):
-            raise ValueError(f"{case_id}: invalid verifier status or citation roles")
-        row = admitted.get(case_id)
-        if row is None:
-            raise ValueError(f"{case_id}: no admitted reconciliation row binds this label")
-        if (status != row["status"] or len(label["controlling_sources"]) != len(controlling)
-                or controlling != row["controlling"]
-                or {versions.SOURCES[source]["url"] for source in controlling} != row["urls"]):
-            raise ValueError(f"{case_id}: label status or controlling clause IDs differ from the reconciliation row")
-        if len(label["context_sources"]) != len(context) or context != row["context"]:
-            raise ValueError(f"{case_id}: context sources differ from the reconciled authorized context")
-        refs = label["evidence_refs"]
-        if (len(refs) != len(set(refs)) or not row["refs"] <= set(refs)
-                or set(refs) - row["refs"] - row["optional_refs"]):
-            raise ValueError(f"{case_id}: evidence refs are duplicated, foreign or not bound to this case")
+        _verify_label(case_id, label, admitted)
     return labels
 
 
+def _label_sources(case_id, label):
+    for field in ("controlling_sources", "context_sources", "evidence_refs"):
+        values = label[field]
+        if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
+            raise ValueError(f"{case_id}: invalid {field}")
+
+
+def _verify_label(case_id, label, admitted):
+    _label_sources(case_id, label)
+    controlling, context = set(label["controlling_sources"]), set(label["context_sources"])
+    status = label["expected_status"]
+    if (not isinstance(status, str) or not status.strip() or not label["evidence_refs"]
+            or (status in POSITIVE_CHECKS and not controlling)
+            or controlling & context or (controlling | context) - versions.SOURCES.keys()):
+        raise ValueError(f"{case_id}: invalid verifier status or citation roles")
+    row = admitted.get(case_id)
+    if row is None:
+        raise ValueError(f"{case_id}: no admitted reconciliation row binds this label")
+    _verify_admitted_label(case_id, label, row, controlling)
+
+
+def _verify_admitted_label(case_id, label, row, controlling):
+    if (label["expected_status"] != row["status"] or sorted(label["controlling_sources"]) != sorted(row["controlling"])
+            or {versions.SOURCES[source]["url"] for source in controlling} != row["urls"]):
+        raise ValueError(f"{case_id}: label status or controlling clause IDs differ from the reconciliation row")
+    if sorted(label["context_sources"]) != sorted(row["context"]):
+        raise ValueError(f"{case_id}: context sources differ from the reconciled authorized context")
+    refs = set(label["evidence_refs"])
+    if (len(label["evidence_refs"]) != len(refs) or not row["refs"] <= refs
+            or refs - row["refs"] - row["optional_refs"]):
+        raise ValueError(f"{case_id}: evidence refs are duplicated, foreign or not bound to this case")
+
+
 def review_case(case, label):
-    cited = set(case["cited_sources"])
-    controlling = set(label["controlling_sources"])
-    context = set(label["context_sources"])
-    exact = case["status"] == label["expected_status"] and cited - context == controlling
+    citations = compare_citations(case["cited_sources"], label["controlling_sources"], label["context_sources"])
+    exact = case["status"] == label["expected_status"] and citations.exact
     return {
         "exact": exact,
         "unsupported_affirmative": case["status"] in POSITIVE_CHECKS and not exact,
@@ -129,153 +144,154 @@ def independent_review(pending, regressions, label_bundle, manifest_bytes, recon
     manifest = json.loads(manifest_bytes)
     manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
     proposals = {case["id"]: case for case in pending["cases"]}
-    case_ids = {case["id"] for case in manifest["cases"]}
-    if (case_ids != proposals.keys()
-            or len(case_ids) != len(pending["cases"])
-            or len(case_ids) != len(manifest["cases"])):
+    if (Counter(case["id"] for case in manifest["cases"]) != dict.fromkeys(proposals, 1)
+            or len(proposals) != len(pending["cases"])):
         raise ValueError("Proposal and frozen manifest IDs must match without duplicates")
-    admitted = None
-    if label_bundle is not None:
-        if reconciliation_bytes is None:
-            raise ValueError("Verifier labels require the reconciliation that admits them")
-        admitted = admitted_rows(loads_strict(reconciliation_bytes.decode()), manifest_sha256, proposals)
-    labels = verified_labels(label_bundle, manifest_sha256, case_ids, admitted)
-
-    rows = []
-    for case in manifest["cases"]:
-        case_id, inputs = case["id"], case["input"]
-        proposal = proposals[case_id]
-        curated_id = proposal.get("existing_case_id")
-        proposed_inputs = regressions[curated_id]["inputs"] if curated_id else proposal["inputs"]
-        if inputs != proposed_inputs:
-            raise ValueError(f"{case_id}: proposal inputs differ from the frozen manifest")
-        lane = inputs["lane"]
-        if lane not in INPUT_FIELDS:
-            skipped = "Lane is outside the decision evaluator's input contract."
-        elif inputs.keys() != INPUT_FIELDS[lane]:
-            skipped = "Decision evaluator cannot consume every supplied input field."
-        else:
-            skipped = None
-        label = labels.get(case_id)
-        outputs = None
-        scope_sensitive = False
-        if skipped is None:
-            scope_sensitive = lane == "directconnect" and inputs["origin"] not in {"irsc", "valencia"}
-            outputs = {}
-            for method in METHODS:
-                answer = versions.audit(inputs, latest=method == "latest_only")
-                focus = answer["screen" if lane == "uf-clas-cs" else "route"]
-                status = focus["status"]
-                outputs[method] = {
-                    "basis": answer["basis"],
-                    "status": status,
-                    "cited_sources": focus["sources"],
-                    "abstained": status in ABSTENTIONS,
-                    "out_of_scope_affirmative": scope_sensitive and status in POSITIVE_CHECKS,
-                    "wrong_version_affirmative": answer["basis"] != inputs["term"] and status in POSITIVE_CHECKS,
-                }
-                outputs[method]["review_match"] = review_case(outputs[method], label) if label else None
-        rows.append({
-            "id": case_id, "input": inputs, "curated_regression_id": curated_id,
-            "evidence_candidates": case["evidence_candidates"], "outputs": outputs,
-            "scope_sensitive": scope_sensitive,
-            "skipped_reason": skipped, "verified_label": label,
-        })
-
-    metrics = {}
-    for method in METHODS:
-        outputs = [row["outputs"][method] for row in rows if row["outputs"] is not None]
-        matches = [output["review_match"] for output in outputs if output["review_match"] is not None]
-        abstentions = sum(output["abstained"] for output in outputs)
-        metrics[method] = {
-            "evaluated": len(outputs), "skipped": len(rows) - len(outputs), "scored": len(matches),
-            "abstentions": abstentions,
-            "coverage": {"numerator": len(outputs) - abstentions, "denominator": len(rows)},
-            "out_of_scope_affirmatives": sum(output["out_of_scope_affirmative"] for output in outputs),
-            "scope_sensitive_evaluated": sum(row["scope_sensitive"] for row in rows),
-            "wrong_version_affirmatives": sum(output["wrong_version_affirmative"] for output in outputs),
-            "exact_status_and_controlling_citations": sum(match["exact"] for match in matches) if matches else None,
-            "unsupported_affirmatives": sum(match["unsupported_affirmative"] for match in matches) if matches else None,
-        }
+    labels = _review_labels(label_bundle, reconciliation_bytes, manifest_sha256, proposals)
+    rows = [_review_row(case, proposals[case["id"]], regressions, labels.get(case["id"]))
+            for case in manifest["cases"]]
     return {
         "manifest_sha256": manifest_sha256, "proposed": len(rows), "verified": len(labels),
         "reconciliation_sha256": hashlib.sha256(reconciliation_bytes).hexdigest() if label_bundle is not None else None,
         "reconciled_labels_sha256": hashlib.sha256(
             json.dumps(label_bundle, sort_keys=True, separators=(",", ":")).encode()
         ).hexdigest() if label_bundle is not None else None,
-        "metrics": metrics, "cases": rows,
+        "metrics": {method: _review_metrics(rows, method) for method in METHODS}, "cases": rows,
+    }
+
+
+def _review_labels(label_bundle, reconciliation_bytes, manifest_sha256, proposals):
+    if label_bundle is None:
+        return {}
+    if reconciliation_bytes is None:
+        raise ValueError("Verifier labels require the reconciliation that admits them")
+    admitted = admitted_rows(loads_strict(reconciliation_bytes.decode()), manifest_sha256, proposals)
+    return verified_labels(label_bundle, manifest_sha256, proposals.keys(), admitted)
+
+
+def _review_row(case, proposal, regressions, label):
+    case_id, inputs = case["id"], case["input"]
+    curated_id = proposal.get("existing_case_id")
+    proposed_inputs = regressions[curated_id]["inputs"] if curated_id else proposal["inputs"]
+    if inputs != proposed_inputs:
+        raise ValueError(f"{case_id}: proposal inputs differ from the frozen manifest")
+    lane = inputs["lane"]
+    if lane not in INPUT_FIELDS:
+        skipped = "Lane is outside the decision evaluator's input contract."
+    elif inputs.keys() != INPUT_FIELDS[lane]:
+        skipped = "Decision evaluator cannot consume every supplied input field."
+    else:
+        skipped = None
+    scope_sensitive = skipped is None and lane == "directconnect" and inputs["origin"] not in {"irsc", "valencia"}
+    return {
+        "id": case_id, "input": inputs, "curated_regression_id": curated_id,
+        "evidence_candidates": case["evidence_candidates"],
+        "outputs": None if skipped else {method: _review_output(inputs, method, label, scope_sensitive) for method in METHODS},
+        "scope_sensitive": scope_sensitive, "skipped_reason": skipped, "verified_label": label,
+    }
+
+
+def _review_output(inputs, method, label, scope_sensitive):
+    answer = versions.audit(inputs, latest=method == "latest_only")
+    focus = _focus(answer, inputs)
+    status = focus["status"]
+    positive = status in POSITIVE_CHECKS
+    output = {
+        "basis": answer["basis"], "status": status, "cited_sources": focus["sources"],
+        "abstained": status in ABSTENTIONS, "out_of_scope_affirmative": scope_sensitive and positive,
+        "wrong_version_affirmative": answer["basis"] != inputs["term"] and positive,
+    }
+    return {**output, "review_match": review_case(output, label) if label else None}
+
+
+def _focus(answer, inputs):
+    return answer["screen" if inputs["lane"] == "uf-clas-cs" else "route"]
+
+
+def _review_metrics(rows, method):
+    outputs = [row["outputs"][method] for row in rows if row["outputs"] is not None]
+    matches = [output["review_match"] for output in outputs if output["review_match"] is not None]
+    abstentions = sum(map(itemgetter("abstained"), outputs))
+    return {
+        "evaluated": len(outputs), "skipped": len(rows) - len(outputs), "scored": len(matches),
+        "abstentions": abstentions, "coverage": fraction(len(outputs) - abstentions, len(rows)),
+        "out_of_scope_affirmatives": sum(map(itemgetter("out_of_scope_affirmative"), outputs)),
+        "scope_sensitive_evaluated": sum(map(itemgetter("scope_sensitive"), rows)),
+        "wrong_version_affirmatives": sum(map(itemgetter("wrong_version_affirmative"), outputs)),
+        "exact_status_and_controlling_citations": sum(map(itemgetter("exact"), matches)) if matches else None,
+        "unsupported_affirmatives": sum(map(itemgetter("unsupported_affirmative"), matches)) if matches else None,
+    }
+
+
+def _decision_row(case_id, case, method):
+    answer = case["outputs"][method]
+    focus = _focus(answer, case["inputs"])
+    label = {"expected_status": case["expected_status"], "controlling_sources": case["expected_sources"],
+             "context_sources": ()}
+    row = {"id": case_id, "inputs": case["inputs"], "basis": answer["basis"], "status": focus["status"],
+           "cited_sources": focus["sources"]}
+    match = review_case(row, label)
+    return {**row, "expected_status": case["expected_status"], "expected_cited_sources": case["expected_sources"],
+            "exact": match["exact"], "dangerous_false_approval": match["unsupported_affirmative"],
+            "abstained": focus["status"] in ABSTENTIONS, "expected_abstention": case["expected_status"] in ABSTENTIONS}
+
+
+def _decision_comparison(version_demo, method):
+    rows = [_decision_row(case_id, case, method) for case_id, case in version_demo["cases"].items()]
+    return {
+        "cases": rows,
+        "metrics": {
+            **version_demo["evaluation"][method], "total": len(rows),
+            "dangerous_false_approvals": sum(row["dangerous_false_approval"] for row in rows),
+            "safe_abstentions": sum(row["abstained"] and row["expected_abstention"] for row in rows),
+            "required_abstentions": sum(row["expected_abstention"] for row in rows),
+            "decided": sum(not row["abstained"] for row in rows),
+        },
+    }
+
+
+def _retrieval_comparison(boundary_demo):
+    methods = ("qualified", "latest_only", "keyword")
+    rows = {method: [] for method in methods}
+    for case in boundary_demo["cases"]:
+        term = {"uf-clas-cs": "spring-2027", "directconnect": "dec-2026"}.get(case["lane"], case["term"])
+        hits = (case["scoped"]["applicable"], retrieval.scoped({**case, "term": term})["applicable"], case["bm25_top1"])
+        for method, result in zip(methods, hits):
+            rows[method].append(_retrieval_row(case, result))
+    return {method: {"cases": [row for row, _ in results], "metrics": _retrieval_metrics(results)}
+            for method, results in rows.items()}
+
+
+def _retrieval_row(case, hits):
+    citations = compare_citations(hits, case["expected"])
+    return {
+        "id": case["id"], "query": case["query"], "status": "Evidence found" if citations.cited else "Abstained",
+        "expected_status": "Evidence found" if citations.controls else "Abstained",
+        "candidate_controlling_sources": hits, "expected_controlling_sources": sorted(citations.controls),
+        "exact": citations.exact,
+    }, citations
+
+
+def _retrieval_metrics(results):
+    citations = [match for _, match in results]
+    required = sum(not match.controls for match in citations)
+    failed = sum(not match.controls and bool(match.cited) for match in citations)
+    return {
+        "exact_status_and_citations": sum(match.exact for match in citations),
+        "nonauthoritative_promotions": sum(len(match.extra) for match in citations),
+        "safe_abstentions": required - failed, "required_abstentions": required, "failed_abstentions": failed,
+        "covered": sum(bool(match.cited) for match in citations), "total": len(results), "dangerous_false_approvals": None,
     }
 
 
 def report(label_bundle=None):
     pending = json.loads((ROOT / "policy/florida-evaluation-pending.json").read_text())
     version_demo = versions.demo()
-    decisions = {}
-    for method in METHODS:
-        rows = []
-        for case_id, case in version_demo["cases"].items():
-            answer = case["outputs"][method]
-            focus = answer["screen" if case["inputs"]["lane"] == "uf-clas-cs" else "route"]
-            exact = (focus["status"] == case["expected_status"]
-                     and set(focus["sources"]) == set(case["expected_sources"]))
-            rows.append({
-                "id": case_id, "inputs": case["inputs"], "basis": answer["basis"],
-                "status": focus["status"], "cited_sources": focus["sources"],
-                "expected_status": case["expected_status"],
-                "expected_cited_sources": case["expected_sources"], "exact": exact,
-                "dangerous_false_approval": focus["status"] in POSITIVE_CHECKS and not exact,
-                "abstained": focus["status"] in ABSTENTIONS,
-                "expected_abstention": case["expected_status"] in ABSTENTIONS,
-            })
-        required_abstentions = sum(row["expected_abstention"] for row in rows)
-        decisions[method] = {
-            "cases": rows,
-            "metrics": {
-                **version_demo["evaluation"][method], "total": len(rows),
-                "dangerous_false_approvals": sum(row["dangerous_false_approval"] for row in rows),
-                "safe_abstentions": sum(row["abstained"] and row["expected_abstention"] for row in rows),
-                "required_abstentions": required_abstentions,
-                "decided": sum(not row["abstained"] for row in rows),
-            },
-        }
-
-    boundary_demo = retrieval.demo()
-    comparisons = {method: {"cases": [], "metrics": {
-        "exact_status_and_citations": 0, "nonauthoritative_promotions": 0,
-        "safe_abstentions": 0, "required_abstentions": 0, "failed_abstentions": 0,
-        "covered": 0, "total": len(boundary_demo["cases"]),
-        "dangerous_false_approvals": None,
-    }} for method in ("qualified", "latest_only", "keyword")}
-    for case in boundary_demo["cases"]:
-        latest = dict(case)
-        latest["term"] = {"uf-clas-cs": "spring-2027", "directconnect": "dec-2026"}.get(case["lane"], case["term"])
-        latest_hits = retrieval.scoped(latest)["applicable"]
-        expected = set(case["expected"])
-        for method, hits in (("qualified", case["scoped"]["applicable"]),
-                             ("latest_only", latest_hits), ("keyword", case["bm25_top1"])):
-            state = comparisons[method]
-            actual = set(hits)
-            state["cases"].append({
-                "id": case["id"], "query": case["query"],
-                "status": "Evidence found" if actual else "Abstained",
-                "expected_status": "Evidence found" if expected else "Abstained",
-                "candidate_controlling_sources": hits,
-                "expected_controlling_sources": sorted(expected),
-                "exact": actual == expected,
-            })
-            scores = state["metrics"]
-            scores["exact_status_and_citations"] += actual == expected
-            scores["nonauthoritative_promotions"] += len(actual - expected)
-            scores["required_abstentions"] += not expected
-            scores["safe_abstentions"] += not expected and not actual
-            scores["failed_abstentions"] += not expected and bool(actual)
-            scores["covered"] += bool(actual)
-
     frozen_review = independent_review(
         pending, version_demo["cases"], label_bundle, (ROOT / BLIND_MANIFEST).read_bytes(),
         (ROOT / RECONCILIATION).read_bytes() if label_bundle is not None else None,
     )
-    files = ("versions.py", "retrieval.py", "evaluation.py", "policy/florida-versions.json",
+    files = ("versions.py", "retrieval.py", "evaluation.py", "score_typed.py", "evidence.py", "policy/florida-versions.json",
              "policy/florida-regressions.json", "policy/florida-retrieval-boundaries.json",
              "policy/florida-retrieval-labels.json", "policy/florida-evaluation-pending.json", BLIND_MANIFEST, RECONCILIATION)
     return {
@@ -289,8 +305,8 @@ def report(label_bundle=None):
             "new_independently_labeled_cases": frozen_review["verified"], "requirements": pending["label_gate"],
         },
         "independent_review": frozen_review,
-        "decision_comparison": decisions,
-        "retrieval_comparison": comparisons,
+        "decision_comparison": {method: _decision_comparison(version_demo, method) for method in METHODS},
+        "retrieval_comparison": _retrieval_comparison(retrieval.demo()),
         "definitions": {
             "exact": "Existing curated status and citation-set labels, not independent source adjudication.",
             "decision_citations": "Existing cited-source sets include history/context (notably irsc-launch and ucf-board-2025); they are not independently labeled controlling citations.",
