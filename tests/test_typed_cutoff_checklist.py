@@ -163,7 +163,7 @@ class CutoffEnforcementTests(unittest.TestCase):
         partner = next(c for c in base.clauses if c.role == "PARTNER_TERM")
         rescission = dataclasses.replace(partner, clause_id="SYNTHETIC-RESCISSION", role="RESCISSION",
                                          event_kind=tp.EventKind.RESCISSION, publication_date=date(2025, 11, 1),
-                                         last_modified_date=None)
+                                         last_modified_date=None, term_kind=None, from_term=None)
         registry = tp.Registry(list(base.clauses) + [rescission], checklists=base.checklists)
         hidden = tp.evaluate(irsc(evidence_cutoff_date=date(2025, 10, 31)), registry)
         self.assertEqual((hidden.status, hidden.cited_clause_ids), (tp.Status.PRELAUNCH_NOT_AVAILABLE, ("UCF-DC-LAUNCH-FALL2025",)))

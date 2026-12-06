@@ -238,6 +238,7 @@ class AuthorityHandlingTests(unittest.TestCase):
         partner = next(c for c in self.registry.clauses if c.role == "PARTNER_TERM")
         rescission = dataclasses.replace(
             partner, clause_id="SYNTHETIC-RESCISSION", role="RESCISSION", event_kind=tp.EventKind.RESCISSION,
+            term_kind=None, from_term=None,
             publication_date=date(2026, 1, 15), source_observed_date=date(2026, 1, 15))
         registry = tp.Registry(list(self.registry.clauses) + [rescission])
         out = tp.evaluate(irsc(), registry)
