@@ -4,7 +4,7 @@ from datetime import date
 import json
 from pathlib import Path
 
-from evidence import evidence_all as _all, requirement_states
+from evidence import evidence_all, requirement_states
 
 SNAPSHOT = "2026-12-03"
 SCOPE = (
@@ -26,6 +26,22 @@ CPS = ("MAC2311", "MAC2312", "MAC2313", "PHY2048", "PHY2049")
 STATE_SOURCES = ["fl-statute-1007-23", "fldoe-2plus2", "santa-fe-articulation"]
 LETTER_GRADES = frozenset(("A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"))
 AT_LEAST_C = frozenset(("A", "A-", "B+", "B", "B-", "C+", "C"))
+
+TRACKING = "Three listed tracking courses at C or better"
+CHECK_POLICIES = {
+    "economics": (
+        ECO, LETTER_GRADES - {"F"}, {},
+        "Only the listed course-presence check. The published typical competitive benchmarks are "
+        "3.0 overall and 3.0 across prerequisite attempts; this demo does not evaluate them or approve transfer credit.",
+    ),
+    "engineering-cs": (
+        ((TRACKING, tuple((code,) for code in CPS)), ("PHY 2048 + PHY 2048L · Physics I and lab", (("PHY2048", "PHY2048L"),))),
+        AT_LEAST_C, {TRACKING: 3},
+        "Only the two sample application checks, with no alternative equivalencies inferred. "
+        "State-college programming is not counted. Matriculation, attempt limits, "
+        "tracking GPA and other requirements are outside this screen.",
+    ),
+}
 
 
 def source_registry():
@@ -77,37 +93,24 @@ def audit(program, aa_awarded, records, as_of=SNAPSHOT):
         None: ("Insufficient evidence", "Whether the hypothetical A.A. was awarded is unknown."),
     }[aa_awarded]
 
-    if program == "economics":
-        # A transcript course-presence check, not grades, attempts, or accepted transfer credit.
-        states = requirement_states(ECO, lambda code: _fact(records, code, LETTER_GRADES - {"F"}))
-        outcomes = list(states.values())
-        screen["checks"] = [_check(label, outcome) for label, outcome in states.items()]
-        screen["reason"] = (
-            "Only the listed course-presence check. The published typical competitive benchmarks are "
-            "3.0 overall and 3.0 across prerequisite attempts; this demo does not evaluate them or approve transfer credit."
-        )
-    else:
-        hits = [_fact(records, code, AT_LEAST_C) for code in CPS]
-        met, unknown = hits.count(True), hits.count(None)
-        count = True if met >= 3 else (False if (met + unknown) < 3 else None)
-        physics_lab = _all([_fact(records, code, AT_LEAST_C) for code in ("PHY2048", "PHY2048L")])
-        outcomes = [count, physics_lab]
-        screen["checks"] = [
-            _check("Three listed tracking courses at C or better", count,
-                   f"{met} confirmed, {unknown} without conclusive evidence; lab not counted as a separate tracking course."),
-            _check("PHY 2048 + PHY 2048L · Physics I and lab", physics_lab),
-        ]
-        screen["reason"] = (
-            "Only the two sample application checks, with no alternative equivalencies inferred. "
-            "State-college programming is not counted. Matriculation, attempt limits, "
-            "tracking GPA and other requirements are outside this screen."
-        )
-    screen["status"] = {
-        True: "Selected check met",
-        False: "Selected check not met",
-        None: "Insufficient evidence",
-    }[_all(outcomes)]
+    _check_program(program, records, screen)
     return result
+
+
+def _check_program(program, records, screen):
+    requirements, grades, minimums, reason = CHECK_POLICIES[program]
+    completion = {code: _fact(records, code, grades) for code in _course_codes(requirements)}
+    states = requirement_states(requirements, completion.__getitem__, minimums=minimums)
+    screen.update(
+        checks=[_check(label, value, _tracking_detail(completion) if label == TRACKING else "") for label, value in states.items()],
+        reason=reason,
+        status={True: "Selected check met", False: "Selected check not met", None: "Insufficient evidence"}[evidence_all(states.values())],
+    )
+
+
+def _tracking_detail(completion):
+    hits = [completion[code] for code in CPS]
+    return f"{hits.count(True)} confirmed, {hits.count(None)} without conclusive evidence; lab not counted as a separate tracking course."
 
 
 # Expectations are entered independently of the evaluator from the cited conditions.
@@ -146,27 +149,32 @@ EXPECTED = {
 }
 
 
+def _parse_course_fact(fact):
+    raw_code, delimiter, raw_grade = fact.partition("=")
+    if not delimiter or not raw_code.strip() or not raw_grade.strip():
+        raise ValueError("each fact must use expected CODE=GRADE format")
+    return raw_code.strip().replace(" ", "").upper(), raw_grade.strip().upper()
+
+
+def _course_codes(requirements):
+    return {code for _, alternatives in requirements for group in alternatives for code in group}
+
+
 def parse_course_facts(program, facts):
-    allowed = (
-        {code for _, alternatives in ECO for group in alternatives for code in group} if program == "economics"
-        else set(CPS) | {"PHY2048L", "COP3502C"}
-    )
+    if program == "economics":
+        allowed = _course_codes(ECO)
+    else:
+        allowed = _course_codes(CHECK_POLICIES["engineering-cs"][0]) | {"COP3502C"}
+    grades = {**{value: value for value in LETTER_GRADES}, "NOT-COMPLETED": "not-completed", "UNKNOWN": None}
     records = {}
-    for fact in facts:
-        raw_code, delimiter, raw_grade = fact.partition("=")
-        if not delimiter or not raw_code.strip() or not raw_grade.strip():
-            raise ValueError("each fact must use expected CODE=GRADE format")
-        code, grade = raw_code.strip().replace(" ", "").upper(), raw_grade.strip().upper()
+    for code, grade in map(_parse_course_fact, facts):
         if code not in allowed:
             raise ValueError(f"course code is outside the {program} screen")
         if code in records:
             raise ValueError(f"duplicate fact for {code}")
-        if grade in LETTER_GRADES:
-            records[code] = grade
-        elif grade in {"NOT-COMPLETED", "UNKNOWN"}:
-            records[code] = "not-completed" if grade == "NOT-COMPLETED" else None
-        else:
+        if grade not in grades:
             raise ValueError(f"unsupported grade for {code}; use a supported letter grade, not-completed, or unknown")
+        records[code] = grades[grade]
     return records
 
 
