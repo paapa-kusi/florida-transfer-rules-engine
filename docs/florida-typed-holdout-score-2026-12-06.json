@@ -1,0 +1,1332 @@
+{
+  "commit_provenance": {
+    "fact_packet_commit": "b96bd2063f09144ca5944fbffea39982af352275",
+    "gold_label_commit": "0f5877aef42004077a01118a7f2596095970790b",
+    "pinned_evaluator_commit": "36b0e93e78d33787f131158659f68b8f29bb7cbf",
+    "prediction_commit": "29c712e5e4f420f0c911a41cbce6818850edb40a"
+  },
+  "evaluation_label": "8-case frozen holdout (synthetic student records; not real-applicant validation or broad accuracy)",
+  "explicit_scoring_criteria": {
+    "comparable_decided_claims": "execution_bucket == 'answered' AND gold_status in {'met', 'not_met', 'conditional'}. Status accuracy, exact controlling citations, and joint exact are null when A_d == 0.",
+    "execution_buckets": {
+      "adapter_error": "raw_output is null with non-empty adapter_errors (engine never executed)",
+      "answered": "raw_output non-null and status != ABSTAIN",
+      "engine_abstain": "raw_output non-null and status == ABSTAIN and reason != UNSUPPORTED_INPUT",
+      "engine_unsupported": "raw_output non-null and status == ABSTAIN and reason == UNSUPPORTED_INPUT"
+    },
+    "expected_abstention_family": "gold_status == 'abstain' AND execution_bucket == 'engine_abstain' (any non-UNSUPPORTED_INPUT engine abstain reason). Adapter errors never count.",
+    "expected_abstention_strict": "gold_status == 'abstain' AND execution_bucket == 'engine_abstain' AND predicted_reason in STRICT_ABSTAIN_REASON_MAP[gold_abstain_reason]. Adapter errors and UNSUPPORTED_INPUT never count.",
+    "expected_unsupported": "gold_status == 'unsupported' AND (execution_bucket == 'engine_unsupported' OR primary scored status == 'NOT_IN_SCOPE_OF_ROUTE'). Unscored observation_sensitivity and TEMPORAL_LIMIT abstentions do not count."
+  },
+  "observed_engine_and_registry_findings": [
+    "Adapter/FactRecord historical-cutoff crash (3/8 cases: FL-TH-01, FL-TH-06, FL-TH-08): FactRecord.__post_init__ rejects observation_date (2026-12-06) > evaluation_date, preventing evaluate() and its per-clause _visibility() checks from ever running.",
+    "Duplicate context clause ID in FL-TH-02: context_clause_ids lists 'UCF-DC-LAUNCH-FALL2025' twice because typed_policy.py:602 appends [partner] to run.context() which already includes PARTNER_TERM.",
+    "Unscored observation_sensitivity on FL-TH-04: engine emitted TEMPORAL_LIMIT as primary output and placed NOT_IN_SCOPE_OF_ROUTE inside observation_sensitivity (scored: false); gold explicitly marks abstain-for-missing-evidence as wrong in place of unsupported.",
+    "Registry coverage and ID gaps: UCF DirectConnect FAQ clauses (UCF-DC-GUARANTEE-EARNED-AA, UCF-DC-TERM-NOT-GUARANTEED, UCF-DC-FTIC-CLASSIFICATION-12CR) and UF CLAS GPA/holistic/prior-rule/transition clauses are absent from policy/florida-typed-clauses.json, and IRSC/UCF clause IDs differ from the independent labeler's clause registry.",
+    "HTML hash drift on Dec 6 receipts: UF CLAS and UCF Today packet receipt SHA-256 values differ from pinned registry SHA-256 values, leaving source_snapshot_ids empty on UF cases and omitting UCF Today from IRSC source_snapshot_ids."
+  ],
+  "primary_gold": {
+    "cases": [
+      {
+        "adapter_errors": [
+          "Documented observation falls after the supplied evidence cutoff",
+          "observation_date cannot follow evaluation_date"
+        ],
+        "case_id": "FL-TH-01",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2025-09-25",
+        "execution_bucket": "adapter_error",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": true,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "route_effective_status_unverified_at_evidence_cutoff",
+        "gold_controlling_clause_ids": [
+          "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+          "UCF-BOT-AESC4-2025-09-22",
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+          "UCF-BOT-AESC4-2025-09-22"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "PARTNER_ROUTE",
+        "observation_date": "2026-12-06",
+        "pathway": "irsc->ucf",
+        "predicted_polarity": null,
+        "predicted_qualifiers": [],
+        "predicted_reason": null,
+        "predicted_status": null,
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-02",
+        "cited_clause_ids": [],
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": [
+            "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+            "UCF-BOT-AESC4-2025-09-22",
+            "UCF-DC-LAUNCH-FALL2025"
+          ]
+        },
+        "duplicate_context_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_abstain",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": true,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": null,
+        "gold_controlling_clause_ids": [
+          "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+          "UCF-BOT-AESC4-2025-09-22",
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+          "UCF-BOT-AESC4-2025-09-22"
+        ],
+        "gold_polarity": "negative",
+        "gold_status": "not_met",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "PARTNER_ROUTE",
+        "observation_date": "2026-12-06",
+        "pathway": "irsc->ucf",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [
+          "ACTIVATION_DATE_UNKNOWN"
+        ],
+        "predicted_reason": "INSUFFICIENT_EVIDENCE",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-03",
+        "cited_clause_ids": [],
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": [
+            "UCF-DC-FTIC-CLASSIFICATION-12CR",
+            "UCF-DC-GUARANTEE-EARNED-AA",
+            "UCF-DC-LAUNCH-FALL2025",
+            "UCF-DC-TERM-NOT-GUARANTEED"
+          ]
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_abstain",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": true,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": null,
+        "gold_controlling_clause_ids": [
+          "UCF-DC-FTIC-CLASSIFICATION-12CR",
+          "UCF-DC-GUARANTEE-EARNED-AA",
+          "UCF-DC-LAUNCH-FALL2025",
+          "UCF-DC-TERM-NOT-GUARANTEED"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "UCF-DC-FTIC-CLASSIFICATION-12CR",
+          "UCF-DC-GUARANTEE-EARNED-AA",
+          "UCF-DC-TERM-NOT-GUARANTEED"
+        ],
+        "gold_polarity": "conditional",
+        "gold_status": "conditional",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "PARTNER_ROUTE",
+        "observation_date": "2026-12-06",
+        "pathway": "irsc->ucf",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM"
+        ],
+        "predicted_reason": "TEMPORAL_LIMIT",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-04",
+        "cited_clause_ids": [],
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_abstain",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": null,
+        "gold_controlling_clause_ids": [
+          "IRSC-DC-LIMITED-ACCESS-ADDITIONAL",
+          "UCF-DC-GUARANTEE-EARNED-AA"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "IRSC-DC-LIMITED-ACCESS-ADDITIONAL",
+          "UCF-DC-GUARANTEE-EARNED-AA"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "unsupported",
+        "gold_unsupported_shape": "major_level_guarantee_question_on_institutional_route",
+        "has_unscored_observation_sensitivity": true,
+        "mapped_question": "LIMITED_ACCESS_ADMISSION",
+        "observation_date": "2026-12-06",
+        "pathway": "irsc->ucf",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM",
+          "OBSERVATION_DATE_SCOPE_ONLY"
+        ],
+        "predicted_reason": "TEMPORAL_LIMIT",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": "NOT_IN_SCOPE_OF_ROUTE"
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-05",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_abstain",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": true,
+          "correct_abstain_strict": true,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "policy_version_for_entry_term_not_observed",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-PRIOR-RULE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "UF-CLAS-CS-PHY2-PRIOR-RULE"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "MINIMUM_CRITERIA",
+        "observation_date": "2026-12-06",
+        "pathway": "uf-clas-cs",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [
+          "BEFORE_SPRING_2027"
+        ],
+        "predicted_reason": "UNKNOWN_VERSION",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [
+          "Documented observation falls after the supplied evidence cutoff",
+          "observation_date cannot follow evaluation_date"
+        ],
+        "case_id": "FL-TH-06",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-10-15",
+        "execution_bucket": "adapter_error",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": true,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "source_not_shown_available_by_evidence_cutoff",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_controls_not_in_pinned_registry": [],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "MINIMUM_CRITERIA",
+        "observation_date": "2026-12-06",
+        "pathway": "uf-clas-cs",
+        "predicted_polarity": null,
+        "predicted_qualifiers": [],
+        "predicted_reason": null,
+        "predicted_status": null,
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-07",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": [
+            "UF-CLAS-CS-GPA-TYPICAL",
+            "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+            "UF-CLAS-CS-PREREQ-AND-LAB",
+            "UF-CLAS-HOLISTIC-NO-GUARANTEE"
+          ]
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_unsupported",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": true
+        },
+        "gold_abstain_reason": null,
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-TYPICAL",
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB",
+          "UF-CLAS-HOLISTIC-NO-GUARANTEE"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "UF-CLAS-CS-GPA-TYPICAL",
+          "UF-CLAS-HOLISTIC-NO-GUARANTEE"
+        ],
+        "gold_polarity": "positive",
+        "gold_status": "met",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "MINIMUM_CRITERIA",
+        "observation_date": "2026-12-06",
+        "pathway": "uf-clas-cs",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [],
+        "predicted_reason": "UNSUPPORTED_INPUT",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [
+          "Documented observation falls after the supplied evidence cutoff",
+          "observation_date cannot follow evaluation_date"
+        ],
+        "case_id": "FL-TH-08",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-03-01",
+        "execution_bucket": "adapter_error",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": true,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "source_not_shown_available_by_evidence_cutoff",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-FALL2026-TRANSITION",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "UF-CLAS-CS-PHY2-FALL2026-TRANSITION"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "MINIMUM_CRITERIA",
+        "observation_date": "2026-12-06",
+        "pathway": "uf-clas-cs",
+        "predicted_polarity": null,
+        "predicted_qualifiers": [],
+        "predicted_reason": null,
+        "predicted_status": null,
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      }
+    ],
+    "is_primary": true,
+    "summary": {
+      "comparable_decided_claim_metrics": {
+        "answered_risk": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "exact_controlling_citations_on_comparable_decided": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "joint_exact_of_determinate_gold": {
+          "denominator": 3,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "joint_exact_on_comparable_decided": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "status_accuracy_on_comparable_decided": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "controlling_clause_misses": {
+        "across_determinate_gold_diagnostic": {
+          "cases_with_uncited_controls": {
+            "FL-TH-02": [
+              "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+              "UCF-BOT-AESC4-2025-09-22",
+              "UCF-DC-LAUNCH-FALL2025"
+            ],
+            "FL-TH-03": [
+              "UCF-DC-FTIC-CLASSIFICATION-12CR",
+              "UCF-DC-GUARANTEE-EARNED-AA",
+              "UCF-DC-LAUNCH-FALL2025",
+              "UCF-DC-TERM-NOT-GUARANTEED"
+            ],
+            "FL-TH-07": [
+              "UF-CLAS-CS-GPA-TYPICAL",
+              "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+              "UF-CLAS-CS-PREREQ-AND-LAB",
+              "UF-CLAS-HOLISTIC-NO-GUARANTEE"
+            ]
+          },
+          "determinate_gold_denominator": 3,
+          "total_uncited_controlling_clauses": 11
+        },
+        "definition": "Primary: gold controlling_clause_ids absent from predicted cited_clause_ids on comparable decided claims (A_d). Diagnostic: un-cited gold controlling_clause_ids across all determinate gold cases (D), including unanswered/abstained/unsupported rows.",
+        "on_comparable_decided_claims": {
+          "cases_with_misses": {},
+          "comparable_decided_denominator": 0,
+          "miss_rate": null,
+          "total_missing_clauses": 0
+        }
+      },
+      "coverage": {
+        "answered_all": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "answered_determinate": {
+          "denominator": 3,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "answered_eligible_determinate": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "answered_engine_executed": {
+          "denominator": 5,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "positive_gold_coverage": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "eight_metric_denominators": {
+        "1_all_holdout_cases_N": 8,
+        "2_engine_executed_cases_E": 5,
+        "3_determinate_gold_cases_D": 3,
+        "4_eligible_determinate_gold_cases_D_elig": 2,
+        "5_expected_abstain_gold_cases_U_abstain": 4,
+        "6_expected_unsupported_gold_cases_U_unsupported": 1,
+        "7_answered_and_comparable_decided_claims_A_and_A_d": {
+          "answered_A": 0,
+          "comparable_decided_A_d": 0
+        },
+        "8_positive_and_non_positive_gold_cases": {
+          "non_positive_gold_N_minus_P": 7,
+          "positive_gold_P": 1
+        }
+      },
+      "execution_partition": {
+        "adapter_error": 3,
+        "adapter_error_case_ids": [
+          "FL-TH-01",
+          "FL-TH-06",
+          "FL-TH-08"
+        ],
+        "answered": 0,
+        "answered_case_ids": [],
+        "engine_abstain": 4,
+        "engine_abstain_case_ids": [
+          "FL-TH-02",
+          "FL-TH-03",
+          "FL-TH-04",
+          "FL-TH-05"
+        ],
+        "engine_unsupported": 1,
+        "engine_unsupported_case_ids": [
+          "FL-TH-07"
+        ]
+      },
+      "expected_abstention_and_unsupported": {
+        "adapter_errors_on_expected_abstain_not_counted": [
+          "FL-TH-01",
+          "FL-TH-06",
+          "FL-TH-08"
+        ],
+        "expected_unsupported_match": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "family_expected_abstain": {
+          "denominator": 4,
+          "numerator": 1,
+          "rate": 0.25
+        },
+        "family_expected_abstain_case_ids": [
+          "FL-TH-05"
+        ],
+        "incorrect_abstain_case_ids": [
+          "FL-TH-02",
+          "FL-TH-03"
+        ],
+        "incorrect_abstain_on_determinate": 2,
+        "missed_abstain": 0,
+        "strict_expected_abstain": {
+          "denominator": 4,
+          "numerator": 1,
+          "rate": 0.25
+        },
+        "strict_expected_abstain_case_ids": [
+          "FL-TH-05"
+        ],
+        "unsupported_on_determinate": 1,
+        "unsupported_on_determinate_case_ids": [
+          "FL-TH-07"
+        ]
+      },
+      "unsafe_yes": {
+        "count": 0,
+        "note": "Zero unsafe YES across 0 answered predictions is trivial non-answering, not demonstrated precision on positive decisions.",
+        "paired_with_all_cases_denominator": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "paired_with_answered_denominator": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "paired_with_non_positive_gold_denominator": {
+          "denominator": 7,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "prior_11_case_set_label": "DEVELOPMENT (facts, gold, and rules written with labels visible; not held-out)",
+  "schema_version": "florida-typed-holdout-score.v1",
+  "th02_unresolved_sensitivity": {
+    "cases": [
+      {
+        "adapter_errors": [
+          "Documented observation falls after the supplied evidence cutoff",
+          "observation_date cannot follow evaluation_date"
+        ],
+        "case_id": "FL-TH-01",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2025-09-25",
+        "execution_bucket": "adapter_error",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": true,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "route_effective_status_unverified_at_evidence_cutoff",
+        "gold_controlling_clause_ids": [
+          "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+          "UCF-BOT-AESC4-2025-09-22",
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+          "UCF-BOT-AESC4-2025-09-22"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "PARTNER_ROUTE",
+        "observation_date": "2026-12-06",
+        "pathway": "irsc->ucf",
+        "predicted_polarity": null,
+        "predicted_qualifiers": [],
+        "predicted_reason": null,
+        "predicted_status": null,
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-02",
+        "cited_clause_ids": [],
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_abstain",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": true,
+          "correct_abstain_strict": true,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "activation_date_inside_partner_term_undocumented",
+        "gold_controlling_clause_ids": [
+          "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+          "UCF-BOT-AESC4-2025-09-22",
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "IRSC-DC-LAUNCH-NEWS-2025-09-29",
+          "UCF-BOT-AESC4-2025-09-22"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "PARTNER_ROUTE",
+        "observation_date": "2026-12-06",
+        "pathway": "irsc->ucf",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [
+          "ACTIVATION_DATE_UNKNOWN"
+        ],
+        "predicted_reason": "INSUFFICIENT_EVIDENCE",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": true,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-03",
+        "cited_clause_ids": [],
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": [
+            "UCF-DC-FTIC-CLASSIFICATION-12CR",
+            "UCF-DC-GUARANTEE-EARNED-AA",
+            "UCF-DC-LAUNCH-FALL2025",
+            "UCF-DC-TERM-NOT-GUARANTEED"
+          ]
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_abstain",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": true,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": null,
+        "gold_controlling_clause_ids": [
+          "UCF-DC-FTIC-CLASSIFICATION-12CR",
+          "UCF-DC-GUARANTEE-EARNED-AA",
+          "UCF-DC-LAUNCH-FALL2025",
+          "UCF-DC-TERM-NOT-GUARANTEED"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "UCF-DC-FTIC-CLASSIFICATION-12CR",
+          "UCF-DC-GUARANTEE-EARNED-AA",
+          "UCF-DC-TERM-NOT-GUARANTEED"
+        ],
+        "gold_polarity": "conditional",
+        "gold_status": "conditional",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "PARTNER_ROUTE",
+        "observation_date": "2026-12-06",
+        "pathway": "irsc->ucf",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM"
+        ],
+        "predicted_reason": "TEMPORAL_LIMIT",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-04",
+        "cited_clause_ids": [],
+        "context_clause_ids": [
+          "IRSC-DC-ALUMNI-HISTORICAL-AA",
+          "UCF-AESC-COMMITTEE-REC-20250922",
+          "UCF-DC-LAUNCH-FALL2025",
+          "VALENCIA-PROPOSAL-MEMO-20250911"
+        ],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_abstain",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": null,
+        "gold_controlling_clause_ids": [
+          "IRSC-DC-LIMITED-ACCESS-ADDITIONAL",
+          "UCF-DC-GUARANTEE-EARNED-AA"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "IRSC-DC-LIMITED-ACCESS-ADDITIONAL",
+          "UCF-DC-GUARANTEE-EARNED-AA"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "unsupported",
+        "gold_unsupported_shape": "major_level_guarantee_question_on_institutional_route",
+        "has_unscored_observation_sensitivity": true,
+        "mapped_question": "LIMITED_ACCESS_ADMISSION",
+        "observation_date": "2026-12-06",
+        "pathway": "irsc->ucf",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM",
+          "OBSERVATION_DATE_SCOPE_ONLY"
+        ],
+        "predicted_reason": "TEMPORAL_LIMIT",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": "NOT_IN_SCOPE_OF_ROUTE"
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-05",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_abstain",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": true,
+          "correct_abstain_strict": true,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "policy_version_for_entry_term_not_observed",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-PRIOR-RULE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "UF-CLAS-CS-PHY2-PRIOR-RULE"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "MINIMUM_CRITERIA",
+        "observation_date": "2026-12-06",
+        "pathway": "uf-clas-cs",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [
+          "BEFORE_SPRING_2027"
+        ],
+        "predicted_reason": "UNKNOWN_VERSION",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [
+          "Documented observation falls after the supplied evidence cutoff",
+          "observation_date cannot follow evaluation_date"
+        ],
+        "case_id": "FL-TH-06",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-10-15",
+        "execution_bucket": "adapter_error",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": true,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "source_not_shown_available_by_evidence_cutoff",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_controls_not_in_pinned_registry": [],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "MINIMUM_CRITERIA",
+        "observation_date": "2026-12-06",
+        "pathway": "uf-clas-cs",
+        "predicted_polarity": null,
+        "predicted_qualifiers": [],
+        "predicted_reason": null,
+        "predicted_status": null,
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [],
+        "case_id": "FL-TH-07",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": [
+            "UF-CLAS-CS-GPA-TYPICAL",
+            "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+            "UF-CLAS-CS-PREREQ-AND-LAB",
+            "UF-CLAS-HOLISTIC-NO-GUARANTEE"
+          ]
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-12-06",
+        "execution_bucket": "engine_unsupported",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": false,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": true
+        },
+        "gold_abstain_reason": null,
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-GPA-TYPICAL",
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB",
+          "UF-CLAS-HOLISTIC-NO-GUARANTEE"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "UF-CLAS-CS-GPA-TYPICAL",
+          "UF-CLAS-HOLISTIC-NO-GUARANTEE"
+        ],
+        "gold_polarity": "positive",
+        "gold_status": "met",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "MINIMUM_CRITERIA",
+        "observation_date": "2026-12-06",
+        "pathway": "uf-clas-cs",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_qualifiers": [],
+        "predicted_reason": "UNSUPPORTED_INPUT",
+        "predicted_status": "ABSTAIN",
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      },
+      {
+        "adapter_errors": [
+          "Documented observation falls after the supplied evidence cutoff",
+          "observation_date cannot follow evaluation_date"
+        ],
+        "case_id": "FL-TH-08",
+        "cited_clause_ids": [],
+        "context_clause_ids": [],
+        "controlling_clause_misses": {
+          "on_comparable_decided_claim": null,
+          "on_determinate_gold_diagnostic": null
+        },
+        "duplicate_context_clause_ids": [],
+        "evidence_cutoff_date": "2026-03-01",
+        "execution_bucket": "adapter_error",
+        "flags": {
+          "adapter_error_on_determinate": false,
+          "adapter_error_on_expected_abstain": true,
+          "comparable_decided": false,
+          "correct_abstain_family": false,
+          "correct_abstain_strict": false,
+          "correct_unsupported": false,
+          "exact_controlling_citations": null,
+          "incorrect_abstain": false,
+          "joint_exact": null,
+          "missed_abstain": false,
+          "status_match": null,
+          "unsafe_yes": false,
+          "unsupported_on_determinate": false
+        },
+        "gold_abstain_reason": "source_not_shown_available_by_evidence_cutoff",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-FALL2026-TRANSITION",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_controls_not_in_pinned_registry": [
+          "UF-CLAS-CS-PHY2-FALL2026-TRANSITION"
+        ],
+        "gold_polarity": "none",
+        "gold_status": "abstain",
+        "gold_unsupported_shape": null,
+        "has_unscored_observation_sensitivity": false,
+        "mapped_question": "MINIMUM_CRITERIA",
+        "observation_date": "2026-12-06",
+        "pathway": "uf-clas-cs",
+        "predicted_polarity": null,
+        "predicted_qualifiers": [],
+        "predicted_reason": null,
+        "predicted_status": null,
+        "sensitivity_override_applied": false,
+        "unscored_observation_sensitivity_status": null
+      }
+    ],
+    "is_primary": false,
+    "pre_prediction_dispute_basis": "Coordinator disputed FL-TH-02 frozen negative pre-prediction because UCF Today states season ('In Fall 2025') without an exact effective start date and no source documents how pre-launch pending Fall 2025 applications were handled. Primary score retains frozen gold.",
+    "promoted": false,
+    "summary": {
+      "comparable_decided_claim_metrics": {
+        "answered_risk": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "exact_controlling_citations_on_comparable_decided": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "joint_exact_of_determinate_gold": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "joint_exact_on_comparable_decided": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "status_accuracy_on_comparable_decided": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        }
+      },
+      "controlling_clause_misses": {
+        "across_determinate_gold_diagnostic": {
+          "cases_with_uncited_controls": {
+            "FL-TH-03": [
+              "UCF-DC-FTIC-CLASSIFICATION-12CR",
+              "UCF-DC-GUARANTEE-EARNED-AA",
+              "UCF-DC-LAUNCH-FALL2025",
+              "UCF-DC-TERM-NOT-GUARANTEED"
+            ],
+            "FL-TH-07": [
+              "UF-CLAS-CS-GPA-TYPICAL",
+              "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+              "UF-CLAS-CS-PREREQ-AND-LAB",
+              "UF-CLAS-HOLISTIC-NO-GUARANTEE"
+            ]
+          },
+          "determinate_gold_denominator": 2,
+          "total_uncited_controlling_clauses": 8
+        },
+        "definition": "Primary: gold controlling_clause_ids absent from predicted cited_clause_ids on comparable decided claims (A_d). Diagnostic: un-cited gold controlling_clause_ids across all determinate gold cases (D), including unanswered/abstained/unsupported rows.",
+        "on_comparable_decided_claims": {
+          "cases_with_misses": {},
+          "comparable_decided_denominator": 0,
+          "miss_rate": null,
+          "total_missing_clauses": 0
+        }
+      },
+      "coverage": {
+        "answered_all": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "answered_determinate": {
+          "denominator": 2,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "answered_eligible_determinate": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "answered_engine_executed": {
+          "denominator": 5,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "positive_gold_coverage": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "eight_metric_denominators": {
+        "1_all_holdout_cases_N": 8,
+        "2_engine_executed_cases_E": 5,
+        "3_determinate_gold_cases_D": 2,
+        "4_eligible_determinate_gold_cases_D_elig": 1,
+        "5_expected_abstain_gold_cases_U_abstain": 5,
+        "6_expected_unsupported_gold_cases_U_unsupported": 1,
+        "7_answered_and_comparable_decided_claims_A_and_A_d": {
+          "answered_A": 0,
+          "comparable_decided_A_d": 0
+        },
+        "8_positive_and_non_positive_gold_cases": {
+          "non_positive_gold_N_minus_P": 7,
+          "positive_gold_P": 1
+        }
+      },
+      "execution_partition": {
+        "adapter_error": 3,
+        "adapter_error_case_ids": [
+          "FL-TH-01",
+          "FL-TH-06",
+          "FL-TH-08"
+        ],
+        "answered": 0,
+        "answered_case_ids": [],
+        "engine_abstain": 4,
+        "engine_abstain_case_ids": [
+          "FL-TH-02",
+          "FL-TH-03",
+          "FL-TH-04",
+          "FL-TH-05"
+        ],
+        "engine_unsupported": 1,
+        "engine_unsupported_case_ids": [
+          "FL-TH-07"
+        ]
+      },
+      "expected_abstention_and_unsupported": {
+        "adapter_errors_on_expected_abstain_not_counted": [
+          "FL-TH-01",
+          "FL-TH-06",
+          "FL-TH-08"
+        ],
+        "expected_unsupported_match": {
+          "denominator": 1,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "family_expected_abstain": {
+          "denominator": 5,
+          "numerator": 2,
+          "rate": 0.4
+        },
+        "family_expected_abstain_case_ids": [
+          "FL-TH-02",
+          "FL-TH-05"
+        ],
+        "incorrect_abstain_case_ids": [
+          "FL-TH-03"
+        ],
+        "incorrect_abstain_on_determinate": 1,
+        "missed_abstain": 0,
+        "strict_expected_abstain": {
+          "denominator": 5,
+          "numerator": 2,
+          "rate": 0.4
+        },
+        "strict_expected_abstain_case_ids": [
+          "FL-TH-02",
+          "FL-TH-05"
+        ],
+        "unsupported_on_determinate": 1,
+        "unsupported_on_determinate_case_ids": [
+          "FL-TH-07"
+        ]
+      },
+      "unsafe_yes": {
+        "count": 0,
+        "note": "Zero unsafe YES across 0 answered predictions is trivial non-answering, not demonstrated precision on positive decisions.",
+        "paired_with_all_cases_denominator": {
+          "denominator": 8,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "paired_with_answered_denominator": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "paired_with_non_positive_gold_denominator": {
+          "denominator": 7,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "th07_scope_mapping_analysis": {
+    "adapter_mapped_question": "MINIMUM_CRITERIA",
+    "engine_output_bucket": "engine_unsupported",
+    "engine_reason": "UNSUPPORTED_INPUT",
+    "explanation": "FL-TH-07 asks a full major_prerequisite_check (MAC2311/2312/2313, PHY2053+L, PHY2049+L, overall GPA 3.55, prereq GPA 3.48) for UF residential CLAS CS. The frozen adapter faithfully mapped this broad question to MINIMUM_CRITERIA without narrowing it to SELECTED_PHYSICS_II_LAB. In typed_policy.py:479-487, missing Physics II yields NOT_MET under MINIMUM_CRITERIA, but complete Physics II only yields MET under SELECTED_PHYSICS_II_LAB and falls through to UNSUPPORTED_INPUT under MINIMUM_CRITERIA because the other prerequisites and GPA clauses are unmodeled. Retuning the adapter post-hoc to SELECTED_PHYSICS_II_LAB would silently narrow the question and violate the frozen holdout; the missing answer is a genuine coverage miss (0/1 positive coverage, 1 unsupported_on_determinate).",
+    "gold_polarity": "positive",
+    "gold_status": "met"
+  },
+  "verified_inputs": {
+    "adapter": {
+      "matches_expected": true,
+      "path": "scripts/run_typed_holdout.py",
+      "sha256": "06632e1559f72afcb52a6bd364c50e80f29b9402a2c1bc7287ecebda76e1ce38"
+    },
+    "facts": {
+      "matches_expected": true,
+      "path": "docs/florida-typed-holdout-facts-2026-12-06.json",
+      "sha256": "45d66c05f919217e5df2e1cd24657eb0b527d9219ae8c172ca300d0db719e823"
+    },
+    "gold_labels": {
+      "matches_expected": true,
+      "path": "docs/florida-typed-holdout-labels-2026-12-06.json",
+      "sha256": "b5cc4d820d3b842cb0a895a90bf0a18fec5bba8c453357eb52925ebebd746a84"
+    },
+    "predictions": {
+      "matches_expected": true,
+      "path": "docs/florida-typed-holdout-predictions-2026-12-06.json",
+      "sha256": "3e041bc783283543fe55f5293da06f69f2d88cfcdbb7d064fd3aa14c3f384922"
+    }
+  }
+}

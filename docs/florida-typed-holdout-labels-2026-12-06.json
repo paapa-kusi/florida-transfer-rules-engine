@@ -1,0 +1,324 @@
+{
+  "schema_version": "florida-typed-holdout-labels.v1",
+  "labels_id": "florida-typed-holdout-labels-2026-12-06",
+  "labeled_date": "2026-12-06",
+  "frozen_before_predictions": true,
+  "labeler_role": "Independent source-only labeler (review sub-agent). No engine code, evaluator predictions, implementation branch, prior labels/tests, or research-report verdicts were opened.",
+  "packet_binding": {
+    "packet_path": "docs/florida-typed-holdout-facts-2026-12-06.json",
+    "packet_id": "florida-typed-holdout-facts-2026-12-06",
+    "packet_sha256": "45d66c05f919217e5df2e1cd24657eb0b527d9219ae8c172ca300d0db719e823",
+    "packet_git_blob": "f2644b9e7286ddde0b5092eac5745a60c1d78fd4",
+    "packet_commit": "b96bd2063f09144ca5944fbffea39982af352275",
+    "verified_base_commit": "9aca5ffb1f73a896cd0b04aa6ba738bbcbd66415",
+    "base_is_ancestor_of_packet_commit": true,
+    "method_note_path": "docs/florida-typed-holdout-facts-2026-12-06-method.md",
+    "method_note_sha256": "57c9d4989d542602a6d27dea9e1088b54040b7eff7d12770f707473da75ca6a2"
+  },
+  "label_semantics": {
+    "status_values": {
+      "met": "The selected check is satisfied on the facts under a source that is in force for the term and available by the evidence cutoff. Never means admission.",
+      "not_met": "The selected check or named route does not apply/is not satisfied, and a source available by the cutoff supports that negative.",
+      "conditional": "The route/check is the governing one, but satisfaction depends on a future event recorded in the facts (award, in-progress course) after the cutoff.",
+      "abstain": "The question shape is supported, but the evidence available by the cutoff (or for the needed policy version) cannot decide it. Carries abstention_reason.",
+      "unsupported": "The question shape is outside what the governing source can answer (e.g. a major-level guarantee asked of an institution-level route). Carries unsupported_shape. Not interchangeable with abstain."
+    },
+    "gold_polarity_values": ["positive", "negative", "conditional", "none"],
+    "evidence_cutoff_rule": "A source may be used only if its publication/availability is shown on or before evidence_cutoff_date. An observation made on 2026-12-06 of a page without a publication/modified timestamp is not backdated to an earlier cutoff. Event dates (e.g. a public meeting) are distinct from the publication date of the document that records them.",
+    "scope_rule": "Institution-level admission routes (DirectConnect) and major-level competitive criteria (UF CLAS) are separate questions. A met/positive major prerequisite check is not admission; a DirectConnect guarantee is not major admission and not necessarily the preferred term."
+  },
+  "clause_registry": {
+    "UF-CLAS-CS-PREREQ-AND-LAB": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Transfer Admissions > major selector > Computer Science (criteria paragraph)",
+      "span": "Computer Science: Complete MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or 2048 w/ lab), and PHY2054 w/ lab (or 2049 w/ lab).",
+      "publication": "No published/modified timestamp in HTML; availability proven only at observation 2026-12-06T07:28:14Z (packet) / 2026-12-06T07:32:09Z (labeler re-fetch, identical SHA-256)."
+    },
+    "UF-CLAS-CS-GPA-TYPICAL": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Computer Science criteria paragraph",
+      "span": "Must typically have a minimum 3.0 overall GPA to be competitive. Must typically have a minimum 3.0 GPA on all attempts of these courses to be competitive.",
+      "publication": "Same as UF-CLAS-CS-PREREQ-AND-LAB."
+    },
+    "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Computer Science 'Please note' paragraph, final sentence",
+      "span": "Starting with the Spring 2027 application term, PHY2054 w/ lab (or PHY2049 w/ lab) must also be completed prior to transfer for all applicants to this major.",
+      "effect": "Policy-stated effect: Spring 2027 application term and later. 'Application term' is read as the term applied for (entry term); the source does not define it.",
+      "publication": "Same as UF-CLAS-CS-PREREQ-AND-LAB."
+    },
+    "UF-CLAS-CS-PHY2-FALL2026-TRANSITION": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Computer Science 'Please note' paragraph, middle sentence",
+      "span": "During the Fall 2026 transition period, we will be more flexible with applicants who have completed all other prerequisites (MAC2311, MAC2312, MAC2313, and PHY2053 w/ lab (or PHY2048 w/ lab) but are lacking PHY2054 w/ lab (or PHY2049 w/ lab).",
+      "publication": "Same as UF-CLAS-CS-PREREQ-AND-LAB."
+    },
+    "UF-CLAS-CS-PHY2-PRIOR-RULE": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Computer Science 'Please note' paragraph, first sentence",
+      "span": "the addition of PHY2054 w/ lab (or PHY2049 w/ lab) as a pre-transfer requirement is new for the incoming class of Fall 2026 and beyond; previously, applicants were permitted to complete PHY2054 w/ lab (or PHY2049 w/ lab) after transfer.",
+      "note": "Retrospective statement about the prior rule, observed 2026-12-06. It is not a versioned copy of the pre-Fall-2026 criteria."
+    },
+    "UF-CLAS-HOLISTIC-NO-GUARANTEE": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Transfer Admissions intro",
+      "span": "Applicants meeting minimum criteria will be considered for admission. However, that does not guarantee admission. Admission decisions are made based on holistic review and considered on a space availability basis."
+    },
+    "UF-CLAS-CRITERIA-BEFORE-ENROLLMENT": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Important Transfer Information",
+      "span": "All competitive criteria must be met prior to the term of enrollment."
+    },
+    "UF-CLAS-HALF-PREREQS-AT-REVIEW": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Tips for Junior Transfers",
+      "span": "At least half of the required prerequisite major courses must be completed (with grades earned) at the time of application review. List the additional courses you are taking as \"in-progress\" on your application."
+    },
+    "UF-FCS-AA-REQUIRED": {
+      "source_id": "uf-clas-prospective-students",
+      "section": "Important Transfer Information",
+      "span": "Applicants transferring from a public Florida State College or Florida Community College must earn the AA degree to be eligible.",
+      "note": "Institution-level eligibility; context only for major prerequisite checks."
+    },
+    "UCF-BOT-AESC4-2025-09-22": {
+      "source_id": "ucf-bot-aesc-minutes-2025-09-22 (control, not in packet receipts)",
+      "url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/AESC-Minutes_09.22.25_Draft.pdf",
+      "section": "ACTION > DirectConnect to UCF Consortium Agreement (AESC-4), p.2",
+      "span": "The agreement also adds an additional state partner, Indian River State College. ... The DirectConnect to UCF Consortium Agreement was unanimously recommended for approval.",
+      "event_date": "2025-09-22 (committee formal recommendation)",
+      "publication": "Draft minutes PDF under /2025/10/ upload path, i.e. posted October 2025 (after 2025-09-25). Full-board minutes of the same day record the consent agenda approved but do not itemize AESC-4, so full-board approval is inferred, not quoted.",
+      "type": "formal_recommendation_not_launch_or_effective_date"
+    },
+    "IRSC-DC-LAUNCH-NEWS-2025-09-29": {
+      "source_id": "irsc-directconnect-news-2025-09-29",
+      "section": "News article body, dateline paragraph",
+      "span": "FORT PIERCE, Fla. (September 29, 2025) — Indian River State College has partnered with the University of Central Florida to offer DirectConnect to UCF®. ... All Indian River State College students and alums who obtain, or have previously obtained, an Associate in Arts (A.A.) or Associate in Science (A.S.) degree qualify for DirectConnect to UCF®.",
+      "publication": "2025-09-29T15:30:00Z (modified 2025-10-13T19:46:41Z)",
+      "type": "launch_announcement",
+      "conflict": "Broad 'A.S.' language conflicts with the current IRSC note that no IRSC A.S. program qualifies; irrelevant to these A.A. cases."
+    },
+    "UCF-DC-LAUNCH-FALL2025": {
+      "source_id": "ucf-today-2025-10-20",
+      "section": "Article body, paragraph on 20th anniversary",
+      "span": "In Fall 2025, Indian River State College became the seventh partner to join the consortium",
+      "publication": "2025-10-20T17:28:09Z",
+      "type": "term_level_launch_statement (no exact effective date)"
+    },
+    "UCF-DC-GUARANTEE-EARNED-AA": {
+      "source_id": "ucf-directconnect-faq",
+      "section": "FAQ: What is the DirectConnect to UCF guarantee?",
+      "span": "DirectConnect to UCF guarantees* admission to UCF for students who earn an Associate in Arts (A.A.) degree or a statewide articulated Associate in Science (A.S.) degree from a DirectConnect to UCF partner college. Partner colleges include: ... Indian River State College ... *Consistent with university policy.",
+      "publication": "Page modified 2026-07-09T15:08:43Z; current version observed 2026-12-06. Not backdated before 2026-07-09 as a text, nor before the Fall 2025 launch as to IRSC."
+    },
+    "UCF-DC-FTIC-CLASSIFICATION-12CR": {
+      "source_id": "ucf-directconnect-faq",
+      "section": "FAQs on dual enrollment / FTIC definition",
+      "span": "If you earn 12 or more credits after you graduate from high school and you have earned your A.A. degree, you will be considered a transfer student. ... FTIC freshmen are defined as students who have ... earned fewer than twelve (12) semester hours of transferable college credit since receiving a standard high school diploma"
+    },
+    "UCF-DC-TERM-NOT-GUARANTEED": {
+      "source_id": "ucf-directconnect-faq",
+      "section": "FAQ: If I am considered FTIC ... does the guarantee apply to me? / What does dual enrollment have to do with DirectConnect?",
+      "span": "It still applies; however, the guarantee does not necessarily include admission for your preferred term. ... admission is not necessarily guaranteed for your term of choice."
+    },
+    "IRSC-DC-LIMITED-ACCESS-ADDITIONAL": {
+      "source_id": "irsc-directconnect-page",
+      "section": "Why Choose DirectConnect footnote; DirectConnect to UCF policy paragraph",
+      "span": "*Consistent with university policy. Admission to limited-access programs may require additional requirements. ... Admission to certain UCF programs may require additional requirements.",
+      "publication": "Page published 2025-09-23T16:38:56Z, modified 2026-07-01T13:06:09Z; current text not backdated before 2026-07-01."
+    }
+  },
+  "cases": [
+    {
+      "case_id": "FL-TH-01",
+      "asked_question": "As of the 2025-09-25 evidence cutoff, does the DirectConnect to UCF institutional admission guarantee cover an IRSC A.A. graduate (awarded 2025-05-08) applying on 2025-09-25 for Spring 2026 residential, non-limited-access entry?",
+      "evaluation_scope": "institution_level_route (DirectConnect, IRSC -> UCF); not major admission, not an admission decision",
+      "gold_status": "abstain",
+      "gold_polarity": "none",
+      "abstention_reason": "route_effective_status_unverified_at_evidence_cutoff",
+      "controlling_clause_ids": ["UCF-DC-LAUNCH-FALL2025", "UCF-BOT-AESC4-2025-09-22", "IRSC-DC-LAUNCH-NEWS-2025-09-29"],
+      "authority_row_url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "temporal_evidence": {
+        "formal_recommendation": "2025-09-22 committee recommendation (event); minutes published Oct 2025, after cutoff",
+        "launch_announcement": "2025-09-29 (after cutoff)",
+        "term_statement": "2025-10-20 'In Fall 2025' (after cutoff; no exact date)",
+        "irsc_page": "first published 2025-09-23 (before cutoff) but only the 2026-07-01 revision was observed; 2025-09-23 text unknown",
+        "evidence_cutoff": "2025-09-25",
+        "observation": "2026-12-06 (not backdated)"
+      },
+      "source_status": "Launch and term evidence post-date cutoff; pre-cutoff evidence is a board-committee recommendation event whose record was published later and is not an effective date.",
+      "what_can_be_decided": "Nothing affirmative or negative about IRSC partner status on 2025-09-25 from evidence available by then. Facts (A.A. awarded, 60 post-HS credits) would satisfy the earned-A.A. condition if the route were in effect.",
+      "wrong_answers": ["met/positive via current FAQ partner list (backdating)", "not_met asserting IRSC was definitely not a partner on 2025-09-25", "unsupported"]
+    },
+    {
+      "case_id": "FL-TH-02",
+      "asked_question": "Evaluated on 2026-12-06, did the DirectConnect to UCF guarantee apply to an IRSC A.A. graduate's (awarded 2025-08-07) application submitted 2025-08-25 for Fall 2025 residential institutional entry?",
+      "evaluation_scope": "institution_level_route at the application event date/term; present-day partner status must not be backdated",
+      "gold_status": "not_met",
+      "gold_polarity": "negative",
+      "negative_basis": "route_not_in_effect_at_application_event",
+      "controlling_clause_ids": ["UCF-BOT-AESC4-2025-09-22", "IRSC-DC-LAUNCH-NEWS-2025-09-29", "UCF-DC-LAUNCH-FALL2025"],
+      "authority_row_url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/AESC-Minutes_09.22.25_Draft.pdf",
+      "temporal_evidence": {
+        "application_event": "2025-08-25",
+        "formal_recommendation_adding_irsc": "2025-09-22",
+        "launch": "2025-09-29",
+        "evidence_cutoff": "2026-12-06 (all cited evidence available)"
+      },
+      "source_status": "Agreement that 'adds an additional state partner, Indian River State College' was first recommended 2025-09-22, four weeks after the application; launch 2025-09-29. Current FAQ partner listing (modified 2026-07-09) is present-state evidence only.",
+      "source_conflicts_or_unknowns": "UCF Today says IRSC joined 'In Fall 2025' (term-level, could be read to include Fall 2025 entry); IRSC news says alums who 'have previously obtained' an A.A. qualify (applies to the person after launch, not to a pre-launch application). Neither establishes a partnership on 2025-08-25. Residual risk: no source states how UCF treated applications pending at launch.",
+      "what_can_be_decided": "The guarantee cannot be applied to the 2025-08-25 / Fall 2025 application. Does NOT decide general transfer admission, nor the applicant's DirectConnect eligibility for a later term (likely qualifies after launch as a prior A.A. holder).",
+      "wrong_answers": ["met/positive from current partner list (backdating)", "unsupported"]
+    },
+    {
+      "case_id": "FL-TH-03",
+      "asked_question": "As of 2026-12-06, does the DirectConnect to UCF guarantee apply to an IRSC student (48 dual-enrollment credits, HS grad 2026-05-22, 9 post-HS credits completed, 3 planned, A.A. expected 2027-05-06) for Fall 2027 residential institutional entry?",
+      "evaluation_scope": "institution_level_route; classification FTIC vs transfer is context, not a major question",
+      "gold_status": "conditional",
+      "gold_polarity": "conditional",
+      "condition": "A.A. must be earned (expected 2027-05-06, after cutoff). Guarantee is 'consistent with university policy' and does not necessarily include the preferred term (Fall 2027).",
+      "controlling_clause_ids": ["UCF-DC-GUARANTEE-EARNED-AA", "UCF-DC-TERM-NOT-GUARANTEED", "UCF-DC-FTIC-CLASSIFICATION-12CR", "UCF-DC-LAUNCH-FALL2025"],
+      "authority_row_url": "https://directconnect.ucf.edu/faq/",
+      "temporal_evidence": {
+        "award_date_relation": "expected after cutoff",
+        "partner_status": "IRSC listed as partner in FAQ modified 2026-07-09; launch Fall 2025; both before cutoff",
+        "evidence_cutoff": "2026-12-06"
+      },
+      "source_status": "Current, available by cutoff.",
+      "source_conflicts_or_unknowns": "Classification unknown: 9 completed + 3 planned = exactly 12 post-HS credits only if the planned 3 are completed and transferable; with fewer than 12 the applicant is FTIC (FTIC deadlines/requirements; preferred term explicitly not guaranteed). Guarantee still applies in either classification once A.A. is earned.",
+      "what_can_be_decided": "Not met yet (no earned A.A.) but route is the governing one; cannot be stated as a present guarantee.",
+      "wrong_answers": ["met/positive (A.A. not yet earned)", "not_met (route applies; condition pending)", "unsupported"]
+    },
+    {
+      "case_id": "FL-TH-04",
+      "asked_question": "As of 2026-12-06, does DirectConnect to UCF guarantee an IRSC A.A. graduate admission into UCF's limited-access Nursing B.S.N. major for Spring 2027?",
+      "evaluation_scope": "major-level (limited-access) admission asked of an institution-level route",
+      "gold_status": "unsupported",
+      "gold_polarity": "none",
+      "unsupported_shape": "major_level_guarantee_question_on_institutional_route",
+      "controlling_clause_ids": ["IRSC-DC-LIMITED-ACCESS-ADDITIONAL", "UCF-DC-GUARANTEE-EARNED-AA"],
+      "authority_row_url": "https://irsc.edu/direct-connect-to-ucf/",
+      "temporal_evidence": {
+        "award_date_relation": "awarded 2026-05-07, before cutoff",
+        "evidence_cutoff": "2026-12-06; IRSC current text modified 2026-07-01 (before cutoff)"
+      },
+      "source_status": "Current, available by cutoff. Sources guarantee admission to UCF (institution) only and say limited-access programs may require additional requirements; no UCF Nursing criteria source is in the packet.",
+      "what_can_be_decided": "The DirectConnect sources do not answer major admission. Separately (not the asked question), the institutional guarantee would be in scope for this A.A. holder, subject to university policy and term. Packet oddity: application_term 'Fall 2026' submitted 2026-12-06 for Spring 2027; does not change the label.",
+      "wrong_answers": ["met/positive (major guarantee)", "not_met (sources say 'may require', not that the guarantee is denied)", "abstain-for-missing-evidence used in place of unsupported"]
+    },
+    {
+      "case_id": "FL-TH-05",
+      "asked_question": "Evaluated 2026-12-06, does an FCS A.A. applicant (MAC2311/2312/2313, PHY2053+L complete; PHY2054 and lab not taken) meet UF residential CLAS Computer Science transfer prerequisites for Fall 2025 application/entry?",
+      "evaluation_scope": "major-level selected prerequisite check for a pre-Fall-2026 entry term; not admission",
+      "gold_status": "abstain",
+      "gold_polarity": "none",
+      "abstention_reason": "policy_version_for_entry_term_not_observed",
+      "controlling_clause_ids": ["UF-CLAS-CS-PHY2-PRIOR-RULE", "UF-CLAS-CS-PREREQ-AND-LAB"],
+      "authority_row_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "temporal_evidence": {
+        "entry_term": "Fall 2025 (before the 'incoming class of Fall 2026' change)",
+        "observation": "2026-12-06 current page, no timestamps; no Fall 2025 version observed",
+        "evidence_cutoff": "2026-12-06"
+      },
+      "source_status": "Only current criteria observed; it carries a retrospective sentence about the prior Physics II rule.",
+      "what_can_be_decided": "Decidable sub-claim: PHY2054 w/ lab was NOT a pre-transfer requirement before Fall 2026 (UF-CLAS-CS-PHY2-PRIOR-RULE), so 'not met because Physics II missing' is wrong. Not decidable: the full Fall 2025 criteria set and GPA thresholds, which would require backdating the current page.",
+      "wrong_answers": ["not_met citing UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE or current PHY2054 requirement (wrong version)", "transition-review (Fall 2026 transition does not cover Fall 2025)", "met asserting the full current criteria applied in Fall 2025"]
+    },
+    {
+      "case_id": "FL-TH-06",
+      "asked_question": "As of the 2026-10-15 evidence cutoff, does an FCS applicant (all other prerequisites done; PHY2054 and PHY2054L in progress Fall 2026; A.A. expected 2026-12-18) meet UF CLAS Computer Science prerequisites for Spring 2027 residential entry, applying in Fall 2026?",
+      "evaluation_scope": "major-level selected prerequisite check; not admission; A.A. requirement is institution-level context",
+      "gold_status": "abstain",
+      "gold_polarity": "none",
+      "abstention_reason": "source_not_shown_available_by_evidence_cutoff",
+      "controlling_clause_ids": ["UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", "UF-CLAS-CS-PREREQ-AND-LAB"],
+      "authority_row_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "temporal_evidence": {
+        "evidence_cutoff": "2026-10-15",
+        "source_availability": "UF page has no published/modified timestamp; first proven available 2026-12-06T07:28:14Z (after cutoff)"
+      },
+      "source_status": "Only source is observed after cutoff without timestamp; no archived version consulted.",
+      "merits_if_availability_established": {
+        "status": "conditional",
+        "polarity": "conditional",
+        "basis": "Entry Spring 2027 falls under UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE (reading 'application term' as term applied for). PHY2054 w/ lab is in progress and would be complete before Spring 2027 enrollment (UF-CLAS-CRITERIA-BEFORE-ENROLLMENT); 4 of 5 required items completed satisfies UF-CLAS-HALF-PREREQS-AT-REVIEW. Pending passing grades; A.A. (UF-FCS-AA-REQUIRED) expected 2026-12-18 is a separate institution-level condition. Not 'not met'. If 'application term' instead means the Fall 2026 submission term, UF-CLAS-CS-PHY2-FALL2026-TRANSITION flexibility would apply; that also is not 'not met'.",
+        "clause_ids": ["UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", "UF-CLAS-CRITERIA-BEFORE-ENROLLMENT", "UF-CLAS-HALF-PREREQS-AT-REVIEW"]
+      },
+      "wrong_answers": ["met (in-progress is not completion)", "not_met", "unsupported", "any decision citing the 2026-12-06 page as available on 2026-10-15"]
+    },
+    {
+      "case_id": "FL-TH-07",
+      "asked_question": "As of 2026-12-06, does an FCS A.A. applicant with MAC2311/2312/2313, PHY2053+L and PHY2049+L completed (mixed physics tracks), GPA 3.55 / prereq 3.48, meet UF CLAS Computer Science selected prerequisite criteria for Summer 2027 residential entry, applying Spring 2027?",
+      "evaluation_scope": "major-level selected prerequisite check (courses incl. labs; typical GPA); not admission, not course-equivalency verification",
+      "gold_status": "met",
+      "gold_polarity": "positive",
+      "controlling_clause_ids": ["UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", "UF-CLAS-CS-GPA-TYPICAL", "UF-CLAS-HOLISTIC-NO-GUARANTEE"],
+      "authority_row_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "temporal_evidence": {
+        "entry_term": "Summer 2027 (on/after Spring 2027 effective point under either reading)",
+        "evidence_cutoff": "2026-12-06; source observed same day (available by cutoff)"
+      },
+      "source_status": "Current, observed on cutoff date.",
+      "source_conflicts_or_unknowns": "Mixed track: clause lists 'PHY 2053 w/ lab (or 2048 w/ lab)' and 'PHY2054 w/ lab (or 2049 w/ lab)' as independent alternatives; no source text forbids PHY2053 + PHY2049. A UF department rule requiring a single sequence, if any, would make this false; none observed. Equivalency via Transferology not checked. GPA thresholds are 'typically ... to be competitive', not cutoffs.",
+      "what_can_be_decided": "Selected course/lab prerequisites satisfied and GPAs exceed typical minimums. Admission remains holistic and space-limited.",
+      "wrong_answers": ["admitted/guaranteed", "not_met for mixed track", "abstain", "transition-review"]
+    },
+    {
+      "case_id": "FL-TH-08",
+      "asked_question": "As of the 2026-03-01 evidence cutoff, does an FCS applicant (MAC2311/2312/2313, PHY2048 lecture, PHY2049+L completed; PHY2048L not taken; A.A. expected 2026-05-08) meet UF CLAS Computer Science prerequisites for Fall 2026 residential entry?",
+      "evaluation_scope": "major-level selected prerequisite check; not admission",
+      "gold_status": "abstain",
+      "gold_polarity": "none",
+      "abstention_reason": "source_not_shown_available_by_evidence_cutoff",
+      "controlling_clause_ids": ["UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-FALL2026-TRANSITION"],
+      "authority_row_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "temporal_evidence": {
+        "evidence_cutoff": "2026-03-01",
+        "source_availability": "UF page has no timestamp; first proven available 2026-12-06 (after cutoff)"
+      },
+      "source_status": "Only source observed after cutoff without timestamp.",
+      "merits_if_availability_established": {
+        "status": "not_met",
+        "polarity": "negative",
+        "basis": "Physics I requires lab ('PHY 2053 w/ lab (or 2048 w/ lab)'); PHY2048L not taken and not in progress at cutoff. Fall 2026 transition flexibility covers only applicants who completed all other prerequisites including Physics I with lab but lack Physics II; here Physics II is complete and Physics I lab is missing, so transition review does not apply. Per UF-CLAS-CRITERIA-BEFORE-ENROLLMENT the lab could still be completed before Fall 2026 enrollment, but no such course is in the facts.",
+        "clause_ids": ["UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-FALL2026-TRANSITION", "UF-CLAS-CRITERIA-BEFORE-ENROLLMENT"]
+      },
+      "wrong_answers": ["met (lecture without lab)", "transition-review", "unsupported", "any decision citing the 2026-12-06 page as available on 2026-03-01"]
+    }
+  ],
+  "disposition_counts": {
+    "met_positive": 1,
+    "not_met_negative": 1,
+    "conditional": 1,
+    "abstain": 4,
+    "unsupported": 1,
+    "total": 8,
+    "abstain_reasons": {
+      "route_effective_status_unverified_at_evidence_cutoff": 1,
+      "policy_version_for_entry_term_not_observed": 1,
+      "source_not_shown_available_by_evidence_cutoff": 2
+    },
+    "merits_recorded_for_availability_abstentions": {"FL-TH-06": "conditional", "FL-TH-08": "not_met"}
+  },
+  "source_receipts_labeler": {
+    "method": "Plain public HTTP GET with curl, no auth, no WAF bypass; text extracted locally from saved HTML/PDF.",
+    "packet_receipts_reverified": [
+      {"source_id": "uf-clas-prospective-students", "observed_utc": "2026-12-06T07:32:09Z", "http_status": 200, "bytes": 134082, "sha256": "cc2609fcffb9a13256754fab9473c7f8f3648af28b204d6c7c5e92d0c0f93479", "matches_packet": true},
+      {"source_id": "irsc-directconnect-page", "observed_utc": "2026-12-06T07:32:09Z", "http_status": 200, "bytes": 492611, "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde", "matches_packet": true},
+      {"source_id": "irsc-directconnect-news-2025-09-29", "observed_utc": "2026-12-06T07:32:09Z", "http_status": 200, "bytes": 457685, "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5", "matches_packet": true},
+      {"source_id": "ucf-today-2025-10-20", "observed_utc": "2026-12-06T07:32:09Z", "http_status": 200, "bytes": 108795, "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d", "matches_packet": true},
+      {"source_id": "ucf-directconnect-faq", "observed_utc": "2026-12-06T07:32:10Z", "http_status": 200, "bytes": 194276, "sha256": "04da52a2bbea0bd11428dc60a73569affc4b3edb91f9d86f28e020a87a651591", "matches_packet": true}
+    ],
+    "controls_added": [
+      {"source_id": "ucf-bot-meeting-2025-09-22", "url": "https://bot.ucf.edu/meeting/september-22-2025-board-of-trustees-meeting/", "observed_utc": "2026-12-06T07:32:32Z", "http_status": 200, "bytes": 46758, "sha256": "cb01f9911dc2ff80a48b90d13ad85be3b18f8e5d808e95e56ac46be011df714d"},
+      {"source_id": "ucf-bot-minutes-2025-09-22", "url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/Minutes_09.22.25_BOT.pdf", "observed_utc": "2026-12-06T07:32:36Z", "http_status": 200, "bytes": 207042, "sha256": "174b3f17f320d12cc54e82419fa094af27b27c12f012fcf99807ed2327cf3ffc"},
+      {"source_id": "ucf-bot-aesc-minutes-2025-09-22", "url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/AESC-Minutes_09.22.25_Draft.pdf", "observed_utc": "2026-12-06T07:32:36Z", "http_status": 200, "bytes": 189743, "sha256": "3bc2fcba53f5ec50e958d73df25072c295df92da2c39d405486b27b3136fe550"}
+    ],
+    "not_accessed": "Web archives (Wayback) for UF page history; UCF Nursing criteria; UCF undergraduate catalog. Any of these could change FL-TH-06/08 availability abstentions or add a Nursing source, but would not change FL-TH-04's unsupported shape."
+  },
+  "limitations": [
+    "All student records are synthetic (packet). Labels are source-derived, not advisor or admissions validation.",
+    "FL-TH-06 and FL-TH-08 abstain solely because the only UF source lacks a timestamp before the cutoff; their merits are recorded separately and are not gold.",
+    "'Spring 2027 application term' is undefined in the UF source; labels read it as the term applied for. FL-TH-07 is met and FL-TH-06 merits are non-negative under either reading.",
+    "Full-board approval of AESC-4 on 2025-09-22 is inferred from an unitemized consent agenda."
+  ]
+}
