@@ -4,7 +4,7 @@
 
 The reviewed and executed integration was `b528794ee3a53a21158f30347b90dfa9556d1069`, with evaluator pin `fe116ab5a6ec6f2ae598764c22018405b037d18c`. The one authorized local run on December 6, 2026 exited **2 in 0.27 s**. Preflight verified the executable and engine pins and the non-gold input digests. During prediction input validation, the frozen coursework state `IN_PROGRESS` raised `ValueError` in `_DevelopmentCourseState`. The adapter accepts `COMPLETED`, `NOT_COMPLETED`, and `UNKNOWN`. Native `CourseStatus` also supports `IN_PROGRESS`. [Adapter](../../dev_adapter.py) · [Native evaluator](../../typed_policy.py)
 
-The **96-case cohort remains sealed, with zero cases scored**. The wrapper recorded a failed attempt before prediction sealing or gold access. There is no custody receipt, released output directory, score, paired comparison, confidence interval, or safety bound. The error is a release-blocking schema incompatibility. It supplies no observation about policy correctness, coverage or safety. The aggregate worker handoff and failed-attempt sidecar remain in the local receipt directory `/private/tmp/transfer-holdout-release-ape6c1jo`.
+The **96-case cohort remains sealed, with zero cases scored**. The wrapper recorded a failed attempt before prediction sealing or gold access. There is no custody receipt, released output directory, score, paired comparison, confidence interval, or safety bound. The error is a release-blocking schema incompatibility. It supplies no observation about policy correctness, coverage or safety. The failed-attempt sidecar and run transcript remain in local custody.
 
 | Failure category | Interpretation |
 | --- | --- |

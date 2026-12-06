@@ -1,27 +1,90 @@
 # Transfer Pathway Auditor
 
-Rules-based policy QA for college transfer, with decisions tied to the institution, application term, and controlling evidence.
+A deterministic rules engine and case explorer for auditing college transfer policy against a specific institution, term, and set of controlling clauses.
+
+[![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Python 3.11 and 3.13](https://img.shields.io/badge/Python-3.11%20%7C%203.13-blue)](.github/workflows/verify.yml)
 
 ![Transfer case explorer showing a hypothetical Santa Fe to UF Engineering Computer Science case with unknown Physics I lab evidence](docs/ux-audit/hero.png)
 
+## Why
+
+The same coursework can meet different requirements across terms. A statewide transfer pathway, a named institution route, and a program prerequisite can also have different rules. A reviewer needs to see which question the tool answered, which clause governed it, and what evidence is still missing.
+
+## Features
+
+- Selects policy by institution, program, term and evidence cutoff for the checks that model those fields.
+- Reports controlling clause IDs separately from background evidence and gives reasons for abstaining when scope, version, or authority is unresolved.
+- Compares fixed synthetic cases against latest-only policy selection and, for retrieval, unfielded keyword search.
+- Runs a static case explorer using exported CLI results, including Florida term comparisons and a California historical credit example.
+
 ## Quickstart
 
-From a local Git checkout with history and Python 3, run these commands on macOS.
+Use Python 3.11 or 3.13 from the repository root. The CLI examples require only the standard library. To browse the same examples, open [`showcase/explorer/index.html`](showcase/explorer/index.html) from your local checkout.
+
+For a hypothetical UF CLAS Computer Science applicant with all other prerequisites complete and Physics II with lab missing, extract each term's selected check and cited source ID.
 
 ```sh
-open showcase/explorer/index.html
+python3 -B app.py florida-clas-pair | python3 -B -c '
+import json, sys
+for term, result in json.load(sys.stdin)["terms"].items():
+    screen = result["screen"]
+    print(term, screen["status"], *screen["sources"], sep=" | ")
+'
+```
+
+```text
+fall-2026 | Transition review | uf-clas-cs-transition
+spring-2027 | Selected check not met | uf-clas-cs-required
+```
+
+## Module map
+
+| Path | Role |
+| --- | --- |
+| [`app.py`](app.py), [`versions.py`](versions.py), [`retrieval.py`](retrieval.py) | CLI, term-specific checks, and retrieval comparisons |
+| [`typed_policy.py`](typed_policy.py), [`policy/florida-typed-clauses.json`](policy/florida-typed-clauses.json) | Structured policy checks and the curated clause registry |
+| [`dev_adapter.py`](dev_adapter.py), [`prediction_bridge.py`](prediction_bridge.py), [`score_typed.py`](score_typed.py) | Capture validation, pinned prediction, and scoring |
+| [`showcase/export.py`](showcase/export.py), [`showcase/explorer/`](showcase/explorer/) | CLI export and static explorer |
+
+For the authority, cutoff, and scoring rules, see the [design notes](DESIGN.md).
+
+## Results
+
+All cases use synthetic applicant facts. The two older packets describe their pinned evaluators.
+
+| Evaluation | Result |
+| --- | --- |
+| Original Florida regression review, 25 evaluated of 30 frozen inputs | Term scoping yielded 0/25 wrong-version affirmatives. Latest-only selection yielded 6/25. This measures positive decisions issued under a mismatched version. [Evaluation report](docs/florida-evaluation-report.md) |
+| Older typed holdout, 8 frozen inputs | The pinned evaluator decided 0/8. Three inputs failed before evaluation. Exactness on decided cases is undefined. [Frozen score](docs/florida-typed-holdout-score-2026-12-06.json) |
+| Older checklist and cutoff packet, 7 frozen inputs | The checklist candidate decided 2/7, matched both decided statuses, and matched the exact controlling clauses on 1/2 decisions. The older interface decided 0/7. [Frozen score](docs/florida-checklist-fresh-score-2026-12-06.json) |
+| Sealed 96-case holdout | The attempt aborted at coursework schema validation before predictions were sealed or reference labels were opened. Zero cases were scored. Decision exactness, coverage, safety rates, and confidence intervals remain unmeasured on this cohort. [Findings](FINDINGS.md) |
+
+Run the original comparison and replay the older frozen artifacts from a Git checkout with full history.
+
+```sh
 python3 -B evaluation.py
 python3 -B scripts/replay_historical.py
 ```
 
-The [case explorer](showcase/explorer/index.html) opens locally. Select the UF CLAS Computer Science term comparison to see the same hypothetical coursework reach transition review in fall and miss a required prerequisite in spring. Open the evidence to see which rule governs each term. The demo evaluates selected policy checks and leaves admission undetermined.
+The comparison reports the wrong-version counts under `independent_review.metrics`. Historical replay checks pinned outputs against their recorded digests.
 
-## Measured results
+## Development
 
-| Fixed synthetic population | Observed result | Reproduction |
-| --- | --- | --- |
-| Original Florida regression review, 25 evaluated of 30 frozen inputs | 0/25 wrong-version affirmatives with term scoping, 6/25 with latest-only selection. This counts positive decisions issued under the wrong version. | The evaluation command reports `independent_review.metrics`. [Evaluation report](docs/florida-evaluation-report.md) |
-| Older typed holdout, 8 frozen cases | The pinned evaluator decided 0/8. Three cases failed before evaluation, and decided-case exactness is undefined. | Historical replay verifies the [holdout score](docs/florida-typed-holdout-score-2026-12-06.json). |
-| Older checklist and cutoff packet, 7 frozen cases | The checklist candidate decided 2/7 and matched status and exact controlling clauses on 1/2 decisions. The older interface decided 0/7 and could not express most of these questions. | Historical replay verifies the [checklist score](docs/florida-checklist-fresh-score-2026-12-06.json). |
+Run the [Python suite](tests/) with `python3 -B -m unittest discover -s tests`. Check browser data freshness and run the Node smoke checks using the [explorer audit instructions](docs/ux-audit/README.md#reproduce-locally).
 
-[Design and scope](DESIGN.md) · [Findings](FINDINGS.md) · [Maintainer handoff](HANDOFF.md)
+## Limitations
+
+- The curated registry covers selected policies and terms. Source observations can postdate a policy's effective term. Earlier wording requires separately verified evidence.
+- The fixtures exercise specific policy checks and leave individual credit awards and admission undetermined. Accuracy on real applicants remains unmeasured.
+- The explorer's recorded automated audit leaves screen-reader behavior and Lighthouse unmeasured. [UX audit](docs/ux-audit/README.md)
+
+## Roadmap
+
+1. Check every declared coursework state against the pinned adapter using synthetic schema fixtures.
+2. Extend the clause registry with reviewed source captures and migrate legacy checks while preserving fixture outputs.
+3. Freeze a new set of synthetic case families for independent evaluation of exact status, controlling clauses, coverage, and safety.
+
+## License
+
+[MIT](LICENSE).
