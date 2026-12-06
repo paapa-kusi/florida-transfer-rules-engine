@@ -91,3 +91,46 @@ The unscored development projection command is `python3 -B .superpowers/sdd/task
 The latest product measures 2,778 physical lines and 149,731 logical bytes, up 9 lines and down 312 bytes from `a584470`. Active policy remains 16,912 bytes and the policy directory remains 29,949 bytes. Remaining work includes binding reviewed source bytes for currently unsupported development cases and migrating the separate legacy paths for Fall transition, IRSC/Valencia, scoped route retrieval, synthetic breadth and the historical exception. Obtain a fresh review of this candidate before integrating it.
 
 For this follow-up, the development gold was left unopened. The full suite used only its authorized old historical fixtures and regressions. No new overnight holdout or raw gold was opened. No branch moved, and no remote, port, inference, install or external service was used.
+
+## Task 3 facts-only binding and legacy scope follow-up
+
+Started at the independently reviewed `e7c48e0ed846303e8abe1f83e4191316cab7de88` in the detached worktree.
+
+- `41e1b165af805a8bbd5a4f20c992f19b7247cbd9` adds `dev_adapter.py`. It validates the development release and each fact digest, checks institution and receiving-unit scope, and binds only verified spans to individual clauses. Missing or mismatched optional contacts are reported separately. Selected policy outcomes still come from the typed evaluator.
+- `77e45372a40ec29794f2969d72b32fbd5457e45d` gives the legacy audit and scoped retrieval one DirectConnect selector for origin, period, and source role. This replaces independent December snapshot and rollout lookups. Legacy rendering, source order, and weak comparators are preserved.
+- `a5297afb5a477463ec04b99f0fab6e713b4af249` checks emitted citations against the visible clause set, excludes context-only roles from controlling citations, and tests the distinct publication and modification boundaries.
+
+### Exact capture receipt
+
+The retained `/tmp/transfer-reconciliation.sklN2C/` source files were checked locally. We read the four named official HTML responses, corresponding derived text spans, and source capture metadata. The IRSC standing page and launch announcement match both the approved facts receipt and the registry exactly. The adapter stores reviewed raw byte intervals and their digests for the standing-page scope and credential clauses and the announcement context clause. No raw source content is committed. The retrospective announcement stays context-only. Publication, modification, observation and effective cutoff retain separate roles. A digest written into a fact never supplies a pre-cutoff artifact.
+
+| Source | Development receipt SHA-256 | Retained SHA-256 | Result |
+| --- | --- | --- | --- |
+| UF CLAS | `03119081b5b1cdf3257fbae119492fc0527dc90c28e042d5883d07d907d47d13` | `3d1325e2de845d105884839b22a49eb368ea0e3e58b3b9114dc5cd6c44840eea` | Different capture. The registry has a third digest. |
+| UCF retrospective | `f9bc543ad4e47cc358a103c3d84fb45d40f921a1dfd666ae573da4a1be607359` | `c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1` | Retained file matches the older registry capture only. |
+| IRSC standing page | `6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde` | Same | Scope and current A.S. exclusion spans bound. |
+| IRSC announcement | `c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5` | Same | Announcement span bound as context. |
+
+The exact UF and UCF developmental responses were not found in the retained source vault. Recovery requires the original response bytes keyed by each approved digest and an independent review of the applicable clause spans and capture metadata before registering those versions. The available UF text corroborates the existing calculus prerequisites. It cannot authorize a new citation for the unmatched capture. The existing typed calculus shortfall retains the course list as controlling and the applicable term gate as context.
+
+### Verification
+
+Run from the worktree.
+
+```sh
+sh .superpowers/sdd/task3/run-dev-adapter.sh
+/usr/local/bin/python3 -B .superpowers/sdd/task3/parity.py /Users/paapakusi/.t3/worktrees/transfer-pathway/t3-e310c878-2170dc6ffee84196/.superpowers/sdd/PLAN
+python3 -B .superpowers/sdd/task3/typed-parity.py
+python3 -B -m unittest discover -s tests
+python3 -B showcase/export.py --check
+node showcase/test.mjs
+git diff --check e7c48e0ed846303e8abe1f83e4191316cab7de88 HEAD
+```
+
+All 238 legacy CLI invocations and 2,016 synthetic typed comparisons matched. All 217 authorized tests, export freshness, and the UI smoke passed. This includes synthetic adversarial tests for wrong institution, source URL, span, content digest, missing evidence, a forged artifact claim, and cutoff boundaries.
+
+On the same 48 development facts, 14 entered evaluation with at least one scoped exact clause binding. The revised adapter issued two credential exclusions with the same verified controlling clause, compared with one decision from the earlier exact-metadata projection. One of the two retained an unsupported optional UCF contact in its receipt. Six rows abstained. Forty were unsupported, including 34 missing required evidence, three synthetic or unverifiable artifact inputs, one unsupported institution scope, one award input, and one question. Case-level coverage was 2/48 versus 1/48. No source-ID-only run was used, and these counts do not measure label accuracy. The local output is `.superpowers/sdd/task3/dev-adapter-results.json`, SHA-256 `b697bc4c0a39e8c32398a227bcd50db51dc62163453d5caa971f54d302a0c7f4`.
+
+Core product LOC increased from 2,778 to 2,799. Including the reusable 223-line adapter, live product LOC is 3,022 and logical size is 163,138 bytes, up 244 lines and 13,407 bytes from the start of this follow-up. Policy bytes stayed at 16,912 for active sources and registry and 29,949 for the full policy directory. The independent synthetic breadth and historical exception paths remain. The DirectConnect legacy selector is still a separate contract from the evidence-bound typed evaluator.
+
+Only the already-allowlisted `dev_facts.json` was read this round. The full suite used its authorized earlier historical regressions. No development gold, new overnight holdout, protected material, or live source was opened. No shared ref moved and no network, remote, port, inference, or install was used.
