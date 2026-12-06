@@ -44,7 +44,7 @@ def replay_legacy_sources(entrypoint):
 
 def normalize_live_source_fingerprints(test, report, historical, key):
     """Verify live fingerprints and substitute pinned ones for the content comparison."""
-    for path in (*MIGRATED_LEGACY_SOURCES, "score_typed.py"):
+    for path in (*MIGRATED_LEGACY_SOURCES, "score_typed.py", "evidence.py"):
         if path in report[key]:
             test.assertEqual(report[key][path], hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), path)
             if path in historical[key]:
@@ -164,7 +164,7 @@ class FrozenPreservationTests(unittest.TestCase):
     def test_label_free_evaluation_report_is_unchanged_and_promotion_stays_fail_closed(self):
         historical = replay_legacy_sources("evaluation.py")
         live = evaluation.report()
-        self.assertIn("score_typed.py", live["local_sha256"])
+        self.assertTrue({"score_typed.py", "evidence.py"} <= live["local_sha256"].keys())
         normalize_live_source_fingerprints(self, live, json.loads(historical), "local_sha256")
         self.assertEqual(live, json.loads(historical))
         self.assertEqual(hashlib.sha256(historical).hexdigest(),

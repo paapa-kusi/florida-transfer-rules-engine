@@ -291,7 +291,7 @@ def report(label_bundle=None):
         pending, version_demo["cases"], label_bundle, (ROOT / BLIND_MANIFEST).read_bytes(),
         (ROOT / RECONCILIATION).read_bytes() if label_bundle is not None else None,
     )
-    files = ("versions.py", "retrieval.py", "evaluation.py", "score_typed.py", "policy/florida-versions.json",
+    files = ("versions.py", "retrieval.py", "evaluation.py", "score_typed.py", "evidence.py", "policy/florida-versions.json",
              "policy/florida-regressions.json", "policy/florida-retrieval-boundaries.json",
              "policy/florida-retrieval-labels.json", "policy/florida-evaluation-pending.json", BLIND_MANIFEST, RECONCILIATION)
     return {
