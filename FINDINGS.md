@@ -8,6 +8,8 @@
 4. **Catalog links recovered prerequisites omitted by bounded retrieval.** Full traversal matched 8/8 complete edge sets on a source-backed development pilot. Traversal after five BM25 hits plus the target matched 6/8, and direct lookup matched 0/8. All three withheld evidence on the one unadmitted edition. [Graph pilot and scope](docs/copilot/planner-evidence.md)
 5. **An embedding lead at rank one did not persist at rank five.** On 37 held-out questions, Nomic and hybrid each found a labeled source page first on 31/37, versus 29/37 for BM25. All reached 35/37 in the top five. The paired 95% intervals include zero. [Held-out retrieval report](docs/copilot/qa-retrieval-holdout.md)
 
+The archived-catalog ranking study reached 6/8 complete chains with scoped BM25, dense, hybrid, and MiniLM. ColBERT reached 5/8 with all eight questions truncated at the tested input limit. The rankers remain development experiments for the graph. A separate PDF extraction diagnostic recovered 48/49 links, and only 12/21 exact groups and grade floors. Machine extraction stays behind source review. [Retrieval study](docs/copilot/retrieval-ablation.md) · [Extraction diagnostic](docs/copilot/catalog-extraction.md)
+
 ## Prior verifier release
 
 1. **The fresh synthetic holdout found no change in native predictions.** Baseline `0f3b83c` and candidate `ad11629` produced identical outputs for 72 held-out cases across 12 scenario families. Prediction-only replays at `8fd09a1` and `3ff6643` matched those outputs. They matched strict citations on 42/72 and strict abstention on 22/49. [Benchmark results](benchmarks/synthetic/README.md)

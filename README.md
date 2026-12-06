@@ -23,6 +23,8 @@ The local held-out generation comparison matched the reference response state on
 
 The archived-catalog graph pilot recovered all prerequisite links on 8/8 source-backed probes, versus 6/8 after bounded lexical retrieval and 0/8 with direct lookup. The pilot uses 21 course entries across two editions and makes no student eligibility decisions. [Graph evaluation and intervals](docs/copilot/planner-evidence.md) · [Architecture decisions](docs/adr/README.md)
 
+The catalog ranking ablation found the same 6/8 complete chains with scoped BM25, dense, hybrid, and MiniLM ranking, and 5/8 with the tested ColBERT configuration. The graph retains exact edition filtering and follows reviewed prerequisite links directly. [Retrieval variants, intervals and CPU timings](docs/copilot/retrieval-ablation.md)
+
 ## Why
 
 The same coursework can meet different requirements across terms. A statewide transfer pathway, a named institution route, and a program prerequisite can also have different rules. A reviewer needs to see which question the tool answered, which clause governed it, and what evidence is still missing.
