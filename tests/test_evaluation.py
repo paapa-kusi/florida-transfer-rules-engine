@@ -227,12 +227,81 @@ class ReconciliationEvidenceGuardTests(unittest.TestCase):
             with self.subTest(name), self.assertRaises(ValueError):
                 self.review(self.labels(p01={"controlling_sources": ids}))
 
-    def test_context_stays_separate_from_controlling_roles(self):
-        review = self.review(self.labels(p01={"context_sources": ["ucf-board-2025"]}))
-        self.assertEqual(review["metrics"]["qualified"]["exact_status_and_controlling_citations"], 2)
-        for context in (["uf-clas-cs-transition"], ["unregistered-source"]):
-            with self.subTest(context), self.assertRaises(ValueError):
-                self.review(self.labels(p01={"context_sources": context}))
+    def test_context_is_bound_to_reconciled_authorized_context(self):
+        # Admitted rows authorize no context, so any supplied context could only hide citations.
+        for context in (["ucf-board-2025"], ["uf-clas-cs-required"], ["irsc-launch"],
+                        ["uf-clas-cs-transition"], ["unregistered-source"], ["ucf-board-2025", "ucf-board-2025"]):
+            for case_id in ("p01", "p02"):
+                with self.subTest(case_id=case_id, context=context), self.assertRaises(ValueError):
+                    self.review(self.labels(**{case_id: {"context_sources": context}}))
+
+    def test_wrong_term_citation_cannot_be_laundered_through_context(self):
+        # latest_only cites the Spring clause for the Fall case; hiding it would score a false exact match.
+        review = self.review(self.bundle)
+        self.assertEqual(review["metrics"]["latest_only"]["exact_status_and_controlling_citations"], 1)
+        with self.assertRaises(ValueError):
+            self.review(self.labels(p01={"context_sources": ["uf-clas-cs-required"]}))
+
+    def reconciliation_with(self, edit):
+        recon = json.loads(self.recon_bytes)
+        edit(recon)
+        return json.dumps(recon).encode()
+
+    def test_capture_hashes_must_be_matched_lowercase_hex(self):
+        for name, value in {"empty": "", "short": "3d13", "upper": "3D1325E2DE845D105884839B22A49EB368EA0E3E58B3B9114DC5CD6C44840EEA",
+                            "non-hex": "z" * 64, "non-string": 7}.items():
+            def edit(recon, value=value):
+                capture = recon["sources"]["uf-clas-cs"]
+                capture["local_capture"]["sha256"] = capture["blind_review"]["sha256"] = value
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.review(self.bundle, self.reconciliation_with(edit))
+        def mismatch(recon):
+            recon["sources"]["uf-clas-cs"]["local_capture"]["sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            self.review(self.bundle, self.reconciliation_with(mismatch))
+        def missing(recon):
+            del recon["sources"]["uf-clas-cs"]["local_capture"]["sha256"]
+        with self.assertRaises(ValueError):
+            self.review(self.bundle, self.reconciliation_with(missing))
+
+    def test_blind_attestation_and_clean_capture_metadata_are_required(self):
+        edits = {
+            "attestation false": lambda r: r["blind_review"].__setitem__("attested_blind", False),
+            "attestation string": lambda r: r["blind_review"].__setitem__("attested_blind", "true"),
+            "attestation missing": lambda r: r.pop("blind_review"),
+            "waf challenge": lambda r: r["sources"]["uf-clas-cs"]["local_capture"].__setitem__("waf", "challenge"),
+            "redirect": lambda r: r["sources"]["uf-clas-cs"]["local_capture"].__setitem__("final_url", "https://example.com/"),
+            "blind http 202": lambda r: r["sources"]["uf-clas-cs"]["blind_review"].__setitem__("http_status", 202),
+            "capture http 202": lambda r: r["sources"]["uf-clas-cs"]["local_capture"].__setitem__("status", 202),
+        }
+        for name, edit in edits.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.review(self.bundle, self.reconciliation_with(edit))
+
+    def test_duplicate_json_keys_are_rejected_before_parsing_collapses_them(self):
+        import subprocess, sys, tempfile
+        legit = json.dumps(self.bundle)
+        p02 = json.dumps(self.bundle["verified_cases"]["p02"])
+        p11 = json.dumps({"expected_status": "Institution route documented", "controlling_sources": ["valencia-current", "ucf-guarantee"],
+                          "context_sources": [], "evidence_refs": [f"{RECON_PATH}#p01"]})
+        duplicate_case = legit.replace(f'"p02": {p02}', f'"p02": {p02}, "p02": {p02}')
+        self.assertNotEqual(duplicate_case, legit)
+        with self.assertRaises(ValueError):
+            evaluation.loads_strict(duplicate_case)
+        with self.assertRaises(ValueError):
+            evaluation.loads_strict('{"a": {"b": 1, "b": 2}}')
+        self.assertEqual(evaluation.loads_strict(legit), self.bundle)
+        self.assertIsNotNone(p11)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "labels.json"
+            path.write_text(duplicate_case)
+            run = subprocess.run([sys.executable, "-B", str(Path(evaluation.ROOT) / "evaluation.py"),
+                                  "--verified-labels", str(path)], capture_output=True, text=True)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertEqual(run.stdout, "")
+            self.assertIn("Duplicate JSON key", run.stderr)
+        with self.assertRaises(ValueError):
+            self.review(self.bundle, self.recon_bytes.replace(b'"scored": true', b'"scored": true, "scored": false', 1))
 
     def test_status_must_match_the_reconciled_row(self):
         with self.assertRaises(ValueError):

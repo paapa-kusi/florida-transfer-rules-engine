@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import retrieval
@@ -22,6 +23,19 @@ INPUT_FIELDS = {
 }
 
 
+def _no_duplicate_keys(pairs):
+    keys = [key for key, _ in pairs]
+    duplicates = sorted({key for key in keys if keys.count(key) > 1})
+    if duplicates:
+        raise ValueError(f"Duplicate JSON key: {', '.join(duplicates)}")
+    return dict(pairs)
+
+
+def loads_strict(text):
+    """Parse JSON, rejecting duplicate object keys that would silently collapse."""
+    return json.loads(text, object_pairs_hook=_no_duplicate_keys)
+
+
 def admitted_rows(reconciliation, manifest_sha256, proposals):
     """Reconciliation rows that the frozen manifest admits for scoring, with the facts labels must match."""
     if reconciliation.get("manifest_sha256") != manifest_sha256:
@@ -30,6 +44,8 @@ def admitted_rows(reconciliation, manifest_sha256, proposals):
     ids = [row["id"] for row in rows]
     if len(ids) != len(set(ids)) or set(ids) != proposals.keys():
         raise ValueError("Reconciliation rows must match the frozen case IDs without duplicates")
+    if reconciliation.get("blind_review", {}).get("attested_blind") is not True:
+        raise ValueError("Reconciliation does not attest that the review was blind")
     sources = reconciliation["sources"]
     admitted = {}
     for row in rows:
@@ -42,14 +58,19 @@ def admitted_rows(reconciliation, manifest_sha256, proposals):
         for source_id in row["blind_source_ids"]:
             source = sources[source_id]
             capture = source["local_capture"]
+            digest = capture.get("sha256")
             if (source["reconciled_role"] != "controlling" or capture["status"] != 200
-                    or capture.get("sha256") != source["blind_review"]["sha256"]
+                    or source["blind_review"]["http_status"] != 200 or capture.get("waf") is not None
+                    or capture["final_url"] != capture["url"]
+                    or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
+                    or digest != source["blind_review"].get("sha256")
                     or capture["url"] != source["blind_review"]["url"]):
                 raise ValueError(f"{row['id']}: reconciliation source {source_id} is not a matched controlling capture")
             urls.add(capture["url"])
             refs.add(f"{capture['path']}#{CAPTURE_ANCHORS[source_id]}")
         admitted[row["id"]] = {
             "status": row["reconciled_label"], "controlling": set(proposals[row["id"]]["source_ids"]),
+            "context": set(row["additional_source_ids"]),
             "urls": urls, "refs": {f"{RECONCILIATION}#{row['id']}"}, "optional_refs": refs,
         }
     return admitted
@@ -84,6 +105,8 @@ def verified_labels(label_bundle, manifest_sha256, case_ids, admitted=None):
                 or controlling != row["controlling"]
                 or {versions.SOURCES[source]["url"] for source in controlling} != row["urls"]):
             raise ValueError(f"{case_id}: label status or controlling clause IDs differ from the reconciliation row")
+        if len(label["context_sources"]) != len(context) or context != row["context"]:
+            raise ValueError(f"{case_id}: context sources differ from the reconciled authorized context")
         refs = label["evidence_refs"]
         if (len(refs) != len(set(refs)) or not row["refs"] <= set(refs)
                 or set(refs) - row["refs"] - row["optional_refs"]):
@@ -115,7 +138,7 @@ def independent_review(pending, regressions, label_bundle, manifest_bytes, recon
     if label_bundle is not None:
         if reconciliation_bytes is None:
             raise ValueError("Verifier labels require the reconciliation that admits them")
-        admitted = admitted_rows(json.loads(reconciliation_bytes), manifest_sha256, proposals)
+        admitted = admitted_rows(loads_strict(reconciliation_bytes.decode()), manifest_sha256, proposals)
     labels = verified_labels(label_bundle, manifest_sha256, case_ids, admitted)
 
     rows = []
@@ -290,5 +313,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verified-labels", type=Path, help="Local reconciled labels supplied by the integration owner")
     options = parser.parse_args()
-    label_bundle = json.loads(options.verified_labels.read_text()) if options.verified_labels else None
+    label_bundle = loads_strict(options.verified_labels.read_text()) if options.verified_labels else None
     print(json.dumps(report(label_bundle), indent=2, sort_keys=True))
