@@ -204,6 +204,10 @@ class ExactClauseEvidenceTests(unittest.TestCase):
                                    registry=tp.Registry(clauses, [candidate]), reviewed_claims=approved)["rows"][0]
 
         self.assertEqual(outcome(checklist, full_courses)["status"], "MET")
+        pending = outcome(checklist, {**full_courses, "MAC2311": "IN_PROGRESS"})
+        self.assertEqual(pending["status"], "ABSTAIN")
+        self.assertEqual(pending["output"]["reason"], "INSUFFICIENT_EVIDENCE")
+        self.assertEqual(pending["output"]["cited_clause_ids"], [])
         shortened = replace(checklist, requirements=checklist.requirements[:1], list_only_requirements=())
         wrong_codes = replace(checklist, requirements=tuple(
             (name, (("COP3502",),)) if name == "MAC2311" else (name, alternatives)

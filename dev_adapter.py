@@ -72,6 +72,7 @@ CONTRACT = {
 class _DevelopmentCourseState(Enum):
     COMPLETED = tp.CourseStatus.COMPLETE
     NOT_COMPLETED = tp.CourseStatus.MISSING
+    IN_PROGRESS = tp.CourseStatus.IN_PROGRESS
     UNKNOWN = tp.CourseStatus.UNKNOWN
 
 

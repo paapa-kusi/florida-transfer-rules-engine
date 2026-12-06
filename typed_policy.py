@@ -292,13 +292,19 @@ class FactRecord:
     def __post_init__(self):
         if not isinstance(self.case_id, str) or not self.case_id.strip():
             raise ValueError("case_id is required")
-        if self.evidence_cutoff_date is not None and type(self.evidence_cutoff_date) is not date:
-            raise ValueError("evidence_cutoff_date must be a date or None")
+        self._validate_dates()
         statuses = self.course_statuses.items() if isinstance(self.course_statuses, dict) else self.course_statuses
         pairs = tuple((_course_code(code), status) for code, status in statuses)
         if any(not isinstance(status, CourseStatus) for _, status in pairs) or len({code for code, _ in pairs}) != len(pairs):
             raise ValueError("course_statuses must map each course code once to a CourseStatus")
         object.__setattr__(self, "course_statuses", tuple(sorted(pairs)))
+
+    def _validate_dates(self):
+        for field_name in ("evaluation_date", "observation_date"):
+            if type(getattr(self, field_name)) is not date:
+                raise ValueError(f"{field_name} must be a date")
+        if self.evidence_cutoff_date is not None and type(self.evidence_cutoff_date) is not date:
+            raise ValueError("evidence_cutoff_date must be a date or None")
 
     @property
     def effective_cutoff(self):
