@@ -179,13 +179,15 @@ class DefensiveInputs(unittest.TestCase):
         ):
             with self.subTest(changes=changes, artifacts=artifacts):
                 registry = tp.Registry((*base.clauses, replace(rescission, **changes)), base.checklists, artifacts)
-                answer = tp.evaluate_exact(clas(evidence_cutoff_date=cutoff), registry)
+                fact = clas(evidence_cutoff_date=cutoff)
+                answer = tp.evaluate_exact(fact, registry)
                 self.assertEqual((answer.status.name, answer.reason.name if answer.reason else None), (status, reason))
                 self.assertEqual(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{rescission.clause_id}" in answer.qualifiers,
                                  missing)
                 if missing:
                     self.assertIn("SOURCE_MODIFIED_AFTER_CUTOFF", answer.qualifiers)
                     self.assertEqual((answer.cited_clause_ids, answer.context_clause_ids), ((), ()))
+                    self.assertEqual(tp.evaluate(fact, registry), answer)
 
     def test_pinned_pair_never_scores_a_case_with_unknown_cutoff_wording(self):
         candidate, baseline = fixture_engines()
@@ -194,10 +196,12 @@ class DefensiveInputs(unittest.TestCase):
         cutoff = "2026-12-06"
         controls = {checklist.course_list_clause_id, checklist.term_clause_id}
         selected = [row for row in registry["clauses"] if row["clause_id"] in controls]
+        gold = dict(polarity="ABSTAIN", status="ABSTAIN", abstain_reason="INSUFFICIENT_EVIDENCE",
+                    controlling_clause_ids=[], allowed_version_ids=[])
         for blocker in ("RESCISSION", "UF_PHY2_TERM_RULE"):
             with self.subTest(blocker=blocker):
                 rows = [row.copy() for row in selected]
-                revised = rows[1]
+                revised = next(row for row in rows if row["role"] == "UF_PHY2_TERM_RULE")
                 if blocker == "RESCISSION":
                     revised = dict(revised, clause_id="SYNTHETIC-RESCISSION", role=blocker,
                                    event_kind=blocker, source_id="SYNTHETIC-REVISION")
@@ -242,5 +246,9 @@ class DefensiveInputs(unittest.TestCase):
                 self.assertIn(revised["clause_id"], row["candidate"]["bound_clause_ids"])
                 self.assertIn(marker, row["candidate"]["output"]["qualifiers"])
                 for runs in predictions.values():
-                    self.assertEqual(runs["rows"][0]["output"],
-                                     dict(outcome="cast_error", reason="EXACT_CUTOFF_WORDING_UNAVAILABLE"))
+                    output = runs["rows"][0]["output"]
+                    self.assertEqual(output, dict(outcome="cast_error", reason="EXACT_CUTOFF_WORDING_UNAVAILABLE"))
+                    counts = score_typed._project(gold, output, set(reviews))["counts"]
+                    self.assertEqual(counts["strict_abstention"], [0, 1])
+                    self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
+                    self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])
