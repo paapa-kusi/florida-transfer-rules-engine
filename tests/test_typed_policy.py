@@ -55,6 +55,18 @@ class LabCitationTests(unittest.TestCase):
         old = versions.audit(versions.clas("spring-2027", "missing", "complete"))["screen"]
         self.assertEqual((old["status"], old["sources"]), ("Selected check not met", ["uf-clas-cs-required"]))
 
+    def test_spring_legacy_aggregate_matches_selected_check_with_legacy_citations(self):
+        for report, lab, typed_status, rendered in (
+            ("complete", tp.CourseStatus.COMPLETE, tp.Status.MET, "Selected check met"),
+            ("missing", tp.CourseStatus.MISSING, tp.Status.NOT_MET, "Selected check not met"),
+            ("unknown", tp.CourseStatus.UNKNOWN, tp.Status.ABSTAIN, "Insufficient evidence"),
+        ):
+            with self.subTest(report=report):
+                fact = clas(question=tp.Question.SELECTED_PHYSICS_II_LAB, physics_ii_lab=lab)
+                self.assertEqual(tp.evaluate(fact).status, typed_status)
+                screen = versions.audit(versions.clas("spring-2027", report, "complete"))["screen"]
+                self.assertEqual((screen["status"], screen["sources"]), (rendered, ["uf-clas-cs-required"]))
+
     def test_lab_without_lecture_and_lecture_without_lab_are_both_negative(self):
         for lecture, lab in ((tp.CourseStatus.COMPLETE, tp.CourseStatus.MISSING),
                              (tp.CourseStatus.MISSING, tp.CourseStatus.COMPLETE),

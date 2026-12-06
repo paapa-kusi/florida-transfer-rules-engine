@@ -660,7 +660,8 @@ def evidence_all(values):
     return False if False in values else (None if None in values else True)
 
 
-def _course_completion(statuses):
+def course_completion(statuses):
+    """Combine required components using complete, missing and indeterminate evidence."""
     evidence = {CourseStatus.COMPLETE: True, CourseStatus.MISSING: False}
     return evidence_all([evidence.get(status) for status in statuses])
 
@@ -700,7 +701,7 @@ def _restricted_major(run):
         notes += ("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED",)
     if fact.question is Question.REQUIRED_COURSE_CHECKLIST:
         return _checklist(run, courses, rule, cited, notes)
-    completed = _course_completion((fact.physics_ii_lecture, fact.physics_ii_lab))
+    completed = course_completion((fact.physics_ii_lecture, fact.physics_ii_lab))
     if completed is False:
         return run.out(Status.NOT_MET, cited=cited, temporal="application_term_rule", qualifiers=("APPLICATION_TERM_RULE",) + notes,
                        text="A required Physics II lecture or lab is missing; this is decisive without the unmodeled criteria.")
@@ -721,7 +722,7 @@ def _checklist(run, courses, rule, cited, notes):
     if checklist is None or (checklist.course_list_clause_id, checklist.term_clause_id) != (courses.clause_id, rule.clause_id):
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("CHECKLIST_NOT_REGISTERED",),
                            text="No registered checklist is bound to the visible course-list and term clauses.")
-    states = {name: evidence_any([_course_completion(fact.course_status(code) for code in alt) for alt in alternatives])
+    states = {name: evidence_any([course_completion(fact.course_status(code) for code in alt) for alt in alternatives])
               for name, alternatives in checklist.requirements}
     ruled_out = [name for name, completed in states.items() if completed is False]
     # Ruled out is only decisive when the listed alternatives are known to be all of them.

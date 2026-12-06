@@ -4,8 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 
+from typed_policy import CourseStatus, course_completion
+
 SOURCES = json.loads((Path(__file__).parent / "policy/florida-versions.json").read_text())
-CLAS_TERMS = ("fall-2026", "spring-2027", "unknown")
+CLAS_TERM_SOURCES = {"fall-2026": "uf-clas-cs-transition", "spring-2027": "uf-clas-cs-required"}
+CLAS_TERMS = (*CLAS_TERM_SOURCES, "unknown")
 ROUTE_TERMS = ("spring-2025", "fall-2025", "dec-2026", "unknown")
 
 
@@ -55,12 +58,19 @@ def audit(case, latest=False):
             raise ValueError("equivalence must be unknown, synthetic-established or synthetic-none")
         credit = result(*EQUIVALENCE[equivalence], )
         eligibility = result("Eligibility unknown", "Whether this applicant qualifies for any UF review or flexibility is not established by the supplied facts.")
-        code = {"fall-2026": "uf-clas-cs-transition", "spring-2027": "uf-clas-cs-required"}.get(version)
+        code = CLAS_TERM_SOURCES.get(version)
+        if code:
+            # This legacy fixture field already describes the combined lecture and lab.
+            # Its value is an assertion under this contract, not separate transcript evidence.
+            reported = case["physics_ii"]
+            status = (CourseStatus.COMPLETE if reported == "complete" else
+                      CourseStatus.UNKNOWN if reported == "unknown" else CourseStatus.MISSING)
+            complete = course_completion((status,))
         if not code:
             screen = result("Unknown policy version", "No verified local version matches the supplied target term.")
-        elif case["physics_ii"] == "complete":
+        elif complete is True:
             screen = result("Selected check met", "Physics II with lab is documented; other program requirements are not decided here.", code)
-        elif case["physics_ii"] == "unknown":
+        elif complete is None:
             screen = result("Insufficient evidence", "Physics II and lab completion is not established.", code)
         elif version == "fall-2026" and case["other_prereqs"] == "complete":
             screen = result("Transition review", "UF CLAS describes possible Fall-only flexibility on Physics II with lab when the other prerequisites are complete. Refer for review.", code)
@@ -167,8 +177,7 @@ def retrospective_evidence():
         row, label = rows[case_id], labels["verified_cases"][case_id]
         if (row["scored"] is not True or row["evidence_gate"] != "verified_retrospective"
                 or row["reconciled_label"] != label["expected_status"]
-                or label["controlling_sources"] != [{"fall-2026": "uf-clas-cs-transition",
-                                                      "spring-2027": "uf-clas-cs-required"}[term]]):
+                or label["controlling_sources"] != [CLAS_TERM_SOURCES[term]]):
             raise ValueError(f"{case_id}: reconciliation row does not support the pair")
         cases[term] = {"case_id": case_id, "reconciled_label": row["reconciled_label"],
                        "controlling_sources": label["controlling_sources"],

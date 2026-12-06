@@ -6,13 +6,12 @@ import math
 from pathlib import Path
 import re
 
-from versions import SOURCES
+from versions import CLAS_TERM_SOURCES, SOURCES
 
 # Each rule is keyed by named pathway/program, target term, and student question.
 # Historical and explanatory documents are deliberately not operative rules.
 RULE_SCOPES = {
-    "uf-clas-cs-transition": ("uf-clas-cs", "fall-2026", "program", None),
-    "uf-clas-cs-required": ("uf-clas-cs", "spring-2027", "program", None),
+    **{source: ("uf-clas-cs", term, "program", None) for term, source in CLAS_TERM_SOURCES.items()},
     "ucf-guarantee": ("directconnect", "dec-2026", "limited-access", None),
 }
 
