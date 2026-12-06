@@ -59,7 +59,7 @@ def python_scores(paths, offline):
 
 def javascript_scores(paths, offline):
     output = run("uvx", *offline, "lizard==1.17.31", "-l", "javascript", "--csv", *paths)
-    return {(row[6], row[7], int(row[9]), int(row[1])) for row in csv.reader(io.StringIO(output.decode()))}
+    return [(row[6], row[7], int(row[9]), int(row[1])) for row in csv.reader(io.StringIO(output.decode()))]
 
 
 def complexity(paths, offline):
