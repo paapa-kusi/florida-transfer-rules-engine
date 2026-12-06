@@ -171,7 +171,7 @@ def _verified_files(directory, digests):
         os.close(fd)
 
 
-def _publish(directory, name, files):
+def _publish(directory, name, files, *, before_rename=None):
     checksums = {filename: digest(raw) for filename, raw in files.items()}
     with TemporaryDirectory(prefix=".staged-", dir=directory) as temporary:
         staged = Path(temporary) / name
@@ -183,25 +183,79 @@ def _publish(directory, name, files):
                 os.fsync(stream.fileno())
         _verified_files(staged, checksums)
         _sync_directory(staged)
-        staged.rename(directory / name)
+        if before_rename is not None:
+            before_rename()
+        destination = directory / name
+        if os.path.lexists(destination):
+            raise FileExistsError(f"Release stage already exists: {destination}")
+        staged.rename(destination)
         _sync_directory(directory)
     return checksums
 
 
-def run(manifest_path, out, *, expected_sha256):
-    """Verify exact pins, seal prediction files, and only then open gold."""
-    _pin(expected_sha256)
-    if os.path.lexists(out):
-        raise FileExistsError(f"Release output already exists: {out}")
-    root_fd = os.open(manifest_path.parent, os.O_RDONLY | os.O_DIRECTORY)
+def _open_release_root(path):
+    if path.anchor != "/" or ".." in path.parts:
+        raise ValueError("Use a canonical release root without traversal")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    root_fd = os.open(path.anchor, flags)
     try:
-        return _run(root_fd, manifest_path.name, out, expected_sha256)
+        for part in path.parts[1:]:
+            child = os.open(part, flags, dir_fd=root_fd)
+            os.close(root_fd)
+            root_fd = child
+        info = os.fstat(root_fd)
+        if info.st_uid != os.geteuid() or info.st_mode & 0o077:
+            raise ValueError("Release root must be private and owned by the invoking custodian")
+        return root_fd
+    except BaseException:
+        os.close(root_fd)
+        raise
+
+
+def _write_marker(root_fd, name, payload):
+    raw = (json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=root_fd)
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.fsync(root_fd)
+
+
+def run(manifest_path, out, *, expected_sha256):
+    """Reserve one local attempt, seal prediction files, and only then open gold."""
+    _pin(expected_sha256)
+    manifest_path, out = manifest_path.absolute(), out.absolute()
+    root = manifest_path.parent
+    if out.parent != root:
+        raise ValueError("Output must be a new direct child of the private release root")
+    root_fd = _open_release_root(root)
+    try:
+        try:
+            os.stat(out.name, dir_fd=root_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
+            raise FileExistsError(f"Release output already exists: {out}")
+        manifest_raw = _read_input(root_fd, {"path": manifest_path.name, "sha256": expected_sha256})
+        marker = f".release-attempt-{expected_sha256}"
+        attempt = dict(release_sha256=expected_sha256, output=out.name)
+        _write_marker(root_fd, f"{marker}.json", dict(attempt, status="started"))
+        try:
+            return _run(root_fd, manifest_path.name, _json(manifest_raw), out, expected_sha256)
+        except (Exception, KeyboardInterrupt) as error:
+            status = "cancelled" if isinstance(error, KeyboardInterrupt) else "failed"
+            try:
+                _write_marker(root_fd, f"{marker}.{status}.json",
+                              dict(attempt, status=status, error_type=type(error).__name__))
+            except OSError as marker_error:
+                error.add_note(f"Could not record {status} marker: {marker_error}")
+            raise
     finally:
         os.close(root_fd)
 
 
-def _run(root_fd, manifest_name, out, expected_sha256):
-    manifest = _json(_read_input(root_fd, {"path": manifest_name, "sha256": expected_sha256}))
+def _run(root_fd, manifest_name, manifest, out, expected_sha256):
     _validate_manifest(manifest, manifest_name)
     bridge = _load("prediction_bridge.py", manifest["bridge_sha256"])
     scorer = _load("score_typed.py", manifest["scorer_sha256"])
@@ -236,8 +290,8 @@ def _run(root_fd, manifest_name, out, expected_sha256):
     artifacts["receipt.json"] = encode(receipt)
     seal = dict(schema_version=1, release_sha256=expected_sha256, split=manifest["split"],
                 artifacts={name: digest(value) for name, value in artifacts.items()})
-    out.mkdir(mode=0o700)
-    _sync_directory(out.parent)
+    os.mkdir(out.name, mode=0o700, dir_fd=root_fd)
+    os.fsync(root_fd)
     sealed_dir = out / "predictions"
     sealed_hashes = _publish(out, "predictions", artifacts | {"seal.json": encode(seal)})
     sealed = _verified_files(sealed_dir, sealed_hashes)
@@ -250,18 +304,18 @@ def _run(root_fd, manifest_name, out, expected_sha256):
         raise ValueError("Gold clause namespace differs from the reviewed authority")
     baseline, candidate = (scorer.loads_json(sealed[f"{method}.json"]) for method in ("baseline", "candidate"))
     result = scorer.render_json(scorer.score(gold, baseline, candidate)).encode("utf-8")
-    _verified_files(sealed_dir, sealed_hashes)
-    custody = dict(schema_version=1, status="custody_verified", release_sha256=expected_sha256,
+    custody = dict(schema_version=1, status="custody_verified", custody_verified=True, release_sha256=expected_sha256,
                    prediction_seal_sha256=sealed_hashes["seal.json"], gold_sha256=digest(gold_raw),
                    score_sha256=digest(result))
-    _publish(out, "result", {"score.json": result, "custody.json": encode(custody)})
+    _publish(out, "result", {"score.json": result, "custody.json": encode(custody)},
+             before_rename=lambda: _verified_files(sealed_dir, sealed_hashes))
     return custody
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
-    parser.add_argument("out", type=Path, help="new local output directory")
+    parser.add_argument("out", type=Path, help="new direct child of the private manifest directory")
     parser.add_argument("--manifest-sha256", required=True, help="independently supplied release manifest digest")
     args = parser.parse_args(argv)
 

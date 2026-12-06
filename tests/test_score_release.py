@@ -22,7 +22,7 @@ class ReleaseTests(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.root = Path(directory.name)
+        self.root = Path(directory.name).resolve()
         self.out = self.root / "out"
         self.location = self.root / "release.json"
         self.packet = json.loads(packet(sources=[]))
@@ -42,7 +42,7 @@ class ReleaseTests(unittest.TestCase):
                          rows=[dict(case_id=row["case_id"], input_sha256=row["fact_hash"], family_id="fictional",
                                     source="synthetic", eligible=True, exclusion_reason=None, ambiguity_receipt=None,
                                     status="ABSTAIN", polarity="ABSTAIN", abstain_reason="INSUFFICIENT_EVIDENCE",
-                                    controlling_clause_ids=[], allowed_version_ids=None)])
+                                    controlling_clause_ids=[], allowed_version_ids=[])])
         self.manifest = dict(schema_version=1, split="holdout", facts=self.fact_asset, review_manifest=review_asset,
                              cases={row["case_id"]: row["fact_hash"]}, engine_pins=self.engines,
                              bridge_sha256=release.digest((bridge.ROOT/"prediction_bridge.py").read_bytes()),
@@ -69,7 +69,7 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(release, "_read_input", side_effect=checked):
             action()
 
-    def test_seal_precedes_gold_and_results_replay(self):
+    def test_seal_precedes_gold_and_another_output_cannot_repeat(self):
         original = release._read_input
 
         def check_order(root_fd, asset):
@@ -83,15 +83,18 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(release, "_read_input", side_effect=check_order), \
              patch.object(bridge, "predict", side_effect=AssertionError("ambient bridge")), \
              patch.object(score_typed, "score", side_effect=AssertionError("ambient scorer")):
-            self.run_release()
+            custody = self.run_release()
         first = self.out
         self.out = self.root / "second"
-        self.run_release()
-        for name in ("predictions/seal.json", "predictions/receipt.json", "predictions/baseline.json",
-                     "predictions/candidate.json", "result/score.json", "result/custody.json"):
-            self.assertEqual((first / name).read_bytes(), (self.out / name).read_bytes())
-        report = json.loads((self.out/"result"/"score.json").read_bytes())
+        def retry():
+            with self.assertRaisesRegex(FileExistsError, "attempt"):
+                self.run_release()
+        self.assert_never_reads({"facts.json", "gold.json"}, retry)
+        self.assertFalse(self.out.exists())
+        self.assertTrue(custody["custody_verified"])
+        report = json.loads((first/"result"/"score.json").read_bytes())
         self.assertEqual(report["report_kind"], "diagnostic_metrics")
+        self.assertEqual(report["promotion"]["status"], "unverified")
         self.assertEqual(report["splits"]["primary"]["metrics"]["unsupported"]["candidate"]["numerator"], 1)
 
     def test_wrong_hashes_case_pins_and_engine_pins_stop_before_gold(self):
@@ -175,6 +178,8 @@ class ReleaseTests(unittest.TestCase):
             self.run_release()
         self.assertTrue((self.out/"predictions"/"seal.json").exists())
         self.assertFalse((self.out/"result").exists())
+        failed, = self.root.glob(".release-attempt-*.failed.json")
+        self.assertEqual(json.loads(failed.read_bytes())["status"], "failed")
         self.out = self.root / "alignment"
         self.gold["rows"][0]["input_sha256"] = "0" * 64
         self.manifest["gold"] = self.write("gold.json", self.gold)
@@ -195,19 +200,55 @@ class ReleaseTests(unittest.TestCase):
             self.run_release()
         self.assertTrue((self.out/"predictions"/"seal.json").exists())
         self.assertFalse((self.out/"result").exists())
+        cancelled, = self.root.glob(".release-attempt-*.cancelled.json")
+        self.assertEqual(json.loads(cancelled.read_bytes())["status"], "cancelled")
+        self.out = self.root / "retry"
+        with self.assertRaisesRegex(FileExistsError, "attempt"):
+            self.run_release()
+        self.assertFalse(self.out.exists())
 
-    def test_tampered_prediction_bytes_prevent_result_publication(self):
-        original = release._read_input
+    def test_prediction_tampering_during_result_staging_prevents_publication(self):
+        original = release._sync_directory
 
-        def tamper(root_fd, asset):
-            if asset["path"] == "gold.json":
+        def tamper(path):
+            if path.name == "result":
                 (self.out/"predictions"/"baseline.json").write_bytes(b"changed")
-            return original(root_fd, asset)
+            return original(path)
 
-        with patch.object(release, "_read_input", side_effect=tamper):
+        with patch.object(release, "_sync_directory", side_effect=tamper):
             with self.assertRaisesRegex(ValueError, "baseline.json.*SHA-256"):
                 self.run_release()
         self.assertFalse((self.out/"result").exists())
+
+    def test_preexisting_result_directory_is_not_replaced(self):
+        original = release._read_input
+
+        def create_result(root_fd, asset):
+            if asset["path"] == "gold.json":
+                (self.out/"result").mkdir()
+            return original(root_fd, asset)
+
+        with patch.object(release, "_read_input", side_effect=create_result):
+            with self.assertRaisesRegex(FileExistsError, "stage already exists"):
+                self.run_release()
+        self.assertEqual(list((self.out/"result").iterdir()), [])
+
+    def test_run_root_must_be_private_canonical_and_contain_the_output(self):
+        manifest = self.write("release.json", self.manifest)
+        alias = self.root / "alias"
+        alias.symlink_to(self.root, target_is_directory=True)
+        with self.assertRaises(OSError):
+            release.run(alias / "release.json", alias / "out", expected_sha256=manifest["sha256"])
+        self.root.chmod(0o750)
+        try:
+            with self.assertRaisesRegex(ValueError, "private"):
+                self.run_release()
+        finally:
+            self.root.chmod(0o700)
+        self.out = self.root / "nested" / "out"
+        with self.assertRaisesRegex(ValueError, "direct child"):
+            self.run_release()
+        self.assertFalse(list(self.root.glob(".release-attempt-*")))
 
     def test_symlinked_input_and_reused_output_are_rejected(self):
         (self.root/"review.json").rename(self.root/"indirect.json")
