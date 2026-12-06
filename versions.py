@@ -65,6 +65,36 @@ def event_status(stage, observed_on):
     return STAGES[stage]
 
 
+_CLAS_RESULTS = {
+    True: ("Selected check met", "Physics II with lab is documented; other program requirements are not decided here."),
+    None: ("Insufficient evidence", "Physics II and lab completion is not established."),
+    False: ("Selected check not met", "Physics II with lab is not complete and no documented exception applies to these inputs."),
+}
+_CLAS_TRANSITION = {
+    True: ("Transition review", "UF CLAS describes possible Fall-only flexibility on Physics II with lab when the other prerequisites are complete. Refer for review."),
+    None: ("Insufficient evidence", "Other prerequisites are not confirmed; cannot establish whether Fall-only flexibility can apply."),
+    False: _CLAS_RESULTS[False],
+}
+
+
+def _legacy_completion(reported):
+    # Legacy fields assert completion of the whole course group, including any required lab.
+    status = (CourseStatus.COMPLETE if reported == "complete" else
+              CourseStatus.UNKNOWN if reported == "unknown" else CourseStatus.MISSING)
+    return course_completion((status,))
+
+
+def _legacy_clas_screen(case, version):
+    source = CLAS_TERM_SOURCES.get(version)
+    if source is None:
+        return result("Unknown policy version", "No verified local version matches the supplied target term.")
+    complete = _legacy_completion(case["physics_ii"])
+    if complete is False and version == "fall-2026":
+        # This legacy label denotes the incoming cohort. A referral is not an application-term rule or a pass.
+        return result(*_CLAS_TRANSITION[_legacy_completion(case["other_prereqs"])], source)
+    return result(*_CLAS_RESULTS[complete], source)
+
+
 def audit(case, latest=False):
     lane, term = case.get("lane"), case["term"]
     credit = eligibility = NOT_RUN
@@ -76,26 +106,7 @@ def audit(case, latest=False):
             raise ValueError("equivalence must be unknown, synthetic-established or synthetic-none")
         credit = result(*EQUIVALENCE[equivalence], )
         eligibility = result("Eligibility unknown", "Whether this applicant qualifies for any UF review or flexibility is not established by the supplied facts.")
-        code = CLAS_TERM_SOURCES.get(version)
-        if code:
-            # This legacy fixture field already describes the combined lecture and lab.
-            # Its value is an assertion under this contract, not separate transcript evidence.
-            reported = case["physics_ii"]
-            status = (CourseStatus.COMPLETE if reported == "complete" else
-                      CourseStatus.UNKNOWN if reported == "unknown" else CourseStatus.MISSING)
-            complete = course_completion((status,))
-        if not code:
-            screen = result("Unknown policy version", "No verified local version matches the supplied target term.")
-        elif complete is True:
-            screen = result("Selected check met", "Physics II with lab is documented; other program requirements are not decided here.", code)
-        elif complete is None:
-            screen = result("Insufficient evidence", "Physics II and lab completion is not established.", code)
-        elif version == "fall-2026" and case["other_prereqs"] == "complete":
-            screen = result("Transition review", "UF CLAS describes possible Fall-only flexibility on Physics II with lab when the other prerequisites are complete. Refer for review.", code)
-        elif version == "fall-2026" and case["other_prereqs"] == "unknown":
-            screen = result("Insufficient evidence", "Other prerequisites are not confirmed; cannot establish whether Fall-only flexibility can apply.", code)
-        else:
-            screen = result("Selected check not met", "Physics II with lab is not complete and no documented exception applies to these inputs.", code)
+        screen = _legacy_clas_screen(case, version)
     elif lane == "directconnect":
         origin = case.get("origin")
         version = "dec-2026" if latest else term

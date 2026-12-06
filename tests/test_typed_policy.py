@@ -67,6 +67,18 @@ class LabCitationTests(unittest.TestCase):
                 screen = versions.audit(versions.clas("spring-2027", report, "complete"))["screen"]
                 self.assertEqual((screen["status"], screen["sources"]), (rendered, ["uf-clas-cs-required"]))
 
+    def test_fall_incoming_cohort_referral_is_separate_from_the_typed_application_term(self):
+        for other, expected in (("complete", "Transition review"), ("unknown", "Insufficient evidence"),
+                                ("missing", "Selected check not met")):
+            with self.subTest(other=other):
+                screen = versions.audit(versions.clas("fall-2026", "missing", other))["screen"]
+                self.assertEqual((screen["status"], screen["sources"]), (expected, ["uf-clas-cs-transition"]))
+        for reported, expected in (("complete", "Selected check met"), ("unknown", "Insufficient evidence")):
+            case = {"lane": "uf-clas-cs", "term": "fall-2026", "physics_ii": reported}
+            self.assertEqual(versions.audit(case)["screen"]["status"], expected)
+        typed = tp.evaluate(clas(question=tp.Question.SELECTED_PHYSICS_II_LAB, target_term=tp.Term(2026, "FALL")))
+        self.assertEqual((typed.status, typed.reason, typed.cited_clause_ids), (tp.Status.ABSTAIN, tp.Reason.UNKNOWN_VERSION, ()))
+
     def test_lab_without_lecture_and_lecture_without_lab_are_both_negative(self):
         for lecture, lab in ((tp.CourseStatus.COMPLETE, tp.CourseStatus.MISSING),
                              (tp.CourseStatus.MISSING, tp.CourseStatus.COMPLETE),
