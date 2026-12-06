@@ -1,13 +1,13 @@
 # Task 4 local release custody
 
-Use the release command only for an authorized run with an independently reviewed manifest. Obtain the manifest SHA-256 from the reviewer through a separate trusted channel. Keep the original manifest and its pins with the retained release artifacts.
+The designated custodian runs this command once for the independently reviewed manifest in the reviewer-designated private release root. Obtain the manifest SHA-256 from the reviewer through a separate trusted channel. Keep the original manifest and its pins with the retained release artifacts.
 
 ```sh
-python3 -I -S -B score_release.py /path/to/release.json /path/to/new-output \
+python3 -I -S -B score_release.py /canonical/private-root/release.json /canonical/private-root/new-output \
   --manifest-sha256 REVIEWER_SUPPLIED_SHA256
 ```
 
-The output directory must be new and its parent must exist. Input paths are relative to the manifest directory. Use regular single-link files and canonical relative paths. Symlinks, traversal, duplicate paths and duplicate capture source IDs are rejected. The release command reads only the listed capture files. Run it on a local filesystem with atomic directory rename and directory sync support.
+Place the manifest in an existing canonical directory owned by the invoking custodian with no group or other access. Use the physical path with no symlink in its ancestry. The output must be a new direct child of that directory. Input paths are relative to the manifest directory. Use regular single-link files and canonical relative paths. Symlinks, traversal, duplicate paths and duplicate capture source IDs are rejected. The release command reads only the listed capture files. Run it on a local filesystem with atomic directory rename and directory sync support.
 
 ## Manifest v1
 
@@ -26,13 +26,15 @@ The output directory must be new and its parent must exist. Input paths are rela
 
 The pinned `review_manifest` follows the contract in [prediction_bridge.py](../prediction_bridge.py). The scorer expects normalized schema-v1 gold. Its case identities, fixture and registry digests, and complete canonical clause namespace must align. Unknown or incomplete temporal permissions belong in `version_mapping_state` as described in [score_typed.py](../score_typed.py).
 
-The reviewer should independently confirm the exact inputs, code, manifests, capture list and authority before issuing the release digest. The wrapper trusts the invoking Python interpreter, standard library, wrapper code, local Git object store and output filesystem. A digest supplied by the same unreviewed source as the manifest establishes byte integrity only. Use a private output directory. The seal provides integrity evidence and the wrapper checks it before gold and again before publishing the result.
+The reviewer should independently confirm the exact inputs, code, manifests, capture list and authority before issuing the release digest. The wrapper trusts the invoking Python interpreter, standard library, wrapper code, local Git object store and output filesystem. It assumes a single custodian and no malicious third-party writers or processes sharing the custodian's UID. A digest supplied by the same unreviewed source as the manifest establishes byte integrity only.
 
 ## Artifacts and failure states
 
 - `predictions/baseline.json`, `predictions/candidate.json` and `predictions/receipt.json` are deterministically serialized. The bridge receives facts, reviewed mappings and allowed captures. Gold stays unopened until the prediction directory is atomically published and `predictions/seal.json` and its file digests are checked.
-- `result/score.json` reports diagnostic metrics. `result/custody.json` links the release digest, prediction seal, gold and score digests. Both result files appear together after gold alignment and a final seal check. Verified custody is separate from metric gates and human approval.
-- A failure or cancellation can leave a sealed prediction directory without a result. Preserve it as evidence. Use a new directory for an independently authorized retry.
+- `result/score.json` reports diagnostic metrics. A paired promotion pass requires nonzero decided and strict-exact support in both methods on the primary cohort. Zero-event safety counts and the fixed decision and exactness denominators remain visible. Known regressions still fail.
+- `result/custody.json` records `custody_verified: true` and links the release, prediction seal, gold and score digests. Both result files appear together after gold alignment. The wrapper rechecks the sealed prediction bytes after staging the result, immediately before publication. Custody status is separate from metric gates and human approval.
+- After authenticating the manifest bytes, the wrapper exclusively creates `.release-attempt-<manifest-sha256>.json` before opening facts or executing prediction code. That marker consumes the attempt in this release root. A different output name in the same root still encounters the same marker. The wrapper uses one local exclusive marker and has no global or cryptographic once guarantee across different roots, copies or custodians.
+- Preserve the attempt marker, any `.failed.json` or `.cancelled.json` sidecar, the CLI diagnostic and any sealed predictions. An interrupted or failed run can leave these artifacts without a result. Return them to the reviewer for disposition and do not clear the marker or rerun under a different output name.
 - Missing UF or UCF capture authority can produce unsupported rows. The bridge receipt retains source and case reasons, and the score reports unsupported outcomes, mapping gaps and unassessed safety opportunities.
 
 ## Fictional verification
