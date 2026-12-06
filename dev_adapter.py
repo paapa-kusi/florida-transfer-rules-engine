@@ -184,8 +184,15 @@ def _case_fields(row):
     for field in ("subject", "route", "sending_institution", "receiving_institution", "receiving_unit"):
         checked(field, string, data[field])
     checked("source_origin", lambda value: tp._enum(_SourceOrigin, value), data["source_origin"])
-    if data["pre_cutoff_artifact_sha256"] is not None:
-        checked("pre_cutoff_artifact_sha256", string, data["pre_cutoff_artifact_sha256"])
+    if "scope_notice" in data:
+        checked("scope_notice", string, data["scope_notice"])
+    artifact = data["pre_cutoff_artifact_sha256"]
+    if artifact is not None:
+        checked("pre_cutoff_artifact_sha256", string, artifact)
+        # The frozen synthetic archive scenario carries a fixture marker, never an admissible digest.
+        synthetic = data["source_origin"] == "synthetic_qualification" and artifact == "synthetic-sha256-uf-archive-20260210-0001"
+        if not synthetic and not tp._is_sha256(artifact):
+            raise ValueError(f"{row['case_id']}.pre_cutoff_artifact_sha256: expected 64 lowercase hex characters")
     tags = data["source_tags"]
     if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip() for tag in tags) \
             or len(set(tags)) != len(tags):
@@ -273,6 +280,31 @@ def _case(row, fields, admitted, issues, checklists):
     return {**projected, "status": status, "output": output}
 
 
+def _validate_contact(contact, index):
+    path = f"official_sources[{index}]"
+    tp._exact_keys(contact, ("source_id", "url", "sha256", "bytes", "http_status", "section", "source_origin",
+                             "is_official_source", "publication_date", "last_modified_date", "source_observed_date"),
+                   path, optional=("observed_utc", "page_created_meta_utc", "provenance_limits", "publisher",
+                                   "reuse_status", "verified_fact_summary"))
+    for field in ("source_id", "url", "section", "source_origin"):
+        if not isinstance(contact[field], str) or not contact[field].strip():
+            raise ValueError(f"{path}.{field}: expected a nonempty string")
+    verified = contact["source_origin"] == "official_verified"
+    for field, valid in (("sha256", tp._is_sha256), ("bytes", lambda value: type(value) is int and value > 0),
+                         ("http_status", lambda value: type(value) is int and 100 <= value <= 599)):
+        value = contact[field]
+        if (verified or value is not None) and not valid(value):
+            raise ValueError(f"{path}.{field}: invalid capture metadata")
+    if type(contact["is_official_source"]) is not bool:
+        raise ValueError(f"{path}.is_official_source: expected a boolean")
+    for field in ("publication_date", "last_modified_date", "source_observed_date"):
+        if contact[field] is not None or field == "source_observed_date":
+            try:
+                tp.parse_date(contact[field])
+            except ValueError as exc:
+                raise ValueError(f"{path}.{field}: {exc}") from None
+
+
 def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_claims=REVIEWED_CLAIMS):
     """Bind a pinned facts-only packet and evaluate it without opening labels or acquiring captures."""
     if digest(raw) != expected_sha256:
@@ -290,12 +322,9 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
         raise ValueError("official_sources: expected a list")
     contacts = {}
     for index, contact in enumerate(packet["official_sources"]):
-        tp._exact_keys(contact, ("source_id", "url", "sha256", "bytes", "http_status", "section", "source_origin",
-                                 "is_official_source", "publication_date", "last_modified_date", "source_observed_date"), f"official_sources[{index}]",
-                       optional=("observed_utc", "page_created_meta_utc", "provenance_limits",
-                                 "publisher", "reuse_status", "verified_fact_summary"))
+        _validate_contact(contact, index)
         tag = contact["source_id"]
-        if not isinstance(tag, str) or not tag.strip() or tag in contacts:
+        if tag in contacts:
             raise ValueError(f"official_sources[{index}].source_id: expected a unique nonempty string")
         contacts[tag] = contact
     cases, ids = [], set()

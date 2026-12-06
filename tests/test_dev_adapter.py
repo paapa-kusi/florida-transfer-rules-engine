@@ -262,6 +262,38 @@ class ExactClauseEvidenceTests(unittest.TestCase):
                                    "clause_sha256": clause_fingerprint(self.clause)},
         })
 
+    def test_malformed_notice_digest_and_capture_numbers_fail_before_lookup(self):
+        for changes, contacts, field in (
+            ({"scope_notice": {}}, None, "scope_notice"),
+            ({"pre_cutoff_artifact_sha256": "z" * 64}, None, "pre_cutoff_artifact_sha256"),
+            ({"source_origin": "synthetic_qualification", "pre_cutoff_artifact_sha256": "synthetic-sha256-forged"},
+             None, "pre_cutoff_artifact_sha256"),
+            ({}, [{**self.source, "http_status": 200.0}], "http_status"),
+            ({}, [{**self.source, "bytes": float(len(BODY))}], "bytes"),
+            ({}, [{**self.source, "sha256": "z" * 64}], "sha256"),
+        ):
+            with self.subTest(field=field), patch.object(dev_adapter, "_claims") as lookup:
+                with self.assertRaisesRegex(ValueError, field):
+                    self.run_case(changes=changes, sources=contacts)
+                lookup.assert_not_called()
+
+    def test_json_rejects_duplicate_nonfinite_and_excessively_nested_values(self):
+        raw = packet(changes={"unmodeled_context": {"nested": "placeholder"}}, sources=[self.source])
+        for invalid, error in (
+            (b'{"key":1,"key":2}', "Duplicate JSON key"),
+            (b'{"key":NaN}', "Non-finite JSON number"),
+            (b'{"key":Infinity}', "Non-finite JSON number"),
+            (b'{"key":-1e400}', "Non-finite JSON number"),
+            (b"[" * 70 + b"null" + b"]" * 70, "maximum depth"),
+            (b"[" * 1200 + b"null" + b"]" * 1200, "maximum depth"),
+        ):
+            document = raw.replace(b'"placeholder"', invalid)
+            with self.subTest(error=error), patch.object(dev_adapter, "_claims") as lookup:
+                with self.assertRaisesRegex(ValueError, error):
+                    evaluate_packet(document, {SOURCE: BODY}, expected_sha256=digest(document),
+                                    registry=self.registry, reviewed_claims={})
+                lookup.assert_not_called()
+
     def test_release_digest_and_facts_only_schema_are_required(self):
         with self.assertRaisesRegex(ValueError, "release digest"):
             self.run_case(expected="0" * 64)

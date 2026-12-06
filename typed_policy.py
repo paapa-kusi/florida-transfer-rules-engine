@@ -6,6 +6,7 @@ chooses a policy version. Hypothetical facts only; no credit, eligibility or adm
 """
 import _thread
 import json
+from math import isfinite
 import os
 from collections import OrderedDict
 from dataclasses import dataclass, field, replace
@@ -198,12 +199,33 @@ def _enum(kind, value):
 
 def _strict(text):
     def check(pairs):
-        keys = [key for key, _ in pairs]
-        duplicates = sorted({key for key in keys if keys.count(key) > 1})
-        if duplicates:
-            raise ValueError(f"Duplicate JSON key: {', '.join(duplicates)}")
-        return dict(pairs)
-    return json.loads(text, object_pairs_hook=check)
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate JSON key: {key}")
+            result[key] = value
+        return result
+
+    try:
+        decoded = json.loads(text, object_pairs_hook=check)
+    except RecursionError:
+        raise ValueError("JSON exceeds maximum depth of 64") from None
+    pending = [(decoded, "$", 0)]
+    while pending:
+        value, path, depth = pending.pop()
+        if depth > 64:
+            raise ValueError(f"JSON exceeds maximum depth of 64 at {path}")
+        if isinstance(value, dict):
+            pending.extend((child, f"{path}.{key}", depth + 1) for key, child in value.items())
+        elif isinstance(value, list):
+            pending.extend((child, f"{path}[{index}]", depth + 1) for index, child in enumerate(value))
+        elif type(value) is float and not isfinite(value):
+            raise ValueError(f"Non-finite JSON number at {path}")
+    return decoded
+
+
+def _is_sha256(value):
+    return type(value) is str and len(value) == 64 and all(char in "0123456789abcdef" for char in value)
 
 
 def _exact_keys(data, expected, label, optional=()):
@@ -357,8 +379,7 @@ class Clause:
                 raise ValueError(f"Clause {field} must be a string")
         for field in ("source_sha256", "pre_cutoff_artifact_sha256"):
             value = getattr(self, field)
-            if value is not None and (type(value) is not str or len(value) != 64
-                                      or any(char not in "0123456789abcdef" for char in value)):
+            if value is not None and not _is_sha256(value):
                 raise ValueError(f"Clause {field} must be null or 64 lowercase hex characters")
 
     @staticmethod
