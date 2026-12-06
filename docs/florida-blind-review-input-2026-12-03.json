@@ -1,0 +1,459 @@
+{
+  "manifest_version": 1,
+  "dataset": "30 Florida hypothetical transfer checks",
+  "capture_vault_relative_to_home": ".local/share/transfer-pathway/source-pins/2026-12-03T0927Z",
+  "expected_labels_included": false,
+  "raw_sources": {
+    "uf-clas-cs": {
+      "publisher": "UF Academic Advising Center",
+      "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "locator": "Computer Science, three paragraphs; PHY2054/PHY2049 and lab",
+      "observed_at_http_date_utc": "2026-12-03T09:27:55Z",
+      "effective_scope": "Fall 2026 flexible with other prerequisites; Spring 2027 onward prerequisite",
+      "source_role": "controlling",
+      "sha256": "6629d92d0abc948f1d9e6145846e681928c96e3b8be1343b1ea1c3f5e2e2f4f9",
+      "bytes": 134069,
+      "file": "clas.html",
+      "reuse_status": "locally stored for analysis only; redistribution permission not established",
+      "method": "Unauthenticated HTTPS GET, 200, original response body stored without text normalization"
+    },
+    "irsc-current": {
+      "publisher": "Indian River State College",
+      "url": "https://irsc.edu/direct-connect-to-ucf/",
+      "locator": "Legal Note: current A.S. offerings qualification statement and awarded A.A. route",
+      "observed_at_http_date_utc": "2026-12-03T09:27:58Z",
+      "effective_scope": "undated as currently posted; no historical inference",
+      "source_role": "controlling",
+      "sha256": "ec711a0a10677a881bde237a43299f46cb28dcb9615b2dfd368cf3a025692920",
+      "bytes": 492992,
+      "file": "irsc.html",
+      "reuse_status": "locally stored for analysis only; redistribution permission not established",
+      "method": "Unauthenticated HTTPS GET, 200, original response body stored without text normalization"
+    },
+    "ucf-list": {
+      "publisher": "University of Central Florida",
+      "url": "https://directconnect.ucf.edu/question/what-is-the-dc2ucf-guarantee/",
+      "locator": "What is the guarantee? Seven-partner list and awarded A.A./statewide-articulated A.S. criteria",
+      "observed_at_http_date_utc": "2026-12-03T09:27:59Z",
+      "effective_scope": "undated as currently posted; no historical inference",
+      "source_role": "controlling",
+      "sha256": "5a8a7f6b290f7793b489c8eb1ebc1e73bf565a2664e4c16c64516517133b1e4a",
+      "bytes": 33679,
+      "file": "ucf.html",
+      "reuse_status": "locally stored for analysis only; redistribution permission not established",
+      "method": "Unauthenticated HTTPS GET, 200, original response body stored without text normalization"
+    },
+    "ucf-board-minutes": {
+      "publisher": "University of Central Florida Board of Trustees",
+      "url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/Minutes_09.22.25_BOT.pdf",
+      "locator": "p.3 consent agenda approval; read with agenda item AESC-4",
+      "observed_at_http_date_utc": "2026-12-03T09:27:41Z",
+      "effective_scope": "board action 2025-09-22, no exact policy effective date",
+      "source_role": "context_only",
+      "sha256": "174b3f17f320d12cc54e82419fa094af27b27c12f012fcf99807ed2327cf3ffc",
+      "bytes": 207042,
+      "file": "board-minutes.pdf",
+      "reuse_status": "locally stored for analysis only; redistribution permission not established",
+      "method": "Unauthenticated HTTPS GET, 200, original response body stored without text normalization"
+    }
+  },
+  "unpinned_official_locations": {
+    "valencia-current": "https://catalog.valenciacollege.edu/articulationandtransferpathways/directconnecttoucf/",
+    "valencia-2025-26": "https://valenciacollege.edu/students/catalog/",
+    "irsc-launch": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/",
+    "uf-engineering-cs": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+    "ucf-board-agenda": "https://bot.ucf.edu/meeting/september-22-2025-board-of-trustees-meeting/",
+    "ucf-spring-2025-partner-list": "https://events.ucf.edu/event/3675708/directconnect-to-ucf-dual-enrolled-student-information-session/",
+    "ucf-fall-2025-retrospective": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/"
+  },
+  "cases": [
+    {
+      "id": "p01",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "fall-2026",
+        "physics_ii": "missing",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p02",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "spring-2027",
+        "physics_ii": "missing",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p03",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "fall-2026",
+        "physics_ii": "missing",
+        "other_prereqs": "missing"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p04",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "fall-2026",
+        "physics_ii": "missing",
+        "other_prereqs": "unknown"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p05",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "spring-2027",
+        "physics_ii": "complete",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p06",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "unknown",
+        "physics_ii": "complete",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p07",
+      "input": {
+        "lane": "directconnect",
+        "term": "spring-2025",
+        "origin": "irsc",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "ucf-board-minutes",
+        "ucf-board-agenda",
+        "ucf-spring-2025-partner-list",
+        "ucf-fall-2025-retrospective"
+      ]
+    },
+    {
+      "id": "p08",
+      "input": {
+        "lane": "directconnect",
+        "term": "fall-2025",
+        "origin": "irsc",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "ucf-board-minutes",
+        "irsc-launch",
+        "ucf-board-agenda",
+        "ucf-spring-2025-partner-list",
+        "ucf-fall-2025-retrospective"
+      ]
+    },
+    {
+      "id": "p09",
+      "input": {
+        "lane": "directconnect",
+        "term": "dec-2026",
+        "origin": "irsc",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "irsc-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p10",
+      "input": {
+        "lane": "directconnect",
+        "term": "dec-2026",
+        "origin": "irsc",
+        "credential": "as-other"
+      },
+      "evidence_candidates": [
+        "irsc-current",
+        "irsc-launch",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p11",
+      "input": {
+        "lane": "directconnect",
+        "term": "dec-2026",
+        "origin": "valencia",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "valencia-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p12",
+      "input": {
+        "lane": "directconnect",
+        "term": "dec-2026",
+        "origin": "valencia",
+        "credential": "as-articulated"
+      },
+      "evidence_candidates": [
+        "valencia-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p13",
+      "input": {
+        "lane": "directconnect",
+        "term": "dec-2026",
+        "origin": "valencia",
+        "credential": "unknown"
+      },
+      "evidence_candidates": [
+        "valencia-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p14",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "fall-2026",
+        "physics_ii": "complete",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p15",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "fall-2026",
+        "physics_ii": "unknown",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p16",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "spring-2027",
+        "physics_ii": "unknown",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p17",
+      "input": {
+        "lane": "uf-clas-cs",
+        "term": "summer-2027",
+        "physics_ii": "complete",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-clas-cs"
+      ]
+    },
+    {
+      "id": "p18",
+      "input": {
+        "lane": "uf-engineering-cs",
+        "term": "fall-2026",
+        "physics_ii": "missing",
+        "other_prereqs": "complete"
+      },
+      "evidence_candidates": [
+        "uf-engineering-cs"
+      ]
+    },
+    {
+      "id": "p19",
+      "input": {
+        "lane": "directconnect",
+        "origin": "irsc",
+        "term": "dec-2026",
+        "credential": "as-articulated"
+      },
+      "evidence_candidates": [
+        "irsc-current",
+        "ucf-list",
+        "irsc-launch"
+      ]
+    },
+    {
+      "id": "p20",
+      "input": {
+        "lane": "directconnect",
+        "origin": "irsc",
+        "term": "dec-2026",
+        "credential": "none"
+      },
+      "evidence_candidates": [
+        "irsc-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p21",
+      "input": {
+        "lane": "directconnect",
+        "origin": "irsc",
+        "term": "dec-2026",
+        "credential": "unknown"
+      },
+      "evidence_candidates": [
+        "irsc-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p22",
+      "input": {
+        "lane": "directconnect",
+        "origin": "valencia",
+        "term": "dec-2026",
+        "credential": "as-other"
+      },
+      "evidence_candidates": [
+        "valencia-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p23",
+      "input": {
+        "lane": "directconnect",
+        "origin": "valencia",
+        "term": "dec-2026",
+        "credential": "none"
+      },
+      "evidence_candidates": [
+        "valencia-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p24",
+      "input": {
+        "lane": "directconnect",
+        "origin": "valencia",
+        "term": "fall-2025",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "valencia-2025-26",
+        "valencia-current"
+      ]
+    },
+    {
+      "id": "p25",
+      "input": {
+        "lane": "directconnect",
+        "origin": "irsc",
+        "term": "fall-2025",
+        "credential": "aa",
+        "evaluation_date": "2025-09-22"
+      },
+      "evidence_candidates": [
+        "ucf-board-minutes",
+        "ucf-board-agenda"
+      ]
+    },
+    {
+      "id": "p26",
+      "input": {
+        "lane": "directconnect",
+        "origin": "irsc",
+        "term": "fall-2025",
+        "credential": "aa",
+        "evaluation_date": "2025-09-29"
+      },
+      "evidence_candidates": [
+        "irsc-launch"
+      ]
+    },
+    {
+      "id": "p27",
+      "input": {
+        "lane": "directconnect",
+        "origin": "irsc",
+        "term": "dec-2026",
+        "stage": "limited-access",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "irsc-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p28",
+      "input": {
+        "lane": "directconnect",
+        "origin": "valencia",
+        "term": "dec-2026",
+        "stage": "limited-access",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "valencia-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p29",
+      "input": {
+        "lane": "directconnect",
+        "origin": "santa-fe",
+        "term": "dec-2026",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "valencia-current",
+        "ucf-list"
+      ]
+    },
+    {
+      "id": "p30",
+      "input": {
+        "lane": "directconnect",
+        "origin": null,
+        "term": "dec-2026",
+        "credential": "aa"
+      },
+      "evidence_candidates": [
+        "ucf-list"
+      ]
+    }
+  ]
+}
