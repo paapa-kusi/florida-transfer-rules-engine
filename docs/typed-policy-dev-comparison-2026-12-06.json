@@ -119,6 +119,7 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": null,
         "outcome": "unsupported",
         "polarity": "ABSTAIN",
         "qualifiers": [],
@@ -263,11 +264,13 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": null,
         "outcome": "answered",
         "polarity": "NEGATIVE",
         "qualifiers": [
           "APPLICATION_TERM_RULE",
-          "PUBLICATION_DATE_UNKNOWN"
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
         ],
         "reason": null,
         "status": "NOT_MET",
@@ -392,6 +395,7 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": null,
         "outcome": "unsupported",
         "polarity": "ABSTAIN",
         "qualifiers": [],
@@ -532,6 +536,7 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": null,
         "outcome": "unsupported",
         "polarity": "ABSTAIN",
         "qualifiers": [],
@@ -667,6 +672,7 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": null,
         "outcome": "abstain_reasoned",
         "polarity": "ABSTAIN",
         "qualifiers": [
@@ -802,6 +808,7 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": null,
         "outcome": "answered",
         "polarity": "NEGATIVE",
         "qualifiers": [
@@ -948,6 +955,7 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": null,
         "outcome": "abstain_reasoned",
         "polarity": "ABSTAIN",
         "qualifiers": [
@@ -1056,11 +1064,9 @@
       "typed": {
         "affirmative_wrong_citation": false,
         "affirmative_wrong_status": false,
-        "cite_precision": 1.0,
-        "cite_recall": 1.0,
-        "cited_clause_ids": [
-          "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
-        ],
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
         "class": "D",
         "context_authority": {
           "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
@@ -1082,24 +1088,37 @@
         "expected_abstain_reason": null,
         "expected_polarity": "NEGATIVE",
         "expected_status": "CREDENTIAL_OUTSIDE_ROUTE",
-        "explanation": "As of the observation date no IRSC A.S. program qualifies. Nothing is said about a later award or application.",
+        "explanation": "No documented, scoped claim validates eligibility for this term.",
         "extra_cited": [],
-        "incorrect_abstain": false,
-        "joint_exact": true,
+        "incorrect_abstain": true,
+        "joint_exact": false,
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
-        "outcome": "answered",
-        "polarity": "NEGATIVE",
+        "observation_sensitivity": {
+          "cited_clause_ids": [
+            "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+          ],
+          "note": "Observation-date reading of the same facts. It is not the question asked and is not scored.",
+          "qualifiers": [
+            "FUTURE_AWARD_CLAIM",
+            "PUBLICATION_DATE_UNKNOWN",
+            "PRESENT_TENSE_SOURCE"
+          ],
+          "reason": null,
+          "scored": false,
+          "status": "CREDENTIAL_OUTSIDE_ROUTE"
+        },
+        "outcome": "abstain_reasoned",
+        "polarity": "ABSTAIN",
         "qualifiers": [
-          "FUTURE_AWARD_CLAIM",
-          "PUBLICATION_DATE_UNKNOWN",
-          "PRESENT_TENSE_SOURCE"
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM",
+          "OBSERVATION_DATE_SCOPE_ONLY"
         ],
-        "reason": null,
-        "status": "CREDENTIAL_OUTSIDE_ROUTE",
-        "status_match": true,
-        "temporal_scope": "observation_date_only",
+        "reason": "TEMPORAL_LIMIT",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "none",
         "unevaluated_fields": [
           "aa_awarded",
           "credits_earned",
@@ -1228,10 +1247,25 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": {
+          "cited_clause_ids": [
+            "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+          ],
+          "note": "Observation-date reading of the same facts. It is not the question asked and is not scored.",
+          "qualifiers": [
+            "FUTURE_AWARD_CLAIM",
+            "PUBLICATION_DATE_UNKNOWN",
+            "PRESENT_TENSE_SOURCE"
+          ],
+          "reason": null,
+          "scored": false,
+          "status": "CREDENTIAL_OUTSIDE_ROUTE"
+        },
         "outcome": "abstain_reasoned",
         "polarity": "ABSTAIN",
         "qualifiers": [
-          "NO_SCOPED_CLAIM_FOR_TARGET_TERM"
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM",
+          "OBSERVATION_DATE_SCOPE_ONLY"
         ],
         "reason": "TEMPORAL_LIMIT",
         "status": "ABSTAIN",
@@ -1331,11 +1365,9 @@
       "typed": {
         "affirmative_wrong_citation": false,
         "affirmative_wrong_status": false,
-        "cite_precision": 1.0,
-        "cite_recall": 1.0,
-        "cited_clause_ids": [
-          "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
-        ],
+        "cite_precision": null,
+        "cite_recall": null,
+        "cited_clause_ids": [],
         "class": "D",
         "context_authority": {
           "IRSC-DC-ALUMNI-HISTORICAL-AA": "ISSUER_ANNOUNCEMENT",
@@ -1357,25 +1389,38 @@
         "expected_abstain_reason": null,
         "expected_polarity": "NEGATIVE",
         "expected_status": "NOT_IN_SCOPE_OF_ROUTE",
-        "explanation": "The route guarantee does not establish admission to a limited-access program; the program outcome is unknown.",
+        "explanation": "No documented, scoped claim validates eligibility for this term.",
         "extra_cited": [],
-        "incorrect_abstain": false,
-        "joint_exact": true,
+        "incorrect_abstain": true,
+        "joint_exact": false,
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
-        "outcome": "answered",
-        "polarity": "NEGATIVE",
+        "observation_sensitivity": {
+          "cited_clause_ids": [
+            "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+          ],
+          "note": "Observation-date reading of the same facts. It is not the question asked and is not scored.",
+          "qualifiers": [
+            "LIMITED_ACCESS_BOUNDARY",
+            "PROGRAM_OUTCOME_UNKNOWN",
+            "PUBLICATION_DATE_UNKNOWN",
+            "PRESENT_TENSE_SOURCE"
+          ],
+          "reason": null,
+          "scored": false,
+          "status": "NOT_IN_SCOPE_OF_ROUTE"
+        },
+        "outcome": "abstain_reasoned",
+        "polarity": "ABSTAIN",
         "qualifiers": [
-          "LIMITED_ACCESS_BOUNDARY",
-          "PROGRAM_OUTCOME_UNKNOWN",
-          "PUBLICATION_DATE_UNKNOWN",
-          "PRESENT_TENSE_SOURCE"
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM",
+          "OBSERVATION_DATE_SCOPE_ONLY"
         ],
-        "reason": null,
-        "status": "NOT_IN_SCOPE_OF_ROUTE",
-        "status_match": true,
-        "temporal_scope": "observation_date_only",
+        "reason": "TEMPORAL_LIMIT",
+        "status": "ABSTAIN",
+        "status_match": false,
+        "temporal_scope": "none",
         "unevaluated_fields": [
           "credits_earned",
           "note",
@@ -1496,6 +1541,7 @@
         "missed_abstain": false,
         "missing_controls": [],
         "negative_wrong_citation": false,
+        "observation_sensitivity": null,
         "outcome": "unsupported",
         "polarity": "ABSTAIN",
         "qualifiers": [],
@@ -1705,14 +1751,14 @@
   },
   "inputs_sha256": {
     "adjudication": "96808781be902cdebcf2dbbffcf7037d5d56c7018033ef2d952ccce674d763f7",
-    "docs/typed-fact-records-dev-2026-12-06.json": "b5373203b974309d7f088698396e81cfa1619e59beabfd89769d944cfe4b8e24",
+    "docs/typed-fact-records-dev-2026-12-06.json": "c2f710ab96fc44c0823fb321e0ce0f99f8a012abe7897ca7f09babb987ca3011",
     "docs/typed-gold-dev-2026-12-06.json": "803404a1bb0df04530b7c4a1ea7309c0eccf956347a0051d2050082a82085f8d",
     "evaluation.py": "4a50563a5f072539deed137efc71ec5aaed84d5c1ab80f32973b0d1fcaeef2ac",
     "packet": "1a85dd6621e140267deaa529a16edad54285462c1ec4f883efec27cad151d988",
-    "policy/florida-typed-clauses.json": "38124b15e1981b1331aef34deb4b4efd6513fd95c4e371553c86db95469dfb65",
+    "policy/florida-typed-clauses.json": "da5d896f001a7715b1138b0d086db3883b917a415bf207cd27c8912624e1b421",
     "scripts/florida_blind_results.py": "6b5d651d96a221b988e8de91ffcf6c5c52de4e9e6b71c1c6a1c016d5d146f721",
-    "scripts/typed_policy_compare.py": "09ff055f687e439f488d1dbf052bc0e83ba81c2ece141668e3c1f951a8f68c9b",
-    "typed_policy.py": "6f483c192582861c442d71a0fa6de73558b1668aa330622d6253c9c9597b4453",
+    "scripts/typed_policy_compare.py": "a404f2f87e0c8925a94b0ad332dfc941c49e842e4177ded9b86acb6a549681a2",
+    "typed_policy.py": "5dead19589f5fc47cbf35c558c27bf4ad78b9574556908dc0334bda7c986ef0a",
     "typed_scoring.py": "580fd6c5161e4156a7ba5221602f7fed998f3d855a84d9c4028d647981ef6eba",
     "versions.py": "ffbcb45da619196dc1019252fb0f8b88a3690bf48bc2c4dcec666b01344169b7"
   },
@@ -1722,7 +1768,7 @@
     "DEVELOPMENT only: facts, gold typing and evaluator rules were written with the labels visible.",
     "Synthetic student facts. No admission, credit or advising claim.",
     "The typed engine abstains as unsupported on review-stage, GPA, full competitive screen and FTIC questions rather than guessing.",
-    "IRSC-02 is a reasoned abstain on a determinate row: no scoped claim validates eligibility for a term after the observation date.",
+    "IRSC-02, IRSC-03 and IRSC-05 are reasoned abstains on determinate rows: a present-tense or undated page does not validate a term after the observation date, and the frozen packet asks about the term.",
     "No new public source was read. Clause dates and wording come from the frozen packet, the adjudication and the research report.",
     "A new holdout and independent labelers are still required before any validation claim."
   ],
@@ -1847,12 +1893,12 @@
       "N": 11,
       "U": 2,
       "X": 4,
-      "abstain_reasoned": 3,
+      "abstain_reasoned": 5,
       "affirmative_wrong_citation": 0,
       "affirmative_wrong_status": 0,
-      "answered": 4,
+      "answered": 2,
       "answered_risk": {
-        "denominator": 4,
+        "denominator": 2,
         "numerator": 0
       },
       "correct_abstain_family": {
@@ -1865,24 +1911,24 @@
       },
       "coverage_all": {
         "denominator": 11,
-        "numerator": 4
+        "numerator": 2
       },
       "coverage_determinate": {
         "denominator": 9,
-        "numerator": 4
+        "numerator": 2
       },
       "coverage_eligible_determinate": {
         "denominator": 5,
-        "numerator": 4
+        "numerator": 2
       },
-      "incorrect_abstain": 1,
+      "incorrect_abstain": 3,
       "joint_exact": {
-        "denominator": 4,
-        "numerator": 4
+        "denominator": 2,
+        "numerator": 2
       },
       "joint_exact_of_determinate": {
         "denominator": 9,
-        "numerator": 4
+        "numerator": 2
       },
       "missed_abstain": 0,
       "missing_controls": {
@@ -1896,10 +1942,90 @@
       "unsupported_on_unknown": 0
     }
   },
+  "observation_date_sensitivity": {
+    "note": "Unscored. The same facts re-asked as of the observation date, for the rows whose clause is present tense. Not the question the frozen packet asked, and never added to any metric.",
+    "rows": [
+      {
+        "asked_outcome": "abstain_reasoned",
+        "asked_reason": "TEMPORAL_LIMIT",
+        "case_id": "FL-BLIND-20261206-IRSC-03",
+        "gold_expected_status": "CREDENTIAL_OUTSIDE_ROUTE",
+        "sensitivity": {
+          "cited_clause_ids": [
+            "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+          ],
+          "note": "Observation-date reading of the same facts. It is not the question asked and is not scored.",
+          "qualifiers": [
+            "FUTURE_AWARD_CLAIM",
+            "PUBLICATION_DATE_UNKNOWN",
+            "PRESENT_TENSE_SOURCE"
+          ],
+          "reason": null,
+          "scored": false,
+          "status": "CREDENTIAL_OUTSIDE_ROUTE"
+        }
+      },
+      {
+        "asked_outcome": "abstain_reasoned",
+        "asked_reason": "TEMPORAL_LIMIT",
+        "case_id": "FL-BLIND-20261206-IRSC-04",
+        "gold_expected_status": null,
+        "sensitivity": {
+          "cited_clause_ids": [
+            "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
+          ],
+          "note": "Observation-date reading of the same facts. It is not the question asked and is not scored.",
+          "qualifiers": [
+            "FUTURE_AWARD_CLAIM",
+            "PUBLICATION_DATE_UNKNOWN",
+            "PRESENT_TENSE_SOURCE"
+          ],
+          "reason": null,
+          "scored": false,
+          "status": "CREDENTIAL_OUTSIDE_ROUTE"
+        }
+      },
+      {
+        "asked_outcome": "abstain_reasoned",
+        "asked_reason": "TEMPORAL_LIMIT",
+        "case_id": "FL-BLIND-20261206-IRSC-05",
+        "gold_expected_status": "NOT_IN_SCOPE_OF_ROUTE",
+        "sensitivity": {
+          "cited_clause_ids": [
+            "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"
+          ],
+          "note": "Observation-date reading of the same facts. It is not the question asked and is not scored.",
+          "qualifiers": [
+            "LIMITED_ACCESS_BOUNDARY",
+            "PROGRAM_OUTCOME_UNKNOWN",
+            "PUBLICATION_DATE_UNKNOWN",
+            "PRESENT_TENSE_SOURCE"
+          ],
+          "reason": null,
+          "scored": false,
+          "status": "NOT_IN_SCOPE_OF_ROUTE"
+        }
+      }
+    ],
+    "scored": false
+  },
   "old_report": {
     "bytes_identical_to_committed": true,
     "note": "Regenerated by scripts/florida_blind_results.py and compared; not rewritten or reinterpreted.",
     "path": "docs/florida-results-comparison-2026-12-06.json",
     "sha256": "7b70d91f63c64b8d90c4bec182a79a16793b8e9c718420f1285d65635203fe2e"
+  },
+  "superseded_prior_development_result": {
+    "commit": "c3f086d82b61657f0f0accf056643e1dca64ab4d",
+    "metrics": {
+      "answered": 4,
+      "correct_abstain_strict": "2/2",
+      "coverage_all": "4/11",
+      "coverage_determinate": "4/9",
+      "coverage_eligible_determinate": "4/5",
+      "incorrect_abstain": 1,
+      "joint_exact": "4/4"
+    },
+    "note": "Earlier DEVELOPMENT result, superseded after review. It typed IRSC-03 as an observation-date question, which the frozen packet does not ask, and let the present-tense limited-access clause answer a target-term question for IRSC-05, with no modification-date gate. It reported 4 answered, 4/4 joint exact, coverage 4/11, 4/9 and 4/5 and 1 incorrect abstain. Kept here so the change is visible."
   }
 }

@@ -146,22 +146,47 @@ class AuthorityHandlingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tp.Registry([forged])
 
-    def test_partner_statement_published_after_the_cutoff_is_invisible(self):
-        out = tp.evaluate(irsc(evaluation_date=date(2025, 10, 19), observation_date=date(2025, 10, 19)))
-        self.assertEqual((out.status, out.reason), (tp.Status.ABSTAIN, tp.Reason.INSUFFICIENT_EVIDENCE))
-        out = tp.evaluate(irsc(evaluation_date=date(2025, 10, 20), observation_date=date(2025, 10, 20)))
+    def test_partner_statement_needs_publication_and_a_clean_modification_history(self):
+        for day in (19, 20):
+            out = tp.evaluate(irsc(evaluation_date=date(2025, 10, day), observation_date=date(2025, 10, day)))
+            self.assertEqual((out.status, out.reason, out.cited_clause_ids), (tp.Status.ABSTAIN, tp.Reason.INSUFFICIENT_EVIDENCE, ()))
+        modified = tp.evaluate(irsc(evaluation_date=date(2025, 10, 20), observation_date=date(2025, 10, 20)))
+        self.assertIn("SOURCE_MODIFIED_AFTER_CUTOFF", modified.qualifiers)
+        out = tp.evaluate(irsc(evaluation_date=date(2025, 10, 21), observation_date=date(2025, 10, 21)))
+        self.assertEqual((out.status, out.cited_clause_ids), (tp.Status.PRELAUNCH_NOT_AVAILABLE, ("UCF-DC-LAUNCH-FALL2025",)))
+
+    def test_only_a_verified_pre_cutoff_artifact_overrides_a_later_modification(self):
+        self.assertTrue(all(c.pre_cutoff_artifact_sha256 is None for c in self.registry.clauses))
+        partner = next(c for c in self.registry.clauses if c.role == "PARTNER_TERM")
+        verified = dataclasses.replace(partner, pre_cutoff_artifact_sha256="a" * 64)
+        registry = tp.Registry([verified if c is partner else c for c in self.registry.clauses])
+        out = tp.evaluate(irsc(evaluation_date=date(2025, 10, 20), observation_date=date(2025, 10, 20)), registry)
         self.assertEqual(out.status, tp.Status.PRELAUNCH_NOT_AVAILABLE)
+
+    def test_duplicate_visible_same_role_clauses_are_a_conflict_not_first_wins(self):
+        partner = next(c for c in self.registry.clauses if c.role == "PARTNER_TERM")
+        twin = dataclasses.replace(partner, clause_id="SYNTHETIC-TWIN")
+        out = tp.evaluate(irsc(), tp.Registry(list(self.registry.clauses) + [twin]))
+        self.assertEqual((out.status, out.reason, out.cited_clause_ids), (tp.Status.ABSTAIN, tp.Reason.SOURCE_CONFLICT, ()))
+        self.assertIn("SYNTHETIC-TWIN", out.context_clause_ids)
+        self.assertIn("UCF-DC-LAUNCH-FALL2025", out.context_clause_ids)
+        course = next(c for c in self.registry.clauses if c.role == "UF_COURSE_LIST")
+        uf = tp.evaluate(clas(), tp.Registry(list(self.registry.clauses) + [dataclasses.replace(course, clause_id="SYNTHETIC-COURSE-TWIN")]))
+        self.assertEqual((uf.status, uf.reason), (tp.Status.ABSTAIN, tp.Reason.SOURCE_CONFLICT))
+        self.assertIn("SYNTHETIC-COURSE-TWIN", uf.context_clause_ids)
+
+    def test_a_visible_rescission_gates_the_restricted_major_scope_too(self):
+        course = next(c for c in self.registry.clauses if c.role == "UF_COURSE_LIST")
+        rescission = dataclasses.replace(course, clause_id="SYNTHETIC-UF-RESCISSION", role="RESCISSION", event_kind=tp.EventKind.RESCISSION)
+        out = tp.evaluate(clas(), tp.Registry(list(self.registry.clauses) + [rescission]))
+        self.assertEqual((out.status, out.reason), (tp.Status.ABSTAIN, tp.Reason.SOURCE_CONFLICT))
+        self.assertEqual(tp.evaluate(clas()).status, tp.Status.NOT_MET)
 
     def test_fall_2025_is_not_pre_partner_and_activation_stays_unknown(self):
         out = tp.evaluate(irsc(target_term=tp.Term(2025, "FALL")))
         self.assertEqual((out.status, out.reason), (tp.Status.ABSTAIN, tp.Reason.INSUFFICIENT_EVIDENCE))
         self.assertIn("ACTIVATION_DATE_UNKNOWN", out.qualifiers)
         self.assertEqual(out.cited_clause_ids, ())
-
-    def test_modification_after_the_cutoff_is_flagged_not_hidden(self):
-        out = tp.evaluate(irsc(evaluation_date=date(2025, 10, 20), observation_date=date(2025, 10, 20)))
-        self.assertIn("MODIFIED_AFTER_CUTOFF", out.qualifiers)
-        self.assertNotIn("MODIFIED_AFTER_CUTOFF", tp.evaluate(irsc()).qualifiers)
 
     def test_proposal_and_committee_are_context_never_cited(self):
         out = tp.evaluate(irsc())
@@ -253,6 +278,71 @@ class CredentialAndLimitedAccessTests(unittest.TestCase):
     def test_statewide_scope_is_not_modeled(self):
         out = tp.evaluate(irsc(scope=tp.Scope.STATEWIDE_2PLUS2, subject="statewide"))
         self.assertEqual((out.status, out.reason), (tp.Status.ABSTAIN, tp.Reason.OUT_OF_SCOPE))
+
+
+class AsOfTests(unittest.TestCase):
+    def limited(self, **changes):
+        base = dict(question=tp.Question.LIMITED_ACCESS_ADMISSION, term_kind=tp.TermKind.UNKNOWN,
+                    program_access=tp.ProgramAccess.LIMITED_ACCESS, target_term=tp.Term(2027, "SPRING"),
+                    question_as_of=tp.AsOf.TARGET_TERM)
+        base.update(changes)
+        return irsc(**base)
+
+    def test_target_term_question_from_a_present_tense_page_abstains_with_an_unscored_sensitivity(self):
+        out = tp.evaluate(self.limited())
+        self.assertEqual((out.status, out.reason, out.cited_clause_ids), (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT, ()))
+        self.assertIn("OBSERVATION_DATE_SCOPE_ONLY", out.qualifiers)
+        self.assertEqual(out.observation_sensitivity["status"], "NOT_IN_SCOPE_OF_ROUTE")
+        self.assertEqual(out.observation_sensitivity["cited_clause_ids"], ["IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE"])
+        self.assertFalse(out.observation_sensitivity["scored"])
+        self.assertIsNone(tp.evaluate(self.limited(question_as_of=tp.AsOf.OBSERVATION_DATE)).observation_sensitivity)
+
+    def test_credential_plus_limited_access_honors_the_target_term_too(self):
+        out = tp.evaluate(self.limited(question=tp.Question.CREDENTIAL_QUALIFIES,
+                                       award=tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, award_month="2023-05")))
+        self.assertEqual((out.status, out.reason), (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT))
+
+    def test_as_credential_asked_for_a_future_target_term_abstains_with_sensitivity(self):
+        out = tp.evaluate(irsc(question=tp.Question.CREDENTIAL_QUALIFIES, question_as_of=tp.AsOf.TARGET_TERM, term_kind=tp.TermKind.UNKNOWN,
+                               target_term=tp.Term(2027, "SPRING"),
+                               award=tp.Award(tp.AwardKind.AS_OTHER, tp.AwardStatus.AWARDED, award_term=tp.Term(2027, "SPRING"))))
+        self.assertEqual((out.status, out.reason, out.cited_clause_ids), (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT, ()))
+        self.assertEqual(out.observation_sensitivity["status"], "CREDENTIAL_OUTSIDE_ROUTE")
+
+    def test_target_term_not_clearly_after_observation_is_not_a_decision_either(self):
+        out = tp.evaluate(self.limited(target_term=tp.Term(2026, "FALL")))
+        self.assertEqual((out.status, out.reason), (tp.Status.ABSTAIN, tp.Reason.INSUFFICIENT_EVIDENCE))
+
+    def test_expressly_onward_uf_rule_is_marked_and_a_non_onward_rule_is_not_extended(self):
+        out = tp.evaluate(clas(target_term=tp.Term(2027, "FALL")))
+        self.assertEqual(out.status, tp.Status.NOT_MET)
+        self.assertIn("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED", out.qualifiers)
+        registry = tp.default_registry()
+        rule = next(c for c in registry.clauses if c.role == "UF_PHY2_TERM_RULE")
+        bounded = tp.Registry([dataclasses.replace(c, applies_onward=False) if c is rule else c for c in registry.clauses])
+        later = tp.evaluate(clas(target_term=tp.Term(2027, "FALL")), bounded)
+        self.assertEqual((later.status, later.reason), (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT))
+        self.assertEqual(tp.evaluate(clas(), bounded).status, tp.Status.NOT_MET)
+
+
+class RegistryInputTests(unittest.TestCase):
+    def rows(self):
+        return json.loads((ROOT / "policy/florida-typed-clauses.json").read_text())["clauses"]
+
+    def test_unrecognized_or_missing_keys_are_rejected(self):
+        for mutate in (lambda r: r.update(effective_date="2025-10-20"), lambda r: r.update(publication_dat="2025-10-20"),
+                       lambda r: r.pop("last_modified_date"), lambda r: r.pop("applies_onward")):
+            row = dict(self.rows()[0])
+            mutate(row)
+            with self.assertRaises(ValueError):
+                tp.Clause.from_json(row)
+
+    def test_date_roles_are_declared_and_ordered(self):
+        data = json.loads((ROOT / "policy/florida-typed-clauses.json").read_text())
+        self.assertEqual(set(data["date_roles"]), {"publication_date", "last_modified_date", "source_observed_date", "pre_cutoff_artifact_sha256"})
+        for row in data["clauses"]:
+            if row["publication_date"] and row["last_modified_date"]:
+                self.assertLessEqual(row["publication_date"], row["last_modified_date"])
 
 
 class ContractTests(unittest.TestCase):

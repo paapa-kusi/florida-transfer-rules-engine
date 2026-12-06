@@ -31,7 +31,9 @@
       "last_modified_date": null,
       "source_observed_date": "2026-12-06",
       "provenance_status": "FROZEN_PACKET",
-      "summary": "Computer Science course list names Physics II w/ lab (PHY2054 or PHY2049) among the required prerequisites."
+      "summary": "Computer Science course list names Physics II w/ lab (PHY2054 or PHY2049) among the required prerequisites.",
+      "applies_onward": false,
+      "pre_cutoff_artifact_sha256": null
     },
     {
       "clause_id": "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
@@ -49,7 +51,9 @@
       "last_modified_date": null,
       "source_observed_date": "2026-12-06",
       "provenance_status": "FROZEN_PACKET",
-      "summary": "Starting with the Spring 2027 application term, Physics II w/ lab must also be completed prior to transfer. The page is undated; the wording is keyed to an application term, not an entry term."
+      "summary": "Starting with the Spring 2027 application term, Physics II w/ lab must also be completed prior to transfer. The page is undated; the wording is keyed to an application term, not an entry term.",
+      "applies_onward": true,
+      "pre_cutoff_artifact_sha256": null
     },
     {
       "clause_id": "UF-CLAS-MODALITY-ONLINE-REDIRECT",
@@ -67,7 +71,9 @@
       "last_modified_date": null,
       "source_observed_date": "2026-12-06",
       "provenance_status": "FROZEN_PACKET",
-      "summary": "Applicants to fully online CLAS programs are directed to a separate site; the residential criteria on this page do not establish online criteria."
+      "summary": "Applicants to fully online CLAS programs are directed to a separate site; the residential criteria on this page do not establish online criteria.",
+      "applies_onward": false,
+      "pre_cutoff_artifact_sha256": null
     },
     {
       "clause_id": "UCF-DC-LAUNCH-FALL2025",
@@ -85,7 +91,9 @@
       "last_modified_date": "2025-10-21",
       "source_observed_date": "2026-12-06",
       "provenance_status": "FROZEN_PACKET",
-      "summary": "Issuer-dated UCF news sentence stating that in Fall 2025 IRSC became the seventh partner. A retrospective sentence, not an agreement clause. It gives a partner term and no activation date inside the term."
+      "summary": "Issuer-dated UCF news sentence stating that in Fall 2025 IRSC became the seventh partner. A retrospective sentence, not an agreement clause. It gives a partner term and no activation date inside the term.",
+      "applies_onward": false,
+      "pre_cutoff_artifact_sha256": null
     },
     {
       "clause_id": "IRSC-DC-ALUMNI-HISTORICAL-AA",
@@ -103,7 +111,9 @@
       "last_modified_date": "2025-10-13",
       "source_observed_date": "2026-12-06",
       "provenance_status": "FROZEN_PACKET",
-      "summary": "IRSC announcement: students and alumni who obtain, or have previously obtained, an A.A. qualify. No board approval, effective term or limited-access caveat is stated, and the same release overstates A.S. qualification."
+      "summary": "IRSC announcement: students and alumni who obtain, or have previously obtained, an A.A. qualify. No board approval, effective term or limited-access caveat is stated, and the same release overstates A.S. qualification.",
+      "applies_onward": false,
+      "pre_cutoff_artifact_sha256": null
     },
     {
       "clause_id": "IRSC-DC-LEGAL-GUARANTEE-AND-PROGRAM-SCOPE",
@@ -121,7 +131,9 @@
       "last_modified_date": "2026-07-01",
       "source_observed_date": "2026-12-06",
       "provenance_status": "FROZEN_PACKET",
-      "summary": "Present-tense page: the guarantee is consistent with university policy and admission to limited-access programs may require additional requirements. The page was created 2025-09-23; the date of this wording is unknown."
+      "summary": "Present-tense page: the guarantee is consistent with university policy and admission to limited-access programs may require additional requirements. The page was created 2025-09-23; the date of this wording is unknown.",
+      "applies_onward": false,
+      "pre_cutoff_artifact_sha256": null
     },
     {
       "clause_id": "IRSC-DC-LEGAL-AS-NONE-CURRENTLY",
@@ -139,7 +151,9 @@
       "last_modified_date": "2026-07-01",
       "source_observed_date": "2026-12-06",
       "provenance_status": "FROZEN_PACKET",
-      "summary": "Present-tense sentence: IRSC does not currently offer any A.S. degree program that qualifies. Supports the observation date only."
+      "summary": "Present-tense sentence: IRSC does not currently offer any A.S. degree program that qualifies. Supports the observation date only.",
+      "applies_onward": false,
+      "pre_cutoff_artifact_sha256": null
     },
     {
       "clause_id": "VALENCIA-PROPOSAL-MEMO-20250911",
@@ -157,7 +171,9 @@
       "last_modified_date": null,
       "source_observed_date": "2026-12-06",
       "provenance_status": "REPORT_ONLY",
-      "summary": "Valencia board memo date. A proposal to invite IRSC. The meeting or vote date is not shown and the IRSC signature block is blank. Context only, never controlling."
+      "summary": "Valencia board memo date. A proposal to invite IRSC. The meeting or vote date is not shown and the IRSC signature block is blank. Context only, never controlling.",
+      "applies_onward": false,
+      "pre_cutoff_artifact_sha256": null
     },
     {
       "clause_id": "UCF-AESC-COMMITTEE-REC-20250922",
@@ -175,7 +191,15 @@
       "last_modified_date": null,
       "source_observed_date": "2026-12-06",
       "provenance_status": "REPORT_ONLY",
-      "summary": "UCF committee draft minutes: unanimously recommended for approval an agreement adding IRSC. A committee recommendation, not a full-board vote or an effective date. Context only, never controlling."
+      "summary": "UCF committee draft minutes: unanimously recommended for approval an agreement adding IRSC. A committee recommendation, not a full-board vote or an effective date. Context only, never controlling.",
+      "applies_onward": false,
+      "pre_cutoff_artifact_sha256": null
     }
-  ]
+  ],
+  "date_roles": {
+    "publication_date": "Issuer-stated date the item was published. Null when the issuer states none. A clause is not usable before it.",
+    "last_modified_date": "Latest modification date recorded by the issuer or the adjudication. A clause whose modification date is after the evaluation cutoff is not usable unless pre_cutoff_artifact_sha256 names a verified pre-cutoff artifact.",
+    "source_observed_date": "Date the page was observed. For an undated page it is the earliest date the wording is known to have existed. It is never an effective date.",
+    "pre_cutoff_artifact_sha256": "SHA-256 of a verified artifact captured before the cutoff. Null for every clause in this registry."
+  }
 }

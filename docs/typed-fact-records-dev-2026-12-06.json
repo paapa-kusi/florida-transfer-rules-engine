@@ -1,7 +1,7 @@
 {
   "label": "DEVELOPMENT",
   "packet_sha256": "1a85dd6621e140267deaa529a16edad54285462c1ec4f883efec27cad151d988",
-  "authoring_note": "Typed fact records written by the builder from the frozen packet's structured fields (decision_scope, term_type, effective_term, modality, credential, courses, other facts). They were written while the evaluator was being built and with the adjudicated labels visible, so they are not blind. Packet fields the evaluator does not model are carried verbatim in unmodeled_facts rather than dropped. The engine reads this file; it never reads the gold file.",
+  "authoring_note": "Typed fact records written by the builder from the frozen packet's structured fields (decision_scope, term_type, effective_term, modality, credential, courses, other facts). They were written while the evaluator was being built and with the adjudicated labels visible, so they are not blind. Packet fields the evaluator does not model are carried verbatim in unmodeled_facts rather than dropped. The engine reads this file; it never reads the gold file. Correction after review: every record asks about its packet effective_term (question_as_of TARGET_TERM). An earlier version of this file set IRSC-03 to OBSERVATION_DATE, which the frozen packet does not ask; that version is superseded and its result is disclosed in the comparison report.",
   "facts": [
     {
       "case_id": "FL-BLIND-20261206-UFCS-01",
@@ -227,7 +227,7 @@
       "question": "CREDENTIAL_QUALIFIES",
       "term_kind": "UNKNOWN",
       "target_term": "Spring 2027",
-      "question_as_of": "OBSERVATION_DATE",
+      "question_as_of": "TARGET_TERM",
       "evaluation_date": "2026-12-06",
       "observation_date": "2026-12-06",
       "award": {
@@ -353,5 +353,6 @@
         "SRC-UCF-NEWS-2025-10-20"
       ]
     }
-  ]
+  ],
+  "declared_mapping": "question_as_of, term_kind, award, program_access and source_snapshot_ids are checked against the frozen packet by scripts/typed_policy_compare.py using declared tables (TERM_TYPE_KIND, CREDENTIAL_AWARD, PATHWAY_SNAPSHOTS)."
 }

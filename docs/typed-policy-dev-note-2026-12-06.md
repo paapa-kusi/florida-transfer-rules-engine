@@ -2,6 +2,19 @@
 
 This note is additive. It does not edit any frozen record, the 11 frozen cases, the adjudication, `versions.py`, `evaluation.py`, the old comparison report or any existing test. Labels: **MEASURED** (code run in this checkout on synthetic fixtures), **FROZEN_PACKET** (read from the committed December 6 packet), **REPORT_ONLY** (taken from `reports/Florida transfer policy evidence.md` and not re-read), **DESIGN** (a choice made here). All 11 cases are **DEVELOPMENT**: the typed facts, the typed gold and the evaluator rules were written after the labels were visible. Nothing here is a blind or held-out measurement or supports an accuracy claim. No new public page was read, no holdout fact, label or prediction was touched, and nothing was pushed, installed, uploaded or sent.
 
+## Correction after different-provider review (supersedes the result table below)
+
+Review found four substantive blocks in commit `c3f086d`. All are fixed in the follow-up commit; the table below is kept as the superseded result so the change is visible.
+
+1. **Modification date.** A clause whose registered `last_modified_date` is after the evaluation cutoff is no longer citable unless it registers a verified pre-cutoff artifact hash (none does). The UCF article, published 2025-10-20 and modified 2025-10-21, now abstains at 2025-10-20 and gives the term-only pre-partner label at 2025-10-21. This is a conservative reading: the wording at the cutoff is unverifiable, so it is not used.
+2. **Duplicates and rescission.** Two visible clauses with the same role now give SOURCE_CONFLICT with both in context, not first-wins. A visible rescission gates both scopes uniformly; an absent one is never inferred.
+3. **AsOf.** The limited-access question and the credential-plus-limited branch honor `question_as_of`. A target-term question answered only by a present-tense page abstains (TEMPORAL_LIMIT if the term is clearly after the observation year, otherwise INSUFFICIENT_EVIDENCE) and carries an unscored `observation_sensitivity` block with the observation-date reading.
+4. **IRSC-03 and IRSC-05.** The frozen packet asks about the effective term, so IRSC-03 is restored to TARGET_TERM. Under the original question both IRSC-03 and IRSC-05 are now reasoned abstains on determinate rows. The earlier 4/4 joint-exact result is superseded, not deleted. No label, scope or gold was changed to improve a number. Typed inputs `question_as_of`, `term_kind`, `award`, `program_access` and snapshots are now checked against the packet through declared tables.
+
+Registry inputs were tightened too: clause keys must match the exact set (an unrecognized date key is rejected), `date_roles` are declared, and `applies_onward` records whether a rule is expressly stated to continue. The UF Spring 2027 rule is "Starting with", so later application terms are answered with the qualifier `FUTURE_TERM_ONWARD_RULE_AS_OBSERVED`; a rule not stated onward does not extend past its first term.
+
+**Corrected typed result (MEASURED, DEVELOPMENT), same 11 rows, old scoped and old forced-version unchanged:** answered 2 (UFCS-02, IRSC-01), both joint exact; coverage all 2/11, determinate 2/9, eligible determinate 2/5; correct strict abstains 2/2 (UFCS-05, IRSC-04); reasoned abstains on determinate rows 3 (IRSC-02, IRSC-03, IRSC-05); unsupported 4 (UFCS-01, UFCS-03, UFCS-04, IRSC-06); unsafe yes 0; unsupported negatives 0; missing controls 0. Observation-date sensitivity, unscored: IRSC-03 would be a credential-outside-route negative citing the A.S. clause, IRSC-05 a not-in-scope-of-route negative citing the program-scope clause. Neither counts as a decision. The note's earlier table, which shows 4 answered, is the superseded run.
+
 ## What changed
 
 | Artifact | Role |
@@ -85,9 +98,9 @@ The external reviewer's text was not provided, so these are the gaps the reposit
 Interpreter: `/opt/anaconda3/bin/python3` 3.13.5 and Node v23.6.1 (earlier receipts used another interpreter).
 
 - `git rev-parse HEAD` before edits: `8fcf2aff8cb727527562e14239196c514efced57`, a direct descendant of `9aca5ffb1f73a896cd0b04aa6ba738bbcbd66415` (`git merge-base --is-ancestor` true), reached with `git checkout --detach`. No merge, reset or remote.
-- `python3 -B -m unittest discover -s tests`: 65 existing tests passed before, 123 after (36 evaluator, 22 scorer, binding and comparison).
+- `python3 -B -m unittest discover -s tests`: 65 existing tests passed before, 123 at `c3f086d`, 135 after the review fixes.
 - `python3 -B scripts/florida_blind_results.py | shasum -a 256`: `7b70d91f63c64b8d90c4bec182a79a16793b8e9c718420f1285d65635203fe2e`, identical to the committed old report (`cmp` returned zero).
 - `python3 -B evaluation.py | shasum -a 256` (no labels): `efa67a7767b0757478f4bf1afd9d5d826c323e9e43d9249fa34be6e469ebce24`, unchanged.
-- `python3 -B scripts/typed_policy_compare.py | shasum -a 256`: `09cf653ec66ca2b7d852d5d22ff0e794dadb3da0415ab3f231b3575b53b36e9d`, equal to the committed `docs/typed-policy-dev-comparison-2026-12-06.json`.
+- `python3 -B scripts/typed_policy_compare.py | shasum -a 256`: `09cf653e…` at `c3f086d`, superseded; the corrected output hash is `00fe8defdf3664fed5b05f007b6d3804393af3c84f9d06926765678a9842c757`, equal to the committed `docs/typed-policy-dev-comparison-2026-12-06.json`.
 - `python3 -B showcase/export.py --check` and `node showcase/test.mjs` passed.
 - Skills read from `.omp/skills/`: `plan-test-build` (acceptance, failing test first, smallest change, record commands) and `source-evidence-gate` (separate publication, effective term, evaluation date and policy version; record what the source proves; second reviewer without the builder's rationale). Read as files; they are not in the Skill tool list. The independent review is left to the coordinator.

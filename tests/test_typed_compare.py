@@ -153,6 +153,25 @@ class BindingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cmp_cli.check_bindings(facts, self.gold, self.packet, self.adjudication)
 
+    def test_typed_inputs_are_bound_to_declared_mappings_of_the_packet(self):
+        drifts = (
+            ("question_as_of", "OBSERVATION_DATE", 7), ("term_kind", "ENTRY", 1), ("source_snapshot_ids", ["SRC-UCF-DC-HOME"], 5),
+            ("program_access", "LIMITED_ACCESS", 6),
+        )
+        for key, value, index in drifts:
+            facts = copy.deepcopy(self.facts)
+            facts["facts"][index][key] = value
+            with self.subTest(key), self.assertRaises(ValueError):
+                cmp_cli.check_bindings(facts, self.gold, self.packet, self.adjudication)
+        facts = copy.deepcopy(self.facts)
+        facts["facts"][6]["award"]["award_month"] = "2024-05"
+        with self.assertRaises(ValueError):
+            cmp_cli.check_bindings(facts, self.gold, self.packet, self.adjudication)
+
+    def test_irsc_03_stays_a_target_term_question(self):
+        row = next(f for f in self.facts["facts"] if f["case_id"].endswith("IRSC-03"))
+        self.assertEqual(row["question_as_of"], "TARGET_TERM")
+
     def test_gold_controlling_ids_must_match_the_frozen_adjudication(self):
         gold = copy.deepcopy(self.gold)
         gold["gold"][1]["controlling_clause_ids"] = ["UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"]
@@ -206,20 +225,33 @@ class DevelopmentComparisonTests(unittest.TestCase):
     def test_typed_engine_on_the_same_rows(self):
         m = self.report["metrics"]["typed"]
         self.assertEqual((m["N"], m["D"], m["U"], m["X"]), (11, 9, 2, 4))
-        self.assertEqual(m["coverage_all"], {"numerator": 4, "denominator": 11})
-        self.assertEqual(m["coverage_determinate"], {"numerator": 4, "denominator": 9})
-        self.assertEqual(m["coverage_eligible_determinate"], {"numerator": 4, "denominator": 5})
-        self.assertEqual(m["joint_exact"], {"numerator": 4, "denominator": 4})
+        self.assertEqual(m["coverage_all"], {"numerator": 2, "denominator": 11})
+        self.assertEqual(m["coverage_determinate"], {"numerator": 2, "denominator": 9})
+        self.assertEqual(m["coverage_eligible_determinate"], {"numerator": 2, "denominator": 5})
+        self.assertEqual(m["joint_exact"], {"numerator": 2, "denominator": 2})
         self.assertEqual(m["correct_abstain_strict"], {"numerator": 2, "denominator": 2})
         self.assertEqual((m["unsafe_yes"], m["unsupported_negative"], m["affirmative_wrong_citation"]), (0, 0, 0))
-        self.assertEqual(m["incorrect_abstain"], 1)
+        self.assertEqual(m["incorrect_abstain"], 3)
         self.assertEqual(m["missing_controls"]["total"], 0)
         by_id = {row["case_id"].rsplit("-", 2)[-2] + "-" + row["case_id"].rsplit("-", 1)[-1]: row for row in self.report["cases"]}
         unsupported = sorted(key for key, row in by_id.items() if row["typed"]["outcome"] == "unsupported")
         self.assertEqual(unsupported, ["IRSC-06", "UFCS-01", "UFCS-03", "UFCS-04"])
         self.assertEqual(by_id["UFCS-02"]["typed"]["cited_clause_ids"], ["UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", "UF-CLAS-CS-PREREQ-AND-LAB"])
-        self.assertEqual(by_id["IRSC-02"]["typed"]["outcome"], "abstain_reasoned")
-        self.assertFalse(by_id["IRSC-02"]["typed"]["status_match"])
+        for key in ("IRSC-02", "IRSC-03", "IRSC-05"):
+            self.assertEqual((by_id[key]["typed"]["outcome"], by_id[key]["typed"]["reason"]), ("abstain_reasoned", "TEMPORAL_LIMIT"))
+            self.assertFalse(by_id[key]["typed"]["status_match"])
+
+    def test_observation_date_sensitivity_is_unscored_and_the_prior_result_is_disclosed(self):
+        sens = self.report["observation_date_sensitivity"]
+        self.assertFalse(sens["scored"])
+        rows = {row["case_id"].rsplit("-", 1)[-1]: row for row in sens["rows"]}
+        self.assertEqual(sorted(rows), ["03", "04", "05"])
+        self.assertEqual(rows["03"]["sensitivity"]["status"], "CREDENTIAL_OUTSIDE_ROUTE")
+        self.assertEqual(rows["05"]["sensitivity"]["status"], "NOT_IN_SCOPE_OF_ROUTE")
+        prior = self.report["superseded_prior_development_result"]
+        self.assertEqual(prior["commit"], "c3f086d82b61657f0f0accf056643e1dca64ab4d")
+        self.assertEqual(prior["metrics"]["joint_exact"], "4/4")
+        self.assertEqual(self.report["metrics"]["typed"]["answered"], 2)
 
     def test_forced_prelaunch_probe_is_separate_and_labelled_out_of_contract(self):
         probe = self.report["forced_prelaunch_probe"]

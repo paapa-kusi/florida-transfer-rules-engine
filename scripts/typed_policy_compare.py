@@ -38,6 +38,34 @@ OLD_STATUS = {
 OLD_ABSTAIN = {"Unknown policy version": "UNKNOWN_VERSION", "Insufficient evidence": "INSUFFICIENT_EVIDENCE",
                "Unsupported policy scope": "OUT_OF_SCOPE"}
 PROBE_CREDENTIAL = {"AA": "aa", "AS_ARTICULATED": "as-articulated", "AS_OTHER": "as-other", "NONE": "unknown", "UNKNOWN": "unknown"}
+# Declared mappings from frozen packet fields to typed facts. The packet never asks an observation-date question, so every case is TARGET_TERM.
+TERM_TYPE_KIND = {
+    "post_transition_application_term": "APPLICATION", "application_review_stage": "UNKNOWN", "program_modality_boundary": "UNKNOWN",
+    "pre_launch_historical_term": "ENTRY", "post_launch_alumni_entry": "ENTRY", "current_term_catalog_scope": "UNKNOWN",
+    "future_term_unverified_catalog": "UNKNOWN", "post_launch_program_scope": "UNKNOWN", "ftic_dual_enrollment_boundary": "ENTRY",
+}
+CREDENTIAL_AWARD = {
+    "Associate in Arts (A.A.)": ("AA", "AWARDED", None, None),
+    "Associate in Arts (A.A.) in progress": ("AA", "UNKNOWN", None, None),
+    "Associate in Arts (A.A.) awarded May 2025": ("AA", "AWARDED", "2025-05", None),
+    "Associate in Arts (A.A.) awarded May 2023 (alumnus)": ("AA", "AWARDED", "2023-05", None),
+    "Associate in Science (A.S.) in Nursing / Criminal Justice Technology (Spring 2027)": ("AS_OTHER", "AWARDED", None, "Spring 2027"),
+    "Planned Associate in Science (A.S.) (expected Fall 2028)": ("AS_OTHER", "PLANNED", None, "Fall 2028"),
+    "Associate in Arts (A.A.) awarded Spring 2027": ("AA", "AWARDED", None, "Spring 2027"),
+    "Associate in Arts (A.A.) earned concurrently with High School diploma": ("AA", "AWARDED", None, None),
+}
+PATHWAY_SNAPSHOTS = {
+    "uf_clas_computer_science_residential_transfer": ["SRC-UF-CLAS-PROSPECTIVE"],
+    "irsc_directconnect_to_ucf": ["SRC-IRSC-DC-PAGE", "SRC-UCF-DC-HOME", "SRC-UCF-DC-FAQ", "SRC-IRSC-NEWS-2025-09-29", "SRC-UCF-NEWS-2025-10-20"],
+}
+SUPERSEDED = {
+    "commit": "c3f086d82b61657f0f0accf056643e1dca64ab4d",
+    "note": ("Earlier DEVELOPMENT result, superseded after review. It typed IRSC-03 as an observation-date question, which the frozen packet does not ask, "
+             "and let the present-tense limited-access clause answer a target-term question for IRSC-05, with no modification-date gate. "
+             "It reported 4 answered, 4/4 joint exact, coverage 4/11, 4/9 and 4/5 and 1 incorrect abstain. Kept here so the change is visible."),
+    "metrics": {"answered": 4, "joint_exact": "4/4", "coverage_all": "4/11", "coverage_determinate": "4/9",
+                "coverage_eligible_determinate": "4/5", "incorrect_abstain": 1, "correct_abstain_strict": "2/2"},
+}
 LABEL_NOTE = ("DEVELOPMENT. These 11 cases were frozen before this evaluator existed, but the typed facts, the typed gold and the "
               "evaluator rules were written afterwards with the adjudicated labels visible. This is not a blind or held-out "
               "measurement and supports no accuracy or generalization claim.")
@@ -83,6 +111,18 @@ def check_bindings(facts, gold, packet, adjudication):
             raise ValueError(f"{record.case_id}: observation date differs from the packet")
         if (record.modality is typed_policy.Modality.ONLINE) != (case["modality_or_access_tier"] == "fully_online_uf_online"):
             raise ValueError(f"{record.case_id}: modality differs from the packet")
+        if record.question_as_of is not typed_policy.AsOf.TARGET_TERM:
+            raise ValueError(f"{record.case_id}: the frozen packet asks about its effective term, not the observation date")
+        if record.term_kind.name != TERM_TYPE_KIND[case["term_type"]]:
+            raise ValueError(f"{record.case_id}: term kind differs from the declared mapping of term_type")
+        kind, status, month, term = CREDENTIAL_AWARD[case["credential"]]
+        if (record.award.kind.name, record.award.status.name, record.award.award_month,
+                record.award.award_term.label() if record.award.award_term else None) != (kind, status, month, term):
+            raise ValueError(f"{record.case_id}: award differs from the declared mapping of the packet credential")
+        if list(record.source_snapshot_ids) != PATHWAY_SNAPSHOTS[case["pathway"]]:
+            raise ValueError(f"{record.case_id}: source snapshots differ from the declared pathway sources")
+        if (record.program_access is typed_policy.ProgramAccess.LIMITED_ACCESS) != (case["modality_or_access_tier"] == "limited_access_major_admission"):
+            raise ValueError(f"{record.case_id}: program access differs from the packet access tier")
         adjudicated = {token.split(" ")[0] for token in label["controlling_ids"]}
         if set(expected["controlling_clause_ids"]) != adjudicated or len(expected["controlling_clause_ids"]) != len(adjudicated):
             raise ValueError(f"{record.case_id}: gold controlling IDs differ from the frozen adjudication")
@@ -169,7 +209,7 @@ def build_report():
         scored = typed_scoring.score_case(scored_typed, expected)
         by_method["typed"].append({**scored, "case_id": case_id})
         row["typed"] = {**scored, **{key: detail[key] for key in ("qualifiers", "unsupported_fields", "unevaluated_fields",
-                                                                  "context_clause_ids", "context_authority", "explanation")}}
+                                                                  "context_clause_ids", "context_authority", "explanation", "observation_sensitivity")}}
         row["gold_controlling_ids_outside_typed_registry"] = sorted(set(expected["controlling_clause_ids"]) - registry_ids)
         cases.append(row)
     return {
@@ -196,12 +236,20 @@ def build_report():
         },
         "metrics": {method: typed_scoring.summarize(by_method[method]) for method in METHODS},
         "cases": cases,
+        "superseded_prior_development_result": SUPERSEDED,
+        "observation_date_sensitivity": {
+            "scored": False,
+            "note": "Unscored. The same facts re-asked as of the observation date, for the rows whose clause is present tense. Not the question the frozen packet asked, and never added to any metric.",
+            "rows": [{"case_id": row["case_id"], "asked_outcome": row["typed"]["outcome"], "asked_reason": row["typed"]["reason"],
+                      "sensitivity": row["typed"]["observation_sensitivity"], "gold_expected_status": row["gold"]["expected_status"]}
+                     for row in cases if row["typed"]["observation_sensitivity"]],
+        },
         "forced_prelaunch_probe": _probe(records, gold_rows),
         "limits": [
             "DEVELOPMENT only: facts, gold typing and evaluator rules were written with the labels visible.",
             "Synthetic student facts. No admission, credit or advising claim.",
             "The typed engine abstains as unsupported on review-stage, GPA, full competitive screen and FTIC questions rather than guessing.",
-            "IRSC-02 is a reasoned abstain on a determinate row: no scoped claim validates eligibility for a term after the observation date.",
+            "IRSC-02, IRSC-03 and IRSC-05 are reasoned abstains on determinate rows: a present-tense or undated page does not validate a term after the observation date, and the frozen packet asks about the term.",
             "No new public source was read. Clause dates and wording come from the frozen packet, the adjudication and the research report.",
             "A new holdout and independent labelers are still required before any validation claim.",
         ],
