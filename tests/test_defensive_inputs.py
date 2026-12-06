@@ -303,6 +303,7 @@ class DefensiveInputs(unittest.TestCase):
             (None, (archive,), sha256(SPAN).hexdigest(), "PRELAUNCH_NOT_AVAILABLE"),
             (None, (), sha256(SPAN).hexdigest(), "ABSTAIN"),
             (None, (tp.Artifact(BODY + b"wrong", cutoff),), sha256(SPAN).hexdigest(), "ABSTAIN"),
+            (None, (tp.Artifact(BODY, date(2025, 10, 22)),), sha256(SPAN).hexdigest(), "ABSTAIN"),
             (None, (archive,), "0" * 64, "UNSUPPORTED_REQUIRED_EVIDENCE"),
             (date(2025, 10, 22), (archive,), sha256(SPAN).hexdigest(), "ABSTAIN"),
         ):
@@ -327,3 +328,35 @@ class DefensiveInputs(unittest.TestCase):
                                                             registry=registry, reviewed_claims={clause.clause_id: review})
                     self.assertEqual(no_current["rows"][0]["output"]["cited_clause_ids"], [clause.clause_id])
                     self.assertEqual(no_current["clause_bindings"][clause.clause_id]["capture_sha256"], archive.sha256)
+
+    def test_shared_archive_digest_does_not_transfer_review_between_clauses(self):
+        import dev_adapter
+
+        day = date(2025, 10, 21)
+        archive = tp.Artifact(BODY, day)
+        current = BODY + b"late wording"
+        launch = next(clause for clause in tp.default_registry().clauses if clause.role == "PARTNER_TERM")
+        launch = replace(launch, source_sha256=dev_adapter.digest(current), publication_date=None,
+                         last_modified_date=None, pre_cutoff_artifact_sha256=archive.sha256)
+        context = replace(launch, clause_id="SYNTHETIC-ARCHIVE-CONTEXT", role="ALUMNI_AA",
+                          event_kind=tp.EventKind.ISSUER_ANNOUNCEMENT)
+        section = "Fictional archive"
+        reviews = {
+            launch.clause_id: dev_adapter.ClaimSpans(dev_adapter.clause_fingerprint(launch), section,
+                ((len(BODY), len(current), dev_adapter.digest(b"late wording")),)),
+            context.clause_id: dev_adapter.ClaimSpans(dev_adapter.clause_fingerprint(context), section,
+                ((3, 3 + len(SPAN), dev_adapter.digest(SPAN)),)),
+        }
+        contact = dict(source_id=launch.source_id, url=launch.source_url, sha256=launch.source_sha256,
+                       bytes=len(current), section=section, http_status=200, is_official_source=True,
+                       source_origin="official_verified", publication_date=None,
+                       last_modified_date=None, source_observed_date="2026-12-06")
+        raw = packet(sources=[contact], changes=dict(question="PARTNER_ROUTE", question_as_of="TARGET_TERM",
+                     target_term="Spring 2025", source_tags=[launch.source_id], evidence_cutoff_date=day.isoformat()))
+        result = dev_adapter.evaluate_packet(
+            raw, {launch.source_id: current}, expected_sha256=dev_adapter.digest(raw),
+            registry=tp.Registry([launch, context], artifacts=[archive]), reviewed_claims=reviews,
+        )
+        self.assertEqual(result["rows"][0]["output"]["cited_clause_ids"], [])
+        self.assertEqual(result["rows"][0]["output"]["context_clause_ids"], [context.clause_id])
+        self.assertNotIn("pre_cutoff_artifact_sha256", result["clause_bindings"][launch.clause_id])
