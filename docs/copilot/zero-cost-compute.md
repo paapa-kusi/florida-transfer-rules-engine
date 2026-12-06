@@ -22,16 +22,16 @@ Treat the free GPU allocation as conditional. Use one interactive Colab session 
 
 Each request generated 48 tokens. We report Ollama decode throughput separately from wall time, which covers prompt processing, loading when reported, and the private network round trip on Windows. Windows p95 uses nearest rank, which is the maximum in five trials. Ollama reported full VRAM residency for both Windows models. Their twelve requests occupied 33.97 seconds of request wall time, equivalent to 0.0094 hours. GPU active time, electricity and training time were unmeasured. No paid requests were made. The two public development QA questions subsequently returned valid structured responses in three of four mode/question combinations. The remaining response failed validation. This was a schema smoke and used no adjudication labels. [Mac receipt](compute-receipts/mac-cpu.json) · [Windows receipt](compute-receipts/windows-gpu.json)
 
-The Windows inventory contains Qwen3.5 4B and Llama 3.2 1B/3B. It has no installed 7–9B tag. The next Windows benchmark uses the installed digest after the host owner pulls `qwen2.5:7b` and `llama3.1:8b`. Check quantization and VRAM residency before any bulk run. Keep the endpoint private. [Ollama GPU residency and network settings](https://docs.ollama.com/faq)
+The Windows Ollama server now contains the pinned `qwen2.5:7b-instruct-q4_K_M` and `llama3.1:8b-instruct-q4_K_M` model tags. Both were verified fully resident in GPU memory after the warm probes. The Windows endpoint remains on the private route. [Model pins, timings and development QA results](alienware-inference.md) · [Ollama GPU residency and network settings](https://docs.ollama.com/faq)
 
 ## Comparison protocol
 
 | Evaluation arm | State |
 | --- | --- |
 | System-1 rules or earned graph component | Existing verifier available. The catalog graph pilot was cut. Paired real-question accuracy and latency remain unmeasured. |
-| Windows 7–9B Q4 | The December 6, 2026 probe reached Ollama over the private route. The target tags were absent. The smaller-model timings above are engineering probes. |
+| Windows 7–9B Q4 | Two verified Q4 models ran hardware and paired QA development probes. [Results](alienware-inference.md) |
 | Colab T4 quantized 13–14B open model | Overflow candidate. Runtime, model fit, and GPU availability remain unverified. |
-| Gemini free-tier API | Candidate Gemini 4 Hydrogen. Pending a non-billing project, key in the local environment, and an approved outbound packet. |
+| Gemini free-tier API | Gemini 4 Hydrogen metadata and six closed-book statute prompts tested using the owner's free-tier key. The primary QA cohort remains outside hosted evaluation. [Diagnostic](alienware-inference.md#statute-only-development-diagnostic) |
 | Claude via Claude Code headless, subscription | The installed CLI reports an active first-party Max subscription. Pending confirmation that Extra Usage is off and that the outbound packet is cleared. |
 | Transfer Copilot | Full-system paired accuracy, safety and cost per task remain unmeasured. |
 

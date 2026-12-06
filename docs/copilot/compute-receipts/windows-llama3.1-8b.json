@@ -1,0 +1,89 @@
+{
+  "ollama_version": "0.40.19",
+  "models": [
+    {
+      "model": "llama3.1:8b-instruct-q4_K_M",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "quantization": "Q4_K_M",
+      "reported_weight_bytes_vram": 5009571839,
+      "reported_weight_bytes_total": 5009571839,
+      "first": {
+        "prompt_eval_count": 27,
+        "eval_count": 48,
+        "eval_duration": 819349000,
+        "load_duration": 5428358600,
+        "total_duration": 6444879500,
+        "done_reason": "length",
+        "wall_seconds": 6.615833363999627,
+        "decode_tokens_per_second": 58.58309462756408
+      },
+      "warm": [
+        {
+          "prompt_eval_count": 27,
+          "eval_count": 48,
+          "eval_duration": 816418000,
+          "load_duration": 24805900,
+          "total_duration": 869684200,
+          "done_reason": "length",
+          "wall_seconds": 1.0471279579996917,
+          "decode_tokens_per_second": 58.793412198163196
+        },
+        {
+          "prompt_eval_count": 27,
+          "eval_count": 48,
+          "eval_duration": 815371000,
+          "load_duration": 18097800,
+          "total_duration": 853284100,
+          "done_reason": "length",
+          "wall_seconds": 1.0429064909985755,
+          "decode_tokens_per_second": 58.86890752798419
+        },
+        {
+          "prompt_eval_count": 27,
+          "eval_count": 48,
+          "eval_duration": 816115000,
+          "load_duration": 20497100,
+          "total_duration": 862329800,
+          "done_reason": "length",
+          "wall_seconds": 1.0526910990010947,
+          "decode_tokens_per_second": 58.81524049919435
+        },
+        {
+          "prompt_eval_count": 27,
+          "eval_count": 48,
+          "eval_duration": 819064000,
+          "load_duration": 23631900,
+          "total_duration": 864525600,
+          "done_reason": "length",
+          "wall_seconds": 1.049258255001405,
+          "decode_tokens_per_second": 58.60347909320883
+        },
+        {
+          "prompt_eval_count": 27,
+          "eval_count": 48,
+          "eval_duration": 819793000,
+          "load_duration": 14912500,
+          "total_duration": 855008200,
+          "done_reason": "length",
+          "wall_seconds": 1.0512402550011757,
+          "decode_tokens_per_second": 58.551366015567346
+        }
+      ],
+      "warm_p50_seconds": 1.049258255001405,
+      "warm_p95_seconds_nearest_rank": 1.0526910990010947,
+      "warm_median_decode_tokens_per_second": 58.793412198163196
+    }
+  ],
+  "probe_settings": {
+    "prompt_sha256": "5f8a6ab56c0dc302eb2c1c6a44a90ba50bc6cd0c586e45a128fa18819d6e3780",
+    "context_tokens": 2048,
+    "max_output_tokens": 48,
+    "temperature": 0,
+    "seed": 0,
+    "thinking": false,
+    "keep_alive": "10m",
+    "timeout_seconds": 420,
+    "warm_samples": 5,
+    "reported_residency_sample": "after warm requests"
+  }
+}
