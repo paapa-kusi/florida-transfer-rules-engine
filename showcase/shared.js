@@ -311,3 +311,21 @@ function renderAuditEvidence(record) {
   });
   $("evidence").replaceChildren(...(matches.length ? matches : [el("p", "No applicable evidence is available for this college and date.", "reason")]));
 }
+
+function selectedAudit(historical) {
+  const key = [$("audit-date").value, $("college").value, $("continuity").value].join("|");
+  return historical ? data.historical.cases[$("historical-case").value] : data.audits[key];
+}
+
+function renderHistoricalEvidence(record, showId = false) {
+  const p = record.policy;
+  const source = el("a", p.publisher + " · " + p.section);
+  source.href = p.url;
+  const approval = record.approval.approved_areas;
+  $("evidence").replaceChildren(
+    el("p", "Official rule · v" + p.version, "rule-label"),
+    source, el("p", p.summary, "rule-summary"),
+    pairList("Synthetic IGETC approval", approval ? approval.map((area) => "Area " + area).join(", ") : "Missing"),
+    ...(showId ? [el("p", p.id, "fine")] : [])
+  );
+}

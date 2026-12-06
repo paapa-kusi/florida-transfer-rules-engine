@@ -26,8 +26,7 @@ function update() {
   const historical = mode === "historical";
   $("evidence-panels").hidden = false;
   if (renderMode(mode, {retrieval: showRetrieval, pair: showPair, versions: showVersions, florida: showFlorida})) return;
-  const key = [$("audit-date").value, $("college").value, $("continuity").value].join("|");
-  const record = historical ? data.historical.cases[$("historical-case").value] : data.audits[key];
+  const record = selectedAudit(historical);
   if (!record) {
     unavailable();
     return;
@@ -43,17 +42,8 @@ function update() {
 }
 
 function showHistoricalEvidence(record) {
-  const p = record.policy;
   timeline([record.course.term, "Fictional course completion"], ["Before Fall 2025", "Completion window in the cited exception"]);
-  const source = el("a", p.publisher + " · " + p.section);
-  source.href = p.url;
-  const approval = record.approval.approved_areas;
-  $("evidence").replaceChildren(
-    el("p", "Official rule · v" + p.version, "rule-label"),
-    source, el("p", p.summary, "rule-summary"),
-    pairList("Synthetic IGETC approval", approval ? approval.map((area) => "Area " + area).join(", ") : "Missing"),
-    el("p", p.id, "fine")
-  );
+  renderHistoricalEvidence(record, true);
 }
 
 function showVersions() {
