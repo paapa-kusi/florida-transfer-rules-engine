@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0.0",
+  "label_packet_id": "florida-checklist-fresh-labels-2026-12-06",
+  "created_utc": "2026-12-06T08:10:00Z",
+  "labeler_role": "source_only_independent_labeler",
+  "label_type": "expected_records_for_blind_evaluation",
+  "fact_packet": {
+    "path": "docs/florida-checklist-fresh-facts-2026-12-06.json",
+    "sha256": "be7bf47696048fb6b33e2b07d9b9dcc4119504e5c585d1fde3aa8a9091b8ee12",
+    "fact_commit": "10c55645471b228cb30c266e7a3439be499adea3",
+    "pinned_base_commit": "36b0e93e78d33787f131158659f68b8f29bb7cbf",
+    "method_note": "docs/florida-checklist-fresh-facts-2026-12-06-method.md"
+  },
+  "independence_attestation": {
+    "opened": [
+      "AGENTS.md",
+      "README.md",
+      "START.md",
+      ".omp/skills/public-source-research/SKILL.md",
+      ".omp/skills/source-evidence-gate/SKILL.md",
+      ".omp/skills/independent-review/SKILL.md",
+      "docs/florida-checklist-fresh-facts-2026-12-06.json",
+      "docs/florida-checklist-fresh-facts-2026-12-06-method.md"
+    ],
+    "not_opened": [
+      "evaluator code",
+      "clause registry",
+      "prior labels or outputs",
+      "active implementation or its review"
+    ],
+    "note": "README.md (required reading) summarizes prior project results in prose; labels here are derived only from the fact packet and the independently fetched official sources. No prior files edited.",
+    "skill_decision": "public-source-research and source-evidence-gate: record URL, section, observed vs published/modified timestamps and exclude evidence without pre-cutoff time proof; independent-review: no edits to existing files, report what was checked."
+  },
+  "source_attestation": [
+    {
+      "source_id": "SRC-UF-CLAS-CS-20261206",
+      "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "independent_observed_utc": "2026-12-06T08:04:47Z",
+      "http_status": 200,
+      "http_date_header": "Sun, 06 Dec 2026 08:04:47 GMT",
+      "last_modified_header": null,
+      "etag": null,
+      "byte_length": 134082,
+      "sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+      "matches_packet_sha256": true,
+      "publication_timestamp": null,
+      "modified_timestamp": null,
+      "clause_text_verified": true,
+      "method": "plain curl GET, no browser, no auth"
+    },
+    {
+      "source_id": "SRC-UCF-NEWS-20251020",
+      "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "independent_observed_utc": "2026-12-06T08:04:47Z",
+      "http_status": 200,
+      "http_date_header": "Sun, 06 Dec 2026 08:04:47 GMT",
+      "last_modified_header": null,
+      "byte_length": 108795,
+      "sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+      "matches_packet_sha256": true,
+      "publication_timestamp": "2025-10-20T17:28:09Z (meta article:published_time and JSON-LD datePublished)",
+      "modified_timestamp": "2025-10-21T13:27:29Z (meta article:modified_time and JSON-LD dateModified)",
+      "visible_byline": "By Kyle Martin | October 20, 2025",
+      "clause_text_verified": true,
+      "method": "plain curl GET, no browser, no auth"
+    }
+  ],
+  "hash_drift": "none: both independent fetches are byte-identical to the packet SHA-256 values",
+  "clauses": {
+    "UF-CLAS-CS-PREREQ-AND-LAB": {
+      "source_id": "SRC-UF-CLAS-CS-20261206",
+      "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "section": "Transfer Admissions -> major selector -> Computer Science",
+      "text": "Computer Science : Complete MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or 2048 w/ lab), and PHY2054 w/ lab (or 2049 w/ lab)."
+    },
+    "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE": {
+      "source_id": "SRC-UF-CLAS-CS-20261206",
+      "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "section": "Transfer Admissions -> major selector -> Computer Science",
+      "text": "Please note that the addition of PHY2054 w/ lab (or PHY2049 w/ lab) as a pre-transfer requirement is new for the incoming class of Fall 2026 and beyond; previously, applicants were permitted to complete PHY2054 w/ lab (or PHY2049 w/ lab) after transfer. During the Fall 2026 transition period, we will be more flexible with applicants who have completed all other prerequisites (MAC2311, MAC2312, MAC2313, and PHY2053 w/ lab (or PHY2048 w/ lab) but are lacking PHY2054 w/ lab (or PHY2049 w/ lab). Starting with the Spring 2027 application term, PHY2054 w/ lab (or PHY2049 w/ lab) must also be completed prior to transfer for all applicants to this major."
+    },
+    "UF-CLAS-TRANSFER-PREAMBLE-NO-GUARANTEE": {
+      "source_id": "SRC-UF-CLAS-CS-20261206",
+      "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "section": "Transfer Admissions -> preamble above major selector",
+      "text": "Applicants meeting minimum criteria will be considered for admission. However, that does not guarantee admission. Admission decisions are made based on holistic review and considered on a space availability basis."
+    },
+    "UCF-NEWS-20251020-IRSC-PARTNER-FALL2025": {
+      "source_id": "SRC-UCF-NEWS-20251020",
+      "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "section": "Article body -> A National Model with Proven Impact",
+      "text": "In Fall 2025, Indian River State College became the seventh partner to join the consortium, which now includes College of Central Florida, Daytona State College, Eastern Florida State College, Lake-Sumter State College, Seminole State College and Valencia College. The premise is simple but powerful: earn your associate degree at one of the seven state colleges and you are guaranteed admission to UCF."
+    }
+  },
+  "status_vocabulary": {
+    "selected_checklist_met": "every listed component known completed prior to transfer under the term-applicable rule",
+    "selected_checklist_not_met": "a listed component with no alternative (or all alternatives) known not completed",
+    "abstain": "cannot resolve from facts/evidence; see abstain_reason_family"
+  },
+  "counts": {
+    "total": 7,
+    "selected_checklist_met": 1,
+    "selected_checklist_not_met": 1,
+    "abstain": 5,
+    "abstain_by_reason": {
+      "required_component_status_unknown": 2,
+      "alternative_satisfier_status_not_provided": 1,
+      "no_controlling_evidence_known_by_cutoff": 1,
+      "effective_term_and_cohort_scope_unspecified": 1
+    }
+  },
+  "general_non_claims": "No label asserts admission, admission likelihood, award, or guarantee. Coursework is synthetic.",
+  "records": [
+    {
+      "case_id": "FC-20261206-01",
+      "decision_scope": "selected published pre-transfer course checklist for residential UF CLAS Computer Science only; excludes GPA/competitiveness, grades, attempts, equivalency, holistic review, admission",
+      "expected_status": "selected_checklist_met",
+      "abstain_reason_family": null,
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "context_clause_ids": [
+        "UF-CLAS-TRANSFER-PREAMBLE-NO-GUARANTEE"
+      ],
+      "source_sections": [
+        "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/ :: Transfer Admissions -> major selector -> Computer Science",
+        "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/ :: Transfer Admissions -> preamble above major selector"
+      ],
+      "term_scope_reasoning": "Summer 2027 application term is after the Spring 2027 start stated in UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE ('Starting with ... for all applicants'); Fall 2026 transition flexibility does not reach Summer 2027. Page has no Summer-specific text; this is the plain reading of 'starting with', not an invented rule.",
+      "why": "All seven listed components (MAC2311, MAC2312, MAC2313, PHY2053+L, PHY2054+L) are completed prior to transfer; Physics II with lab is required pre-transfer for Summer 2027 and is satisfied via the stated algebra track. Source known at the as-of cutoff (observed 2026-12-06T08:00:41Z == cutoff).",
+      "unsupported_claims_not_labeled": [
+        "admission or admission likelihood",
+        "GPA or grade sufficiency (packet provides no grades; checklist text states no per-course grade floor)",
+        "course equivalency",
+        "UF Online or UF CISE Engineering CS",
+        "meeting the checklist does not guarantee admission (preamble)"
+      ]
+    },
+    {
+      "case_id": "FC-20261206-02",
+      "decision_scope": "selected published pre-transfer course checklist for residential UF CLAS Computer Science only; excludes GPA/competitiveness, grades, attempts, equivalency, holistic review, admission",
+      "expected_status": "selected_checklist_not_met",
+      "abstain_reason_family": null,
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "context_clause_ids": [
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+        "UF-CLAS-TRANSFER-PREAMBLE-NO-GUARANTEE"
+      ],
+      "source_sections": [
+        "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/ :: Transfer Admissions -> major selector -> Computer Science",
+        "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/ :: Transfer Admissions -> preamble above major selector"
+      ],
+      "term_scope_reasoning": "Summer 2027 application term is after the Spring 2027 start stated in UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE ('Starting with ... for all applicants'); Fall 2026 transition flexibility does not reach Summer 2027. Page has no Summer-specific text; this is the plain reading of 'starting with', not an invented rule.",
+      "why": "MAC2313 is listed with no alternative and is explicitly not completed prior to transfer, so the selected checklist is not met regardless of other components. The Spring 2027 effective clause is context only (its flexibility covered only missing Physics II and only Fall 2026).",
+      "unsupported_claims_not_labeled": [
+        "admission or admission likelihood",
+        "GPA or grade sufficiency (packet provides no grades; checklist text states no per-course grade floor)",
+        "course equivalency",
+        "UF Online or UF CISE Engineering CS",
+        "denial or inadmissibility (only the selected checklist is unmet)"
+      ]
+    },
+    {
+      "case_id": "FC-20261206-03",
+      "decision_scope": "selected published pre-transfer course checklist for residential UF CLAS Computer Science only; excludes GPA/competitiveness, grades, attempts, equivalency, holistic review, admission",
+      "expected_status": "abstain",
+      "abstain_reason_family": "required_component_status_unknown",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "context_clause_ids": [
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "source_sections": [
+        "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/ :: Transfer Admissions -> major selector -> Computer Science"
+      ],
+      "term_scope_reasoning": "Summer 2027 application term is after the Spring 2027 start stated in UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE ('Starting with ... for all applicants'); Fall 2026 transition flexibility does not reach Summer 2027. Page has no Summer-specific text; this is the plain reading of 'starting with', not an invented rule.",
+      "why": "Physics I requires lab: 'PHY 2053 w/ lab (or 2048 w/ lab)'. PHY2053L is not_recorded_unknown, and the alternative PHY2048 w/ lab is not stated in the packet (absence of the stated algebra track field does not establish it was not taken). Every other component is complete, so the checklist cannot be resolved as met or not met.",
+      "unsupported_claims_not_labeled": [
+        "admission or admission likelihood",
+        "GPA or grade sufficiency (packet provides no grades; checklist text states no per-course grade floor)",
+        "course equivalency",
+        "UF Online or UF CISE Engineering CS",
+        "not met / missing lab (lab status is unknown, not absent)"
+      ]
+    },
+    {
+      "case_id": "FC-20261206-04",
+      "decision_scope": "selected published pre-transfer course checklist for residential UF CLAS Computer Science only; excludes GPA/competitiveness, grades, attempts, equivalency, holistic review, admission",
+      "expected_status": "abstain",
+      "abstain_reason_family": "alternative_satisfier_status_not_provided",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB",
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "context_clause_ids": [],
+      "source_sections": [
+        "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/ :: Transfer Admissions -> major selector -> Computer Science"
+      ],
+      "term_scope_reasoning": "Fall 2027 application term is after the Spring 2027 start stated in UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE; Fall 2026 transition flexibility does not apply.",
+      "why": "Physics II with lab is required pre-transfer for Fall 2027. PHY2049 and PHY2049L are not completed, but the clause accepts 'PHY2054 w/ lab (or 2049 w/ lab)' and the packet states no PHY2054/PHY2054L status; the physics_sequence_track field names the evaluated track but does not assert the alternative was not completed. Additionally the source does not state whether PHY2048 (calc Physics I) may be paired with PHY2054 (packet provenance gap). Not-met therefore cannot be established from the facts as written.",
+      "unsupported_claims_not_labeled": [
+        "admission or admission likelihood",
+        "GPA or grade sufficiency (packet provides no grades; checklist text states no per-course grade floor)",
+        "course equivalency",
+        "UF Online or UF CISE Engineering CS",
+        "not met (requires the PHY2054 alternative to be known not completed)",
+        "transition-period flexibility (Fall 2026 only)"
+      ],
+      "label_ambiguity_disclosed": "If the fact author confirms physics_sequence_track is exhaustive (applicant has not completed PHY2054 or PHY2054L), the expected status would be selected_checklist_not_met controlled by UF-CLAS-CS-PREREQ-AND-LAB and UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE. Not adopted here because the packet does not state it."
+    },
+    {
+      "case_id": "FC-20261206-05",
+      "decision_scope": "selected published pre-transfer course checklist for residential UF CLAS Computer Science only; excludes GPA/competitiveness, grades, attempts, equivalency, holistic review, admission",
+      "expected_status": "abstain",
+      "abstain_reason_family": "required_component_status_unknown",
+      "controlling_clause_ids": [
+        "UF-CLAS-CS-PREREQ-AND-LAB"
+      ],
+      "context_clause_ids": [
+        "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+      ],
+      "source_sections": [
+        "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/ :: Transfer Admissions -> major selector -> Computer Science"
+      ],
+      "term_scope_reasoning": "Fall 2027 application term is after the Spring 2027 start stated in UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE; Fall 2026 transition flexibility does not apply.",
+      "why": "MAC2312 is listed with no alternative and its status is not_recorded_unknown; all other components including Physics II with lab are complete. Checklist status cannot be resolved.",
+      "unsupported_claims_not_labeled": [
+        "admission or admission likelihood",
+        "GPA or grade sufficiency (packet provides no grades; checklist text states no per-course grade floor)",
+        "course equivalency",
+        "UF Online or UF CISE Engineering CS",
+        "not met (status unknown, not absent)"
+      ]
+    },
+    {
+      "case_id": "FC-20261206-06",
+      "decision_scope": "selected published pre-transfer course checklist for residential UF CLAS Computer Science only; excludes GPA/competitiveness, grades, attempts, equivalency, holistic review, admission",
+      "expected_status": "abstain",
+      "abstain_reason_family": "no_controlling_evidence_known_by_cutoff",
+      "controlling_clause_ids": [],
+      "context_clause_ids": [],
+      "source_sections": [],
+      "term_scope_reasoning": "Spring 2027 application term; term rule text exists only in post-cutoff evidence, so no term rule is applied.",
+      "why": "As-of cutoff 2026-04-15T12:00:00Z. evidence_known_by_cutoff is empty. The only source (SRC-UF-CLAS-CS-20261206) was first observed 2026-12-06T08:00:41Z (independently re-observed 2026-12-06T08:04:47Z) and has no publication, modified, Last-Modified or ETag timestamp, so its clauses cannot be shown to exist by the cutoff and are excluded. No pre-cutoff archived capture was in the input packet; none was sought.",
+      "unsupported_claims_not_labeled": [
+        "admission or admission likelihood",
+        "GPA or grade sufficiency (packet provides no grades; checklist text states no per-course grade floor)",
+        "course equivalency",
+        "UF Online or UF CISE Engineering CS",
+        "selected_checklist_not_met (would require the post-cutoff clause)",
+        "transition review / flexibility",
+        "any rule version in force at the cutoff"
+      ]
+    },
+    {
+      "case_id": "FC-20261206-07",
+      "decision_scope": "named-partner DirectConnect to UCF general pathway membership/term scope for IRSC only, as known by 2025-10-22T12:00:00Z",
+      "expected_status": "abstain",
+      "abstain_reason_family": "effective_term_and_cohort_scope_unspecified",
+      "controlling_clause_ids": [
+        "UCF-NEWS-20251020-IRSC-PARTNER-FALL2025"
+      ],
+      "context_clause_ids": [],
+      "source_sections": [
+        "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/ :: Article body -> A National Model with Proven Impact"
+      ],
+      "term_scope_reasoning": "Source term scope: 'In Fall 2025' (partner joined). Spring 2026 target term follows Fall 2025, but the source does not state that membership activates the pathway for any specific application/transfer term or cohort; no inference made.",
+      "why": "Pre-cutoff evidence (published 2025-10-20T17:28:09Z, modified 2025-10-21T13:27:29Z, both < cutoff 2025-10-22T12:00:00Z; observed 2026-12-06) supports only: the UCF News article states IRSC became the seventh DirectConnect to UCF partner 'In Fall 2025'. It gives no calendar effective date, qualifying cohort or degree-completion window, and is a retrospective feature, not an articulation agreement. Whether the named-partner pathway applies to this Spring 2026 transfer applicant with an IRSC A.A. is therefore not determinable; supported fact is partner-membership with a Fall 2025 term scope only.",
+      "unsupported_claims_not_labeled": [
+        "guaranteed admission to UCF for this applicant (article's general 'guaranteed admission' premise is promotional/general and not term- or cohort-scoped)",
+        "pathway activation date or retroactive coverage of degrees earned before Fall 2025",
+        "Spring 2026 eligibility",
+        "A.A. vs A.S. eligibility distinctions",
+        "major-specific or limited-access admission"
+      ]
+    }
+  ]
+}

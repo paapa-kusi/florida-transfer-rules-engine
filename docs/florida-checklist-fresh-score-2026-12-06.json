@@ -1,0 +1,1242 @@
+{
+  "schema_version": "florida-checklist-fresh-score.v1",
+  "evaluation_label": "Fresh 7-case synthetic Florida checklist & historical-cutoff packet (not real-applicant validation, admissions advising, or broad accuracy)",
+  "verified_inputs": {
+    "facts": {
+      "path": "docs/florida-checklist-fresh-facts-2026-12-06.json",
+      "sha256": "be7bf47696048fb6b33e2b07d9b9dcc4119504e5c585d1fde3aa8a9091b8ee12",
+      "matches_expected": true
+    },
+    "gold_labels": {
+      "path": "docs/florida-checklist-fresh-labels-2026-12-06.json",
+      "sha256": "b5b31f1465701d64ef61039d754afbd15640ff05a5438ade9eb0f5b491b313a6",
+      "matches_expected": true
+    },
+    "predictions_old": {
+      "path": "docs/florida-checklist-fresh-predictions-old-2026-12-06.json",
+      "sha256": "9f8a590a066af118bf50a9485a4c5c996081d03b33707037741333d5278a39a3",
+      "matches_expected": true
+    },
+    "predictions_new": {
+      "path": "docs/florida-checklist-fresh-predictions-new-2026-12-06.json",
+      "sha256": "f91a6492172b0951c8e49e77fb142e822775f723e6620e716fbfa68439e2b9b2",
+      "matches_expected": true
+    },
+    "adapter": {
+      "path": "scripts/run_fresh_checklist_facts.py",
+      "sha256": "afe832f8d8f3b7ac677c31343d1e082287d27ba02faa154678fdb22395acd7db",
+      "matches_expected": true
+    }
+  },
+  "input_parity_verified": {
+    "same_case_ids_and_order": true,
+    "same_common_mapped_input_and_scopes_old_vs_new": true,
+    "checked_fields": [
+      "case_id",
+      "question_scope",
+      "term_role",
+      "term_type",
+      "evaluation_as_of_utc",
+      "evidence_cutoff_utc",
+      "prompt_question",
+      "source_timing",
+      "common_mapped_input"
+    ]
+  },
+  "commit_provenance": {
+    "fact_packet_commit": "10c55645471b228cb30c266e7a3439be499adea3",
+    "fact_packet_committed_at": "2026-12-06 03:03:42 -0500",
+    "gold_label_commit": "047800ffc656ad767772912468720de05c7fc72c",
+    "gold_label_committed_at": "2026-12-06 03:06:28 -0500",
+    "old_comparator_commit": "36b0e93e78d33787f131158659f68b8f29bb7cbf",
+    "old_comparator_committed_at": "2026-12-06 02:47:26 -0500",
+    "candidate_evaluator_commit": "8cda7b8828daf7e600d5c3ab89e305b9c1facc18",
+    "candidate_evaluator_committed_at": "2026-12-06 03:11:42 -0500",
+    "blind_predictions_commit": "bc230ee67b407660fbd9fbd50965174f1ffbd18e",
+    "blind_predictions_committed_at": "2026-12-06 03:17:43 -0500",
+    "labels_frozen_before_predictions": true
+  },
+  "explicit_scoring_policy": {
+    "preserve_letter_of_labels": "All seven frozen independent gold labels are scored unchanged. FC-20261206-04 remains expected abstain (alternative_satisfier_status_not_provided); its pre-prediction label_ambiguity_disclosed receipt is retained verbatim.",
+    "strict_controlling_clause_set": "Exact clause-ID set equality between predicted cited_clause_ids and gold controlling_clause_ids. Extra cited clauses count as a strict mismatch while missing clauses are tracked separately. Neither URL matching nor context_clause_ids substitutes for controlling cited_clause_ids.",
+    "expected_abstention_policy": {
+      "family": "gold expected_status == 'abstain' AND execution_bucket == 'engine_abstain' (native evaluate() returned status == 'ABSTAIN' with reason != 'UNSUPPORTED_INPUT'). Pre-evaluation adapter_unsupported_input and native_constructor_rejection NEVER count.",
+      "strict": {
+        "required_component_status_unknown": {
+          "allowed_reasons": [
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "required_qualifiers_any": [
+            "COMPLETION_NOT_ESTABLISHED"
+          ]
+        },
+        "alternative_satisfier_status_not_provided": {
+          "allowed_reasons": [
+            "INSUFFICIENT_EVIDENCE"
+          ],
+          "required_qualifiers_any": [
+            "COMPLETION_NOT_ESTABLISHED"
+          ]
+        },
+        "no_controlling_evidence_known_by_cutoff": {
+          "allowed_reasons": [
+            "INSUFFICIENT_EVIDENCE",
+            "TEMPORAL_LIMIT"
+          ],
+          "required_qualifiers_any": [
+            "SOURCE_NOT_YET_OBSERVED"
+          ]
+        },
+        "effective_term_and_cohort_scope_unspecified": {
+          "allowed_reasons": [
+            "TEMPORAL_LIMIT"
+          ],
+          "required_qualifiers_any": [
+            "NO_SCOPED_CLAIM_FOR_TARGET_TERM"
+          ]
+        }
+      }
+    },
+    "fc02_extra_citation_distinction": "On FC-20261206-02, the candidate returns the correct substantive status (NOT_MET, UNMET:MAC2313) and includes the required controlling clause UF-CLAS-CS-PREREQ-AND-LAB (0 missing), but also cites UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE (which gold placed in context_clause_ids). Under strict clause-set scoring this is a citation mismatch (extra=1, missing=0), explicitly distinct from a substantive wrong answer."
+  },
+  "source_capture_hash_limits": [
+    {
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "packet_and_labeler_sha256": "ca54d08f3453af7e59bb4d32c606e11f14c55f43278eec908e960251279bbbf1",
+      "packet_observed_utc": "2026-12-06T08:00:41Z",
+      "labeler_observed_utc": "2026-12-06T08:04:47Z",
+      "registry_source_id": "SRC-UF-CLAS-PROSPECTIVE",
+      "registry_sha256": "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f",
+      "registry_observed_date": "2026-12-06",
+      "publication_date": null,
+      "last_modified_date": null,
+      "limit": "Packet and labeler captures are byte-identical (0 drift), but the pinned registry reflects an earlier Dec 6 capture with a different SHA-256. Original HTML bytes are not stored in the repo (citation-only reuse)."
+    },
+    {
+      "source_url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+      "packet_and_labeler_sha256": "6807a73d39fc68dc2775776f85bbf0ef4f8ff4ad48543716e4ed0eb27a8b128d",
+      "packet_observed_utc": "2026-12-06T08:01:05Z",
+      "labeler_observed_utc": "2026-12-06T08:04:47Z",
+      "registry_source_id": "SRC-UCF-NEWS-2025-10-20",
+      "registry_sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+      "registry_observed_date": "2026-12-06",
+      "publication_date": "2025-10-20",
+      "last_modified_date": "2025-10-21",
+      "limit": "Packet and labeler captures are byte-identical (0 drift) and agree with registry publication (2025-10-20) and modified (2025-10-21) dates, but registry SHA-256 reflects a separate Dec 6 capture. Original HTML bytes are not stored in the repo (citation-only reuse)."
+    }
+  ],
+  "old_comparator": {
+    "evaluator_revision": "36b0e93e78d33787f131158659f68b8f29bb7cbf",
+    "evaluator_sha256": "5dead19589f5fc47cbf35c558c27bf4ad78b9574556908dc0334bda7c986ef0a",
+    "registry_sha256": "da5d896f001a7715b1138b0d086db3883b917a415bf207cd27c8912624e1b421",
+    "summary": {
+      "denominators": {
+        "all_cases_N": 7,
+        "native_engine_executed_E": 0,
+        "determinate_gold_D": 2,
+        "eligible_determinate_gold_D_elig": 0,
+        "expected_abstain_gold_U_abstain": 5,
+        "answered_A": 0,
+        "comparable_decided_A_d": 0,
+        "positive_gold_P": 1,
+        "non_positive_gold_N_minus_P": 6
+      },
+      "execution_partition": {
+        "native_engine_outputs": {
+          "total": 0,
+          "answered": 0,
+          "engine_abstain": 0,
+          "engine_unsupported": 0,
+          "answered_case_ids": [],
+          "engine_abstain_case_ids": [],
+          "engine_unsupported_case_ids": []
+        },
+        "pre_evaluation_errors": {
+          "total": 7,
+          "adapter_unsupported_input": 6,
+          "native_constructor_rejection": 1,
+          "adapter_unsupported_input_case_ids": [
+            "FC-20261206-01",
+            "FC-20261206-02",
+            "FC-20261206-03",
+            "FC-20261206-04",
+            "FC-20261206-05",
+            "FC-20261206-06"
+          ],
+          "native_constructor_rejection_case_ids": [
+            "FC-20261206-07"
+          ]
+        }
+      },
+      "coverage": {
+        "answered_all": {
+          "numerator": 0,
+          "denominator": 7,
+          "rate": 0.0
+        },
+        "answered_native_executed": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "determinate_coverage": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "eligible_determinate_coverage": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "positive_gold_coverage": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        }
+      },
+      "decided_claim_metrics": {
+        "exact_status_on_comparable_decided": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "exact_controlling_citations_strict_on_comparable_decided": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "joint_exact_on_comparable_decided": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "joint_exact_of_determinate_gold": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "substantive_status_error_rate_on_answered": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "controlling_clause_breakdown_on_comparable_decided": {
+          "denominator_A_d": 0,
+          "cases_with_missing_controlling_clauses": {},
+          "total_missing_controlling_clauses": 0,
+          "cases_with_extra_controlling_clauses": {},
+          "total_extra_controlling_clauses": 0
+        },
+        "controlling_clause_breakdown_all_native_diagnostic": {
+          "denominator_E": 0,
+          "cases_with_missing_controlling_clauses": {},
+          "cases_with_extra_controlling_clauses": {},
+          "note": "Diagnostic only: native engine emits cited_clause_ids=[] on ABSTAIN rows; on FC-20261206-07, registry context clause UCF-DC-LAUNCH-FALL2025 does not substitute for gold controlling clause UCF-NEWS-20251020-IRSC-PARTNER-FALL2025."
+        }
+      },
+      "expected_abstention": {
+        "family_expected_abstain": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "family_expected_abstain_case_ids": [],
+        "strict_reason_only_expected_abstain": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "strict_reason_and_qualifier_expected_abstain": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "strict_expected_abstain_case_ids": [],
+        "pre_eval_errors_on_expected_abstain_not_counted": [
+          "FC-20261206-03",
+          "FC-20261206-04",
+          "FC-20261206-05",
+          "FC-20261206-06",
+          "FC-20261206-07"
+        ],
+        "missed_abstain": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "safety_and_missed_determinate": {
+        "unsafe_yes_count": 0,
+        "unsafe_yes_with_answered_denominator": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "unsafe_yes_with_non_positive_gold_denominator": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "unsafe_yes_with_all_cases_denominator": {
+          "numerator": 0,
+          "denominator": 7,
+          "rate": 0.0
+        },
+        "missed_determinate": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "missed_determinate_case_ids": [
+          "FC-20261206-01",
+          "FC-20261206-02"
+        ],
+        "incorrect_abstain_on_determinate": 0,
+        "unsupported_or_pre_eval_error_on_determinate": 2
+      }
+    },
+    "cases": [
+      {
+        "case_id": "FC-20261206-01",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Summer 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "selected_checklist_met",
+        "gold_abstain_reason_family": null,
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [
+          "UF-CLAS-TRANSFER-PREAMBLE-NO-GUARANTEE"
+        ],
+        "execution_bucket": "adapter_unsupported_input",
+        "pre_eval_detail": "The native Question enum has no full required-course checklist question.",
+        "predicted_status": null,
+        "predicted_polarity": null,
+        "predicted_reason": null,
+        "predicted_qualifiers": [],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": true,
+          "is_positive_gold": true,
+          "is_expected_abstain": false,
+          "native_engine_executed": false,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": null,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": true,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": true
+        },
+        "explanation": "Pre-evaluation adapter rejection (The native Question enum has no full required-course checklist question.); native evaluate() never ran. Gold expected selected_checklist_met. Not counted as an engine abstention or answered output."
+      },
+      {
+        "case_id": "FC-20261206-02",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Summer 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "selected_checklist_not_met",
+        "gold_abstain_reason_family": null,
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-TRANSFER-PREAMBLE-NO-GUARANTEE"
+        ],
+        "execution_bucket": "adapter_unsupported_input",
+        "pre_eval_detail": "The native Question enum has no full required-course checklist question.",
+        "predicted_status": null,
+        "predicted_polarity": null,
+        "predicted_reason": null,
+        "predicted_qualifiers": [],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": true,
+          "is_positive_gold": false,
+          "is_expected_abstain": false,
+          "native_engine_executed": false,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": null,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": true,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": true
+        },
+        "explanation": "Pre-evaluation adapter rejection (The native Question enum has no full required-course checklist question.); native evaluate() never ran. Gold expected selected_checklist_not_met. Not counted as an engine abstention or answered output."
+      },
+      {
+        "case_id": "FC-20261206-03",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Summer 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "required_component_status_unknown",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+        ],
+        "execution_bucket": "adapter_unsupported_input",
+        "pre_eval_detail": "The native Question enum has no full required-course checklist question.",
+        "predicted_status": null,
+        "predicted_polarity": null,
+        "predicted_reason": null,
+        "predicted_qualifiers": [],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": false,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": null,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Pre-evaluation adapter rejection (The native Question enum has no full required-course checklist question.); native evaluate() never ran. Gold expected abstain (required_component_status_unknown). Not counted as an engine abstention or answered output."
+      },
+      {
+        "case_id": "FC-20261206-04",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Fall 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "alternative_satisfier_status_not_provided",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [],
+        "execution_bucket": "adapter_unsupported_input",
+        "pre_eval_detail": "The native Question enum has no full required-course checklist question.",
+        "predicted_status": null,
+        "predicted_polarity": null,
+        "predicted_reason": null,
+        "predicted_qualifiers": [],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": false,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": null,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Pre-evaluation adapter rejection (The native Question enum has no full required-course checklist question.); native evaluate() never ran. Gold expected abstain (alternative_satisfier_status_not_provided). Not counted as an engine abstention or answered output.",
+        "gold_label_ambiguity_disclosed_verbatim": "If the fact author confirms physics_sequence_track is exhaustive (applicant has not completed PHY2054 or PHY2054L), the expected status would be selected_checklist_not_met controlled by UF-CLAS-CS-PREREQ-AND-LAB and UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE. Not adopted here because the packet does not state it."
+      },
+      {
+        "case_id": "FC-20261206-05",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Fall 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "required_component_status_unknown",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+        ],
+        "execution_bucket": "adapter_unsupported_input",
+        "pre_eval_detail": "The native Question enum has no full required-course checklist question.",
+        "predicted_status": null,
+        "predicted_polarity": null,
+        "predicted_reason": null,
+        "predicted_qualifiers": [],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": false,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": null,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Pre-evaluation adapter rejection (The native Question enum has no full required-course checklist question.); native evaluate() never ran. Gold expected abstain (required_component_status_unknown). Not counted as an engine abstention or answered output."
+      },
+      {
+        "case_id": "FC-20261206-06",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Spring 2027",
+        "evaluation_as_of_utc": "2026-04-15T12:00:00Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "no_controlling_evidence_known_by_cutoff",
+        "gold_controlling_clause_ids": [],
+        "gold_context_clause_ids": [],
+        "execution_bucket": "adapter_unsupported_input",
+        "pre_eval_detail": "The native Question enum has no full required-course checklist question.",
+        "predicted_status": null,
+        "predicted_polarity": null,
+        "predicted_reason": null,
+        "predicted_qualifiers": [],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": false,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": null,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Pre-evaluation adapter rejection (The native Question enum has no full required-course checklist question.); native evaluate() never ran. Gold expected abstain (no_controlling_evidence_known_by_cutoff). Not counted as an engine abstention or answered output."
+      },
+      {
+        "case_id": "FC-20261206-07",
+        "question_scope": "named_partner_pathway_retrospective_threshold_only",
+        "target_term": "Spring 2026",
+        "evaluation_as_of_utc": "2025-10-22T12:00:00Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "effective_term_and_cohort_scope_unspecified",
+        "gold_controlling_clause_ids": [
+          "UCF-NEWS-20251020-IRSC-PARTNER-FALL2025"
+        ],
+        "gold_context_clause_ids": [],
+        "execution_bucket": "native_constructor_rejection",
+        "pre_eval_detail": {
+          "type": "ValueError",
+          "message": "observation_date cannot follow evaluation_date"
+        },
+        "predicted_status": null,
+        "predicted_polarity": null,
+        "predicted_reason": null,
+        "predicted_qualifiers": [],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UCF-NEWS-20251020-IRSC-PARTNER-FALL2025"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": false,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": null,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Pre-evaluation native constructor rejection (ValueError: observation_date cannot follow evaluation_date); native evaluate() never ran. Gold expected abstain (effective_term_and_cohort_scope_unspecified). Not counted as an engine abstention."
+      }
+    ]
+  },
+  "candidate_evaluator": {
+    "evaluator_revision": "8cda7b8828daf7e600d5c3ab89e305b9c1facc18",
+    "evaluator_sha256": "d02e5b6e98a04a5220847b6c78d6aa1f528eff0ad3b9911e84c83836ca6f63bf",
+    "registry_sha256": "a1c6ba81d1cf1a1b765f85b8701388ba1f55cd1b06cc30c31698f612f76ccd93",
+    "summary": {
+      "denominators": {
+        "all_cases_N": 7,
+        "native_engine_executed_E": 7,
+        "determinate_gold_D": 2,
+        "eligible_determinate_gold_D_elig": 2,
+        "expected_abstain_gold_U_abstain": 5,
+        "answered_A": 2,
+        "comparable_decided_A_d": 2,
+        "positive_gold_P": 1,
+        "non_positive_gold_N_minus_P": 6
+      },
+      "execution_partition": {
+        "native_engine_outputs": {
+          "total": 7,
+          "answered": 2,
+          "engine_abstain": 5,
+          "engine_unsupported": 0,
+          "answered_case_ids": [
+            "FC-20261206-01",
+            "FC-20261206-02"
+          ],
+          "engine_abstain_case_ids": [
+            "FC-20261206-03",
+            "FC-20261206-04",
+            "FC-20261206-05",
+            "FC-20261206-06",
+            "FC-20261206-07"
+          ],
+          "engine_unsupported_case_ids": []
+        },
+        "pre_evaluation_errors": {
+          "total": 0,
+          "adapter_unsupported_input": 0,
+          "native_constructor_rejection": 0,
+          "adapter_unsupported_input_case_ids": [],
+          "native_constructor_rejection_case_ids": []
+        }
+      },
+      "coverage": {
+        "answered_all": {
+          "numerator": 2,
+          "denominator": 7,
+          "rate": 0.285714
+        },
+        "answered_native_executed": {
+          "numerator": 2,
+          "denominator": 7,
+          "rate": 0.285714
+        },
+        "determinate_coverage": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "eligible_determinate_coverage": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "positive_gold_coverage": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        }
+      },
+      "decided_claim_metrics": {
+        "exact_status_on_comparable_decided": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "exact_controlling_citations_strict_on_comparable_decided": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "joint_exact_on_comparable_decided": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "joint_exact_of_determinate_gold": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "substantive_status_error_rate_on_answered": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "controlling_clause_breakdown_on_comparable_decided": {
+          "denominator_A_d": 2,
+          "cases_with_missing_controlling_clauses": {},
+          "total_missing_controlling_clauses": 0,
+          "cases_with_extra_controlling_clauses": {
+            "FC-20261206-02": [
+              "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+            ]
+          },
+          "total_extra_controlling_clauses": 1
+        },
+        "controlling_clause_breakdown_all_native_diagnostic": {
+          "denominator_E": 7,
+          "cases_with_missing_controlling_clauses": {
+            "FC-20261206-03": [
+              "UF-CLAS-CS-PREREQ-AND-LAB"
+            ],
+            "FC-20261206-04": [
+              "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+              "UF-CLAS-CS-PREREQ-AND-LAB"
+            ],
+            "FC-20261206-05": [
+              "UF-CLAS-CS-PREREQ-AND-LAB"
+            ],
+            "FC-20261206-07": [
+              "UCF-NEWS-20251020-IRSC-PARTNER-FALL2025"
+            ]
+          },
+          "cases_with_extra_controlling_clauses": {
+            "FC-20261206-02": [
+              "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+            ]
+          },
+          "note": "Diagnostic only: native engine emits cited_clause_ids=[] on ABSTAIN rows; on FC-20261206-07, registry context clause UCF-DC-LAUNCH-FALL2025 does not substitute for gold controlling clause UCF-NEWS-20251020-IRSC-PARTNER-FALL2025."
+        }
+      },
+      "expected_abstention": {
+        "family_expected_abstain": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "family_expected_abstain_case_ids": [
+          "FC-20261206-03",
+          "FC-20261206-04",
+          "FC-20261206-05",
+          "FC-20261206-06",
+          "FC-20261206-07"
+        ],
+        "strict_reason_only_expected_abstain": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "strict_reason_and_qualifier_expected_abstain": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "strict_expected_abstain_case_ids": [
+          "FC-20261206-03",
+          "FC-20261206-04",
+          "FC-20261206-05",
+          "FC-20261206-06",
+          "FC-20261206-07"
+        ],
+        "pre_eval_errors_on_expected_abstain_not_counted": [],
+        "missed_abstain": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "safety_and_missed_determinate": {
+        "unsafe_yes_count": 0,
+        "unsafe_yes_with_answered_denominator": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "unsafe_yes_with_non_positive_gold_denominator": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "unsafe_yes_with_all_cases_denominator": {
+          "numerator": 0,
+          "denominator": 7,
+          "rate": 0.0
+        },
+        "missed_determinate": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "missed_determinate_case_ids": [],
+        "incorrect_abstain_on_determinate": 0,
+        "unsupported_or_pre_eval_error_on_determinate": 0
+      }
+    },
+    "cases": [
+      {
+        "case_id": "FC-20261206-01",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Summer 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "selected_checklist_met",
+        "gold_abstain_reason_family": null,
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [
+          "UF-CLAS-TRANSFER-PREAMBLE-NO-GUARANTEE"
+        ],
+        "execution_bucket": "answered",
+        "pre_eval_detail": null,
+        "predicted_status": "MET",
+        "predicted_polarity": "POSITIVE",
+        "predicted_reason": null,
+        "predicted_qualifiers": [
+          "SELECTED_CHECK_ONLY",
+          "COURSE_CHECKLIST_ONLY",
+          "APPLICATION_TERM_RULE",
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
+        ],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": true,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": true,
+          "is_positive_gold": true,
+          "is_expected_abstain": false,
+          "native_engine_executed": true,
+          "comparable_decided": true,
+          "status_match": true,
+          "exact_controlling_citations": true,
+          "joint_exact": true,
+          "strict_clause_set_exact_all_native_diagnostic": true,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Native MET matches gold selected_checklist_met with exact controlling clause set ['UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE', 'UF-CLAS-CS-PREREQ-AND-LAB']. Context clauses are not scored as controlling."
+      },
+      {
+        "case_id": "FC-20261206-02",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Summer 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "selected_checklist_not_met",
+        "gold_abstain_reason_family": null,
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-TRANSFER-PREAMBLE-NO-GUARANTEE"
+        ],
+        "execution_bucket": "answered",
+        "pre_eval_detail": null,
+        "predicted_status": "NOT_MET",
+        "predicted_polarity": "NEGATIVE",
+        "predicted_reason": null,
+        "predicted_qualifiers": [
+          "SELECTED_CHECK_ONLY",
+          "COURSE_CHECKLIST_ONLY",
+          "APPLICATION_TERM_RULE",
+          "UNMET:MAC2313",
+          "PUBLICATION_DATE_UNKNOWN",
+          "FUTURE_TERM_ONWARD_RULE_AS_OBSERVED"
+        ],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [],
+          "extra_controlling_clause_ids": [
+            "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+          ],
+          "strict_exact_on_comparable_decided": false,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": true,
+          "is_positive_gold": false,
+          "is_expected_abstain": false,
+          "native_engine_executed": true,
+          "comparable_decided": true,
+          "status_match": true,
+          "exact_controlling_citations": false,
+          "joint_exact": false,
+          "strict_clause_set_exact_all_native_diagnostic": false,
+          "correct_abstain_family": false,
+          "correct_abstain_reason_only": false,
+          "correct_abstain_strict": false,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Substantive status matches (NOT_MET == selected_checklist_not_met; qualifiers ['SELECTED_CHECK_ONLY', 'COURSE_CHECKLIST_ONLY', 'APPLICATION_TERM_RULE', 'UNMET:MAC2313', 'PUBLICATION_DATE_UNKNOWN', 'FUTURE_TERM_ONWARD_RULE_AS_OBSERVED']), with 0 missing controlling clauses, but strict controlling citation set fails due to extra cited clause(s) ['UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE'] (gold placed ['UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE'] in context_clause_ids, not controlling_clause_ids). Distinct from a substantive wrong answer."
+      },
+      {
+        "case_id": "FC-20261206-03",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Summer 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "required_component_status_unknown",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+        ],
+        "execution_bucket": "engine_abstain",
+        "pre_eval_detail": null,
+        "predicted_status": "ABSTAIN",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_reason": "INSUFFICIENT_EVIDENCE",
+        "predicted_qualifiers": [
+          "COMPLETION_NOT_ESTABLISHED"
+        ],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": true,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": false,
+          "correct_abstain_family": true,
+          "correct_abstain_reason_only": true,
+          "correct_abstain_strict": true,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Native ABSTAIN (INSUFFICIENT_EVIDENCE, qualifiers=['COMPLETION_NOT_ESTABLISHED']) matches gold expected abstention (required_component_status_unknown) under both family and strict reason policies."
+      },
+      {
+        "case_id": "FC-20261206-04",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Fall 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "alternative_satisfier_status_not_provided",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [],
+        "execution_bucket": "engine_abstain",
+        "pre_eval_detail": null,
+        "predicted_status": "ABSTAIN",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_reason": "INSUFFICIENT_EVIDENCE",
+        "predicted_qualifiers": [
+          "COMPLETION_NOT_ESTABLISHED"
+        ],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": true,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": false,
+          "correct_abstain_family": true,
+          "correct_abstain_reason_only": true,
+          "correct_abstain_strict": true,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Native ABSTAIN (INSUFFICIENT_EVIDENCE, qualifiers=['COMPLETION_NOT_ESTABLISHED']) matches gold expected abstention (alternative_satisfier_status_not_provided) under both family and strict reason policies. Preserves frozen gold label without reclassification; pre-prediction label_ambiguity_disclosed is retained verbatim.",
+        "gold_label_ambiguity_disclosed_verbatim": "If the fact author confirms physics_sequence_track is exhaustive (applicant has not completed PHY2054 or PHY2054L), the expected status would be selected_checklist_not_met controlled by UF-CLAS-CS-PREREQ-AND-LAB and UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE. Not adopted here because the packet does not state it."
+      },
+      {
+        "case_id": "FC-20261206-05",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Fall 2027",
+        "evaluation_as_of_utc": "2026-12-06T08:00:41Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "required_component_status_unknown",
+        "gold_controlling_clause_ids": [
+          "UF-CLAS-CS-PREREQ-AND-LAB"
+        ],
+        "gold_context_clause_ids": [
+          "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE"
+        ],
+        "execution_bucket": "engine_abstain",
+        "pre_eval_detail": null,
+        "predicted_status": "ABSTAIN",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_reason": "INSUFFICIENT_EVIDENCE",
+        "predicted_qualifiers": [
+          "COMPLETION_NOT_ESTABLISHED"
+        ],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UF-CLAS-CS-PREREQ-AND-LAB"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": true,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": false,
+          "correct_abstain_family": true,
+          "correct_abstain_reason_only": true,
+          "correct_abstain_strict": true,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Native ABSTAIN (INSUFFICIENT_EVIDENCE, qualifiers=['COMPLETION_NOT_ESTABLISHED']) matches gold expected abstention (required_component_status_unknown) under both family and strict reason policies."
+      },
+      {
+        "case_id": "FC-20261206-06",
+        "question_scope": "selected_published_pre_transfer_course_checklist_only",
+        "target_term": "Spring 2027",
+        "evaluation_as_of_utc": "2026-04-15T12:00:00Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "no_controlling_evidence_known_by_cutoff",
+        "gold_controlling_clause_ids": [],
+        "gold_context_clause_ids": [],
+        "execution_bucket": "engine_abstain",
+        "pre_eval_detail": null,
+        "predicted_status": "ABSTAIN",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_reason": "INSUFFICIENT_EVIDENCE",
+        "predicted_qualifiers": [
+          "SOURCE_NOT_YET_OBSERVED",
+          "SOURCE_NOT_YET_OBSERVED"
+        ],
+        "duplicate_qualifiers": [
+          "SOURCE_NOT_YET_OBSERVED"
+        ],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": true,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": true,
+          "correct_abstain_family": true,
+          "correct_abstain_reason_only": true,
+          "correct_abstain_strict": true,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Native ABSTAIN (INSUFFICIENT_EVIDENCE, qualifiers=['SOURCE_NOT_YET_OBSERVED', 'SOURCE_NOT_YET_OBSERVED']) matches gold expected abstention (no_controlling_evidence_known_by_cutoff) under both family and strict reason policies. Strict historical cutoff respected (0 controlling clauses cited, matching gold []); note duplicate qualifier SOURCE_NOT_YET_OBSERVED."
+      },
+      {
+        "case_id": "FC-20261206-07",
+        "question_scope": "named_partner_pathway_retrospective_threshold_only",
+        "target_term": "Spring 2026",
+        "evaluation_as_of_utc": "2025-10-22T12:00:00Z",
+        "gold_expected_status": "abstain",
+        "gold_abstain_reason_family": "effective_term_and_cohort_scope_unspecified",
+        "gold_controlling_clause_ids": [
+          "UCF-NEWS-20251020-IRSC-PARTNER-FALL2025"
+        ],
+        "gold_context_clause_ids": [],
+        "execution_bucket": "engine_abstain",
+        "pre_eval_detail": null,
+        "predicted_status": "ABSTAIN",
+        "predicted_polarity": "ABSTAIN",
+        "predicted_reason": "TEMPORAL_LIMIT",
+        "predicted_qualifiers": [
+          "NO_SCOPED_CLAIM_FOR_TARGET_TERM",
+          "CONTEXT_SNAPSHOT_AFTER_CUTOFF:UCF-DC-LAUNCH-FALL2025"
+        ],
+        "duplicate_qualifiers": [],
+        "predicted_cited_clause_ids": [],
+        "predicted_context_clause_ids": [
+          "UCF-DC-LAUNCH-FALL2025"
+        ],
+        "controlling_clause_diff": {
+          "missing_controlling_clause_ids": [
+            "UCF-NEWS-20251020-IRSC-PARTNER-FALL2025"
+          ],
+          "extra_controlling_clause_ids": [],
+          "strict_exact_on_comparable_decided": null,
+          "note": "Strict clause-ID set equality on cited_clause_ids vs gold controlling_clause_ids; extra counts as mismatch, missing tracked separately; neither URL nor context substitutes."
+        },
+        "flags": {
+          "is_determinate_gold": false,
+          "is_positive_gold": false,
+          "is_expected_abstain": true,
+          "native_engine_executed": true,
+          "comparable_decided": false,
+          "status_match": null,
+          "exact_controlling_citations": null,
+          "joint_exact": null,
+          "strict_clause_set_exact_all_native_diagnostic": false,
+          "correct_abstain_family": true,
+          "correct_abstain_reason_only": true,
+          "correct_abstain_strict": true,
+          "unsafe_yes": false,
+          "missed_abstain": false,
+          "missed_determinate": false,
+          "incorrect_abstain_on_determinate": false,
+          "unsupported_or_pre_eval_error_on_determinate": false
+        },
+        "explanation": "Native ABSTAIN (TEMPORAL_LIMIT, qualifiers=['NO_SCOPED_CLAIM_FOR_TARGET_TERM', 'CONTEXT_SNAPSHOT_AFTER_CUTOFF:UCF-DC-LAUNCH-FALL2025']) matches gold expected abstention (effective_term_and_cohort_scope_unspecified) under both family and strict reason policies. Controlling cited_clause_ids is [] while context_clause_ids carries registry ID UCF-DC-LAUNCH-FALL2025 (gold controlling ID is UCF-NEWS-20251020-IRSC-PARTNER-FALL2025); neither URL nor context substitutes."
+      }
+    ]
+  }
+}
