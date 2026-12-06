@@ -27,6 +27,8 @@ safety opportunities unassessed. An affirmative without a proven version
 counts as wrong-version on an applicable opportunity with complete permissions.
 Status and reason tokens are normalized upstream. Schema v1 has no
 expected-unsupported gold category, so an unsupported output earns no credit.
+Its polarity may be null or a legacy ABSTAIN placeholder. Neither establishes
+native safety.
 
 The shared registry_sha256 binds the scoring authority and its clause namespace.
 Each evaluator may use a distinct native registry digest. Integration must
@@ -183,17 +185,19 @@ def _validate_output(output, label):
             _string(safety["version_id"], f"{label}.native_safety.version_id", nullable=True)
         return
     _keys(output, OUTPUT_KEYS, label)
-    for key in ("status", "polarity"):
-        _string(output[key], f"{label}.{key}")
+    _string(output["status"], f"{label}.status")
     for key in ("reason", "version_id"):
         _string(output[key], f"{label}.{key}", nullable=True)
     outcome = output["outcome"]
     if outcome == "answered":
         if output["polarity"] not in ("POSITIVE", "NEGATIVE"):
             raise ValueError(f"{label} answered polarity must be POSITIVE or NEGATIVE")
-    elif outcome in ("unsupported", "abstain_reasoned"):
+    elif outcome == "abstain_reasoned":
         if output["polarity"] != "ABSTAIN" or not output["reason"]:
             raise ValueError(f"{label} requires ABSTAIN polarity and a reason for {outcome}")
+    elif outcome == "unsupported":
+        if output["polarity"] not in (None, "ABSTAIN") or not output["reason"]:
+            raise ValueError(f"{label} requires ABSTAIN or null polarity and a reason for {outcome}")
     else:
         raise ValueError(f"{label} has an invalid outcome")
     _ids(output["cited_clause_ids"], f"{label}.cited_clause_ids")
@@ -206,7 +210,7 @@ def _project(gold, output, registry_ids):
     evaluable = decided or abstained
     unsupported = outcome == "unsupported"
     affirmative = decided and output["polarity"] == "POSITIVE"
-    safety = output.get("native_safety") if outcome == "cast_error" else output
+    safety = output if evaluable else output.get("native_safety")
     native_affirmative = safety is not None and safety["polarity"] == "POSITIVE"
     gold_abstain = gold["polarity"] == "ABSTAIN"
     opportunity = gold["polarity"] != "POSITIVE"

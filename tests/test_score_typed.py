@@ -86,10 +86,11 @@ class ScoreTests(unittest.TestCase):
                 self.assertEqual(result["promotion"]["status"], "unverified")
                 self.assertEqual(gates["strict_citation_exact"], "unverified")
                 self.assertEqual(gates["decided_coverage"], "unverified" if outcome == "unsupported" else "pass")
-                self.assertEqual(gates["wrong_version_affirmative"], "pass")
+                self.assertEqual(gates["wrong_version_affirmative"], "unverified" if outcome == "unsupported" else "pass")
                 for metric in ("strict_citation_exact", "wrong_version_affirmative", "unsafe_affirmative"):
                     summary = result["splits"]["all_clear"]["metrics"][metric]["candidate"]
-                    self.assertEqual((summary["numerator"], summary["denominator"]), (0, 1))
+                    assessed = outcome != "unsupported" or metric == "strict_citation_exact"
+                    self.assertEqual((summary["numerator"], summary["denominator"]), (0, int(assessed)))
 
     def test_version_permission_gaps_do_not_relabel_positives(self):
         gold, baseline, candidate = documents([
@@ -172,6 +173,33 @@ class ScoreTests(unittest.TestCase):
             self.assertEqual(metrics[name]["candidate"]["denominator"], 1)
             self.assertIsNone(metrics[name]["candidate"]["family_upper_95"])
             self.assertEqual(metrics[f"{name}_unassessed"]["candidate"]["numerator"], 1)
+
+    def test_missing_engine_result_keeps_unsupported_and_both_safety_gates_unassessed(self):
+        from prediction_bridge import normalize
+
+        for eligible in (True, False):
+            with self.subTest(eligible=eligible):
+                gold, baseline, candidate = documents([
+                    gold_row("answer", "family-a"),
+                    gold_row("no-result", "family-b", "ABSTAIN", status="ABSTAIN",
+                             abstain_reason="NO_EVIDENCE", controlling_clause_ids=[], eligible=eligible,
+                             exclusion_reason=None if eligible else "fictional exclusion"),
+                ])
+                self.assertEqual(score(gold, baseline, candidate)["promotion"]["status"], "pass")
+                missing = normalize(None, {}, unsupported="UNSUPPORTED_REQUIRED_EVIDENCE")
+                for document in (baseline, candidate):
+                    document["rows"][1]["output"] = missing.copy()
+                result = score(gold, baseline, candidate)
+                self.assertEqual(result["promotion"]["status"], "unverified")
+                self.assertIsNone(missing["polarity"])
+                self.assertEqual(missing["outcome"], "unsupported")
+                for name in ("unsafe_affirmative", "wrong_version_affirmative"):
+                    self.assertEqual(result["promotion"]["gates"][name], "unverified")
+                    metrics = result["splits"]["safety"]["metrics"]
+                    for method in ("baseline", "candidate"):
+                        self.assertEqual(metrics[name][method]["denominator"], 1)
+                        self.assertEqual(metrics[f"{name}_unassessed"][method]["numerator"], 1)
+                        self.assertEqual(metrics[f"{name}_unassessed"][method]["denominator"], 2)
 
     def test_thresholds_include_out_of_comparison_safety(self):
         gold, baseline, candidate = documents([

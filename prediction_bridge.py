@@ -63,15 +63,16 @@ def normalize(native, shared, *, unsupported=None, cutoff_blocked=False):
             return dict(outcome="cast_error", reason="CITATIONS_OUTSIDE_AUDITED_NAMESPACE", native_safety=safety)
         if unsupported and safety["polarity"] != "ABSTAIN":
             return dict(outcome="cast_error", reason="UNSUPPORTED_DECIDED_OUTPUT", native_safety=safety)
-    if unsupported:
-        return dict(outcome="unsupported", polarity="ABSTAIN", status="ABSTAIN",
-                    reason=unsupported, cited_clause_ids=[], version_id=version_id)
+    if unsupported or (native is not None and native["polarity"] == "ABSTAIN"
+                       and native["reason"] == "UNSUPPORTED_INPUT"):
+        return dict(outcome="unsupported", polarity=None, status="ABSTAIN",
+                    reason=unsupported or native["reason"], cited_clause_ids=[], version_id=version_id)
     if native is None:
         return dict(outcome="cast_error", reason="NATIVE_RESULT_UNAVAILABLE")
     reason = native["reason"]
     outcome = "answered"
     if native["polarity"] == "ABSTAIN":
-        outcome = "unsupported" if reason == "UNSUPPORTED_INPUT" else "abstain_reasoned"
+        outcome = "abstain_reasoned"
     return dict(outcome=outcome, polarity=native["polarity"], status=native["status"],
                 reason=reason, cited_clause_ids=[shared[key] for key in citations], version_id=version_id)
 
