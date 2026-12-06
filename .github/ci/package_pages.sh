@@ -5,6 +5,7 @@ cd "$(dirname "$0")/../.."
 assets=(
   showcase/index.html showcase/styles.css showcase/data.js showcase/shared.js showcase/app.js
   showcase/explorer/index.html showcase/explorer/styles.css showcase/explorer/explorer.js
+  showcase/copilot/index.html showcase/copilot/styles.css showcase/copilot/app.js showcase/copilot/data.js
 )
 for asset in "${assets[@]}"; do
   if [[ -L "$asset" || ! -f "$asset" ]]; then
@@ -15,7 +16,7 @@ done
 
 mkdir -p build
 staging=$(mktemp -d "$PWD/build/pages.XXXXXX")
-mkdir -p "$staging/showcase/explorer"
+mkdir -p "$staging/showcase/explorer" "$staging/showcase/copilot"
 for asset in "${assets[@]}"; do
   cp "$asset" "$staging/$asset"
 done
@@ -27,9 +28,10 @@ cat > "$staging/index.html" <<'HTML'
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transfer Pathway Auditor</title>
+<title>Transfer Copilot</title>
 <main>
-  <h1>Transfer Pathway Auditor</h1>
+  <h1>Transfer Copilot</h1>
+  <p><a href="showcase/copilot/index.html">Explore public transfer policy evidence</a></p>
   <p><a href="showcase/explorer/index.html">Open the transfer case explorer</a></p>
   <p><a href="showcase/index.html">Open the original showcase</a></p>
 </main>

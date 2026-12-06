@@ -10,6 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 PRODUCT_PATHS = (
     "app.py",
     "audit.py",
+    "copilot/agent.py",
+    "copilot/course_eval.py",
+    "copilot/ollama.py",
+    "copilot/retrieval.py",
+    "copilot/verification.py",
     "dev_adapter.py",
     "evaluation.py",
     "evidence.py",

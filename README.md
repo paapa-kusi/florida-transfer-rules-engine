@@ -1,13 +1,19 @@
-# Transfer Pathway Auditor
+# Transfer Copilot
 
-A deterministic rules engine and case explorer for auditing college transfer policy against a specific institution, term, and set of controlling clauses.
+Transfer Copilot is an early Florida transfer evidence assistant that retrieves college policy passages and uses a deterministic verifier to gate decisions by institution, program, and term.
 
 [![Verify](https://github.com/paapa-kusi/florida-transfer-rules-engine/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/paapa-kusi/florida-transfer-rules-engine/actions/workflows/verify.yml)
 [![Pages](https://img.shields.io/github/deployments/paapa-kusi/florida-transfer-rules-engine/github-pages?label=Pages)](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/explorer/)
 [![License MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Python 3.11 and 3.13](https://img.shields.io/badge/Python-3.11%20%7C%203.13-blue)](.github/workflows/verify.yml)
 
-![Transfer case explorer showing a hypothetical Santa Fe to UF Engineering Computer Science case with unknown Physics I lab evidence](docs/ux-audit/hero.png)
+![Transfer Copilot evidence explorer showing the default view and a term-filtered USF passage](docs/copilot/pilot.gif)
+
+## Current status
+
+The public evidence pilot freezes 66 questions, including 23 paraphrases of published FAQs, across UF, UCF, FSU, and USF. Two independent labeling passes agreed on all 66 answer, clarification, or abstention dispositions. Claim-level agreement, holdout performance, and advisor review remain unmeasured. [Pilot protocol](benchmarks/copilot/qa/README.md) · [Labeling receipt](docs/copilot/qa-labeling-receipt.md)
+
+An official UF business prerequisite table lists 296 positive mappings. Its effective year is unstated and the data audit found no explicit negative decisions, so the matching benchmark has no admitted equivalency cohort. The [public evidence explorer](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) browses 68 attributed passages. The original explorer retains the earlier scoped policy examples. [Source inventory](docs/copilot/data-inventory.md) · [Development plan](docs/copilot/plan.md) · [Model card](docs/copilot/model-card.md)
 
 ## Why
 
@@ -44,6 +50,7 @@ spring-2027 | Selected check not met | uf-clas-cs-required
 
 | Path | Role |
 | --- | --- |
+| [`copilot/`](copilot/) | Scoped lexical and embedding retrieval, local model proposals, verifier-backed responses, and the course-ranking evaluation harness |
 | [`app.py`](app.py), [`versions.py`](versions.py), [`retrieval.py`](retrieval.py) | CLI, term-specific checks, and retrieval comparisons |
 | [`typed_policy.py`](typed_policy.py), [`policy/florida-typed-clauses.json`](policy/florida-typed-clauses.json) | Structured policy checks and the curated clause registry |
 | [evidence.py](evidence.py) | Shared rule matching and evidence thresholds for typed, snapshot and fixture decisions |
@@ -54,7 +61,7 @@ For the authority, cutoff, and scoring rules, see the [design notes](DESIGN.md).
 
 ## Results
 
-All cases use synthetic applicant facts. The two older packets describe their pinned evaluators.
+The earlier verifier evaluations below use synthetic applicant facts. Their results describe the pinned policy checks and predate the public evidence pilot.
 
 | Evaluation | Result |
 | --- | --- |
@@ -87,9 +94,9 @@ Run the [Python suite](tests/) with `python3 -B -m unittest discover -s tests`. 
 
 ## Roadmap
 
-1. Add authenticated archival captures and explicit scope and date roles before migrating legacy evidence into the typed authority registry.
-2. Expand the independent synthetic case families for unsupported inputs and capture boundaries.
-3. Measure screen-reader behavior and Lighthouse on the published explorer.
+1. Acquire dated course equivalency decisions with explicit non-equivalence labels, processing rights, and both catalog descriptions.
+2. Expand the real question cohort and reconcile independent factual labels before scoring frozen predictions.
+3. Compare course ranking and policy QA on fixed cohorts, then publish verified results and uncertainty in the explorer.
 
 ## License
 

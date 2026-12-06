@@ -1,6 +1,14 @@
 # Findings
 
-## Current release
+## Transfer Copilot pilot
+
+1. **The official UF matrix has curriculum scope.** Its 296 positive mappings cover eight business tracking requirements. Four cells require a combination of courses, and 82 use a source display code that differs from the target's. [Source inventory](docs/copilot/data-inventory.md)
+2. **A matching course number can carry different credits.** The FSCJ and USF ACG 2021 entries list three credits, and UF's entry lists four. The UF business matrix independently establishes that those sending courses can satisfy its tracking requirement. [Source inventory](docs/copilot/data-inventory.md)
+3. **Catalog PDFs require extraction checks.** Seven sampled pages of the 2022–2023 FSU edition contained control characters in PDF text extraction. A local OCR pass recovered readable course references on the inspected page. [Catalog receipts](docs/copilot/catalog-receipts.json)
+4. **The pilot covers four institutions and multiple task types.** It contains 23 published FAQ paraphrases, 35 policy-derived questions, and eight official-evidence boundary probes. The primary split contains 29 development and 37 holdout questions. [Pilot protocol](benchmarks/copilot/qa/README.md)
+5. **Two independent label passes aligned on decision to answer.** Their answer, clarify, or abstain dispositions matched on 66/66 pilot questions. Both named the same source pages on 62/66 questions. Clause-level agreement and model answer accuracy remain unmeasured. [Labeling receipt](docs/copilot/qa-labeling-receipt.md)
+
+## Prior verifier release
 
 1. **The fresh synthetic holdout found no change in native predictions.** Baseline `0f3b83c` and candidate `ad11629` produced identical outputs for 72 held-out cases across 12 scenario families. Prediction-only replays at `8fd09a1` and `3ff6643` matched those outputs. They matched strict citations on 42/72 and strict abstention on 22/49. [Benchmark results](benchmarks/synthetic/README.md)
 2. **Safety has substantial missing coverage.** Both revisions issued zero unsafe affirmatives among 38 assessed holdout opportunities. Another 27 of 65 opportunities were unassessed, and only 20 of 72 cases received decisions. Promotion remains unverified. [Aggregate receipt](benchmarks/synthetic/summary.json)

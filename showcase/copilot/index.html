@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transfer Copilot | Policy evidence</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">↗</span> Transfer Copilot</p>
+      <a href="../explorer/index.html">Case explorer <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <div class="wrap hero-content">
+        <div>
+          <p class="overline">Florida transfer pilot</p>
+          <h1>Transfer policy evidence</h1>
+          <p class="intro">Find university guidance on transfer credit, application requirements, and entry terms. Every passage is a paraphrase linked to its official source.</p>
+        </div>
+        <dl class="totals" aria-label="Pilot inventory" hidden>
+          <div><dt>Passages</dt><dd id="total-passages"></dd></div>
+          <div><dt>Official sources</dt><dd id="total-sources"></dd></div>
+          <div><dt>Eligible course benchmark queries</dt><dd>0</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap workspace">
+      <div class="side">
+        <section class="panel filters" aria-labelledby="filter-title" hidden>
+          <div class="filter-heading">
+            <h2 id="filter-title">Filter evidence</h2>
+            <button type="button" id="clear" hidden>Clear filters</button>
+          </div>
+          <label for="search">Search passages</label>
+          <input id="search" type="search" placeholder="Try physics or spring 2028">
+          <label for="institution">Institution</label>
+          <select id="institution">
+            <option value="">All institutions</option>
+            <option value="UF">University of Florida (UF)</option>
+            <option value="UCF">University of Central Florida (UCF)</option>
+            <option value="FSU">Florida State University (FSU)</option>
+            <option value="USF">University of South Florida (USF)</option>
+          </select>
+        </section>
+        <section class="panel scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">Pilot scope</h2>
+          <p>Observation dates record when a source was inspected. Individual admissions and credit awards require university review.</p>
+          <dl>
+            <div><dt>Policy QA holdout</dt><dd>Unmeasured</dd></div>
+            <div><dt>Course ranking</dt><dd>Unmeasured</dd></div>
+          </dl>
+          <p>The course benchmark still needs verified catalog years, processing rights, and reviewed non-equivalencies.</p>
+        </section>
+      </div>
+      <section class="library" aria-labelledby="evidence-title">
+        <div class="library-heading">
+          <h2 id="evidence-title">Evidence library</h2>
+          <p id="status" role="status">Evidence requires the included scripts.</p>
+        </div>
+        <div id="passages"></div>
+        <button class="more" type="button" id="more" hidden>Show more passages</button>
+      </section>
+    </div>
+  </main>
+  <template id="passage-template">
+    <details class="passage">
+      <summary>
+        <span class="tag"></span>
+        <span class="passage-heading"></span>
+        <span class="chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="passage-body">
+        <p class="lineage"></p>
+        <p class="paraphrase"></p>
+        <dl class="provenance">
+          <div><dt>Institution</dt><dd class="institution"></dd></div>
+          <div><dt>Source section</dt><dd class="locator"></dd></div>
+          <div><dt>Publisher version</dt><dd class="version"></dd></div>
+          <div><dt>Observed on</dt><dd><time class="observed"></time></dd></div>
+          <div><dt>Catalog year</dt><dd>Unknown</dd></div>
+          <div class="term-row" hidden><dt>Published term</dt><dd class="term"></dd></div>
+        </dl>
+        <a class="citation"></a>
+        <p class="publisher"></p>
+      </div>
+    </details>
+  </template>
+</body>
+</html>
