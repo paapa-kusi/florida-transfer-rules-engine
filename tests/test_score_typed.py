@@ -62,6 +62,10 @@ class ScoreTests(unittest.TestCase):
                 self.assertEqual(outside["decided_coverage"], [0, 1])
                 self.assertEqual(outside["strict_citation_exact"], [0, 1])
                 self.assertEqual(outside["cast_error"], [1, 1])
+                candidate["rows"][1]["output"]["native_safety"]["version_id"] = "release-1"
+                gates = score(gold, baseline, candidate)["promotion"]["gates"]
+                self.assertEqual(gates["unsafe_affirmative"], "fail")
+                self.assertEqual(gates["wrong_version_affirmative"], "pass")
 
     def test_unassessed_native_safety_blocks_a_clean_gate(self):
         gold, baseline, candidate = documents([
