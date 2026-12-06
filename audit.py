@@ -84,11 +84,15 @@ def evaluate(receiving_edges, origin_edges, certification, continuity):
 
 def audit(graph, as_of, origin, campus, college, certification, continuity):
     receiving_edges = graph.retrieve(Question((campus, college), "breadth", as_of))
-    policy, _ = resolve(receiving_edges)
     origin_edges = []
-    if policy == "calgetc-or-eligible-legacy" and certification == "legacy":
-        origin_edges = graph.retrieve(Question((origin,), "catalog", as_of))
-    status, reason = evaluate(receiving_edges, origin_edges, certification, continuity)
+
+    def catalog_edges():
+        # Evaluation consumes catalog evidence only if the receiving policy needs it.
+        if certification == "legacy":
+            origin_edges.extend(graph.retrieve(Question((origin,), "catalog", as_of)))
+        yield from origin_edges
+
+    status, reason = evaluate(receiving_edges, catalog_edges(), certification, continuity)
     return {
         "date": as_of.isoformat(),
         "origin": origin,
