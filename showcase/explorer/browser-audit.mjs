@@ -29,6 +29,7 @@ const cases = [
 const legacyIndex = new URL("../index.html", index).href;
 const legacyScript = "showcase/app.js";
 const explorerScript = "showcase/explorer/explorer.js";
+const sharedScript = "showcase/shared.js";
 const coverageRuns = [];
 const coverageRanges = new Map();
 
@@ -40,19 +41,25 @@ async function instrument(page) {
   await session.send("Profiler.startPreciseCoverage", { callCount: true, detailed: true });
   return async (scriptUrl, sourcePath, configuration, entryState) => {
     const { result } = await session.send("Profiler.takePreciseCoverage");
-    const script = result.find(({url}) => url === scriptUrl);
-    assert.ok(script, `Missing V8 sample for ${configuration} ${entryState} ${sourcePath}`);
-    coverageRuns.push({sourcePath, configuration, entryState});
-    const ranges = coverageRanges.get(sourcePath) ?? new Map();
-    for (const {ranges: functionRanges} of script.functions) {
-      for (const { startOffset, endOffset, count } of functionRanges) {
-        const key = startOffset + ":" + endOffset;
-        const previous = ranges.get(key);
-        ranges.set(key, {startOffset, endOffset, executed: count > 0 || Boolean(previous?.executed)});
-      }
-    }
-    coverageRanges.set(sourcePath, ranges);
+    recordCoverage(result, scriptUrl, sourcePath, configuration, entryState);
+    const sharedRelative = sourcePath === legacyScript ? "shared.js" : "../shared.js";
+    recordCoverage(result, new URL(sharedRelative, scriptUrl).href, sharedScript, configuration, entryState);
   };
+}
+
+function recordCoverage(result, scriptUrl, sourcePath, configuration, entryState) {
+  const script = result.find(({url}) => url === scriptUrl);
+  assert.ok(script, `Missing V8 sample for ${configuration} ${entryState} ${sourcePath}`);
+  coverageRuns.push({sourcePath, configuration, entryState});
+  const ranges = coverageRanges.get(sourcePath) ?? new Map();
+  for (const {ranges: functionRanges} of script.functions) {
+    for (const { startOffset, endOffset, count } of functionRanges) {
+      const key = startOffset + ":" + endOffset;
+      const previous = ranges.get(key);
+      ranges.set(key, {startOffset, endOffset, executed: count > 0 || Boolean(previous?.executed)});
+    }
+  }
+  coverageRanges.set(sourcePath, ranges);
 }
 
 async function verifySelectorLabels(page, mode) {
@@ -116,9 +123,10 @@ try {
     // Keep the HTML placeholder for loading and run the actual error branch without data.js.
     if (state === "error") await cp(join(site, "explorer.js"), join(dest, "explorer.js"));
   }
+  await cp(join(site, "..", "shared.js"), join(fixture, "shared.js"));
   const legacyError = join(fixture, "legacy-error");
   await mkdir(legacyError);
-  for (const asset of ["index.html", "styles.css", "app.js"]) await cp(join(site, "..", asset), join(legacyError, asset));
+  for (const asset of ["index.html", "styles.css", "shared.js", "app.js"]) await cp(join(site, "..", asset), join(legacyError, asset));
   browser = await chromium.launch({ executablePath: chrome, headless: true });
   const report = { chromium: browser.version(), transport: "pipe", playwrightVersion, axeVersion, cases: [], keyboard: [], selectorChecks: [] };
   for (const [width, height] of viewports) {
@@ -258,12 +266,12 @@ try {
   // Exercise the same relative assets under a project subpath without a listener or external requests.
   const pages = await browser.newPage();
   const base = "https://showcase.invalid/transfer-pathway/showcase/explorer/";
-  const dataUrl = new URL("../data.js", base).href;
+  const parentScripts = new Map(["data.js", "shared.js"].map((name) => [new URL("../" + name, base).href, name]));
   const contentTypes = { "index.html": "text/html", "explorer.js": "text/javascript", "styles.css": "text/css" };
   await pages.route(/^https?:/, async (route) => {
     const url = route.request().url();
-    if (url === dataUrl) return route.fulfill({
-      contentType: "text/javascript", body: await readFile(join(site, "..", "data.js")),
+    if (parentScripts.has(url)) return route.fulfill({
+      contentType: "text/javascript", body: await readFile(join(site, "..", parentScripts.get(url))),
     });
     const name = url.slice(base.length);
     if (!url.startsWith(base) || !Object.hasOwn(contentTypes, name)) return route.abort();

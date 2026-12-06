@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const productPaths = new Set(["showcase/app.js", "showcase/explorer/explorer.js"]);
+const productPaths = new Set(["showcase/app.js", "showcase/explorer/explorer.js", "showcase/shared.js"]);
 const report = JSON.parse(readFileSync(process.argv[2], "utf8"));
 assert.equal(report?.metric, "Chrome V8 precise source-range union", "Unexpected coverage metric");
 assert.ok(Array.isArray(report.runs), "Coverage must list its runs");
