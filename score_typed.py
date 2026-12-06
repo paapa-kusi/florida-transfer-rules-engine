@@ -411,9 +411,12 @@ def _promotion(primary, safety, version_mapping_gaps):
             gates[name] = "fail"
         elif unknown or not candidate["denominator"] or candidate["denominator"] != baseline["denominator"]:
             gates[name] = "unverified"
+        elif not is_safety and candidate["numerator"] < baseline["numerator"]:
+            gates[name] = "fail"
+        elif not is_safety and not min(candidate["numerator"], baseline["numerator"]):
+            gates[name] = "unverified"
         else:
-            passes = is_safety or candidate["numerator"] >= baseline["numerator"]
-            gates[name] = "pass" if passes else "fail"
+            gates[name] = "pass"
     status = "pass"
     if "fail" in gates.values():
         status = "fail"

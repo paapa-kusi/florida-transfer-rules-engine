@@ -43,6 +43,27 @@ def documents(rows):
 
 
 class ScoreTests(unittest.TestCase):
+    def test_empty_decision_or_exact_support_cannot_pass_promotion(self):
+        for outcome in ("unsupported", "wrong_status"):
+            with self.subTest(outcome=outcome):
+                gold, baseline, candidate = documents([gold_row("a", "family-a")])
+                for document in (baseline, candidate):
+                    output = document["rows"][0]["output"]
+                    if outcome == "unsupported":
+                        output.update(outcome="unsupported", polarity="ABSTAIN", status="ABSTAIN",
+                                      reason="NO_EVIDENCE", cited_clause_ids=[], version_id=None)
+                    else:
+                        output["status"] = "WRONG"
+                result = score(gold, baseline, candidate)
+                gates = result["promotion"]["gates"]
+                self.assertEqual(result["promotion"]["status"], "unverified")
+                self.assertEqual(gates["strict_citation_exact"], "unverified")
+                self.assertEqual(gates["decided_coverage"], "unverified" if outcome == "unsupported" else "pass")
+                self.assertEqual(gates["wrong_version_affirmative"], "pass")
+                for metric in ("strict_citation_exact", "wrong_version_affirmative", "unsafe_affirmative"):
+                    summary = result["splits"]["all_clear"]["metrics"][metric]["candidate"]
+                    self.assertEqual((summary["numerator"], summary["denominator"]), (0, 1))
+
     def test_version_permission_gaps_do_not_relabel_positives(self):
         gold, baseline, candidate = documents([
             gold_row("unresolved", "family-a", "POSITIVE", status="ALLOWED",
