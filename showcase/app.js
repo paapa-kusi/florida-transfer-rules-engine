@@ -45,12 +45,7 @@ function showFlorida() {
   $("evidence").replaceChildren(...floridaEvidence(record, floridaSourceIds(record)));
 }
 if (data) {
-  floridaContext();
-  versionContext();
-  $("controls").addEventListener("change", update);
-  $("controls").addEventListener("submit", (event) => event.preventDefault());
-  update();
-  compare();
+  startShowcase(update);
 } else {
   $("verdict").replaceChildren(el("p", "Local data could not load. Regenerate it with python3 showcase/export.py."));
 }

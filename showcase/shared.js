@@ -329,3 +329,13 @@ function renderHistoricalEvidence(record, showId = false) {
     ...(showId ? [el("p", p.id, "fine")] : [])
   );
 }
+
+function startShowcase(update, labels) {
+  floridaContext(labels);
+  versionContext(labels);
+  const form = $("controls");
+  form.addEventListener("change", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  update();
+  compare();
+}

@@ -134,12 +134,7 @@ function showFlorida() {
   $("evidence").replaceChildren(...floridaEvidence(record, unique, true));
 }
 if (data) {
-  floridaContext(shortLabels);
-  versionContext(shortLabels);
-  $("controls").addEventListener("change", update);
-  $("controls").addEventListener("submit", (event) => event.preventDefault());
-  update();
-  compare();
+  startShowcase(update, shortLabels);
   for (const id of ["controls", "public-outcomes", "florida-check", "comparison"]) $(id).hidden = false;
 } else {
   const reason = "Local data could not load. Keep data.js in the parent showcase folder or regenerate it with python3 showcase/export.py.";
