@@ -77,6 +77,22 @@ class EvaluationReportTests(unittest.TestCase):
             })
             self.assertEqual(scores["out_of_scope_affirmatives"], len(violations))
 
+    def test_frozen_structural_metrics_without_labels(self):
+        review = self.payload["independent_review"]
+        for method, expected in (
+            ("qualified", set()),
+            ("latest_only", {"p06", "p07", "p08", "p14", "p17", "p24"}),
+        ):
+            flagged = {
+                row["id"] for row in review["cases"]
+                if row["outputs"] and row["outputs"][method]["wrong_version_affirmative"]
+            }
+            self.assertEqual(flagged, expected)
+            metrics = review["metrics"][method]
+            self.assertEqual(metrics["wrong_version_affirmatives"], len(expected))
+            self.assertEqual(metrics["out_of_scope_affirmatives"], 0)
+            self.assertEqual(metrics["scope_sensitive_evaluated"], 2)
+
     def test_reconciliation_uses_frozen_binding_and_verified_intersection(self):
         review = self.payload["independent_review"]
         label = {

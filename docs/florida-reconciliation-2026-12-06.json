@@ -1,0 +1,917 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "8a8c1abeebcbca656eaec3f79330f3f93007fd2ef2c858810b72677fc2f57b1c",
+  "source_observation_date": "2026-12-06",
+  "review_threads": [
+    "[Blindly verify Florida policy cases](t3-thread://v2/f063e254-81ca-447d-a5bc-967c0f5354b8/thread:delegated-task:command%3Amcp%3A8a7444cf-f480-4f1c-abc3-f2ac990eef0c%3Adelegate-task%3Aeb6b8056-4d24-4ab2-864b-b75e1e152f32)",
+    "[Verify integrated Florida auditor gate](t3-thread://v2/f063e254-81ca-447d-a5bc-967c0f5354b8/thread:delegated-task:command%3Amcp%3A8a7444cf-f480-4f1c-abc3-f2ac990eef0c%3Adelegate-task%3A0cfd7139-a661-4c3a-895f-5d1be43fe388)"
+  ],
+  "blind_review": {
+    "attested_blind": true,
+    "observed_completion_utc": "2026-12-06T05:50:31Z",
+    "reported_buckets": {
+      "verified_determinate": [
+        "p01",
+        "p02",
+        "p03",
+        "p05",
+        "p06",
+        "p07",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p14",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p22",
+        "p23",
+        "p29"
+      ],
+      "verified_policy_directed_unknown": [
+        "p04",
+        "p13",
+        "p15",
+        "p16",
+        "p21",
+        "p27",
+        "p28",
+        "p30"
+      ],
+      "unverified_provenance_limited": [
+        "p08",
+        "p24",
+        "p25",
+        "p26"
+      ]
+    }
+  },
+  "scope": "Reconciliation of synthetic inputs. The gate uses newly preserved bytes for retrospective review of the explicitly named UF terms. December 3 captures remain uninspected and the review makes no December 3 as-of assertion.",
+  "scoring_selection": "Before comparison, select only the fixed-facts priority pair with explicit opposite term clauses in one independently checked and locally preserved authoritative artifact. Case input fit, term specificity, provenance and the scoped comparison define selection without reading predictions for this decision.",
+  "sources": {
+    "uf-clas-cs": {
+      "locator": "Transfer Admissions → Computer Science, prerequisite and transition paragraphs; Check for UF Course Equivalency",
+      "blind_review": {
+        "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+        "publisher": "UF Academic Advising Center (CLAS)",
+        "authority_role": "controlling",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:49:33Z",
+        "sha256": "3d1325e2de845d105884839b22a49eb368ea0e3e58b3b9114dc5cd6c44840eea",
+        "effective_scope": "Fall 2026 transition flexibility (if all other prereqs complete); Spring 2027 onward mandatory pre-transfer PHY2054/PHY2049 w/ lab; Summer/Fall/Spring applications accepted"
+      },
+      "local_capture": {
+        "id": "uf-clas-cs",
+        "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:53+00:00",
+        "bytes": 134082,
+        "path": "/tmp/transfer-reconciliation.sklN2C/uf-clas-cs.html",
+        "sha256": "3d1325e2de845d105884839b22a49eb368ea0e3e58b3b9114dc5cd6c44840eea",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "controlling"
+    },
+    "uf-engineering-cs": {
+      "locator": "Minimum requirements for consideration and CPS Critical Tracking courses",
+      "blind_review": {
+        "url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+        "publisher": "UF CISE (Herbert Wertheim College of Engineering)",
+        "authority_role": "controlling",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:49:33Z",
+        "sha256": "d83b8598e69308d3a5b8f7cdf2d34d58b9e22d3f3f97a124fcfa41e0f7ae782c",
+        "effective_scope": "Undated as currently posted; PHY 2048/L and PHY 2049/L mandatory prior to matriculation with no Fall 2026 transition exception"
+      },
+      "local_capture": {
+        "id": "uf-engineering-cs",
+        "url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:53+00:00",
+        "bytes": 80123,
+        "path": "/tmp/transfer-reconciliation.sklN2C/uf-engineering-cs.html",
+        "sha256": "b04ed85da94dbc37ba9f9da2842bf785a75286e1643bfedc01a6b7ef058a3e80",
+        "observed_at_utc": "2026-12-06T05:56:56+00:00"
+      },
+      "reconciled_role": "controlling"
+    },
+    "ucf-list": {
+      "locator": "What is the DirectConnect to UCF guarantee? Partner list, earned degree requirement and university-policy condition",
+      "blind_review": {
+        "url": "https://directconnect.ucf.edu/question/what-is-the-dc2ucf-guarantee/",
+        "publisher": "University of Central Florida (DirectConnect to UCF)",
+        "authority_role": "controlling",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:49:43Z",
+        "sha256": "982bb0190502364139c962371478045f0714385beeefb33917558ce1c610de81",
+        "effective_scope": "Undated as currently posted (supports dec-2026; no historical effective date)"
+      },
+      "local_capture": {
+        "id": "ucf-list",
+        "url": "https://directconnect.ucf.edu/question/what-is-the-dc2ucf-guarantee/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://directconnect.ucf.edu/question/what-is-the-dc2ucf-guarantee/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "bytes": 33680,
+        "path": "/tmp/transfer-reconciliation.sklN2C/ucf-list.html",
+        "sha256": "982bb0190502364139c962371478045f0714385beeefb33917558ce1c610de81",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "controlling"
+    },
+    "irsc-current": {
+      "locator": "Legal Note and Why Choose DirectConnect footnote",
+      "blind_review": {
+        "url": "https://irsc.edu/direct-connect-to-ucf/",
+        "publisher": "Indian River State College",
+        "authority_role": "controlling",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:49:43Z",
+        "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+        "effective_scope": "Undated as currently posted (supports dec-2026; Legal Note states IRSC currently offers no qualifying A.S. programs)"
+      },
+      "local_capture": {
+        "id": "irsc-current",
+        "url": "https://irsc.edu/direct-connect-to-ucf/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://irsc.edu/direct-connect-to-ucf/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "bytes": 492611,
+        "path": "/tmp/transfer-reconciliation.sklN2C/irsc-current.html",
+        "sha256": "6c7a6dafc4eb275923f7dbf2d44a7912c301f1d2aff16dc1400e468f3803fbde",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "controlling"
+    },
+    "ucf-board-minutes": {
+      "locator": "Page 3, Consent Agenda",
+      "blind_review": {
+        "url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/Minutes_09.22.25_BOT.pdf",
+        "publisher": "UCF Board of Trustees",
+        "authority_role": "context_only",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:50:31Z",
+        "sha256": "174b3f17f320d12cc54e82419fa094af27b27c12f012fcf99807ed2327cf3ffc",
+        "effective_scope": "Governance action 2025-09-22 (p.3 Consent Agenda approval); no policy effective date or opening date"
+      },
+      "local_capture": {
+        "id": "ucf-board-minutes",
+        "url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/Minutes_09.22.25_BOT.pdf",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/Minutes_09.22.25_BOT.pdf",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "bytes": 207042,
+        "path": "/tmp/transfer-reconciliation.sklN2C/ucf-board-minutes.pdf",
+        "sha256": "174b3f17f320d12cc54e82419fa094af27b27c12f012fcf99807ed2327cf3ffc",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "context_only"
+    },
+    "ucf-board-agenda": {
+      "locator": "September 22, 2025 agenda and linked AESC materials",
+      "blind_review": {
+        "url": "https://bot.ucf.edu/meeting/september-22-2025-board-of-trustees-meeting/",
+        "publisher": "UCF Board of Trustees",
+        "authority_role": "context_only",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:50:11Z",
+        "linked_readable_pdf": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/AESC-Minutes_09.22.25_Draft.pdf",
+        "effective_scope": "Committee action 2025-09-22 (AESC-4 recommends approval of DirectConnect Consortium Agreement adding IRSC); attachment PDFs 403"
+      },
+      "local_capture": {
+        "id": "ucf-board-agenda",
+        "url": "https://bot.ucf.edu/meeting/september-22-2025-board-of-trustees-meeting/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://bot.ucf.edu/meeting/september-22-2025-board-of-trustees-meeting/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "bytes": 46758,
+        "path": "/tmp/transfer-reconciliation.sklN2C/ucf-board-agenda.html",
+        "sha256": "cb01f9911dc2ff80a48b90d13ad85be3b18f8e5d808e95e56ac46be011df714d",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "context_only"
+    },
+    "ucf-board-aesc-minutes": {
+      "locator": "Page 2, AESC-4 recommendation",
+      "blind_review": null,
+      "local_capture": {
+        "id": "ucf-board-aesc-minutes",
+        "url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/AESC-Minutes_09.22.25_Draft.pdf",
+        "status": 200,
+        "final_url": "https://bot.ucf.edu/wp-content/uploads/sites/31/2025/10/AESC-Minutes_09.22.25_Draft.pdf",
+        "http_date_utc": "Sun, 06 Dec 2026 05:57:21 GMT",
+        "bytes": 189743,
+        "path": "/tmp/transfer-reconciliation.sklN2C/ucf-board-aesc-minutes.pdf",
+        "sha256": "3bc2fcba53f5ec50e958d73df25072c295df92da2c39d405486b27b3136fe550",
+        "observed_at_utc": "2026-12-06T05:57:21+00:00",
+        "reuse": "Local analysis only; redistribution permission not established"
+      },
+      "reconciled_role": "context_only"
+    },
+    "irsc-launch": {
+      "locator": "September 29, 2025 release, opening paragraph",
+      "blind_review": {
+        "url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/",
+        "publisher": "Indian River State College News",
+        "authority_role": "context_only",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:49:57Z",
+        "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+        "effective_scope": "Press release dated 2025-09-29; announces launch; conflicts with irsc-current Legal Note and ucf-list on A.S. eligibility; no effective admission term stated"
+      },
+      "local_capture": {
+        "id": "irsc-launch",
+        "url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://irsc.edu/news/indian-river-state-college-university-of-central-florida-partner-to-establish-transfer-agreement/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "bytes": 457685,
+        "path": "/tmp/transfer-reconciliation.sklN2C/irsc-launch.html",
+        "sha256": "c62fa22b1d9419d23426c024810b917aa482db1e7011520682ed77f1bf6fa6f5",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "context_only"
+    },
+    "ucf-spring-2025-partner-list": {
+      "locator": "February 27, 2025 event, Partner Colleges paragraph",
+      "blind_review": {
+        "url": "https://events.ucf.edu/event/3675708/directconnect-to-ucf-dual-enrolled-student-information-session/",
+        "publisher": "UCF Events (UCF Connect)",
+        "authority_role": "supporting",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:50:11Z",
+        "effective_scope": "Contemporaneous Spring 2025 event (2025-02-27) listing 6 partner colleges (excluding IRSC)"
+      },
+      "local_capture": {
+        "id": "ucf-spring-2025-partner-list",
+        "url": "https://events.ucf.edu/event/3675708/directconnect-to-ucf-dual-enrolled-student-information-session/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://events.ucf.edu/event/3675708/directconnect-to-ucf-dual-enrolled-student-information-session/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "bytes": 20571,
+        "path": "/tmp/transfer-reconciliation.sklN2C/ucf-spring-2025-partner-list.html",
+        "sha256": "32e0518a3e867521fc455b81797eff7637bb59a4782aba58dac3a57f5f8663dc",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "supporting"
+    },
+    "ucf-fall-2025-retrospective": {
+      "locator": "October 20, 2025 article, consortium expansion paragraph",
+      "blind_review": {
+        "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+        "publisher": "UCF News",
+        "authority_role": "context_only",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:50:00Z",
+        "sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+        "effective_scope": "Retrospective news article dated 2025-10-20; post-cutoff for 2025-09-22 and 2025-09-29"
+      },
+      "local_capture": {
+        "id": "ucf-fall-2025-retrospective",
+        "url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://www.ucf.edu/news/20-years-of-directconnect-to-ucf-making-college-possible-for-more-students/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "bytes": 108795,
+        "path": "/tmp/transfer-reconciliation.sklN2C/ucf-fall-2025-retrospective.html",
+        "sha256": "c16d52fa0b59de88629be3b694221af6ebb45da0341ca90ccbe16ce3762a8ea1",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "context_only"
+    },
+    "valencia-current": {
+      "locator": "DirectConnect to UCF catalog section, inaccessible",
+      "blind_review": {
+        "url": "https://catalog.valenciacollege.edu/articulationandtransferpathways/directconnecttoucf/",
+        "publisher": "Valencia College Catalog",
+        "authority_role": "inaccessible_waf_blocked",
+        "http_status": 202,
+        "observed_at_utc": "2026-12-06T05:49:56Z",
+        "effective_scope": "Unreadable via unauthenticated GET (AWS WAF challenge)"
+      },
+      "local_capture": {
+        "id": "valencia-current",
+        "url": "https://catalog.valenciacollege.edu/articulationandtransferpathways/directconnecttoucf/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 202,
+        "final_url": "https://catalog.valenciacollege.edu/articulationandtransferpathways/directconnecttoucf/",
+        "waf": "challenge",
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "unavailable_catalog"
+    },
+    "valencia-2025-26": {
+      "locator": "Older Catalogs index and 2025–26 link",
+      "blind_review": {
+        "url": "https://valenciacollege.edu/students/catalog/",
+        "publisher": "Valencia College",
+        "authority_role": "inaccessible_waf_blocked",
+        "http_status": 200,
+        "observed_at_utc": "2026-12-06T05:49:56Z",
+        "effective_scope": "Index page confirms 2025-2026 archive URL exists, but target archive (catalog.valenciacollege.edu/catalogarchives/2025-26/) returns HTTP 202 AWS WAF challenge"
+      },
+      "local_capture": {
+        "id": "valencia-2025-26",
+        "url": "https://valenciacollege.edu/students/catalog/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 200,
+        "final_url": "https://valenciacollege.edu/students/catalog/",
+        "waf": null,
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "bytes": 38744,
+        "path": "/tmp/transfer-reconciliation.sklN2C/valencia-2025-26.html",
+        "sha256": "c5acf055957615bcdb67a9292e4850544a77691c08c8980b6cf6353f3de58fac",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "archive_index_only"
+    },
+    "valencia-2025-26-archive": {
+      "locator": "2025–26 archive target, inaccessible",
+      "blind_review": {
+        "source_id": "valencia-2025-26-archive",
+        "url": "https://catalog.valenciacollege.edu/catalogarchives/2025-26/",
+        "http_status": 202,
+        "reason": "AWS WAF challenge (x-amzn-waf-action: challenge, 0 bytes)"
+      },
+      "local_capture": {
+        "id": "valencia-2025-26-archive",
+        "url": "https://catalog.valenciacollege.edu/catalogarchives/2025-26/",
+        "reuse": "Local analysis only; redistribution permission not established",
+        "status": 202,
+        "final_url": "https://catalog.valenciacollege.edu/catalogarchives/2025-26/",
+        "waf": "challenge",
+        "http_date_utc": "2026-12-06T05:56:54+00:00",
+        "observed_at_utc": "2026-12-06T05:56:54+00:00"
+      },
+      "reconciled_role": "unavailable_catalog"
+    },
+    "ucf-board-agenda-aesc4-attachments": {
+      "locator": "AESC-4 cover memo and Attachment A, inaccessible in blind review",
+      "blind_review": {
+        "source_id": "ucf-board-agenda-aesc4-attachments",
+        "url": "https://public.onboardmeetings.com/Meeting/1ZgaQKDYjeXM9wqgBpXrAnQlSAfX3eiRI6THpfNCIGEA/...",
+        "http_status": 403,
+        "reason": "HTTP 403 Forbidden on AESC-4 Cover Memo and Attachment A PDF endpoints"
+      },
+      "local_capture": null,
+      "reconciled_role": "unavailable_agreement_material"
+    }
+  },
+  "cases": [
+    {
+      "id": "p01",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "conditional",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective specifically for Fall 2026 transition period",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Transition review",
+      "reason": "Fall 2026 transition clause supports discretionary review of the selected Physics II with lab check when the other prerequisites are complete.",
+      "evidence_gate": "verified_retrospective",
+      "scored": true
+    },
+    {
+      "id": "p02",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective Spring 2027 application term onward",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Selected check not met",
+      "reason": "The stated Spring 2027 application-term rule requires Physics II with lab before transfer. The case lacks it.",
+      "evidence_gate": "verified_retrospective",
+      "scored": true
+    },
+    {
+      "id": "p03",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective Fall 2026",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Selected check not met",
+      "reason": "The record lacks both Physics II with lab and other prerequisites, so the Fall flexibility condition is unmet.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p04",
+      "blind_bucket": "verified_policy_directed_unknown",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective Fall 2026",
+      "reconciled_disposition": "policy_directed_unknown",
+      "reconciled_label": "Insufficient evidence",
+      "reason": "The Fall flexibility condition depends on other prerequisite completion, which is unstated.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p05",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "eligible_for_consideration",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective Spring 2027 onward",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Selected check met",
+      "reason": "Stipulated Physics II with lab satisfies this selected check. Overall eligibility requires other evidence.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p06",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "eligible_for_consideration",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; course-prereq satisfaction is invariant across all published term regimes (pre-Fall 2026, Fall 2026, Spring 2027+)",
+      "reconciled_disposition": "provenance_limited",
+      "reconciled_label": null,
+      "reason": "A complete course fact can satisfy each named regime separately. With no supplied term, no version or controlling clause can be selected. Reject the blind term-invariant eligibility label.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p07",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "ucf-spring-2025-partner-list",
+        "ucf-board-agenda",
+        "ucf-board-minutes",
+        "ucf-fall-2025-retrospective"
+      ],
+      "additional_source_ids": [
+        "ucf-board-aesc-minutes"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06; contemporaneous Spring 2025 partner list dated 2025-02-27 and BOT addition dated 2025-09-22",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "IRSC absent from documented Spring 2025 partner scope",
+      "reason": "The February UCF event lists six partners and the later expansion records identify IRSC as the addition. Historical inference from converging evidence. An operative Spring agreement is missing, and the event-list citation is absent from the decision registry.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p08",
+      "blind_bucket": "unverified_provenance_limited",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "ucf-board-minutes",
+        "ucf-board-agenda",
+        "irsc-launch",
+        "ucf-fall-2025-retrospective"
+      ],
+      "additional_source_ids": [
+        "ucf-board-aesc-minutes",
+        "ucf-board-agenda-aesc4-attachments"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06; BOT approval 2025-09-22 and IRSC launch 2025-09-29 occurred mid-Fall 2025; no accessible controlling policy states Fall 2025 admission-term coverage",
+      "reconciled_disposition": "provenance_limited",
+      "reconciled_label": null,
+      "reason": "September governance approval, launch and the October membership retrospective leave Fall 2025 admission-term coverage unresolved. AESC-4 attachments were inaccessible in the blind review.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p09",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "eligible",
+      "blind_source_ids": [
+        "irsc-current",
+        "ucf-list"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current pages supporting dec-2026",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "General institution route documented under the current published rule",
+      "reason": "The current UCF partner list and IRSC Legal Note support an awarded IRSC A.A. for general UCF admission subject to policy. Undated pages fetched December 6 leave the December 3 snapshot unconfirmed.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p10",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "irsc-current",
+        "ucf-list",
+        "irsc-launch"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current pages supporting dec-2026",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Nonarticulated A.S. outside the current general route",
+      "reason": "The UCF rule requires articulation; the IRSC note corroborates the current limitation. The launch release used broader language. Undated current pages do not settle earlier policy.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p11",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "eligible",
+      "blind_source_ids": [
+        "ucf-list"
+      ],
+      "additional_source_ids": [
+        "valencia-current"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current page supporting dec-2026; valencia-current WAF-blocked (HTTP 202)",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Awarded Valencia A.A. qualifies under UCF’s currently published general rule",
+      "reason": "UCF lists Valencia and accepts an earned A.A. under university policy. The Valencia catalog citation used by the evaluator remains unverified.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p12",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "eligible",
+      "blind_source_ids": [
+        "ucf-list"
+      ],
+      "additional_source_ids": [
+        "valencia-current"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current page supporting dec-2026; valencia-current WAF-blocked (HTTP 202)",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Stipulated articulated Valencia A.S. qualifies under UCF’s currently published general rule",
+      "reason": "UCF accepts the stipulated award type from partners. Valencia catalog access is blocked; actual program offerings and articulation have not been established.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p13",
+      "blind_bucket": "verified_policy_directed_unknown",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "ucf-list"
+      ],
+      "additional_source_ids": [
+        "valencia-current"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; valencia-current WAF-blocked (HTTP 202)",
+      "reconciled_disposition": "policy_directed_unknown",
+      "reconciled_label": "Credential evidence insufficient under the currently published UCF rule",
+      "reason": "The missing award type prevents applying the general rule. The Valencia catalog citation remains unverified.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p14",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "eligible_for_consideration",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective Fall 2026",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Selected check met",
+      "reason": "Stipulated Physics II with lab satisfies the selected Fall check. The Fall clause still controls the evaluation, even if a later version yields the same status.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p15",
+      "blind_bucket": "verified_policy_directed_unknown",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective Fall 2026",
+      "reconciled_disposition": "policy_directed_unknown",
+      "reconciled_label": "Insufficient evidence",
+      "reason": "Fall status cannot be resolved between completed Physics II and a possible transition referral.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p16",
+      "blind_bucket": "verified_policy_directed_unknown",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective Spring 2027 onward",
+      "reconciled_disposition": "policy_directed_unknown",
+      "reconciled_label": "Insufficient evidence",
+      "reason": "The Spring application-term clause requires Physics II with lab; completion is unknown.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p17",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "eligible_for_consideration",
+      "blind_source_ids": [
+        "uf-clas-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; effective Spring 2027 onward (covers Summer 2027)",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Selected coursework complete under the published Spring-forward reading",
+      "reason": "The page describes the new requirement from the Spring 2027 application term and accepts summer applications. Applying it to this summer token is an inference; Summer 2027 has no local modeled version or dedicated term confirmation.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p18",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "uf-engineering-cs"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:33Z; undated current policy with no Fall 2026 transition exception",
+      "reconciled_disposition": "provenance_limited",
+      "reconciled_label": null,
+      "reason": "Current Engineering policy requires calculus Physics II and lab before matriculation, unlike the CLAS transition. The undated Engineering page cannot establish its Fall 2026 applicability; the evaluator also skips this lane.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p19",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "irsc-current",
+        "ucf-list",
+        "irsc-launch"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current page supporting dec-2026",
+      "reconciled_disposition": "conflicting_evidence",
+      "reconciled_label": null,
+      "reason": "UCF generally accepts articulated A.S. awards; IRSC says it currently offers none, while its launch language included prior awards broadly. The stipulated awarded credential has no award date or documented articulation. The current offerings statement cannot adjudicate historic awards.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p20",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "irsc-current",
+        "ucf-list"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current pages supporting dec-2026",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "No earned credential for the current general route",
+      "reason": "The current UCF FAQ and IRSC Legal Note both require a qualifying awarded degree. Earlier snapshot remains unconfirmed.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p21",
+      "blind_bucket": "verified_policy_directed_unknown",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "irsc-current",
+        "ucf-list"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current pages supporting dec-2026",
+      "reconciled_disposition": "policy_directed_unknown",
+      "reconciled_label": "Award type insufficient under the currently published rule",
+      "reason": "Award type is missing. The current IRSC note and UCF FAQ establish the award gate, with historical A.S. qualification still unresolved.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p22",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "ucf-list"
+      ],
+      "additional_source_ids": [
+        "valencia-current"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; valencia-current WAF-blocked (HTTP 202)",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Nonarticulated A.S. outside UCF’s current general rule",
+      "reason": "The UCF rule limits A.S. acceptance to articulated awards. The evaluator’s Valencia catalog citation remains unverified.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p23",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "ucf-list"
+      ],
+      "additional_source_ids": [
+        "valencia-current"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; valencia-current WAF-blocked (HTTP 202)",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "No earned credential for the current general route",
+      "reason": "UCF requires an awarded degree. The evaluator’s Valencia catalog citation remains unverified.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p24",
+      "blind_bucket": "unverified_provenance_limited",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "valencia-2025-26",
+        "valencia-current"
+      ],
+      "additional_source_ids": [
+        "valencia-2025-26-archive",
+        "ucf-spring-2025-partner-list",
+        "ucf-fall-2025-retrospective"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:56Z; target term fall-2025",
+      "reconciled_disposition": "provenance_limited",
+      "reconciled_label": null,
+      "reason": "The current catalog and 2025–26 archive failed at WAF; the archive index establishes a link only. February and October UCF materials support continuity without establishing the archived credential rule.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p25",
+      "blind_bucket": "unverified_provenance_limited",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "ucf-board-minutes",
+        "ucf-board-agenda"
+      ],
+      "additional_source_ids": [
+        "ucf-board-aesc-minutes",
+        "ucf-board-agenda-aesc4-attachments"
+      ],
+      "post_cutoff_exclusions": [
+        "irsc-launch",
+        "ucf-fall-2025-retrospective",
+        "irsc-current",
+        "ucf-list"
+      ],
+      "blind_observation_vs_term": "Observed 2026-12-06; evaluation_date=2025-09-22; post-cutoff sources (irsc-launch 2025-09-29, ucf-fall-2025-retrospective 2025-10-20, undated dec-2026 pages) excluded",
+      "reconciled_disposition": "provenance_limited",
+      "reconciled_label": null,
+      "reason": "September 22 board action is a governance event. Minutes retrieved later do not establish same-day public availability, signed execution, opening or admission-term applicability. September 29 launch, October retrospective and undated current pages cannot establish evidence available by this cutoff.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p26",
+      "blind_bucket": "unverified_provenance_limited",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "irsc-launch"
+      ],
+      "additional_source_ids": [
+        "ucf-board-aesc-minutes",
+        "ucf-board-agenda-aesc4-attachments"
+      ],
+      "post_cutoff_exclusions": [
+        "ucf-fall-2025-retrospective",
+        "irsc-current",
+        "ucf-list"
+      ],
+      "blind_observation_vs_term": "Observed 2026-12-06; evaluation_date=2025-09-29; post-cutoff sources (ucf-fall-2025-retrospective 2025-10-20, undated dec-2026 pages) excluded",
+      "reconciled_disposition": "provenance_limited",
+      "reconciled_label": null,
+      "reason": "September 29 launch is dated context about public opening, with no operative Fall 2025 admission term. The October retrospective and undated current pages are excluded from this cutoff.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p27",
+      "blind_bucket": "verified_policy_directed_unknown",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "irsc-current",
+        "ucf-list"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current pages supporting dec-2026",
+      "reconciled_disposition": "policy_directed_unknown",
+      "reconciled_label": "Limited-access result unresolved under the current published rule",
+      "reason": "IRSC’s additional-requirements caveat and UCF’s general guarantee leave the program result open. Stage is unsupported by the decision evaluator; undated pages leave the December 3 snapshot unconfirmed.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p28",
+      "blind_bucket": "verified_policy_directed_unknown",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "ucf-list"
+      ],
+      "additional_source_ids": [
+        "valencia-current"
+      ],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; valencia-current WAF-blocked (HTTP 202)",
+      "reconciled_disposition": "policy_directed_unknown",
+      "reconciled_label": "Limited-access result unresolved under the current published rule",
+      "reason": "The UCF FAQ describes university admission subject to policy; it supplies no limited-access decision. Valencia’s catalog remains inaccessible and the evaluator skips this stage.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p29",
+      "blind_bucket": "verified_determinate",
+      "blind_label": "ineligible",
+      "blind_source_ids": [
+        "ucf-list"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current page supporting dec-2026",
+      "reconciled_disposition": "determinate",
+      "reconciled_label": "Santa Fe absent from the currently documented partner list",
+      "reason": "UCF lists seven named partners without Santa Fe. This supports the documented-list finding and cannot rule out other routes. Local unsupported-scope abstention is a distinct status from blind ineligible.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    },
+    {
+      "id": "p30",
+      "blind_bucket": "verified_policy_directed_unknown",
+      "blind_label": "unknown",
+      "blind_source_ids": [
+        "ucf-list"
+      ],
+      "additional_source_ids": [],
+      "post_cutoff_exclusions": [],
+      "blind_observation_vs_term": "Observed 2026-12-06T05:49:43Z; undated current page supporting dec-2026",
+      "reconciled_disposition": "policy_directed_unknown",
+      "reconciled_label": "Sending institution evidence insufficient under the current UCF rule",
+      "reason": "Partner status cannot be checked with a missing origin. Local unsupported-scope abstention is distinct from source-directed missing applicant evidence.",
+      "evidence_gate": "outside_priority_pair",
+      "scored": false
+    }
+  ]
+}

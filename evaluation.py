@@ -81,7 +81,9 @@ def independent_review(pending, regressions, label_bundle, manifest_bytes):
             skipped = None
         label = labels.get(case_id)
         outputs = None
+        scope_sensitive = False
         if skipped is None:
+            scope_sensitive = lane == "directconnect" and inputs["origin"] not in {"irsc", "valencia"}
             outputs = {}
             for method in METHODS:
                 answer = versions.audit(inputs, latest=method == "latest_only")
@@ -92,15 +94,14 @@ def independent_review(pending, regressions, label_bundle, manifest_bytes):
                     "status": status,
                     "cited_sources": focus["sources"],
                     "abstained": status in ABSTENTIONS,
-                    "out_of_scope_affirmative": (
-                        lane == "directconnect" and inputs["origin"] not in {"irsc", "valencia"}
-                        and status in POSITIVE_CHECKS
-                    ),
+                    "out_of_scope_affirmative": scope_sensitive and status in POSITIVE_CHECKS,
+                    "wrong_version_affirmative": answer["basis"] != inputs["term"] and status in POSITIVE_CHECKS,
                 }
                 outputs[method]["review_match"] = review_case(outputs[method], label) if label else None
         rows.append({
             "id": case_id, "input": inputs, "curated_regression_id": curated_id,
             "evidence_candidates": case["evidence_candidates"], "outputs": outputs,
+            "scope_sensitive": scope_sensitive,
             "skipped_reason": skipped, "verified_label": label,
         })
 
@@ -114,6 +115,8 @@ def independent_review(pending, regressions, label_bundle, manifest_bytes):
             "abstentions": abstentions,
             "coverage": {"numerator": len(outputs) - abstentions, "denominator": len(rows)},
             "out_of_scope_affirmatives": sum(output["out_of_scope_affirmative"] for output in outputs),
+            "scope_sensitive_evaluated": sum(row["scope_sensitive"] for row in rows),
+            "wrong_version_affirmatives": sum(output["wrong_version_affirmative"] for output in outputs),
             "exact_status_and_controlling_citations": sum(match["exact"] for match in matches) if matches else None,
             "unsupported_affirmatives": sum(match["unsupported_affirmative"] for match in matches) if matches else None,
         }
@@ -222,6 +225,7 @@ def report(label_bundle=None):
             "independent_scoring": "Scored counts use the intersection of evaluated and independently verified cases. Both verified metrics are null if this denominator is zero. An affirmative requires exact status and controlling citations; allowed context is optional.",
             "independent_observations": "Abstentions are observed evaluator outputs. Coverage counts all non-abstaining outputs over the 30 frozen inputs, including scope violations in the numerator and skipped cases only in the denominator. A transition referral is a distinct result.",
             "scope_violation": "DirectConnect affirmative for a missing or unsupported origin in the local decision model. This structural check is available before source verification.",
+            "wrong_version_affirmative": "Positive selected check or named route with an applied version different from the input term. This structural count uses all evaluated frozen cases and requires no reference labels.",
         },
     }
 

@@ -1,6 +1,28 @@
 # Transfer Pathway Auditor handoff
 
+## December 6 evidence reconciliation
+
+This isolated checkout verified `a249457ffbe137ac6e93a075ce17b56674a331ec` before advancing by detached checkout to its integrated descendant `87a44931f6fef78a79a9380deb3fdc4293207187`.
+
+- [Frozen input](docs/florida-blind-review-input-2026-12-03.json), [all 30 reconciliation dispositions and provenance](docs/florida-reconciliation-2026-12-06.json), [two-case scoring bundle](docs/florida-verified-labels-2026-12-06.json), and [measured report](docs/florida-evaluation-report.md).
+- The retained originals and transformed text are local to `/tmp/transfer-reconciliation.sklN2C/`. See `capture-metadata.json` for the original-byte hashes and replay locations. This directory is temporary. The committed reconciliation preserves provenance after local cleanup. The December 3 capture vault was outside this pass. The December 6 UF advising response matches the blind reviewer’s response hash and supports retrospective labeling for the two publisher-named terms.
+- p01 and p02 are the only evidence-gated and scored cases. They overlap curated inputs. The scoped and latest-only runs matched 2/2 and 1/2 on selected status and controlling citations, with 0/2 unsupported affirmatives each. The latest-only mismatch is a negative under the Spring clause applied to the Fall case.
+- Across the 25 evaluated cases, wrong-version affirmatives were 0/25 versus 6/25. Out-of-scope affirmatives were 0/25 for both and 0/2 on p29/p30 for both. Abstentions were 11/25 versus 6/25, and coverage was 14/30 versus 19/30. p18 and p25–p28 were skipped by the evaluator. The other 23 unscored cases have outputs and no gated labels. The reconciliation records excluded rows individually, including missing-term p06, contradictory p19, inaccessible Valencia catalogs and the unresolved IRSC rollout term.
+
+| Command | Observed result |
+| --- | --- |
+| `python3 -B -m unittest discover -s tests -v -k frozen_structural` | Failed on the missing metric before implementation. Passed after the reporting change. |
+| `python3 -B -m unittest discover -s tests -v` | 44 tests passed. |
+| `python3 -B showcase/export.py --check` and `node showcase/test.mjs` | Export fresh and UI state smoke passed. |
+| `python3 -B app.py florida-clas-pair`, `florida-versions`, `florida-retrieval`, `florida`, and term-specific checks | Exit zero. Pair gives Fall transition and Spring check not met with separate citations. |
+| `python3 -B evaluation.py --verified-labels docs/florida-verified-labels-2026-12-06.json` | Exit zero. Saved `evaluation-reconciled.json` SHA-256 `27027a832147f794fbe68663563885163bf4ab622bee8d49d875f1b3e562092b`. Canonical label-bundle hash `68298203c945d840d3e744bd8957d93cf776fe564c219c9e498e516f69a3bdc6`. |
+| `python3 -B evaluation.py` and `git diff --check a249457` | Label-free run reproduced both structural metrics with null independent scores. Whitespace checks passed. |
+
+Local verdict is pass for the narrow retrospective pair and metric regression. For fresh review, check the two clause locators, compare the stored original hash against the manifest and the blind record, reproduce both CLI reports, and confirm that the subset disclosure matches the gate and the five skips.
+
 ## Florida pair and evaluation integration
+
+Historical pre-reconciliation integration record.
 
 Integration task `1919f938-1059-4692-b57f-33711423e788` verified detached HEAD at `a249457ffbe137ac6e93a075ce17b56674a331ec` in `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-94fe5d70-c0ecc077bdfa8071`. The two selected diffs had disjoint paths and passed whitespace checks. The baseline passed 28 tests.
 

@@ -1,0 +1,29 @@
+{
+  "manifest_sha256": "8a8c1abeebcbca656eaec3f79330f3f93007fd2ef2c858810b72677fc2f57b1c",
+  "reviewed_on": "2026-12-06",
+  "scope": "Retrospective selected-check benchmark for two hypothetical UF CLAS cases under expressly named terms, using December 6 observations.",
+  "verified_cases": {
+    "p01": {
+      "expected_status": "Transition review",
+      "controlling_sources": [
+        "uf-clas-cs-transition"
+      ],
+      "context_sources": [],
+      "evidence_refs": [
+        "docs/florida-reconciliation-2026-12-06.json#p01",
+        "/tmp/transfer-reconciliation.sklN2C/uf-clas-cs.html#computer-science"
+      ]
+    },
+    "p02": {
+      "expected_status": "Selected check not met",
+      "controlling_sources": [
+        "uf-clas-cs-required"
+      ],
+      "context_sources": [],
+      "evidence_refs": [
+        "docs/florida-reconciliation-2026-12-06.json#p02",
+        "/tmp/transfer-reconciliation.sklN2C/uf-clas-cs.html#computer-science"
+      ]
+    }
+  }
+}
