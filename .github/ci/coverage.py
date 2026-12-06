@@ -11,6 +11,7 @@ PRODUCT_PATHS = (
     "app.py",
     "audit.py",
     "copilot/agent.py",
+    "copilot/ask.py",
     "copilot/course_eval.py",
     "copilot/ollama.py",
     "copilot/retrieval.py",

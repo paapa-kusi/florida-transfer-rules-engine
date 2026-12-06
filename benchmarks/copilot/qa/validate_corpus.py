@@ -24,12 +24,16 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def records(path):
-    rows = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()]
+def decode_records(raw, name, *, decoder=json.loads):
+    rows = [decoder(line) for line in raw.splitlines()]
     indexed = {row['id']: row for row in rows}
-    require(rows and len(rows) == len(indexed), f'Duplicate or missing IDs in {path.name}')
-    require(all(isinstance(key, str) and key for key in indexed), f'Invalid ID in {path.name}')
+    require(rows and len(rows) == len(indexed), f'Duplicate or missing IDs in {name}')
+    require(all(isinstance(key, str) and key for key in indexed), f'Invalid ID in {name}')
     return indexed
+
+
+def records(path):
+    return decode_records(path.read_bytes(), path.name)
 
 
 def validate_manifest(root, manifest):
@@ -141,17 +145,21 @@ def validate_year_split(year, questions):
     validate_embargo([questions[item] for item in year['embargoed']], holdout, cutoff)
 
 
+def validate_indexed(manifest, sources, questions, clauses):
+    validate_sources(sources, manifest['frozen_on'])
+    validate_clauses(clauses, sources)
+    validate_questions(questions, sources)
+    validate_partition(manifest['source_family'], ('development', 'holdout'), questions)
+    validate_year_split(manifest['year'], questions)
+
+
 def validate(root):
     manifest = json.loads((root / 'split_manifest.json').read_text(encoding='utf-8'))
     validate_manifest(root, manifest)
     sources = records(root / 'sources.jsonl')
     questions = records(root / 'questions.jsonl')
     clauses = records(root / 'evidence.jsonl')
-    validate_sources(sources, manifest['frozen_on'])
-    validate_clauses(clauses, sources)
-    validate_questions(questions, sources)
-    validate_partition(manifest['source_family'], ('development', 'holdout'), questions)
-    validate_year_split(manifest['year'], questions)
+    validate_indexed(manifest, sources, questions, clauses)
     print(f'Validated {len(questions)} questions, {len(sources)} sources, {len(clauses)} evidence clauses')
 
 

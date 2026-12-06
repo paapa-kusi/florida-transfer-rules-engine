@@ -31,7 +31,7 @@ Intervals describe the individual rows and do not adjust for related questions s
 
 The pilot covers four public universities and does not measure performance at smaller receiving institutions or for private, international, or military credit. Some cases draw from curriculum rules or deliberately ask about missing evidence. Count these separately from paraphrases of published questions. The exact runtime retrieves only known program and catalog-year metadata. The pilot evidence includes undated policy materials and is available for page retrieval experiments rather than authority for a past catalog. Historical decisions require the matching edition or capture.
 
-The course equivalency benchmark has no admitted corpus, explicit negatives, or trained model. The QA holdout has no verified end-to-end scores. A comparison with frontier services, an advisor audit, and analysis by institution or program are pending.
+The course equivalency benchmark has no admitted corpus, explicit negatives, or trained model. The [pilot holdout](qa-retrieval-holdout.md) measures retrieval only and has no verified end-to-end scores. A comparison with frontier services, an advisor audit, and analysis by institution or program are pending.
 
 ## Local generation pilot
 

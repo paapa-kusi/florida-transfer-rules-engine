@@ -23,8 +23,8 @@ async function inspect(page, label) {
 }
 
 async function verifyDevelopmentResults(page, width) {
-  await page.getByRole("link", { name: "See development results" }).click();
-  const retrieval = page.getByRole("table", { name: "Source-page retrieval" });
+  await page.getByRole("link", { name: "See pilot results" }).click();
+  const retrieval = page.getByRole("table", { name: "Development source-page retrieval" });
   await page.getByText(/29 development questions across 68 passages.*nomic-embed-text:v1.5/).waitFor();
   await retrieval.getByRole("row", { name: /BM25.*20\/29.*27\/29/ }).waitFor();
   await retrieval.getByRole("row", { name: /Nomic embeddings.*25\/29.*29\/29/ }).waitFor();
@@ -34,6 +34,10 @@ async function verifyDevelopmentResults(page, width) {
   await generation.getByRole("row", { name: /Closed book.*1\/8.*17\.792 s.*23\.992 s/ }).waitFor();
   await generation.getByRole("row", { name: /Naive RAG.*3\/8.*22\.921 s.*27\.648 s/ }).waitFor();
   await page.getByText("Claim accuracy, safety, and citation precision are unmeasured.", { exact: true }).waitFor();
+  const holdout = page.getByRole("table", { name: "Held-out source-page retrieval" });
+  await holdout.getByRole("row", { name: /BM25.*29\/37.*35\/37/ }).waitFor();
+  await holdout.getByRole("row", { name: /Nomic embeddings.*31\/37.*35\/37/ }).waitFor();
+  await page.getByText("These counts measure source-page retrieval. Held-out answer accuracy and safety remain unmeasured.").waitFor();
   await inspect(page, `${width}-development`);
 }
 

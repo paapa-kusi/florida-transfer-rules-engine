@@ -177,3 +177,5 @@ h3 { margin: 0; font: normal 1.3rem/1.2 Georgia, serif; }
   .passage summary { gap: .45rem; padding-inline: .85rem; }
   .passage-body { padding-inline: .85rem; }
 }
+
+.holdout { margin-top: 1.25rem; }

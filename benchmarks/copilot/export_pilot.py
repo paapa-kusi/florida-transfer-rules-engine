@@ -85,6 +85,13 @@ def development_results():
     }
 
 
+def heldout_retrieval():
+    report = json.loads((REPORTS / "qa-retrieval-holdout.json").read_text(encoding="utf-8"))
+    if report["split"] != "source_family.holdout":
+        raise ValueError("The release requires the primary held-out retrieval cohort")
+    return {key: report[key] for key in ("case_count", "bootstrap", "hit_at_1", "hit_at_5")}
+
+
 def bundle():
     sources = {row["id"]: row for row in rows("sources")}
     passages = {
@@ -98,6 +105,7 @@ def bundle():
         "sources": {key: public_source(row) for key, row in sources.items()},
         "passages": [passages[passage_id] for passage_id in ordered],
         "development": development_results(),
+        "holdout_retrieval": heldout_retrieval(),
     }
 
 

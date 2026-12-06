@@ -21,3 +21,9 @@ Transfer Copilot will help Florida transfer students distinguish published credi
 - Use free local models first. Frontier comparison requires an approved account and budget. Holdout results, pilot outcomes and estimated inference costs are reported separately.
 
 The proposed repository name is `transfer-copilot`. The current repository remains the release target pending owner approval for a rename.
+
+## Local typed entry point
+
+Run `python3 -B -m copilot.ask PATH_TO_TYPED_FACT.json` to try the narrow policy flow with the pinned local Qwen2.5 Coder model and an existing Ollama service. The command uses the typed file's institution scope, subject, term kind and requested term. It offers observed clauses for that subject to the model. The verifier decides the typed question first, and the renderer releases its decision only when the offered evidence covers every controlling clause and the proposal selects one. Unsupported cases abstain without freeform policy text.
+
+The local engineering smoke used a clearly fictional UF CLAS fact with the Physics II lab missing. It returned the scoped `NOT_MET` decision with two controlling citations. The interface accepts structured facts only. Natural-language interpretation and finding a student's catalog-year entitlement are outside that check.
