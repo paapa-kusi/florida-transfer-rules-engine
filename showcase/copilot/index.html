@@ -127,6 +127,19 @@
         <a href="https://github.com/paapa-kusi/florida-transfer-rules-engine/blob/main/docs/copilot/qa-retrieval-holdout.md">Read the held-out retrieval report</a>
         <p>These counts measure source-page retrieval. Held-out answer accuracy and safety remain unmeasured.</p>
       </div>
+      <div class="panel holdout">
+        <h3 id="baseline-title">Held-out response disposition</h3>
+        <p id="baseline-cohort"></p>
+        <table aria-labelledby="baseline-title">
+          <thead><tr><th scope="col">Method</th><th scope="col">Disposition matches</th><th scope="col">Abstained</th><th scope="col">Latency</th></tr></thead>
+          <tbody>
+            <tr data-method="closed_book"><th scope="row">Closed book</th></tr>
+            <tr data-method="naive_rag"><th scope="row">Naive RAG</th></tr>
+          </tbody>
+        </table>
+        <p>Results assess the declared response state. Claim accuracy, safety, and citation precision are unmeasured.</p>
+        <a href="https://github.com/paapa-kusi/florida-transfer-rules-engine/blob/main/docs/copilot/qa-baseline-holdout.md">Read the local baseline report</a>
+      </div>
     </section>
   </main>
   <template id="passage-template">

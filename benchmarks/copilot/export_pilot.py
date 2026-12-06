@@ -92,6 +92,25 @@ def heldout_retrieval():
     return {key: report[key] for key in ("case_count", "bootstrap", "hit_at_1", "hit_at_5")}
 
 
+def heldout_generation():
+    report = json.loads((REPORTS / "qa-baseline-holdout.json").read_text(encoding="utf-8"))
+    run = report["run"]
+    if run["split"] != "source_family.holdout" or run["case_count"] != report["paired_disposition_matches"]["n"]:
+        raise ValueError("The release requires aligned held-out baseline results")
+    fields = ("disposition_match", "abstention_rate")
+    return {
+        "model": run["model"],
+        "case_count": run["case_count"],
+        "methods": {
+            name: {
+                **{metric: report["metrics"][metric][name] for metric in fields},
+                "latency": result["latency_seconds"],
+            }
+            for name, result in report["methods"].items()
+        },
+    }
+
+
 def bundle():
     sources = {row["id"]: row for row in rows("sources")}
     passages = {
@@ -106,6 +125,7 @@ def bundle():
         "passages": [passages[passage_id] for passage_id in ordered],
         "development": development_results(),
         "holdout_retrieval": heldout_retrieval(),
+        "holdout_generation": heldout_generation(),
     }
 
 

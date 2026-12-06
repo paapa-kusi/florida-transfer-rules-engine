@@ -2,11 +2,11 @@
 
 The frozen 37-question public pilot measured retrieval from the same 68 evidence clauses for three rankers. Nomic embeddings and hybrid fusion each retrieved the expected page on two more questions than BM25 at rank one. All three methods hit 35 of 37 at rank five, with different misses. [Aggregate score](qa-retrieval-holdout.json)
 
-| Method | Hit@1 | Hit@5 |
-| --- | ---: | ---: |
-| BM25 | 29/37 | 35/37 |
-| Nomic embeddings | 31/37 | 35/37 |
-| Hybrid fusion | 31/37 | 35/37 |
+| Method | Hit@1 | Marginal 95% interval | Hit@5 | Marginal 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 | 29/37 | [59.4%, 93.5%] | 35/37 | [87.1%, 100.0%] |
+| Nomic embeddings | 31/37 | [71.9%, 97.0%] | 35/37 | [88.0%, 100.0%] |
+| Hybrid fusion | 31/37 | [65.4%, 97.0%] | 35/37 | [79.3%, 100.0%] |
 
 A hit requires one of the independently adjudicated reference source pages in the first one or five ranked clauses. A clause inherits its page from the frozen corpus. Multiple clauses from a single page occupy their original ranks. For cases with multiple reference pages, a match on any page counts. These measurements cover page retrieval. Claim support, evidence sufficiency, answer correctness, and answer safety require separate assessment.
 
@@ -19,7 +19,7 @@ A hit requires one of the independently adjudicated reference source pages in th
 | 5 | BM25 vs. hybrid | 1 | 1 | 0.0 | [−9.7, +6.5] |
 | 5 | Nomic vs. hybrid | 1 | 1 | 0.0 | [−10.0, +5.9] |
 
-The paired percentile bootstrap drew 10,000 samples from seven connected components of the documented question source groups, resampling each component with its cases and all three methods together. Rates weight individual questions within each draw. Cluster sizes ranged from one to eleven questions. Every interval includes zero, and the small number of source groups limits precision.
+Both tables use the same 10,000 bootstrap draws (seed `20261206`). Each draw sampled seven connected components of the documented question source groups with replacement, carrying along all questions and their results for all three methods. Components ranged from one to eleven questions. Each draw's hit rate divides total hits by total sampled questions, counting repeated questions with their component multiplicity. The marginal intervals use the 2.5th and 97.5th percentiles of each method's hit rates. The paired intervals use the same percentiles of the within-draw differences. All paired intervals include zero. The seven source components limit precision.
 
 ## Review and replay
 

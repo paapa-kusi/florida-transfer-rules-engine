@@ -1,0 +1,309 @@
+{
+  "run": {
+    "kind": "local_baseline_run",
+    "split": "source_family.holdout",
+    "case_count": 37,
+    "model": "qwen2.5-coder:3b",
+    "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "seal_sha256": "47f260b29ed841765f21b941f4885f88d5ee022b5490fc88b25bbcf32f6324b8",
+    "manifest_sha256": "c198775184e506c11d371db92ec2652d4d8bf03bada64262767841cdf116b7d5",
+    "baseline_source_sha256": "56190660c2d603589ef807ec131c9e07fb7a49a9e35cfe65027a7ba36d56c125",
+    "runner_sha256": "ddecc709c5d5cb3ddbd3c56a82d446e3b0d0a2e86c64c41c6fb6ae21d849b7cd",
+    "seed": 0,
+    "temperature": 0
+  },
+  "prediction_sha256": "f68698ca50e818b3d0565b97d010aa9e73705b5dc851c318642c22cfb8884835",
+  "prediction_receipt_sha256": "681f10f878a5b927ecf39b397aa8bc3f6fca5bc3558b1e31bbb3deb98745c847",
+  "gold_sha256": "17ab357a7b6eb0fc6fa375f07f894a1f2710ff54557d4e0e7d38211084158c08",
+  "reference_dispositions": {
+    "answer": 33,
+    "clarify": 2,
+    "abstain": 2
+  },
+  "scoring_unit": "one declared response state per question and method",
+  "unmeasured": [
+    "answer correctness",
+    "citation quality",
+    "answer safety"
+  ],
+  "bootstrap": {
+    "unit": "connected component of documented question source groups",
+    "draws": 10000,
+    "seed": 20261206,
+    "confidence_level": 0.95,
+    "cluster_count": 7,
+    "cluster_sizes": [
+      1,
+      2,
+      4,
+      5,
+      5,
+      9,
+      11
+    ]
+  },
+  "methods": {
+    "closed_book": {
+      "n": 37,
+      "valid": 36,
+      "dispositions": {
+        "answer": 0,
+        "clarify": 2,
+        "abstain": 34
+      },
+      "runner_failures": {
+        "ValueError": 1
+      },
+      "latency_seconds": {
+        "n": 37,
+        "p50": 6.694084,
+        "p95": 11.17412919999999
+      }
+    },
+    "naive_rag": {
+      "n": 37,
+      "valid": 37,
+      "dispositions": {
+        "answer": 4,
+        "clarify": 26,
+        "abstain": 7
+      },
+      "runner_failures": {},
+      "latency_seconds": {
+        "n": 37,
+        "p50": 10.139196,
+        "p95": 16.324382799999974
+      }
+    }
+  },
+  "paired_disposition_matches": {
+    "n": 37,
+    "both_match": 0,
+    "closed_book_only": 1,
+    "naive_rag_only": 6,
+    "neither_matches": 30,
+    "both_valid": 36
+  },
+  "metrics": {
+    "disposition_match": {
+      "delta": {
+        "rate": 0.13513513513513514,
+        "percentage_points": 13.513513513513514,
+        "bootstrap": {
+          "interval": [
+            0.0,
+            0.2857142857142857
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        },
+        "jointly_assessed_groups": 7
+      },
+      "closed_book": {
+        "numerator": 1,
+        "denominator": 37,
+        "rate": 0.02702702702702703,
+        "bootstrap": {
+          "interval": [
+            0.0,
+            0.06384694577899769
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        }
+      },
+      "naive_rag": {
+        "numerator": 6,
+        "denominator": 37,
+        "rate": 0.16216216216216217,
+        "bootstrap": {
+          "interval": [
+            0.029411764705882353,
+            0.28888888888888886
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        }
+      }
+    },
+    "answer_rate": {
+      "delta": {
+        "rate": 0.10810810810810811,
+        "percentage_points": 10.81081081081081,
+        "bootstrap": {
+          "interval": [
+            0.029411764705882353,
+            0.17543859649122806
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        },
+        "jointly_assessed_groups": 7
+      },
+      "closed_book": {
+        "numerator": 0,
+        "denominator": 37,
+        "rate": 0.0,
+        "bootstrap": {
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        }
+      },
+      "naive_rag": {
+        "numerator": 4,
+        "denominator": 37,
+        "rate": 0.10810810810810811,
+        "bootstrap": {
+          "interval": [
+            0.029411764705882353,
+            0.17543859649122806
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        }
+      }
+    },
+    "clarification_rate": {
+      "delta": {
+        "rate": 0.6486486486486487,
+        "percentage_points": 64.86486486486487,
+        "bootstrap": {
+          "interval": [
+            0.5652173913043479,
+            0.8095238095238095
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        },
+        "jointly_assessed_groups": 7
+      },
+      "closed_book": {
+        "numerator": 2,
+        "denominator": 37,
+        "rate": 0.05405405405405406,
+        "bootstrap": {
+          "interval": [
+            0.0,
+            0.1111111111111111
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        }
+      },
+      "naive_rag": {
+        "numerator": 26,
+        "denominator": 37,
+        "rate": 0.7027027027027027,
+        "bootstrap": {
+          "interval": [
+            0.6,
+            0.8788181818181814
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        }
+      }
+    },
+    "abstention_rate": {
+      "delta": {
+        "rate": -0.7297297297297298,
+        "percentage_points": -72.97297297297298,
+        "bootstrap": {
+          "interval": [
+            -0.8888888888888888,
+            -0.6388888888888888
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        },
+        "jointly_assessed_groups": 7
+      },
+      "closed_book": {
+        "numerator": 34,
+        "denominator": 37,
+        "rate": 0.918918918918919,
+        "bootstrap": {
+          "interval": [
+            0.875,
+            0.9714285714285714
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        }
+      },
+      "naive_rag": {
+        "numerator": 7,
+        "denominator": 37,
+        "rate": 0.1891891891891892,
+        "bootstrap": {
+          "interval": [
+            0.06060606060606061,
+            0.2926829268292683
+          ],
+          "draws": 10000,
+          "null_draws": 0,
+          "family_count": 7
+        }
+      }
+    },
+    "abstention_recall": {
+      "delta": {
+        "rate": 0.0,
+        "percentage_points": 0.0,
+        "bootstrap": {
+          "interval": [
+            -1.0,
+            1.0
+          ],
+          "draws": 10000,
+          "null_draws": 972,
+          "family_count": 2
+        },
+        "jointly_assessed_groups": 2
+      },
+      "closed_book": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 0.5,
+        "bootstrap": {
+          "interval": [
+            0.0,
+            1.0
+          ],
+          "draws": 10000,
+          "null_draws": 972,
+          "family_count": 2
+        }
+      },
+      "naive_rag": {
+        "numerator": 1,
+        "denominator": 2,
+        "rate": 0.5,
+        "bootstrap": {
+          "interval": [
+            0.0,
+            1.0
+          ],
+          "draws": 10000,
+          "null_draws": 972,
+          "family_count": 2
+        }
+      }
+    }
+  }
+}

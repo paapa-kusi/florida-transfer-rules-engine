@@ -19,6 +19,8 @@ The developer benchmark compares BM25, Nomic embeddings, and hybrid retrieval on
 
 On the frozen 37-question holdout, Nomic and hybrid each found a referenced source page at rank one on 31/37 questions, versus 29/37 for BM25. All three found one in the top five on 35/37. The paired 95% source-group intervals include zero. [Held-out retrieval report](docs/copilot/qa-retrieval-holdout.md)
 
+The local held-out generation comparison matched the reference response state on 1/37 questions closed-book and 6/37 with naive RAG. Neither arm has a human-adjudicated answer or safety score. [Local baseline report](docs/copilot/qa-baseline-holdout.md)
+
 ## Why
 
 The same coursework can meet different requirements across terms. A statewide transfer pathway, a named institution route, and a program prerequisite can also have different rules. A reviewer needs to see which question the tool answered, which clause governed it, and what evidence is still missing.
