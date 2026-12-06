@@ -90,6 +90,14 @@ class DefensiveInputs(unittest.TestCase):
         valid = tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, "2027-05", tp.Term(2027, "SPRING"))
         self.assertEqual(tp._award_state(irsc(award=valid)), "FUTURE")
 
+    def test_earlier_month_does_not_establish_a_stated_same_year_term(self):
+        award = tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, "2026-01", tp.Term(2026, "FALL"))
+        fact = irsc(observation_date=date(2026, 2, 1), award=award)
+        self.assertEqual(tp._award_state(fact), "UNKNOWN")
+        self.assertEqual(tp._award_state(replace(fact, observation_date=date(2027, 1, 1),
+                                                 evaluation_date=date(2027, 1, 1))),
+                         "AWARDED_BY_OBSERVATION")
+
     def test_course_list_controls_only_its_applicable_term(self):
         for edits in (
             dict(term_kind=tp.TermKind.APPLICATION, from_term=tp.Term(2028, "SPRING"), applies_onward=True),

@@ -859,10 +859,15 @@ def _award_state(fact):
         return "FUTURE"
     if award.status is not AwardStatus.AWARDED:
         return "UNKNOWN"
-    if award.award_term is not None and _after_date(award.award_term, fact.reference_date):
-        return "FUTURE"
+    reference = fact.reference_date
+    if award.award_term is not None:
+        if _after_date(award.award_term, reference):
+            return "FUTURE"
+        if award.award_term.year == reference.year:
+            # The registry has no academic calendar to place this term relative to the cutoff.
+            return "UNKNOWN"
     month = parse_month(award.award_month)
-    if month is not None and month < (fact.reference_date.year, fact.reference_date.month):
+    if month is not None and month < (reference.year, reference.month):
         return "AWARDED_BY_OBSERVATION"
     return "UNKNOWN"
 
