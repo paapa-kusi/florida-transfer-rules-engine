@@ -42,7 +42,7 @@ def replay_legacy_sources(entrypoint):
         for path in MIGRATED_LEGACY_SOURCES:
             (replay / path).write_bytes(pinned_source(PINNED_LEGACY_SOURCES, path))
         (replay / "scripts").mkdir()
-        for path in ("evaluation.py", "typed_policy.py", "typed_scoring.py",
+        for path in ("evaluation.py", "evidence.py", "typed_policy.py", "typed_scoring.py",
                      "scripts/florida_blind_results.py", "scripts/typed_policy_compare.py"):
             shutil.copyfile(ROOT / path, replay / path)
         return subprocess.run([sys.executable, "-B", entrypoint],

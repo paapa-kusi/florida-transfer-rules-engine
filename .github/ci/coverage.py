@@ -12,6 +12,7 @@ PRODUCT_PATHS = (
     "audit.py",
     "dev_adapter.py",
     "evaluation.py",
+    "evidence.py",
     "fixtures.py",
     "florida.py",
     "historical.py",

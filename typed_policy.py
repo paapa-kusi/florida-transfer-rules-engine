@@ -15,6 +15,8 @@ from enum import Enum
 from pathlib import Path
 from types import MappingProxyType
 
+from evidence import evidence_all, evidence_any
+
 REGISTRY_PATH = Path(__file__).parent / "policy/florida-typed-clauses.json"
 SEASONS = {"SPRING": 1, "SUMMER": 2, "FALL": 3}
 
@@ -706,14 +708,6 @@ class _Run:
         names = (f"question:{self.fact.question.name}",) + self.unevaluated
         return self.abstain(Reason.UNSUPPORTED_INPUT, unsupported=names,
                             text="The question or its required facts are outside this evaluator's modeled input.")
-
-
-def evidence_any(values):
-    return True if True in values else (None if None in values else False)
-
-
-def evidence_all(values):
-    return False if False in values else (None if None in values else True)
 
 
 def course_completion(statuses):

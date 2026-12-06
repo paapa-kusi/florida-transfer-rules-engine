@@ -4,7 +4,7 @@ from datetime import date
 import json
 from pathlib import Path
 
-from typed_policy import evidence_all as _all, evidence_any as _any
+from evidence import evidence_all as _all, evidence_any as _any
 
 SNAPSHOT = "2026-12-03"
 SCOPE = (

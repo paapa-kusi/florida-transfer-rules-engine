@@ -4,8 +4,6 @@ import hashlib
 import json
 from pathlib import Path
 
-from typed_policy import CourseStatus, course_completion
-
 SOURCES = json.loads((Path(__file__).parent / "policy/florida-versions.json").read_text())
 CLAS_TERM_SOURCES = {"fall-2026": "uf-clas-cs-transition", "spring-2027": "uf-clas-cs-required"}
 CLAS_TERMS = (*CLAS_TERM_SOURCES, "unknown")
@@ -79,9 +77,7 @@ _CLAS_TRANSITION = {
 
 def _legacy_completion(reported):
     # Legacy fields assert completion of the whole course group, including any required lab.
-    status = (CourseStatus.COMPLETE if reported == "complete" else
-              CourseStatus.UNKNOWN if reported == "unknown" else CourseStatus.MISSING)
-    return course_completion((status,))
+    return None if reported == "unknown" else reported == "complete"
 
 
 def _legacy_clas_screen(case, version):

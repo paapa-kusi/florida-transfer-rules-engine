@@ -34,11 +34,12 @@ ROOT = Path(__file__).resolve().parent
 BASELINE = "e1bd7bcdcebb1aefa00976331f3867d2f99f4b87"
 CANDIDATE = "c075a2cdcfb467d5aefb3137f609554964e581ca"
 REGISTRY = "policy/florida-typed-clauses.json"
+EVIDENCE = "evidence.py"
 IRSC_AS = "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
 
 
 def git_blob(revision, path):
-    return subprocess.run(["git", "show", f"{revision}:{path}"], cwd=ROOT,
+    return subprocess.run(["git", "--no-replace-objects", "show", f"{revision}:{path}"], cwd=ROOT,
                           check=True, stdout=subprocess.PIPE).stdout
 
 
@@ -304,16 +305,16 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
     return predictions, receipt
 
 
-def _load_verified(source, filename, *, policy=None):
-    """Execute pinned bytes with a private name and explicit adapter dependency."""
+def _load_verified(source, filename, *, dependencies=None):
+    """Execute pinned bytes with a private name and explicit pinned dependencies."""
     with TemporaryDirectory(prefix="transfer-pinned-") as directory:
         name = "_" + Path(directory).name.replace("-", "_")
         module = ModuleType(name)
         module.__file__ = str(Path(directory) / filename)
-        if policy is not None:
+        if dependencies is not None:
             def import_pinned(dependency, globals=None, locals=None, fromlist=(), level=0):
-                if dependency == "typed_policy" and level == 0:
-                    return policy
+                if level == 0 and dependency in dependencies:
+                    return dependencies[dependency]
                 return builtins.__import__(dependency, globals, locals, fromlist, level)
             module.__dict__["__builtins__"] = vars(builtins) | {"__import__": import_pinned}
         sys.modules[name] = module
@@ -324,15 +325,16 @@ def _load_verified(source, filename, *, policy=None):
     return module
 
 
-def _load_adapters(candidate_source, baseline_source, adapter_source):
-    candidate = _load_verified(candidate_source, "typed_policy.py")
+def _load_adapters(candidate_source, baseline_source, adapter_source, candidate_evidence):
+    evidence = _load_verified(candidate_evidence, EVIDENCE)
+    candidate = _load_verified(candidate_source, "typed_policy.py", dependencies={"evidence": evidence})
     baseline = _load_verified(baseline_source, "typed_policy.py")
-    return (_load_verified(adapter_source, "dev_adapter.py", policy=candidate),
-            _load_verified(adapter_source, "dev_adapter.py", policy=baseline))
+    return (_load_verified(adapter_source, "dev_adapter.py", dependencies={"typed_policy": candidate}),
+            _load_verified(adapter_source, "dev_adapter.py", dependencies={"typed_policy": baseline}))
 
 
 def _engine_sources():
-    sources = {path: git_blob(CANDIDATE, path) for path in ("dev_adapter.py", "typed_policy.py", REGISTRY)}
+    sources = {path: git_blob(CANDIDATE, path) for path in ("dev_adapter.py", "typed_policy.py", EVIDENCE, REGISTRY)}
     for path, pinned in sources.items():
         if (ROOT / path).read_bytes() != pinned:
             raise ValueError(f"Candidate file differs from its pin: {path}")
@@ -360,12 +362,14 @@ def predict(raw, *, expected_sha256, captures, expected_split="dev",
         raise ValueError("Evaluator or registry release pins do not match")
     sources, baseline_source, baseline_raw = material
     adapter, baseline_adapter = _load_adapters(sources["typed_policy.py"], baseline_source,
-                                               sources["dev_adapter.py"])
+                                               sources["dev_adapter.py"], sources[EVIDENCE])
     predictions, receipt = _build(raw, expected_sha256, captures, sources[REGISTRY],
                                   baseline_raw, adapter, baseline_adapter, adapter.REVIEWED_CLAIMS,
                                   expected_split=expected_split, review_manifest=review_manifest,
                                   expected_manifest_sha256=expected_manifest_sha256, capture_pins=capture_pins)
     receipt.update(pins)
+    # The exact candidate commit in the existing manifest schema transitively pins this dependency.
+    receipt["candidate_dependency_sha256"] = {EVIDENCE: sha256(sources[EVIDENCE]).hexdigest()}
     return predictions, receipt
 
 

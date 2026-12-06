@@ -3,10 +3,13 @@
 from collections import Counter
 from dataclasses import asdict, replace
 import json
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
 import dev_adapter as adapter
+import evidence as shared_evidence
 import prediction_bridge as bridge
 import score_typed
 import test_dev_adapter as fixtures
@@ -17,7 +20,8 @@ import typed_policy
 def fixture_engines():
     return bridge._load_adapters(bridge.git_blob(bridge.CANDIDATE, "typed_policy.py"),
                                  bridge.git_blob(bridge.BASELINE, "typed_policy.py"),
-                                 bridge.git_blob(bridge.CANDIDATE, "dev_adapter.py"))
+                                 bridge.git_blob(bridge.CANDIDATE, "dev_adapter.py"),
+                                 bridge.git_blob(bridge.CANDIDATE, bridge.EVIDENCE))
 
 
 def fictional_run(*, change_baseline=False, capture=BODY, review_manifest_edit=None, pinned_capture=False):
@@ -156,20 +160,46 @@ class PredictionBridgeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fictional_run(review_manifest_edit=lambda manifest, role, mapping: change(role, mapping))
 
+    def test_legacy_startup_skips_typed_evaluator(self):
+        subprocess.run(
+            [sys.executable, "-B", "-c", "import app, sys; assert 'typed_policy' not in sys.modules"],
+            cwd=bridge.ROOT, capture_output=True, check=True,
+        )
+
     def test_verified_callables_ignore_swapped_imports(self):
         raw = packet(sources=[])
-        with patch.object(adapter, "evaluate_packet", side_effect=AssertionError("swapped adapter")) as swapped, \
-             patch.object(typed_policy, "evaluate", side_effect=AssertionError("swapped engine")) as swapped_engine:
+        with patch.object(shared_evidence, "evidence_all", side_effect=AssertionError("swapped evidence")) as swapped_evidence, \
+             patch.object(adapter, "evaluate_packet", side_effect=AssertionError("swapped adapter")) as swapped, \
+             patch.object(typed_policy, "evaluate_exact", side_effect=AssertionError("swapped engine")) as swapped_engine:
             predictions, receipt = bridge.predict(raw, expected_sha256=adapter.digest(raw), captures={})
             _, evaluated = fictional_run()
-            candidate, _ = fixture_engines()
+            candidate, baseline = fixture_engines()
             self.assertIs(candidate.evaluate_packet.__globals__["tp"], candidate.tp)
-            self.assertIsNot(candidate.tp.evaluate, typed_policy.evaluate)
+            self.assertIsNot(candidate.tp.evaluate_exact, typed_policy.evaluate_exact)
+            self.assertIsNot(candidate.tp.evidence_all, swapped_evidence)
+            self.assertIsNone(candidate.tp.evidence_all([True, None]))
+            self.assertIsNot(baseline.tp.evaluate, typed_policy.evaluate)
+        swapped_evidence.assert_not_called()
         swapped.assert_not_called()
         swapped_engine.assert_not_called()
         self.assertEqual(receipt["pins"]["candidate"], bridge.CANDIDATE)
+        self.assertEqual(receipt["candidate_dependency_sha256"],
+                         {bridge.EVIDENCE: adapter.digest(bridge.git_blob(bridge.CANDIDATE, bridge.EVIDENCE))})
         self.assertEqual(predictions["candidate"]["rows"][0]["output"]["outcome"], "unsupported")
         self.assertEqual(evaluated["rows"][0]["candidate"]["output"]["status"], "CREDENTIAL_OUTSIDE_ROUTE")
+
+    def test_changed_worktree_evidence_fails_pin_check(self):
+        sources = {path: bridge.git_blob(bridge.CANDIDATE, path)
+                   for path in ("dev_adapter.py", "typed_policy.py", bridge.EVIDENCE, bridge.REGISTRY)}
+        raw = packet(sources=[])
+        sources[bridge.EVIDENCE] = b"changed"
+
+        def read_worktree(path):
+            return sources[path.relative_to(bridge.ROOT).as_posix()]
+
+        with patch.object(bridge.Path, "read_bytes", read_worktree):
+            with self.assertRaisesRegex(ValueError, r"Candidate file differs from its pin: evidence\.py"):
+                bridge.predict(raw, expected_sha256=adapter.digest(raw), captures={})
 
     def test_checklist_requires_matching_typed_review_on_both_uf_controls(self):
         evidence = fixtures.ExactClauseEvidenceTests()
