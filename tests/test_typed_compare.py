@@ -179,7 +179,7 @@ class FrozenPreservationTests(unittest.TestCase):
     def test_frozen_input_and_engine_bytes_match_recorded_hashes(self):
         text = (ROOT / "docs/typed-policy-dev-hashes-2026-12-06.json").read_text()
         data = json.loads(text)
-        historical_sources = {"app.py", "audit.py", "florida.py", *MIGRATED_LEGACY_SOURCES}
+        historical_sources = {"README.md", "app.py", "audit.py", "florida.py", *MIGRATED_LEGACY_SOURCES}
         for path, digest in data["unchanged_files_sha256"].items():
             if path in historical_sources:
                 blob = pinned_source(data["base_commit"], path)
