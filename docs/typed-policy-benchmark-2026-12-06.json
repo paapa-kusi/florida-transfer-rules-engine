@@ -1,0 +1,226 @@
+{
+  "amdahl_ceiling": {
+    "achieved_over_ceiling": 0.3891542475801309,
+    "ceiling_speedup": 11.70857090087711,
+    "definition": "Share of the OLD warm default loop that explicit-registry evaluation does not pay, measured as (old warm - old explicit) / old warm. Removing all of it cannot beat old_warm / old_explicit. Not a prediction for any other workload.",
+    "removable_share": 0.9145924802893675
+  },
+  "engines": {
+    "new": {
+      "cold_first_call_s": {
+        "max": 0.000460342998849228,
+        "median": 0.0004308950010454282,
+        "min": 0.0004178020026301965,
+        "n": 7
+      },
+      "cold_import_s": {
+        "max": 0.02559898699837504,
+        "median": 0.023526431003119797,
+        "min": 0.023370823000732344,
+        "n": 7
+      },
+      "cold_process_wall_s": {
+        "max": 0.11558617800619686,
+        "median": 0.11287979000189807,
+        "min": 0.10944346500036772,
+        "n": 7
+      },
+      "evaluator_sha256": "25d01bb78a0af906d1e3ba19d81f9a41b5188e6cd36be111b5de9c11f5c55b3a",
+      "explicit_per_call_us": {
+        "max": 34.97483454835178,
+        "median": 32.39095908859533,
+        "min": 31.735736364763316,
+        "n": 7
+      },
+      "explicit_total_s": {
+        "max": 0.038472318003186956,
+        "median": 0.03563005499745486,
+        "min": 0.034909310001239646,
+        "n": 7
+      },
+      "peak_rss_bytes": {
+        "cold": {
+          "max": 22351872,
+          "median": 21811200,
+          "min": 21213184,
+          "n": 7
+        },
+        "explicit": {
+          "max": 22409216,
+          "median": 21942272,
+          "min": 21151744,
+          "n": 7
+        },
+        "warm_default": {
+          "max": 23273472,
+          "median": 22175744,
+          "min": 20852736,
+          "n": 7
+        }
+      },
+      "ref": "fc991064b7940d231db2871002bd542e99ab8cad",
+      "registry_sha256": "e5bd2a3a28dde50befbf2640743d8fc06246d365ede3bebc371bdb222fbc14b5",
+      "warm_default_per_call_us": {
+        "max": 80.2383018228945,
+        "median": 78.68213090908036,
+        "min": 77.07869090981231,
+        "n": 7
+      },
+      "warm_default_total_s": {
+        "max": 0.08826213200518396,
+        "median": 0.0865503439999884,
+        "min": 0.08478656000079354,
+        "n": 7
+      }
+    },
+    "old": {
+      "cold_first_call_s": {
+        "max": 0.0005834969997522421,
+        "median": 0.00040243900002678856,
+        "min": 0.000396084004023578,
+        "n": 7
+      },
+      "cold_import_s": {
+        "max": 0.025006605006637983,
+        "median": 0.02191224999842234,
+        "min": 0.021252420992823318,
+        "n": 7
+      },
+      "cold_process_wall_s": {
+        "max": 0.11634293800307205,
+        "median": 0.10926269400079036,
+        "min": 0.10722648499358911,
+        "n": 7
+      },
+      "evaluator_sha256": "d02e5b6e98a04a5220847b6c78d6aa1f528eff0ad3b9911e84c83836ca6f63bf",
+      "explicit_per_call_us": {
+        "max": 31.929833633264273,
+        "median": 30.61948545192453,
+        "min": 30.064560910845596,
+        "n": 7
+      },
+      "explicit_total_s": {
+        "max": 0.0351228169965907,
+        "median": 0.03368143399711698,
+        "min": 0.03307101700193016,
+        "n": 7
+      },
+      "peak_rss_bytes": {
+        "cold": {
+          "max": 22056960,
+          "median": 21598208,
+          "min": 21008384,
+          "n": 7
+        },
+        "explicit": {
+          "max": 22138880,
+          "median": 21569536,
+          "min": 21422080,
+          "n": 7
+        },
+        "warm_default": {
+          "max": 22568960,
+          "median": 22065152,
+          "min": 21499904,
+          "n": 7
+        }
+      },
+      "ref": "923dbf9d6e7f7806417b879b05b7a2f72a4f0977",
+      "registry_sha256": "a1c6ba81d1cf1a1b765f85b8701388ba1f55cd1b06cc30c31698f612f76ccd93",
+      "warm_default_per_call_us": {
+        "max": 368.5491845482664,
+        "median": 358.51041636223357,
+        "min": 354.32542545260566,
+        "n": 7
+      },
+      "warm_default_total_s": {
+        "max": 0.40540410300309304,
+        "median": 0.3943614579984569,
+        "min": 0.3897579679978662,
+        "n": 7
+      }
+    }
+  },
+  "environment": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "platform": "macOS-26.6.2-x86_64-i386-64bit-Mach-O",
+    "python": "3.13.5",
+    "ru_maxrss_unit": "bytes on Darwin, kilobytes*1024 on Linux"
+  },
+  "intentional_json_diffs_on_the_11_dev_facts": {
+    "differing": [],
+    "facts": 11,
+    "identical": 11
+  },
+  "label": "MEASURED on one machine, DEVELOPMENT inputs. A micro-benchmark of one public function; not a user-facing, accuracy or quality claim.",
+  "protocol": {
+    "end_to_end_score_read": "NOT RUN (optional in the protocol)",
+    "facts_file": "docs/typed-fact-records-dev-2026-12-06.json",
+    "facts_sha256": "c2f710ab96fc44c0823fb321e0ce0f99f8a012abe7897ca7f09babb987ca3011",
+    "harness_ran_from_working_tree": true,
+    "harness_sha256": "2d1395a0ec8a6007c52bcbd61e9a12bad59a1ce3190cd6e18bff019d5e8d0cd8",
+    "iterations_per_trial": 1100,
+    "trials": 7
+  },
+  "python_floor": {
+    "peak_rss_bytes": {
+      "max": 8069120,
+      "median": 7987200,
+      "min": 7712768,
+      "n": 7
+    },
+    "process_wall_s": {
+      "max": 0.030320099998789374,
+      "median": 0.029141779006749857,
+      "min": 0.025895454004057683,
+      "n": 7
+    }
+  },
+  "ratios_exact_from_medians": {
+    "cold_first_call_old_over_new": 0.9339607074818684,
+    "cold_import_old_over_new": 0.9313886154477318,
+    "explicit_old_over_new": 0.9453096269293697,
+    "new_warm_default_over_old_explicit": 2.5696751512241676,
+    "peak_rss_warm_default_new_minus_old_bytes": 110592,
+    "warm_default_old_over_new": 4.556440099169447
+  },
+  "static": {
+    "new": {
+      "evidence_dir_bytes_docs_reports_notes": 893983,
+      "executable_physical_lines": {
+        "javascript": 432,
+        "python": 3996
+      },
+      "logical_blob_bytes_by_category": {
+        "code": 280191,
+        "data": 587421,
+        "docs": 396221,
+        "generated_js": 80080,
+        "tests": 146096
+      },
+      "logical_blob_bytes_total": 1490009,
+      "ref": "fc991064b7940d231db2871002bd542e99ab8cad",
+      "test_methods_by_ast": 202,
+      "tracked_files": 88
+    },
+    "old": {
+      "evidence_dir_bytes_docs_reports_notes": 893983,
+      "executable_physical_lines": {
+        "javascript": 432,
+        "python": 3670
+      },
+      "logical_blob_bytes_by_category": {
+        "code": 257404,
+        "data": 587341,
+        "docs": 396221,
+        "generated_js": 80080,
+        "tests": 118071
+      },
+      "logical_blob_bytes_total": 1439117,
+      "ref": "923dbf9d6e7f7806417b879b05b7a2f72a4f0977",
+      "test_methods_by_ast": 173,
+      "tracked_files": 86
+    }
+  }
+}
