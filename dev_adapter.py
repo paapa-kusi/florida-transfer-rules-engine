@@ -366,12 +366,13 @@ def main(argv=None):
     parser.add_argument("--sha256", required=True, help="approved facts packet SHA-256")
     parser.add_argument("--capture", action="append", default=[], metavar="SOURCE_ID=PATH")
     args = parser.parse_args(argv)
-    captures = {}
+    capture_paths = {}
     for item in args.capture:
         source, separator, path = item.partition("=")
-        if not separator or not source or not path or source in captures:
+        if not separator or not source or not path or source in capture_paths:
             parser.error("capture options require unique SOURCE_ID=PATH bindings")
-        captures[source] = Path(path).read_bytes()
+        capture_paths[source] = Path(path)
+    captures = ((source, path.read_bytes()) for source, path in capture_paths.items())
     print(json.dumps(evaluate_packet(args.facts.read_bytes(), captures, expected_sha256=args.sha256),
                      indent=2, sort_keys=True))
 

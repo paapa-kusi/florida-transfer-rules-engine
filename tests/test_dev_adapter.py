@@ -4,6 +4,8 @@ from dataclasses import replace
 from datetime import date
 from hashlib import sha256
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -300,6 +302,15 @@ class ExactClauseEvidenceTests(unittest.TestCase):
                     evaluate_packet(document, {SOURCE: BODY}, expected_sha256=digest(document),
                                     registry=self.registry, reviewed_claims={})
                 lookup.assert_not_called()
+
+    def test_cli_checks_fact_schema_before_reading_capture_files(self):
+        raw = packet(changes={"scope_notice": 7}, sources=[self.source])
+        with TemporaryDirectory(dir=Path.cwd()) as directory:
+            facts = Path(directory) / "facts.json"
+            facts.write_bytes(raw)
+            missing = Path(directory) / "missing.html"
+            with self.assertRaisesRegex(ValueError, "scope_notice"):
+                dev_adapter.main([str(facts), "--sha256", digest(raw), "--capture", f"{SOURCE}={missing}"])
 
     def test_release_digest_and_facts_only_schema_are_required(self):
         with self.assertRaisesRegex(ValueError, "release digest"):
