@@ -1,0 +1,203 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "pair",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "targetHeight": 44,
+    "verdict": "Origin"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "versions",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "targetHeight": 44,
+    "verdict": "Other prerequisites"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "retrieval",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "targetHeight": 44,
+    "verdict": "Scope-aware evidence"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "florida",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "targetHeight": 44,
+    "verdict": "Origin"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "audit",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "targetHeight": 44,
+    "verdict": "Insufficient evidence"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "historical",
+    "viewport": 390,
+    "scrollWidth": 390,
+    "targetHeight": 44,
+    "verdict": "Contributes"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "axeMode": "historical",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "nodes": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "mode": "pair",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "targetHeight": 44,
+    "verdict": "Origin"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "mode": "versions",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "targetHeight": 44,
+    "verdict": "Other prerequisites"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "mode": "retrieval",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "targetHeight": 44,
+    "verdict": "Scope-aware evidence"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "mode": "florida",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "targetHeight": 44,
+    "verdict": "Origin"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "mode": "audit",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "targetHeight": 44,
+    "verdict": "Insufficient evidence"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "mode": "historical",
+    "viewport": 768,
+    "scrollWidth": 768,
+    "targetHeight": 44,
+    "verdict": "Contributes"
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "axeMode": "historical",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "nodes": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "pair",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "targetHeight": 44,
+    "verdict": "Origin"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "versions",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "targetHeight": 44,
+    "verdict": "Other prerequisites"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "retrieval",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "targetHeight": 44,
+    "verdict": "Scope-aware evidence"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "florida",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "targetHeight": 44,
+    "verdict": "Origin"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "audit",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "targetHeight": 44,
+    "verdict": "Insufficient evidence"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "historical",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "targetHeight": 44,
+    "verdict": "Contributes"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "axeMode": "historical",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "nodes": 1
+      }
+    ],
+    "errors": []
+  }
+]
