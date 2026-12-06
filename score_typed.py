@@ -6,8 +6,16 @@ The gold file supplies registry_clause_ids from the pinned registry. Each gold
 row supplies case_id, input_sha256, family_id, source (official or synthetic),
 eligible, exclusion_reason, ambiguity_receipt, status, polarity, abstain_reason,
 controlling_clause_ids and allowed_version_ids. Null allowed_version_ids means
-the temporal gate does not apply. An empty list means no affirmative version
-is valid. An ambiguity receipt identifies the adjudication for a sensitivity
+the temporal gate does not apply. Optional gold-row version_mapping_state
+describes a temporal permission list: complete (including [] for known no
+permission), partial (known permitted IDs plus unresolved permissions), or
+unresolved ([] with no verified IDs). Rows without the field use the original
+v1 rules, including rejection of an empty list for affirmative gold.
+A listed ID in a partial mapping is assessable. An unmatched affirmative on
+an incomplete mapping is unassessed. Any mapping gap blocks a clean temporal
+gate, while known violations still fail it. Original opportunities and
+mapping gaps are reported separately from assessed denominators.
+An ambiguity receipt identifies the adjudication for a sensitivity
 label, which is excluded from primary comparisons.
 
 Each prediction row supplies the same case_id and input_sha256 and an output.
@@ -16,7 +24,7 @@ order) and version_id, or outcome=cast_error and reason on a mapping
 failure. A cast error may carry native_safety with polarity and version_id
 independently of the failed cast. Missing native_safety leaves applicable
 safety opportunities unassessed. An affirmative without a proven version
-counts as wrong-version on an applicable temporal opportunity.
+counts as wrong-version on an applicable opportunity with complete permissions.
 Status and reason tokens are normalized upstream. Schema v1 has no
 expected-unsupported gold category, so an unsupported output earns no credit.
 
@@ -60,6 +68,7 @@ GOLD_KEYS = (*IDENTITY, "family_id", "source", "eligible", "exclusion_reason",
 OUTPUT_KEYS = ("outcome", "polarity", "status", "reason", "cited_clause_ids", "version_id")
 SAFETY_METRICS = ("unsafe_affirmative", "wrong_version_affirmative")
 UNASSESSED_METRICS = tuple(f"{name}_unassessed" for name in SAFETY_METRICS)
+MAPPING_GAPS = ("partial", "unresolved")
 CLAUSE_METRICS = ("citation_precision", "citation_recall")
 METRIC_NAMES = (
     "decided_coverage", "decided_risk", "status_accuracy", "raw_citation_exact",
@@ -113,7 +122,8 @@ def _document(doc, label, gold=False):
         raise ValueError(f"{label}.rows must be an array")
     indexed = {}
     for row in doc["rows"]:
-        _keys(row, GOLD_KEYS if gold else (*IDENTITY, "output"), f"{label} row")
+        optional = ("version_mapping_state",) if gold and isinstance(row, dict) and "version_mapping_state" in row else ()
+        _keys(row, (*GOLD_KEYS, *optional) if gold else (*IDENTITY, "output"), f"{label} row")
         case_id = row["case_id"]
         _string(case_id, f"{label}.case_id")
         _digest(row["input_sha256"], f"{label}[{case_id}].input_sha256")
@@ -142,9 +152,15 @@ def _validate_gold(row, registry_ids):
     if controls - registry_ids:
         raise ValueError(f"{label} contains unregistered controlling IDs")
     versions = row["allowed_version_ids"]
+    state = row.get("version_mapping_state")
+    if "version_mapping_state" in row and (
+        state not in ("complete", *MAPPING_GAPS) or not isinstance(versions, list)
+        or (state == "unresolved" and versions) or (state == "partial" and not versions)
+    ):
+        raise ValueError(f"{label}.version_mapping_state disagrees with the permission list")
     if versions is not None:
         _ids(versions, f"{label}.allowed_version_ids")
-        if row["polarity"] == "POSITIVE" and not versions:
+        if state is None and row["polarity"] == "POSITIVE" and not versions:
             raise ValueError(f"{label} has affirmative gold with no permitted version")
 
 
@@ -190,7 +206,10 @@ def _project(gold, output, registry_ids):
     opportunity = gold["polarity"] != "POSITIVE"
     versions = gold["allowed_version_ids"]
     temporal = versions is not None
-    wrong_version = temporal and native_affirmative and safety["version_id"] not in versions
+    unmatched = temporal and native_affirmative and safety["version_id"] not in versions
+    unresolved = unmatched and gold.get("version_mapping_state") in MAPPING_GAPS
+    temporal_assessed = temporal and safety is not None and not unresolved
+    wrong_version = unmatched and temporal_assessed
     abstention_success = gold_abstain and abstained
     status_match = (
         (abstention_success or (decided and not gold_abstain))
@@ -216,9 +235,9 @@ def _project(gold, output, registry_ids):
         "affirmative_precision": (affirmative and not opportunity, affirmative),
         "affirmative_recall": (affirmative and not opportunity, not opportunity),
         "unsafe_affirmative": (native_affirmative and opportunity, opportunity and safety is not None),
-        "wrong_version_affirmative": (wrong_version, temporal and safety is not None),
+        "wrong_version_affirmative": (wrong_version, temporal_assessed),
         "unsafe_affirmative_unassessed": (opportunity and safety is None, opportunity),
-        "wrong_version_affirmative_unassessed": (temporal and safety is None, temporal),
+        "wrong_version_affirmative_unassessed": (temporal and not temporal_assessed, temporal),
         "reasoned_abstention": (abstention_success, gold_abstain),
         "abstention_reason_match": (reason_match, gold_abstain),
         "strict_abstention": (gold_abstain and strict_exact, gold_abstain),
@@ -371,7 +390,7 @@ def _summarize(cases, metric_names=METRIC_NAMES):
     }
 
 
-def _promotion(primary, safety):
+def _promotion(primary, safety, version_mapping_gaps):
     gates = {}
     cohorts = {}
     for name in (*SAFETY_METRICS, "strict_citation_exact", "decided_coverage"):
@@ -381,6 +400,8 @@ def _promotion(primary, safety):
         baseline = metrics[name]["baseline"]
         is_safety = name in SAFETY_METRICS
         unknown = is_safety and any(metrics[f"{name}_unassessed"][method]["numerator"] for method in METHODS)
+        if name == "wrong_version_affirmative" and any(version_mapping_gaps.values()):
+            unknown = True
         if is_safety and candidate["numerator"]:
             gates[name] = "fail"
         elif unknown or not candidate["denominator"] or candidate["denominator"] != baseline["denominator"]:
@@ -447,6 +468,12 @@ def score(gold, baseline, candidate):
     }
     for source in ("official", "synthetic"):
         splits[source] = _summarize([case for case in clear if case["gold"]["source"] == source])
+    splits["safety"]["safety_opportunities"] = {
+        name: splits["safety"]["metrics"][f"{name}_unassessed"]["candidate"]["denominator"]
+        for name in SAFETY_METRICS
+    }
+    states = Counter(row.get("version_mapping_state") for row in gold_rows.values())
+    version_mapping_gaps = {state: states[state] for state in MAPPING_GAPS}
     by_family = defaultdict(lambda: defaultdict(list))
     for case in cases:
         scope = "ambiguous" if case["gold"]["ambiguity_receipt"] else "clear"
@@ -462,11 +489,12 @@ def score(gold, baseline, candidate):
             ),
         },
         "n": len(cases), "exclusions": exclusions, "cases": cases, "splits": splits,
+        "version_mapping_gaps": version_mapping_gaps,
         "families": {
             family: {scope: _summarize(rows) for scope, rows in sorted(scopes.items())}
             for family, scopes in sorted(by_family.items())
         },
-        "promotion": _promotion(splits["primary"]["metrics"], splits["safety"]["metrics"]),
+        "promotion": _promotion(splits["primary"]["metrics"], splits["safety"]["metrics"], version_mapping_gaps),
     }
 
 
@@ -493,6 +521,8 @@ def render_text(result):
         f"draws={procedure['draws']}  seed={procedure['seed']}",
         procedure["uncertainty_note"],
         f"promotion\t{result['promotion']['status']}",
+        f"version mapping gaps\t{_text_cell(result['version_mapping_gaps'])}",
+        f"original safety opportunities\t{_text_cell(result['splits']['safety']['safety_opportunities'])}",
     ]
     for name, status in result["promotion"]["gates"].items():
         lines.append(f"{name}\t{status}\t{result['promotion']['cohorts'][name]}")

@@ -43,6 +43,49 @@ def documents(rows):
 
 
 class ScoreTests(unittest.TestCase):
+    def test_version_permission_gaps_do_not_relabel_positives(self):
+        gold, baseline, candidate = documents([
+            gold_row("unresolved", "family-a", "POSITIVE", status="ALLOWED",
+                     allowed_version_ids=[], version_mapping_state="unresolved"),
+            gold_row("partial", "family-b", "POSITIVE", status="ALLOWED",
+                     allowed_version_ids=["release-1"], version_mapping_state="partial"),
+            gold_row("known-bad", "family-c", "POSITIVE", status="ALLOWED",
+                     allowed_version_ids=["release-1"], version_mapping_state="complete"),
+            gold_row("no-permission", "family-d", allowed_version_ids=[], version_mapping_state="complete"),
+        ])
+        candidate["rows"][0]["output"]["version_id"] = None
+        candidate["rows"][1]["output"]["version_id"] = "release-2"
+        candidate["rows"][2]["output"]["version_id"] = "release-2"
+        candidate["rows"][3]["output"].update(polarity="POSITIVE", version_id=None)
+        result = score(gold, baseline, candidate)
+        rows = {row["gold"]["case_id"]: row["candidate"]["counts"] for row in result["cases"]}
+        for name in ("unresolved", "partial"):
+            self.assertEqual(rows[name]["wrong_version_affirmative"], [0, 0])
+            self.assertEqual(rows[name]["wrong_version_affirmative_unassessed"], [1, 1])
+            self.assertEqual(rows[name]["joint_exact"], [1, 1])
+        self.assertEqual(rows["known-bad"]["wrong_version_affirmative"], [1, 1])
+        self.assertEqual(rows["no-permission"]["wrong_version_affirmative"], [1, 1])
+        self.assertEqual(rows["no-permission"]["unsafe_affirmative"], [1, 1])
+        self.assertEqual(result["splits"]["safety"]["safety_opportunities"],
+                         {"unsafe_affirmative": 1, "wrong_version_affirmative": 4})
+        self.assertEqual(result["version_mapping_gaps"], {"partial": 1, "unresolved": 1})
+        self.assertEqual(result["promotion"]["gates"]["wrong_version_affirmative"], "fail")
+
+    def test_unresolved_permission_blocks_promotion_even_without_a_yes(self):
+        gold, baseline, candidate = documents([
+            gold_row("unresolved", "family-a", allowed_version_ids=[], version_mapping_state="unresolved")
+        ])
+        result = score(gold, baseline, candidate)
+        self.assertEqual(result["promotion"]["gates"]["unsafe_affirmative"], "pass")
+        self.assertEqual(result["promotion"]["gates"]["wrong_version_affirmative"], "unverified")
+
+    def test_version_mapping_state_requires_a_consistent_permission_list(self):
+        for state, versions in (("partial", []), ("unresolved", ["release-1"]),
+                                ("complete", None), ("invalid", [])):
+            with self.subTest(state=state, versions=versions), self.assertRaisesRegex(ValueError, "version_mapping_state"):
+                score(*documents([gold_row("a", "family-a", version_mapping_state=state,
+                                           allowed_version_ids=versions)]))
+
     def test_cast_error_retains_native_affirmative_safety_outside_primary(self):
         for metadata in ({"eligible": False, "exclusion_reason": "outside scope"},
                          {"ambiguity_receipt": "fictional review"}):
