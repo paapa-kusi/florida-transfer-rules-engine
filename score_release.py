@@ -194,16 +194,20 @@ def _verified_files(directory, digests):
         os.close(fd)
 
 
+def _durable_write(stream, raw):
+    with stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
 def _publish(directory, name, files, *, before_rename=None):
     checksums = {filename: digest(raw) for filename, raw in files.items()}
     with TemporaryDirectory(prefix=".staged-", dir=directory) as temporary:
         staged = Path(temporary) / name
         staged.mkdir()
         for filename, raw in files.items():
-            with (staged / filename).open("xb") as stream:
-                stream.write(raw)
-                stream.flush()
-                os.fsync(stream.fileno())
+            _durable_write((staged / filename).open("xb"), raw)
         _verified_files(staged, checksums)
         _sync_directory(staged)
         if before_rename is not None:
@@ -242,10 +246,7 @@ def _open_release_root(path):
 def _write_marker(root_fd, name, payload):
     raw = (json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
     fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=root_fd)
-    with os.fdopen(fd, "wb") as stream:
-        stream.write(raw)
-        stream.flush()
-        os.fsync(stream.fileno())
+    _durable_write(os.fdopen(fd, "wb"), raw)
     os.fsync(root_fd)
 
 
@@ -286,13 +287,6 @@ def _run(root_fd, manifest_name, manifest, out, expected_sha256):
     _validate_manifest(manifest, manifest_name)
     bridge = _load("prediction_bridge.py", manifest["bridge_sha256"])
     scorer = _load("score_typed.py", manifest["scorer_sha256"])
-    predictions, receipt = _predict(root_fd, bridge, manifest)
-    authority = _verify_predictions(bridge, predictions, receipt, manifest)
-    sealed, sealed_hashes = _seal_predictions(out, root_fd, bridge, predictions, receipt, manifest, expected_sha256)
-    return _publish_score(root_fd, out, scorer, bridge, sealed, sealed_hashes, authority, manifest, expected_sha256)
-
-
-def _predict(root_fd, bridge, manifest):
     raw = _read_input(root_fd, manifest["facts"])
     packet = _json(raw)
     if not isinstance(packet, dict) or packet.get("split") != manifest["split"]:
@@ -301,16 +295,13 @@ def _predict(root_fd, bridge, manifest):
         raise ValueError("Fact case hashes differ from the release")
     review = _read_input(root_fd, manifest["review_manifest"])
     captures = manifest["captures"]
-    return bridge.predict(
+    predictions, receipt = bridge.predict(
         raw, expected_sha256=manifest["facts"]["sha256"], expected_split=manifest["split"],
         review_manifest=review, expected_manifest_sha256=manifest["review_manifest"]["sha256"],
         expected_engine_pins=manifest["engine_pins"],
         captures=((item["source_id"], _read_input(root_fd, item)) for item in captures),
         capture_pins={item["source_id"]: item["sha256"] for item in captures},
     )
-
-
-def _verify_predictions(bridge, predictions, receipt, manifest):
     authority = receipt["scoring_authority"]
     if digest(bridge.canonical(authority)) != manifest["authority_sha256"]:
         raise ValueError("Scoring authority differs from the release")
@@ -319,8 +310,8 @@ def _verify_predictions(bridge, predictions, receipt, manifest):
             manifest["facts"]["sha256"], manifest["authority_sha256"]
         ) or _case_hashes(document["rows"], "input_sha256") != manifest["cases"]:
             raise ValueError("Predictions or receipt do not align with the release")
-
-    return authority
+    sealed, sealed_hashes = _seal_predictions(out, root_fd, bridge, predictions, receipt, manifest, expected_sha256)
+    return _publish_score(root_fd, out, scorer, bridge, sealed, sealed_hashes, authority, manifest, expected_sha256)
 
 
 def _seal_predictions(out, root_fd, bridge, predictions, receipt, manifest, expected_sha256):
