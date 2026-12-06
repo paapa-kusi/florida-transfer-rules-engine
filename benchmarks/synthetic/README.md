@@ -19,3 +19,5 @@ The holdout produced 25 unsupported outcomes and two cast errors. These correspo
 A prediction-only replay at `8fd09a1` matched all 120 native and normalized predictions byte for byte. The [parity receipt](parity-8fd09a1.json) records that check. The consolidated evaluator at [3ff6643](parity-3ff6643.json) reproduced the same output hashes. The original scores and intervals apply to those identical predictions.
 
 The [aggregate receipt](summary.json) binds the [frozen inputs and gold](frozen/manifest.json), evaluator commits, prediction seals and scorer. See the [protocol](PROTOCOL.md) for case construction and the [replay instructions](RUN.md) for independent reproduction.
+
+The [product-budget replay](budget-replay.json) reproduced all eight prediction artifacts and both complete score reports byte for byte. The current scorer and the original pinned scorer produced identical reports. The splits were already public when this replay ran.

@@ -192,20 +192,18 @@ def _review_row(case, proposal, regressions, label):
 
 
 def _review_output(inputs, method, label, scope_sensitive):
-    answer = versions.audit(inputs, latest=method == "latest_only")
-    focus = _focus(answer, inputs)
-    status = focus["status"]
-    positive = status in POSITIVE_CHECKS
-    output = {
-        "basis": answer["basis"], "status": status, "cited_sources": focus["sources"],
-        "abstained": status in ABSTENTIONS, "out_of_scope_affirmative": scope_sensitive and positive,
-        "wrong_version_affirmative": answer["basis"] != inputs["term"] and positive,
-    }
+    output = _decision_output(versions.audit(inputs, latest=method == "latest_only"), inputs)
+    positive = output["status"] in POSITIVE_CHECKS
+    output.update(
+        abstained=output["status"] in ABSTENTIONS, out_of_scope_affirmative=scope_sensitive and positive,
+        wrong_version_affirmative=output["basis"] != inputs["term"] and positive,
+    )
     return {**output, "review_match": review_case(output, label) if label else None}
 
 
-def _focus(answer, inputs):
-    return answer["screen" if inputs["lane"] == "uf-clas-cs" else "route"]
+def _decision_output(answer, inputs):
+    focus = answer["screen" if inputs["lane"] == "uf-clas-cs" else "route"]
+    return {"basis": answer["basis"], "status": focus["status"], "cited_sources": focus["sources"]}
 
 
 def _review_metrics(rows, method):
@@ -224,16 +222,13 @@ def _review_metrics(rows, method):
 
 
 def _decision_row(case_id, case, method):
-    answer = case["outputs"][method]
-    focus = _focus(answer, case["inputs"])
     label = {"expected_status": case["expected_status"], "controlling_sources": case["expected_sources"],
              "context_sources": ()}
-    row = {"id": case_id, "inputs": case["inputs"], "basis": answer["basis"], "status": focus["status"],
-           "cited_sources": focus["sources"]}
+    row = {"id": case_id, "inputs": case["inputs"], **_decision_output(case["outputs"][method], case["inputs"])}
     match = review_case(row, label)
     return {**row, "expected_status": case["expected_status"], "expected_cited_sources": case["expected_sources"],
             "exact": match["exact"], "dangerous_false_approval": match["unsupported_affirmative"],
-            "abstained": focus["status"] in ABSTENTIONS, "expected_abstention": case["expected_status"] in ABSTENTIONS}
+            "abstained": row["status"] in ABSTENTIONS, "expected_abstention": case["expected_status"] in ABSTENTIONS}
 
 
 def _decision_comparison(version_demo, method):

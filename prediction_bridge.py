@@ -32,7 +32,7 @@ from types import MappingProxyType, ModuleType
 
 ROOT = Path(__file__).resolve().parent
 BASELINE = "e1bd7bcdcebb1aefa00976331f3867d2f99f4b87"
-CANDIDATE = "4e22e9a5588cb688ea454adc0f7f4c53de00edad"
+CANDIDATE = "b7c6f5eb14bc3f6f871d92b8dc981a7afd634517"
 REGISTRY = "policy/florida-typed-clauses.json"
 EVIDENCE = "evidence.py"
 IRSC_AS = "IRSC-DC-LEGAL-AS-NONE-CURRENTLY"
@@ -229,28 +229,21 @@ def _validate_capture_plan(packet, pins, registry, reviews, adapter):
 
 
 def _approved_contact(clause, contact, review, adapter):
-    return (
-        review is not None and review.spans and clause.provenance_status == "FROZEN_PACKET"
-        and review.clause_sha256 == adapter.clause_fingerprint(clause)
-        and contact is not None and contact["section"] == review.section and adapter._verified_contact(contact)
-        and adapter._contact_matches_clause(contact, clause)
-    )
+    return (contact is not None and review is not None and review.binds(clause, contact["section"])
+            and adapter._verified_contact(contact) and adapter._contact_matches_clause(contact, clause))
 
 
-def _shared_clause_ids(admitted, clauses, adapter):
-    return {key for key in admitted.keys() & clauses.keys()
-            if admitted[key]["clause_sha256"] == adapter.clause_fingerprint(clauses[key])}
-
-
-def _scoring_authority(bindings, shared, reviews, *, manifest, registry_digests):
+def _scoring_authority(bindings, baseline_clauses, baseline_adapter, reviews, *, manifest, registry_digests):
+    shared = {key for key in bindings.keys() & baseline_clauses.keys()
+              if bindings[key]["clause_sha256"] == baseline_adapter.clause_fingerprint(baseline_clauses[key])}
     reviewed = {key: {**bindings[key], "review": asdict(reviews[key])} for key in sorted(shared)}
     if manifest is None:
-        return dict(schema_version=1, clause_bindings=reviewed), {key: key for key in shared}
+        return shared, dict(schema_version=1, clause_bindings=reviewed), {key: key for key in shared}
     digest, roles, mapping = manifest
     verified = {key: {**mapping[key], **reviewed[key]} for key in sorted(shared & mapping.keys())}
     authority = dict(schema_version=2, manifest_sha256=digest, canonical_roles=roles,
                      verified_shared_mapping=verified, native_registry_sha256=registry_digests)
-    return authority, {key: row["canonical_clause_id"] for key, row in verified.items()}
+    return shared, authority, {key: row["canonical_clause_id"] for key, row in verified.items()}
 
 
 def _evaluate_baseline(data, new_status, clauses, *, bound, shared_ids, blocked, registry, adapter, reviews):
@@ -322,17 +315,16 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, adapter,
             manifest, candidate_clauses, baseline_clauses, reviewed_claims, adapter, baseline_adapter))
     _validate_capture_plan(packet, capture_pins, candidate_registry, reviewed_claims, adapter)
     captured = {}
-    adapter_sha256 = adapter.digest(adapter_raw)
+    adapter_sha256 = expected_sha256 if adapter_raw is raw else adapter.digest(adapter_raw)
     candidate = adapter.evaluate_packet(adapter_raw, _capture_snapshot(captures, captured), expected_sha256=adapter_sha256,
                                         registry=candidate_registry, reviewed_claims=reviewed_claims)
     capture_digests = {key: adapter.digest(value) for key, value in sorted(captured.items())}
     admitted = candidate["clause_bindings"]
     _check_capture_admission(capture_pins, capture_digests, admitted)
-    shared = _shared_clause_ids(admitted, baseline_clauses, baseline_adapter)
     registry_digests = dict(baseline=adapter.digest(baseline_raw), candidate=adapter.digest(candidate_raw))
-    authority, citation_mapping = _scoring_authority(admitted, shared, reviewed_claims, manifest=reviewed_manifest,
-                                                      registry_digests=registry_digests)
-    bindings = dict(schema_version=1, fixture_sha256=adapter.digest(raw),
+    shared, authority, citation_mapping = _scoring_authority(admitted, baseline_clauses, baseline_adapter, reviewed_claims,
+                                                              manifest=reviewed_manifest, registry_digests=registry_digests)
+    bindings = dict(schema_version=1, fixture_sha256=expected_sha256,
                     registry_sha256=adapter.digest(canonical(authority)))
     predictions = {name: dict(bindings, rows=[]) for name in ("baseline", "candidate")}
     receipts = []

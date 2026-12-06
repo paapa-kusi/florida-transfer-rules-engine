@@ -6,7 +6,7 @@
 2. **Safety has substantial missing coverage.** Both revisions issued zero unsafe affirmatives among 38 assessed holdout opportunities. Another 27 of 65 opportunities were unassessed, and only 20 of 72 cases received decisions. Promotion remains unverified. [Aggregate receipt](benchmarks/synthetic/summary.json)
 3. **Term selection reduced wrong-version affirmatives in the original regression.** The term-scoped evaluator issued 0/25 versus 6/25 for latest-only on the same evaluated synthetic inputs. [Historical evaluation](docs/florida-evaluation-report.md)
 4. **The adapter now accepts ongoing coursework.** A capture-bound synthetic checklist verifies that `IN_PROGRESS` abstains without controlling citations. Direct typed facts reject malformed required dates before evaluation. The prior 96-case attempt remains consumed, with zero cases scored. [Milestone verification](docs/engineering/first-milestone.md) · [Prior outcome](archive/overnight/outcome.md)
-5. **The consolidated product meets the function complexity cap.** The maximum measured Python and JavaScript function complexity is 10 or below. Product source fell from 5,695 to 5,682 physical lines compared with the preceding milestone and remains above the earlier 5,635-line starting inventory. [Consolidation measurements](docs/engineering/consolidation.md)
+5. **Product source fell below the original budget.** The same scope measures 5,621 physical lines versus 5,635 at the original baseline and 5,682 at the preceding milestone. Maximum function complexity is 10 in Python and 8 in JavaScript. [Product budget](docs/engineering/product-budget.md)
 
 ## Earlier experiments
 

@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "revision": "fa16d88001f1b4444c8315ff8e029827fcdc0254",
+    "files": 23,
+    "physical_lines": 5635,
+    "bytes": 296080
+  },
+  "product": {
+    "files": 23,
+    "physical_lines": 5621,
+    "bytes": 285258
+  },
+  "complexity": {
+    ".py": {
+      "functions": 345,
+      "max_cc": 10,
+      "over_cap": []
+    },
+    ".js": {
+      "functions": 63,
+      "max_cc": 8,
+      "over_cap": []
+    }
+  },
+  "paths": [
+    "app.py",
+    "audit.py",
+    "dev_adapter.py",
+    "evaluation.py",
+    "evidence.py",
+    "fixtures.py",
+    "florida.py",
+    "historical.py",
+    "prediction_bridge.py",
+    "retrieval.py",
+    "score_release.py",
+    "score_typed.py",
+    "showcase/app.js",
+    "showcase/explorer/explorer.js",
+    "showcase/explorer/index.html",
+    "showcase/explorer/styles.css",
+    "showcase/export.py",
+    "showcase/index.html",
+    "showcase/shared.js",
+    "showcase/styles.css",
+    "typed_policy.py",
+    "typed_scoring.py",
+    "versions.py"
+  ],
+  "candidate_revision": "0ae38194de8c905e94e95586ba5f143278c6fda6"
+}

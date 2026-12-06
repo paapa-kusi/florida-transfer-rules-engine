@@ -128,11 +128,11 @@ class DecisionMatch(NamedTuple):
 def compare_decision(output, expected_polarity, expected_reason, *, determinate, status_matches, status_on_abstain=False):
     outcome = output["outcome"]
     answered, abstained = outcome == "answered", outcome == "abstain_reasoned"
-    affirmative = answered and output["polarity"] == "POSITIVE"
-    negative = answered and output["polarity"] == "NEGATIVE"
+    polarity = output["polarity"] if answered else None
+    affirmative = polarity == "POSITIVE"
     correct_abstain = abstained and not determinate
     status_eligible = (answered and determinate) or (status_on_abstain and correct_abstain)
-    return DecisionMatch(answered, abstained, outcome == "unsupported", affirmative, negative,
+    return DecisionMatch(answered, abstained, outcome == "unsupported", affirmative, polarity == "NEGATIVE",
                          status_eligible and status_matches, correct_abstain,
                          correct_abstain and output["reason"] == expected_reason,
                          affirmative and expected_polarity != "POSITIVE")
@@ -280,12 +280,11 @@ def _safety_counts(gold, safety):
     unsafe_opportunity, version_opportunity = _safety_opportunities(gold)
     unsafe = None if safety is None else safety["polarity"] == "POSITIVE"
     wrong_version = _version_violation(gold, safety) if version_opportunity else None
-    return {
-        "unsafe_affirmative": (unsafe_opportunity and unsafe is True, unsafe_opportunity and unsafe is not None),
-        "wrong_version_affirmative": (wrong_version is True, version_opportunity and wrong_version is not None),
-        "unsafe_affirmative_unassessed": (unsafe_opportunity and unsafe is None, unsafe_opportunity),
-        "wrong_version_affirmative_unassessed": (version_opportunity and wrong_version is None, version_opportunity),
-    }
+    counts = {}
+    for name, opportunity, violation in zip(SAFETY_METRICS, (unsafe_opportunity, version_opportunity), (unsafe, wrong_version)):
+        counts[name] = (opportunity and violation is True, opportunity and violation is not None)
+        counts[f"{name}_unassessed"] = (opportunity and violation is None, opportunity)
+    return counts
 
 
 def _project(gold, output, registry_ids):
@@ -393,17 +392,11 @@ def _draw_rates(weights, counts):
     return baseline, candidate, _delta(baseline, candidate)
 
 
-def _contributing_families(counts):
-    return (
-        sum(baseline_den > 0 for _, baseline_den, _, _ in counts),
-        sum(candidate_den > 0 for _, _, _, candidate_den in counts),
-        sum(bool(baseline_den or candidate_den) for _, baseline_den, _, candidate_den in counts),
-    )
-
-
-def _bootstrap(counts, draws):
+def _bootstrap(counts, columns, draws):
     values, valid = [[], [], []], [0, 0, 0]
-    contributing = _contributing_families(counts)
+    baseline_den, candidate_den = columns[1], columns[3]
+    denominators = (baseline_den, candidate_den, map(max, baseline_den, candidate_den))
+    contributing = tuple(sum(den > 0 for den in column) for column in denominators)
     if any(contributing):
         for weights, frequency in draws.items():
             for index, value in enumerate(_draw_rates(weights, counts)):
@@ -418,21 +411,21 @@ def _delta(baseline, candidate):
     return candidate - baseline if baseline is not None and candidate is not None else None
 
 
-def _method_metric(name, counts, offset, interval):
-    num = sum(row[offset] for row in counts)
-    den = sum(row[offset + 1] for row in counts)
+def _method_metric(name, numerators, denominators, interval):
+    num, den = sum(numerators), sum(denominators)
     metric = {**fraction(num, den), "rate": _rate(num, den), "bootstrap": interval,
               "wilson_95": None if name in CLAUSE_METRICS else _wilson(num, den)}
     if name in SAFETY_METRICS:
         families = interval["family_count"]
-        metric.update(family_events=sum(row[offset] > 0 for row in counts),
+        metric.update(family_events=sum(num > 0 for num in numerators),
                       family_upper_95=1 - 0.05 ** (1 / families) if families and not num else None)
     return metric
 
 
 def _metric(name, counts, draws):
-    intervals = _bootstrap(counts, draws)
-    result = {method: _method_metric(name, counts, offset, interval)
+    columns = tuple(zip(*counts)) if counts else ((),) * 4
+    intervals = _bootstrap(counts, columns, draws)
+    result = {method: _method_metric(name, columns[offset], columns[offset + 1], interval)
               for method, offset, interval in zip(METHODS, (0, 2), intervals)}
     result["delta"] = {"rate": _delta(result["baseline"]["rate"], result["candidate"]["rate"]),
                        "bootstrap": intervals[2]}
@@ -561,14 +554,12 @@ def _splits(cases):
     clear, ambiguous = ambiguity[False], ambiguity[True]
     primary = [case for case in clear if case["gold"]["eligible"]]
     safety = [case for case in cases if any(_safety_opportunities(case["gold"]))]
-    splits = {
-        "primary": _summarize(primary),
-        "all_clear": _summarize(clear),
-        "safety": _summarize(safety, (*SAFETY_METRICS, *UNASSESSED_METRICS)),
-        "ambiguous": _summarize(ambiguous),
-    }
-    for source in ("official", "synthetic"):
-        splits[source] = _summarize([case for case in clear if case["gold"]["source"] == source])
+    cohorts = {"primary": primary, "all_clear": clear, "safety": safety, "ambiguous": ambiguous, "official": [], "synthetic": []}
+    for case in clear:
+        cohorts[case["gold"]["source"]].append(case)
+    metric_subsets = {"safety": (*SAFETY_METRICS, *UNASSESSED_METRICS)}
+    splits = {name: _summarize(rows, metric_subsets.get(name, METRIC_NAMES))
+              for name, rows in cohorts.items()}
     splits["safety"]["safety_opportunities"] = {
         name: splits["safety"]["metrics"][f"{name}_unassessed"]["candidate"]["denominator"]
         for name in SAFETY_METRICS

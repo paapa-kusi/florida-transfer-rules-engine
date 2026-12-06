@@ -33,7 +33,10 @@ class ClaimSpans:
                 and (artifact is None or tp._is_sha256(artifact)) and self.clause_sha256 == clause_fingerprint(clause))
 
     def matches(self, clause, section, content):
-        return self.binds(clause, section) and all(
+        return self.binds(clause, section) and self._matches_content(content)
+
+    def _matches_content(self, content):
+        return all(
             0 <= start < end <= len(content) and digest(content[start:end]) == expected
             for start, end, expected in self.spans
         )
@@ -144,11 +147,9 @@ def _matching_contact_clauses(clauses, contact):
     return matching, None if matching else "CAPTURE_METADATA_MISMATCH"
 
 
-def _reviewed_archive(registry, clause, review, section):
+def _reviewed_archive(registry, clause, review):
     artifact = registry.verified_artifact(clause, date.max)
-    if artifact is not None and review.matches(clause, section, artifact.content):
-        return artifact
-    return None
+    return artifact if artifact is not None and review._matches_content(artifact.content) else None
 
 
 def _claim_evidence(registry, clauses, section, raw, reviewed_claims):
@@ -159,8 +160,8 @@ def _claim_evidence(registry, clauses, section, raw, reviewed_claims):
         review = reviewed_claims.get(key)
         if review is None or not review.binds(clause, section):
             continue
-        observed = raw is not None and review.matches(clause, section, raw)
-        artifact = _reviewed_archive(registry, clause, review, section)
+        observed = raw is not None and review._matches_content(raw)
+        artifact = _reviewed_archive(registry, clause, review)
         if artifact is not None:
             archives[key] = artifact
             if not observed:
@@ -191,9 +192,8 @@ def _claims(registry, contacts, captures, reviewed_claims):
             continue
         raw = captures.get(tag)
         issue = _capture_issue(raw, contact)
-        observed = None if issue else raw
         bound, missing, verified, archived = _claim_evidence(registry, matching, contact["section"],
-                                                             observed, reviewed_claims)
+                                                             None if issue else raw, reviewed_claims)
         if bound or issue is None:
             admitted[tag] = bound
         if missing:
@@ -515,14 +515,14 @@ def _development_packet(raw, expected_sha256):
 
 
 def _development_cases(rows):
-    cases, ids = [], set()
+    cases = {}
     for row in rows:
         tp._exact_keys(row, ("case_id", "split", "is_synthetic", "facts", "fact_hash"), "development case",
                        optional=("family_id", "cluster_id", "variant_index", "mechanism", "stratification_axes",
                                  "seed", "projected_signature_hash"))
         case_id = row["case_id"]
         if (row["split"], row["is_synthetic"] is True) != ("dev", True) or not isinstance(case_id, str) \
-                or not case_id.strip() or case_id in ids:
+                or not case_id.strip() or case_id in cases:
             raise ValueError("Expected distinct synthetic development cases")
         facts = row["facts"]
         tp._exact_keys(facts, (*FACT_KEYS, "route", "sending_institution", "receiving_institution", "receiving_unit",
@@ -530,9 +530,8 @@ def _development_cases(rows):
                                "unmodeled_context"), f"{case_id}: development facts", optional=("scope_notice", "evidence_cutoff_date"))
         if digest(json.dumps(facts, sort_keys=True, separators=(",", ":")).encode()) != row["fact_hash"]:
             raise ValueError(f"{case_id}.fact_hash: case facts do not match their digest")
-        cases.append((row, _case_fields(row)))
-        ids.add(case_id)
-    return cases
+        cases[case_id] = (row, _case_fields(row))
+    return list(cases.values())
 
 
 def _clause_bindings(admitted, archives, archive_only):

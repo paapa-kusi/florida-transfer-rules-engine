@@ -11,7 +11,6 @@ from pathlib import Path, PurePosixPath
 import re
 import signal
 import stat
-import sys
 from tempfile import TemporaryDirectory
 from types import ModuleType
 import unicodedata
@@ -103,11 +102,10 @@ def _validate_engine_pins(engines):
         fields = ("baseline", "candidate", "adapter") if key == "native_code_sha256" else ("baseline", "candidate")
         _keys(engines[key], fields, key)
         for pin in engines[key].values():
-            if key == "pins":
-                if not isinstance(pin, str) or re.fullmatch(r"[0-9a-f]{40}", pin) is None:
-                    raise ValueError("Expected an exact evaluator commit ID")
-            else:
+            if key != "pins":
                 _pin(pin)
+            elif not isinstance(pin, str) or re.fullmatch(r"[0-9a-f]{40}", pin) is None:
+                raise ValueError("Expected an exact evaluator commit ID")
 
 
 def _validate_assets(manifest, manifest_name):
@@ -158,7 +156,7 @@ def _load(filename, expected):
         raise ValueError(f"{filename} does not match its pinned SHA-256")
     module = ModuleType("_release_" + path.stem)
     module.__file__ = str(path)
-    exec(compile(raw, str(path), "exec"), module.__dict__)
+    exec(compile(raw, module.__file__, "exec"), module.__dict__)
     return module
 
 
@@ -315,18 +313,14 @@ def _run(root_fd, manifest_name, manifest, out, expected_sha256):
 
 
 def _seal_predictions(out, root_fd, bridge, predictions, receipt, manifest, expected_sha256):
-    def encode(value):
-        return bridge.canonical(value) + b"\n"
-
-    artifacts = {f"{method}.json": encode(value) for method, value in predictions.items()}
-    artifacts["receipt.json"] = encode(receipt)
+    artifacts = {f"{name}.json": bridge.canonical(value) + b"\n"
+                 for name, value in dict(predictions, receipt=receipt).items()}
     seal = dict(schema_version=1, release_sha256=expected_sha256, split=manifest["split"],
                 artifacts={name: digest(value) for name, value in artifacts.items()})
     os.mkdir(out.name, mode=0o700, dir_fd=root_fd)
     os.fsync(root_fd)
-    sealed_dir = out / "predictions"
-    sealed_hashes = _publish(out, "predictions", artifacts | {"seal.json": encode(seal)})
-    return _verified_files(sealed_dir, sealed_hashes), sealed_hashes
+    sealed_hashes = _publish(out, "predictions", artifacts | {"seal.json": bridge.canonical(seal) + b"\n"})
+    return _verified_files(out / "predictions", sealed_hashes), sealed_hashes
 
 
 def _publish_score(root_fd, out, scorer, bridge, sealed, sealed_hashes, authority, manifest, expected_sha256):
@@ -358,12 +352,11 @@ def main(argv=None):
 
     previous = signal.signal(signal.SIGTERM, stop)
     try:
-        try:
-            run(args.manifest, args.out, expected_sha256=args.manifest_sha256)
-        except KeyboardInterrupt:
-            parser.exit(130, "Release cancelled. Only completed atomic stages may remain.\n")
-        except (ValueError, OSError) as error:
-            parser.error(str(error))
+        run(args.manifest, args.out, expected_sha256=args.manifest_sha256)
+    except KeyboardInterrupt:
+        parser.exit(130, "Release cancelled. Only completed atomic stages may remain.\n")
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     finally:
         signal.signal(signal.SIGTERM, previous)
     print(args.out / "result" / "custody.json")
