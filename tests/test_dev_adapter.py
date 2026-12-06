@@ -173,6 +173,40 @@ class ExactClauseEvidenceTests(unittest.TestCase):
                 self.assertEqual(row["output"]["cited_clause_ids"],
                                  [partner.clause_id] if cutoff == "2025-10-21" else [])
 
+    def test_malformed_fact_names_case_and_field_before_source_lookup(self):
+        for field, value, path in (
+            ("subject", [], "subject"), ("scope", "BAD_SCOPE", "scope"),
+            ("question", {}, "question"), ("term_kind", "BAD_TERM_KIND", "term_kind"),
+            ("program_access", [], "program_access"), ("evaluation_date", "2026-02-30", "evaluation_date"),
+            ("award", {"kind": [], "status": "AWARDED", "award_term": None}, "award.kind"),
+            ("coursework", {"MAC2311": []}, "coursework.MAC2311"),
+            ("unmodeled_context", [], "unmodeled_context"),
+        ):
+            with self.subTest(field=field), patch.object(dev_adapter, "_claims") as lookup:
+                with self.assertRaisesRegex(ValueError, rf"synthetic\.{path}:"):
+                    self.run_case(changes={"source_tags": [], field: value})
+                lookup.assert_not_called()
+
+    def test_sensitivity_preserves_scope_but_emits_no_nested_evidence(self):
+        row = self.run_case(changes={"question_as_of": "TARGET_TERM"})
+        self.assertEqual(row["status"], "ABSTAIN")
+        self.assertEqual(row["output"]["cited_clause_ids"], [])
+        sensitivity = row["output"]["observation_sensitivity"]
+        self.assertEqual(sensitivity["status"], "CREDENTIAL_OUTSIDE_ROUTE")
+        self.assertFalse(sensitivity["scored"])
+        self.assertIn("Observation-date reading", sensitivity["note"])
+        self.assertEqual((sensitivity["cited_clause_ids"], sensitivity["qualifiers"]), ([], []))
+
+    def test_facts_only_receipt_binds_each_case_and_its_admitted_clause(self):
+        raw = packet(sources=[self.source])
+        receipt = evaluate_packet(raw, {SOURCE: BODY}, registry=self.registry,
+                                  reviewed_claims={self.clause.clause_id: self.review}, expected_sha256=digest(raw))
+        self.assertEqual(receipt["rows"][0]["fact_hash"], json.loads(raw)["cases"][0]["fact_hash"])
+        self.assertEqual(receipt["clause_bindings"], {
+            self.clause.clause_id: {"source_id": SOURCE, "capture_sha256": digest(BODY),
+                                   "clause_sha256": clause_fingerprint(self.clause)},
+        })
+
     def test_release_digest_and_facts_only_schema_are_required(self):
         with self.assertRaisesRegex(ValueError, "release digest"):
             self.run_case(expected="0" * 64)

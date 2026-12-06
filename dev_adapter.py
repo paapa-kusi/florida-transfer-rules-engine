@@ -59,7 +59,15 @@ CONTRACT = {
          "UNKNOWN": "Unspecified Receiving Unit"},
     ),
 }
-COURSE_STATES = {"COMPLETED": "COMPLETE", "NOT_COMPLETED": "MISSING", "UNKNOWN": "UNKNOWN"}
+class _DevelopmentCourseState(Enum):
+    COMPLETED = tp.CourseStatus.COMPLETE
+    NOT_COMPLETED = tp.CourseStatus.MISSING
+    UNKNOWN = tp.CourseStatus.UNKNOWN
+
+
+class _SourceOrigin(Enum):
+    official_verified = "official_verified"
+    synthetic_qualification = "synthetic_qualification"
 
 
 def digest(raw):
@@ -109,15 +117,74 @@ def _iso(value):
     return value.isoformat() if value is not None else None
 
 
-def _case(row, admitted, issues, registry):
+def _case_fields(row):
+    data = row["facts"]
+
+    def checked(field, parser, value):
+        try:
+            return parser(value)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{row['case_id']}.{field}: {exc}") from None
+
+    def string(value):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("expected a nonempty string")
+        return value
+
+    def object_(value):
+        if not isinstance(value, dict):
+            raise ValueError("expected an object")
+        return value
+
+    def enum(field, kind, value, *, unsupported=None):
+        value = checked(field, string, value)
+        return None if value == unsupported else checked(field, lambda name: tp._enum(kind, name), value)
+
+    for field in ("subject", "route", "sending_institution", "receiving_institution", "receiving_unit"):
+        checked(field, string, data[field])
+    checked("source_origin", lambda value: tp._enum(_SourceOrigin, value), data["source_origin"])
+    if data["pre_cutoff_artifact_sha256"] is not None:
+        checked("pre_cutoff_artifact_sha256", string, data["pre_cutoff_artifact_sha256"])
+    tags = data["source_tags"]
+    if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip() for tag in tags) \
+            or len(set(tags)) != len(tags):
+        raise ValueError(f"{row['case_id']}.source_tags: expected unique nonempty strings")
+    question = data["question"]
+    if question == "SELECTED_COURSE_CHECKLIST":
+        question = "REQUIRED_COURSE_CHECKLIST"
+    typed = {"case_id": row["case_id"], "subject": data["subject"],
+             "question": enum("question", tp.Question, question)}
+    for field, kind in (("scope", tp.Scope), ("modality", tp.Modality), ("term_kind", tp.TermKind),
+                        ("question_as_of", tp.AsOf), ("program_access", tp.ProgramAccess)):
+        typed[field] = enum(field, kind, data[field])
+    typed["target_term"] = checked("target_term", tp.parse_term, data["target_term"]) if data["target_term"] is not None else None
+    for field in ("evaluation_date", "observation_date", "evidence_cutoff_date"):
+        if field in data:
+            typed[field] = checked(field, tp.parse_date, data[field])
+    checked("unmodeled_context", object_, data["unmodeled_context"])
+    typed["unmodeled_facts"] = tuple(sorted(data["unmodeled_context"].items()))
+    courses = checked("coursework", object_, data["coursework"])
+    typed["course_statuses"] = tuple(
+        (checked("coursework", tp._course_code, code),
+         enum(f"coursework.{code}", _DevelopmentCourseState, status).value)
+        for code, status in courses.items()
+    )
+    award = data["award"]
+    checked("award", lambda value: tp._exact_keys(value, ("kind", "status", "award_term"), "development award"), award)
+    kind = enum("award.kind", tp.AwardKind, award["kind"], unsupported="AS_STATEWIDE_ARTICULATED")
+    status = enum("award.status", tp.AwardStatus, award["status"], unsupported="EXPECTED")
+    term = checked("award.award_term", tp.parse_term, award["award_term"]) if award["award_term"] is not None else None
+    typed["award"] = tp.Award(kind, status, award_term=term) if kind is not None and status is not None else None
+    return typed
+
+
+def _case(row, fields, admitted, issues, registry):
     data = row["facts"]
     tags = data["source_tags"]
-    if (not isinstance(tags, list) or any(not isinstance(tag, str) or not tag for tag in tags)
-            or len(set(tags)) != len(tags)):
-        raise ValueError("source_tags must contain unique nonempty strings")
     source_issues = {tag: issues.get(tag, "SOURCE_NOT_REGISTERED") for tag in tags
                      if tag not in admitted or tag in issues}
-    projected = {"case_id": row["case_id"], "source_issues": source_issues, "bound_clause_ids": [], "output": None}
+    projected = {"case_id": row["case_id"], "fact_hash": row["fact_hash"], "source_issues": source_issues,
+                 "bound_clause_ids": [], "output": None}
 
     def unsupported(reason):
         return {**projected, "status": reason}
@@ -128,15 +195,10 @@ def _case(row, admitted, issues, registry):
     if contract is None or (data["scope"], data["receiving_institution"], data["sending_institution"]) != contract[:3] \
             or data["route"] != data["subject"] or contract[3].get(data["program_access"]) != data["receiving_unit"]:
         return unsupported("UNSUPPORTED_INSTITUTION_SCOPE")
-    award = data["award"]
-    tp._exact_keys(award, ("kind", "status", "award_term"), "development award")
-    if award["kind"] not in tp.AwardKind.__members__ or award["status"] not in tp.AwardStatus.__members__:
+    if fields["award"] is None:
         return unsupported("UNSUPPORTED_AWARD_INPUT")
-    question = data["question"]
-    if question == "SELECTED_COURSE_CHECKLIST":
-        question = "REQUIRED_COURSE_CHECKLIST"
-    scope = tp.Scope[data["scope"]]
-    if tp.Question.__members__.get(question) not in tp.SUPPORTED_QUESTIONS[scope]:
+    scope = fields["scope"]
+    if fields["question"] not in tp.SUPPORTED_QUESTIONS.get(scope, ()):
         return unsupported("UNSUPPORTED_QUESTION")
     subjects = (scope, data["subject"])
     clauses = []
@@ -149,14 +211,7 @@ def _case(row, admitted, issues, registry):
     # Optional rejected contacts stay in the receipt. Only admitted individual clauses can satisfy a required role.
     if not clauses:
         return unsupported("UNSUPPORTED_REQUIRED_EVIDENCE")
-    fact = tp.FactRecord.from_json({
-        **{key: data[key] for key in FACT_KEYS}, "case_id": row["case_id"], "question": question,
-        **({"evidence_cutoff_date": data["evidence_cutoff_date"]} if "evidence_cutoff_date" in data else {}),
-        "award": {**award, "award_month": None},
-        "physics_ii_lecture": "UNKNOWN", "physics_ii_lab": "UNKNOWN",
-        "unmodeled_facts": data["unmodeled_context"], "source_snapshot_ids": sorted({c.source_id for c in clauses}),
-        "course_statuses": {code: COURSE_STATES[status] for code, status in data["coursework"].items()},
-    })
+    fact = tp.FactRecord(**fields, source_snapshot_ids=tuple(sorted({clause.source_id for clause in clauses})))
     projected["bound_clause_ids"] = sorted(clause.clause_id for clause in clauses)
     scoped = tp.Registry(clauses, registry.checklists)
     answer = tp.evaluate(fact, scoped)
@@ -167,9 +222,13 @@ def _case(row, admitted, issues, registry):
                     {"ALUMNI_AA", "PROPOSAL", "COMMITTEE_RECOMMENDATION", "RESCISSION"}}
     if not (cited | context) <= visible or cited & context_only or (answer.polarity != "ABSTAIN" and not cited):
         raise ValueError("The evaluator returned a result without exact, visible evidence for its cited roles")
-    if any(note.startswith("SOURCE_MISSING:") for note in answer.qualifiers):
-        return {**unsupported("UNSUPPORTED_REQUIRED_EVIDENCE"), "output": answer.to_json()}
-    return {**projected, "status": answer.status.name, "output": answer.to_json()}
+    output = answer.to_json()
+    if answer.observation_sensitivity is not None:
+        # Preserve the informational reading while keeping its evidence out of this question's receipt.
+        output["observation_sensitivity"] = {**answer.observation_sensitivity, "cited_clause_ids": [], "qualifiers": []}
+    status = ("UNSUPPORTED_REQUIRED_EVIDENCE" if any(note.startswith("SOURCE_MISSING:") for note in answer.qualifiers)
+              else answer.status.name)
+    return {**projected, "status": status, "output": output}
 
 
 def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_claims=REVIEWED_CLAIMS):
@@ -177,26 +236,29 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
     if digest(raw) != expected_sha256:
         raise ValueError("Facts packet does not match its release digest")
     packet = tp._strict(raw.decode("utf-8"))
-    if (packet["schema_version"], packet["split"]) != ("florida-overnight-facts.v1", "dev") \
-            or packet["is_synthetic"] is not True or packet["contains_labels_or_predictions"] is not False:
-        raise ValueError("Expected a synthetic, facts-only development packet")
     tp._exact_keys(packet, ("schema_version", "split", "is_synthetic", "contains_labels_or_predictions",
                             "official_sources", "case_count", "cases"), "development packet", optional=(
         "benchmark_id", "authored_date", "pinned_base_commit", "seed", "proven_routes", "no_admissions_or_scholarship_guarantee",
         "synthetic_qualification_sources", "split_designation", "family_count", "distinct_rule_mechanism_count",
     ))
-    contacts = {contact["source_id"]: contact for contact in packet["official_sources"]}
-    if len(contacts) != len(packet["official_sources"]):
-        raise ValueError("Duplicate source ID")
-    for contact in contacts.values():
+    if (packet["schema_version"], packet["split"]) != ("florida-overnight-facts.v1", "dev") \
+            or packet["is_synthetic"] is not True or packet["contains_labels_or_predictions"] is not False:
+        raise ValueError("Expected a synthetic, facts-only development packet")
+    if not isinstance(packet["official_sources"], list):
+        raise ValueError("official_sources: expected a list")
+    contacts = {}
+    for index, contact in enumerate(packet["official_sources"]):
         tp._exact_keys(contact, ("source_id", "url", "sha256", "bytes", "http_status", "section", "source_origin",
-                                 "is_official_source", "publication_date", "last_modified_date", "source_observed_date"), "source contact",
+                                 "is_official_source", "publication_date", "last_modified_date", "source_observed_date"), f"official_sources[{index}]",
                        optional=("observed_utc", "page_created_meta_utc", "provenance_limits",
                                  "publisher", "reuse_status", "verified_fact_summary"))
-    registry = tp.default_registry() if registry is None else tp.Registry(registry.clauses, registry.checklists)
-    admitted, issues = _claims(registry, contacts, dict(captures), dict(reviewed_claims))
-    rows, ids = [], set()
-    if not isinstance(packet["cases"], list) or len(packet["cases"]) != packet["case_count"]:
+        tag = contact["source_id"]
+        if not isinstance(tag, str) or not tag.strip() or tag in contacts:
+            raise ValueError(f"official_sources[{index}].source_id: expected a unique nonempty string")
+        contacts[tag] = contact
+    cases, ids = [], set()
+    if type(packet["case_count"]) is not int or not isinstance(packet["cases"], list) \
+            or len(packet["cases"]) != packet["case_count"]:
         raise ValueError("Development case count does not match")
     for row in packet["cases"]:
         tp._exact_keys(row, ("case_id", "split", "is_synthetic", "facts", "fact_hash"), "development case",
@@ -208,12 +270,19 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
         facts = row["facts"]
         tp._exact_keys(facts, (*FACT_KEYS, "route", "sending_institution", "receiving_institution", "receiving_unit",
                                "question", "award", "coursework", "source_origin", "source_tags", "pre_cutoff_artifact_sha256",
-                               "unmodeled_context"), "development facts", optional=("scope_notice", "evidence_cutoff_date"))
+                               "unmodeled_context"), f"{row['case_id']}: development facts", optional=("scope_notice", "evidence_cutoff_date"))
         if digest(json.dumps(facts, sort_keys=True, separators=(",", ":")).encode()) != row["fact_hash"]:
-            raise ValueError("Case facts do not match their digest")
-        rows.append(_case(row, admitted, issues, registry))
+            raise ValueError(f"{row['case_id']}.fact_hash: case facts do not match their digest")
+        cases.append((row, _case_fields(row)))
         ids.add(row["case_id"])
-    return {"facts_sha256": expected_sha256, "counts": dict(Counter(row["status"] for row in rows)), "rows": rows}
+    registry = tp.default_registry() if registry is None else tp.Registry(registry.clauses, registry.checklists)
+    admitted, issues = _claims(registry, contacts, dict(captures), dict(reviewed_claims))
+    rows = [_case(row, fields, admitted, issues, registry) for row, fields in cases]
+    bindings = {clause.clause_id: {"source_id": clause.source_id, "capture_sha256": clause.source_sha256,
+                                   "clause_sha256": clause_fingerprint(clause)}
+                for clauses in admitted.values() for clause in clauses}
+    return {"facts_sha256": expected_sha256, "clause_bindings": bindings,
+            "counts": dict(Counter(row["status"] for row in rows)), "rows": rows}
 
 
 def main(argv=None):
