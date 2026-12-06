@@ -1,4 +1,9 @@
 {
+  "archived_handoff": {
+    "original": "HANDOFF.md",
+    "path": "archive/historical/baseline-HANDOFF.md",
+    "sha256": "0a05ca9e341f3d01374f338698f01fcdd370f87ff983a35df75a1c14597d86d3"
+  },
   "baseline": "e1bd7bcdcebb1aefa00976331f3867d2f99f4b87",
   "sha256": {
     "docs/florida-blind-review-input-2026-12-03.json": "8a8c1abeebcbca656eaec3f79330f3f93007fd2ef2c858810b72677fc2f57b1c",
