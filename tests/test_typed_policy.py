@@ -342,6 +342,19 @@ class TermAuthorityTests(unittest.TestCase):
                                observation_date=date(2028, 1, 1)), registry)
         self.assertEqual((out.status, out.reason, out.cited_clause_ids), (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT, ()))
 
+    def test_entry_rule_is_never_authoritative_for_the_uf_application_check(self):
+        baseline = tp.default_registry()
+        registry = tp.Registry(
+            dataclasses.replace(clause, term_kind=tp.TermKind.ENTRY) if clause.role == "UF_PHY2_TERM_RULE" else clause
+            for clause in baseline.clauses
+        )
+        for lab in (tp.CourseStatus.COMPLETE, tp.CourseStatus.MISSING):
+            with self.subTest(lab=lab):
+                out = tp.evaluate(clas(question=tp.Question.SELECTED_PHYSICS_II_LAB,
+                                       term_kind=tp.TermKind.ENTRY, physics_ii_lab=lab), registry)
+                self.assertEqual((out.status, out.reason, out.cited_clause_ids),
+                                 (tp.Status.ABSTAIN, tp.Reason.INSUFFICIENT_EVIDENCE, ()))
+
     def test_incomplete_or_mismatched_rule_metadata_does_not_control(self):
         baseline = tp.default_registry()
         for fact, role, changes in (

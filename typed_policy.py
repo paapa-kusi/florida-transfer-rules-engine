@@ -681,7 +681,7 @@ def _restricted_major(run):
     rule, notes_b = run.clause("UF_PHY2_TERM_RULE")
     if courses is None or rule is None:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, notes_a + notes_b, text="The controlling clauses are not visible at the evaluation date.")
-    if rule.from_term is None or rule.term_kind in (None, TermKind.UNKNOWN):
+    if rule.from_term is None or rule.term_kind is not TermKind.APPLICATION:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, ("RULE_TERM_NOT_ESTABLISHED",))
     if fact.term_kind is not rule.term_kind:
         return run.abstain(Reason.TERM_KIND_MISMATCH, (f"RULE_KEYED_TO_{rule.term_kind.name}_TERM",),
