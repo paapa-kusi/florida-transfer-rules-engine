@@ -2,7 +2,7 @@
 
 ## Evidence cutoff and UF CLAS checklist (DEVELOPMENT)
 
-Isolated worktree started at `848ee7b`, then `git switch --detach 8541833e844d6ad90eefd229f9d1097b1f1a680d` and `git rev-parse HEAD` verified before edits. Local commit only. See `docs/historical-cutoff-checklist-note-2026-12-06.md` and `docs/historical-cutoff-checklist-dev-2026-12-06.json`. Tests: `python3 -B -m unittest discover -s tests` (169 pass; baseline 135), `showcase/export.py --check`, `node showcase/test.mjs`. Concerns: `scripts/run_typed_holdout.py` now fails closed on the changed evaluator (rerun the diagnostic at `36b0e93`); checklist source sentence is REPORT_ONLY and not re-read; results are synthetic DEVELOPMENT only.
+Isolated worktree started at `848ee7b`, then `git switch --detach 8541833e844d6ad90eefd229f9d1097b1f1a680d` and `git rev-parse HEAD` verified before edits. Local commit only. See `docs/historical-cutoff-checklist-note-2026-12-06.md` and `docs/historical-cutoff-checklist-dev-2026-12-06.json`. Tests: `python3 -B -m unittest discover -s tests` (173 pass; baseline 135), `showcase/export.py --check`, `node showcase/test.mjs`. Concerns: `scripts/run_typed_holdout.py` now fails closed on the changed evaluator (rerun the diagnostic at `36b0e93`); checklist source sentence is REPORT_ONLY and not re-read; results are synthetic DEVELOPMENT only.
 
 ## December 6 blind results receipt
 

@@ -136,12 +136,16 @@ class CutoffEnforcementTests(unittest.TestCase):
             self.assertEqual((out.status, out.cited_clause_ids), (tp.Status.PRELAUNCH_NOT_AVAILABLE, ("UCF-DC-LAUNCH-FALL2025",)))
 
     def test_known_publication_does_not_backdate_a_snapshot_observed_later(self):
-        # Publication anchors visibility; the later snapshot is stamped, never relabeled as an earlier observation.
-        out = tp.evaluate(irsc(evaluation_date=date(2025, 10, 21), observation_date=EVAL))
-        self.assertEqual(out.status, tp.Status.PRELAUNCH_NOT_AVAILABLE)
-        self.assertIn("SOURCE_SNAPSHOT_AFTER_CUTOFF", out.qualifiers)
+        # Publication anchors visibility; the clause's own snapshot date is reported, never relabeled earlier.
+        for observation in (EVAL, date(2025, 10, 21)):
+            out = tp.evaluate(irsc(evaluation_date=date(2025, 10, 21), observation_date=observation))
+            self.assertEqual(out.status, tp.Status.PRELAUNCH_NOT_AVAILABLE)
+            self.assertIn("CONTROLLING_SNAPSHOT_AFTER_CUTOFF:UCF-DC-LAUNCH-FALL2025", out.qualifiers, observation)
+            context = [q for q in out.qualifiers if q.startswith("CONTEXT_SNAPSHOT_AFTER_CUTOFF:")]
+            self.assertEqual(context, [f"CONTEXT_SNAPSHOT_AFTER_CUTOFF:{i}" for i in out.context_clause_ids])
+            self.assertFalse([q for q in out.qualifiers if q.startswith("CONTROLLING") and "UCF-DC" not in q])
         control = tp.evaluate(irsc())
-        self.assertNotIn("SOURCE_SNAPSHOT_AFTER_CUTOFF", control.qualifiers)
+        self.assertFalse([q for q in control.qualifiers if "SNAPSHOT_AFTER_CUTOFF" in q])
 
     def test_context_clauses_are_filtered_by_the_effective_cutoff(self):
         early = tp.evaluate(irsc(evidence_cutoff_date=date(2025, 9, 25)))
@@ -207,6 +211,57 @@ class ObservationDateQuestionTests(unittest.TestCase):
         major = clas(question_as_of=tp.AsOf.OBSERVATION_DATE, evidence_cutoff_date=date(2026, 12, 5))
         self.assertEqual(tp.evaluate(major).reason, tp.Reason.TEMPORAL_LIMIT)
         self.assertEqual(tp.evaluate(clas(question_as_of=tp.AsOf.OBSERVATION_DATE)).status, tp.Status.MET)
+
+
+class CutoffBypassTests(unittest.TestCase):
+    """Review block: nested sensitivity and 'as observed' comparisons must not read a snapshot past the cutoff."""
+
+    def early_as_none(self):
+        return swap(tp.default_registry(), "AS_NONE", publication_date=date(2025, 9, 1), last_modified_date=None)
+
+    def test_nested_observation_sensitivity_uses_the_same_guard(self):
+        registry = self.early_as_none()
+        for question, award, access in ((tp.Question.CREDENTIAL_QUALIFIES, tp.Award(tp.AwardKind.AS_ARTICULATED, tp.AwardStatus.AWARDED, award_month="2025-05"), tp.ProgramAccess.UNKNOWN),
+                                        (tp.Question.LIMITED_ACCESS_ADMISSION, tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, award_month="2025-05"), tp.ProgramAccess.LIMITED_ACCESS)):
+            target = irsc(question=question, award=award, program_access=access, target_term=tp.Term(2026, "FALL"),
+                          evidence_cutoff_date=date(2025, 10, 21))
+            direct = tp.evaluate(dataclasses.replace(target, question_as_of=tp.AsOf.OBSERVATION_DATE), registry)
+            out = tp.evaluate(target, registry)
+            sensitivity = out.observation_sensitivity
+            self.assertEqual((direct.status, direct.reason, direct.cited_clause_ids), (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT, ()))
+            self.assertEqual((sensitivity["status"], sensitivity["reason"], sensitivity["cited_clause_ids"]),
+                             (direct.status.name, direct.reason.name, []), question)
+            self.assertFalse(sensitivity["scored"])
+        # With the snapshot inside the cutoff the sensitivity block is still the real observation-date reading.
+        inside = tp.evaluate(irsc(question=tp.Question.CREDENTIAL_QUALIFIES, target_term=tp.Term(2026, "FALL"),
+                                  award=tp.Award(tp.AwardKind.AS_ARTICULATED, tp.AwardStatus.AWARDED, award_month="2025-05")), registry)
+        self.assertEqual(inside.observation_sensitivity["status"], "CREDENTIAL_OUTSIDE_ROUTE")
+
+    def test_future_term_gate_cannot_be_disabled_by_a_late_observation(self):
+        registry = tp.default_registry()
+        bounded = tp.Registry([dataclasses.replace(c, applies_onward=False) if c.role == "UF_PHY2_TERM_RULE" else c
+                               for c in registry.clauses], checklists=registry.checklists)
+        for question in (tp.Question.REQUIRED_COURSE_CHECKLIST, tp.Question.SELECTED_PHYSICS_II_LAB):
+            for observation in (EVAL, date(2027, 6, 1), date(2030, 1, 1)):
+                out = tp.evaluate(clas(question=question, target_term=tp.Term(2027, "FALL"), observation_date=observation,
+                                       physics_ii_lecture=C.COMPLETE, physics_ii_lab=C.COMPLETE), bounded)
+                self.assertEqual((out.status, out.reason, out.cited_clause_ids),
+                                 (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT, ()), (question, observation))
+                self.assertIn("RULE_NOT_STATED_ONWARD", out.qualifiers)
+
+    def test_later_term_limit_reason_is_not_downgraded_by_a_late_observation(self):
+        for observation in (EVAL, date(2030, 1, 1)):
+            out = tp.evaluate(irsc(question=tp.Question.CREDENTIAL_QUALIFIES, target_term=tp.Term(2027, "SPRING"),
+                                   observation_date=observation,
+                                   award=tp.Award(tp.AwardKind.AS_ARTICULATED, tp.AwardStatus.AWARDED, award_month="2025-05")))
+            self.assertEqual((out.status, out.reason), (tp.Status.ABSTAIN, tp.Reason.TEMPORAL_LIMIT), observation)
+
+    def test_award_state_is_clamped_to_the_effective_cutoff(self):
+        planned_term = tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, award_term=tp.Term(2027, "SPRING"))
+        month = tp.Award(tp.AwardKind.AA, tp.AwardStatus.AWARDED, award_month="2027-03")
+        for observation in (EVAL, date(2030, 1, 1)):
+            self.assertEqual(tp._award_state(irsc(award=planned_term, observation_date=observation)), "FUTURE")
+            self.assertEqual(tp._award_state(irsc(award=month, observation_date=observation)), "UNKNOWN")
 
 
 class RequiredCourseChecklistTests(unittest.TestCase):

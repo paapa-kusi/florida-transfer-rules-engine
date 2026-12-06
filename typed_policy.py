@@ -274,6 +274,11 @@ class FactRecord:
             return self.evaluation_date
         return min(self.evaluation_date, self.evidence_cutoff_date)
 
+    @property
+    def reference_date(self):
+        """The date policy comparisons use for 'as observed': the snapshot date, never later than the effective cutoff."""
+        return min(self.observation_date, self.effective_cutoff)
+
     def course_status(self, code):
         return dict(self.course_statuses).get(code, CourseStatus.UNKNOWN)
 
@@ -469,8 +474,6 @@ def _stamp(clause, fact):
         notes.append("PUBLICATION_DATE_UNKNOWN")
     if clause.tense is Tense.PRESENT_TENSE:
         notes.append("PRESENT_TENSE_SOURCE")
-    if fact.observation_date > fact.effective_cutoff and clause.source_observed_date > fact.effective_cutoff:
-        notes.append("SOURCE_SNAPSHOT_AFTER_CUTOFF")
     return notes
 
 
@@ -487,6 +490,13 @@ class _Run:
     def out(self, status, reason=None, cited=(), context=(), temporal="none", qualifiers=(), unsupported=(), text=""):
         context = [c for c in context if c.clause_id not in cited]
         qualifiers = tuple(qualifiers)
+        by_id = {c.clause_id: c for c in self.registry.clauses}
+        cutoff = self.fact.effective_cutoff
+        # The clause's own snapshot date, not the fact's, decides. Controlling and context clauses are labeled apart.
+        qualifiers += tuple(f"CONTROLLING_SNAPSHOT_AFTER_CUTOFF:{i}" for i in sorted(cited)
+                            if i in by_id and by_id[i].source_observed_date > cutoff)
+        qualifiers += tuple(f"CONTEXT_SNAPSHOT_AFTER_CUTOFF:{c.clause_id}" for c in sorted(context, key=lambda c: c.clause_id)
+                            if c.source_observed_date > cutoff)
         if self.fact.effective_cutoff < self.fact.evaluation_date:
             qualifiers += ("EVIDENCE_CUTOFF_BEFORE_EVALUATION_DATE",)
         return Output(
@@ -549,7 +559,7 @@ def _restricted_major(run):
                            text="The modeled rule starts at a later term; earlier terms are outside this slice.")
     cited = (courses.clause_id, rule.clause_id)
     notes = tuple(dict.fromkeys(_stamp(courses, fact) + _stamp(rule, fact)))
-    if _after_date(fact.target_term, fact.observation_date):
+    if _after_date(fact.target_term, fact.reference_date):
         if not rule.applies_onward and fact.target_term > rule.from_term:
             return run.abstain(Reason.TEMPORAL_LIMIT, ("RULE_NOT_STATED_ONWARD",), text="The rule is not stated to continue past its first term and the target term follows the observation.")
         notes += ("FUTURE_TERM_ONWARD_RULE_AS_OBSERVED",)
@@ -612,7 +622,8 @@ def _present_tense(run, role):
 
 def _sensitivity(run):
     """What the same facts would give if asked as of the observation date. Informational only, never scored."""
-    alt = _institution_partner(_Run(replace(run.fact, question_as_of=AsOf.OBSERVATION_DATE), run.registry))
+    # Same guarded entry point as a direct observation-date question, so the cutoff guard cannot be bypassed.
+    alt = evaluate(replace(run.fact, question_as_of=AsOf.OBSERVATION_DATE), run.registry)
     return {"scored": False, "status": alt.status.name, "reason": alt.reason.name if alt.reason else None,
             "cited_clause_ids": list(alt.cited_clause_ids), "qualifiers": list(alt.qualifiers),
             "note": "Observation-date reading of the same facts. It is not the question asked and is not scored."}
@@ -620,7 +631,7 @@ def _sensitivity(run):
 
 def _later_term_limit(run, sensitivity=False):
     fact = run.fact
-    after = fact.target_term is not None and _after_date(fact.target_term, fact.observation_date)
+    after = fact.target_term is not None and _after_date(fact.target_term, fact.reference_date)
     reason = Reason.TEMPORAL_LIMIT if after else Reason.INSUFFICIENT_EVIDENCE
     out = run.abstain(reason, ("NO_SCOPED_CLAIM_FOR_TARGET_TERM",), context=run.context(),
                       text="No documented, scoped claim validates eligibility for this term.")
@@ -638,8 +649,8 @@ def _award_state(fact):
         return "UNKNOWN"
     month = parse_month(award.award_month)
     if month is not None:
-        return "AWARDED_BY_OBSERVATION" if month < (fact.observation_date.year, fact.observation_date.month) else "UNKNOWN"
-    if award.award_term is not None and _after_date(award.award_term, fact.observation_date):
+        return "AWARDED_BY_OBSERVATION" if month < (fact.reference_date.year, fact.reference_date.month) else "UNKNOWN"
+    if award.award_term is not None and _after_date(award.award_term, fact.reference_date):
         return "FUTURE"
     return "UNKNOWN"
 
@@ -675,7 +686,7 @@ def _credential(run):
         if blocked:
             return blocked
         notes = ["FUTURE_AWARD_CLAIM"] if _award_state(fact) == "FUTURE" or (
-            fact.award.award_term is not None and _after_date(fact.award.award_term, fact.observation_date)) else []
+            fact.award.award_term is not None and _after_date(fact.award.award_term, fact.reference_date)) else []
         return run.out(Status.CREDENTIAL_OUTSIDE_ROUTE, cited=(clause.clause_id,), context=run.context(), temporal="observation_date_only",
                        qualifiers=tuple(notes) + tuple(_stamp(clause, fact)),
                        text="As of the observation date no IRSC A.S. program qualifies. Nothing is said about a later award or application.")
