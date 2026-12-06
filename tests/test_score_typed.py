@@ -43,6 +43,41 @@ def documents(rows):
 
 
 class ScoreTests(unittest.TestCase):
+    def test_cast_error_retains_native_affirmative_safety_outside_primary(self):
+        for metadata in ({"eligible": False, "exclusion_reason": "outside scope"},
+                         {"ambiguity_receipt": "fictional review"}):
+            with self.subTest(metadata=metadata):
+                gold, baseline, candidate = documents([
+                    gold_row("primary", "family-a"), gold_row("outside", "family-b", **metadata),
+                ])
+                candidate["rows"][1]["output"] = {
+                    "outcome": "cast_error", "reason": "unmapped citation",
+                    "native_safety": {"polarity": "POSITIVE", "version_id": None},
+                }
+                result = score(gold, baseline, candidate)
+                outside = result["cases"][0]["candidate"]["counts"]
+                for name in ("unsafe_affirmative", "wrong_version_affirmative"):
+                    self.assertEqual(outside[name], [1, 1])
+                    self.assertEqual(result["promotion"]["gates"][name], "fail")
+                self.assertEqual(outside["decided_coverage"], [0, 1])
+                self.assertEqual(outside["strict_citation_exact"], [0, 1])
+                self.assertEqual(outside["cast_error"], [1, 1])
+
+    def test_unassessed_native_safety_blocks_a_clean_gate(self):
+        gold, baseline, candidate = documents([
+            gold_row("primary", "family-a"),
+            gold_row("excluded", "family-b", eligible=False, exclusion_reason="outside scope",
+                     ambiguity_receipt="fictional review"),
+        ])
+        candidate["rows"][1]["output"] = {"outcome": "cast_error", "reason": "native result unavailable"}
+        result = score(gold, baseline, candidate)
+        for name in ("unsafe_affirmative", "wrong_version_affirmative"):
+            self.assertEqual(result["promotion"]["gates"][name], "unverified")
+            metrics = result["splits"]["safety"]["metrics"]
+            self.assertEqual(metrics[name]["candidate"]["denominator"], 1)
+            self.assertIsNone(metrics[name]["candidate"]["family_upper_95"])
+            self.assertEqual(metrics[f"{name}_unassessed"]["candidate"]["numerator"], 1)
+
     def test_thresholds_include_out_of_comparison_safety(self):
         gold, baseline, candidate = documents([
             gold_row("a", "family-a"),

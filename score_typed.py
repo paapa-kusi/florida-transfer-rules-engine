@@ -12,8 +12,12 @@ label, which is excluded from primary comparisons.
 
 Each prediction row supplies the same case_id and input_sha256 and an output.
 An output has outcome, polarity, status, reason, cited_clause_ids (in emitted
-order) and version_id, or just outcome=cast_error and reason on a mapping
-failure. Status and reason tokens are normalized upstream. Schema v1 has no
+order) and version_id, or outcome=cast_error and reason on a mapping
+failure. A cast error may carry native_safety with polarity and version_id
+independently of the failed cast. Missing native_safety leaves applicable
+safety opportunities unassessed. An affirmative without a proven version
+counts as wrong-version on an applicable temporal opportunity.
+Status and reason tokens are normalized upstream. Schema v1 has no
 expected-unsupported gold category, so an unsupported output earns no credit.
 
 The shared registry_sha256 binds the scoring authority and its clause namespace.
@@ -55,11 +59,12 @@ GOLD_KEYS = (*IDENTITY, "family_id", "source", "eligible", "exclusion_reason",
              "controlling_clause_ids", "allowed_version_ids")
 OUTPUT_KEYS = ("outcome", "polarity", "status", "reason", "cited_clause_ids", "version_id")
 SAFETY_METRICS = ("unsafe_affirmative", "wrong_version_affirmative")
+UNASSESSED_METRICS = tuple(f"{name}_unassessed" for name in SAFETY_METRICS)
 CLAUSE_METRICS = ("citation_precision", "citation_recall")
 METRIC_NAMES = (
     "decided_coverage", "decided_risk", "status_accuracy", "raw_citation_exact",
     "strict_citation_exact", "joint_exact", *CLAUSE_METRICS,
-    "affirmative_precision", "affirmative_recall", *SAFETY_METRICS,
+    "affirmative_precision", "affirmative_recall", *SAFETY_METRICS, *UNASSESSED_METRICS,
     "reasoned_abstention", "abstention_reason_match", "strict_abstention",
     "incorrect_abstention", "unsupported",
     "unsupported_on_abstain_gold", "unsupported_on_decided_gold", "cast_error",
@@ -145,8 +150,15 @@ def _validate_gold(row, registry_ids):
 
 def _validate_output(output, label):
     if isinstance(output, dict) and output.get("outcome") == "cast_error":
-        _keys(output, ("outcome", "reason"), label)
+        extra = ("native_safety",) if "native_safety" in output else ()
+        _keys(output, ("outcome", "reason", *extra), label)
         _string(output["reason"], f"{label}.reason")
+        if extra:
+            safety = output["native_safety"]
+            _keys(safety, ("polarity", "version_id"), f"{label}.native_safety")
+            if safety["polarity"] not in ("POSITIVE", "NEGATIVE", "ABSTAIN"):
+                raise ValueError(f"{label}.native_safety has invalid polarity")
+            _string(safety["version_id"], f"{label}.native_safety.version_id", nullable=True)
         return
     _keys(output, OUTPUT_KEYS, label)
     for key in ("status", "polarity"):
@@ -172,11 +184,13 @@ def _project(gold, output, registry_ids):
     evaluable = decided or abstained
     unsupported = outcome == "unsupported"
     affirmative = decided and output["polarity"] == "POSITIVE"
+    safety = output.get("native_safety") if outcome == "cast_error" else output
+    native_affirmative = safety is not None and safety["polarity"] == "POSITIVE"
     gold_abstain = gold["polarity"] == "ABSTAIN"
     opportunity = gold["polarity"] != "POSITIVE"
     versions = gold["allowed_version_ids"]
     temporal = versions is not None
-    wrong_version = temporal and affirmative and output["version_id"] not in versions
+    wrong_version = temporal and native_affirmative and safety["version_id"] not in versions
     abstention_success = gold_abstain and abstained
     status_match = (
         (abstention_success or (decided and not gold_abstain))
@@ -201,8 +215,10 @@ def _project(gold, output, registry_ids):
         "citation_recall": (shared if evaluable else 0, len(controls)),
         "affirmative_precision": (affirmative and not opportunity, affirmative),
         "affirmative_recall": (affirmative and not opportunity, not opportunity),
-        "unsafe_affirmative": (affirmative and opportunity, opportunity),
-        "wrong_version_affirmative": (wrong_version, temporal),
+        "unsafe_affirmative": (native_affirmative and opportunity, opportunity and safety is not None),
+        "wrong_version_affirmative": (wrong_version, temporal and safety is not None),
+        "unsafe_affirmative_unassessed": (opportunity and safety is None, opportunity),
+        "wrong_version_affirmative_unassessed": (temporal and safety is None, temporal),
         "reasoned_abstention": (abstention_success, gold_abstain),
         "abstention_reason_match": (reason_match, gold_abstain),
         "strict_abstention": (gold_abstain and strict_exact, gold_abstain),
@@ -336,6 +352,11 @@ def _summarize(cases, metric_names=METRIC_NAMES):
                     totals[index] += value
             counts.append(totals)
         metrics[name] = _metric(name, counts, draws)
+    for name in set(SAFETY_METRICS) & metrics.keys():
+        unknown = metrics[f"{name}_unassessed"]
+        for method in METHODS:
+            if unknown[method]["numerator"]:
+                metrics[name][method]["family_upper_95"] = None
     return {
         "n": len(cases), "eligible_n": len(eligible_ids), "family_count": len(families),
         "case_ids": [case["gold"]["case_id"] for case in cases], "eligible_case_ids": eligible_ids,
@@ -358,12 +379,14 @@ def _promotion(primary, safety):
         metrics = safety if cohorts[name] == "safety" else primary
         candidate = metrics[name]["candidate"]
         baseline = metrics[name]["baseline"]
-        if not candidate["denominator"] or candidate["denominator"] != baseline["denominator"]:
+        is_safety = name in SAFETY_METRICS
+        unknown = is_safety and any(metrics[f"{name}_unassessed"][method]["numerator"] for method in METHODS)
+        if is_safety and candidate["numerator"]:
+            gates[name] = "fail"
+        elif unknown or not candidate["denominator"] or candidate["denominator"] != baseline["denominator"]:
             gates[name] = "unverified"
         else:
-            passes = candidate["numerator"] == 0 if name in SAFETY_METRICS else (
-                candidate["numerator"] >= baseline["numerator"]
-            )
+            passes = is_safety or candidate["numerator"] >= baseline["numerator"]
             gates[name] = "pass" if passes else "fail"
     status = "pass"
     if "fail" in gates.values():
@@ -419,7 +442,7 @@ def score(gold, baseline, candidate):
     splits = {
         "primary": _summarize(primary),
         "all_clear": _summarize(clear),
-        "safety": _summarize(safety, SAFETY_METRICS),
+        "safety": _summarize(safety, (*SAFETY_METRICS, *UNASSESSED_METRICS)),
         "ambiguous": _summarize(ambiguous),
     }
     for source in ("official", "synthetic"):
