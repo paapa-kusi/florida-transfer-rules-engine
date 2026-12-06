@@ -497,9 +497,13 @@ class Artifact:
 
 
 class Registry:
-    def __init__(self, clauses, checklists=(), artifacts=()):
+    def __init__(self, clauses, checklists=(), artifacts=(), *, unresolved_rescissions=(),
+                 archive_only=(), reviewed_archive_ids=None):
         self.clauses = tuple(clauses)
         self.checklists = tuple(checklists)
+        self._unresolved_rescissions = tuple(unresolved_rescissions)
+        self._archive_only = frozenset(archive_only)
+        self._reviewed_archive_ids = None if reviewed_archive_ids is None else frozenset(reviewed_archive_ids)
         by_hash = {}
         for artifact in artifacts:
             if not isinstance(artifact, Artifact):
@@ -536,17 +540,23 @@ class Registry:
         """Keep unavailable controlling wording distinct from a source outside the cutoff."""
         visible, exclusions, missing = [], [], []
         cutoff = fact.effective_cutoff
-        for clause in self.find(fact.scope, fact.subject, role):
+        clauses = self.find(fact.scope, fact.subject, role)
+        unresolved = {clause.clause_id for clause in self._unresolved_rescissions} if rescission_gate else set()
+        if rescission_gate:
+            clauses.extend(clause for clause in self._unresolved_rescissions
+                           if (clause.scope, clause.subject) == (fact.scope, fact.subject))
+        for clause in clauses:
             applicable = self._potentially_applies(clause, fact)
             if rescission_gate and not applicable:
                 continue
             usable, note = self._visibility(clause, cutoff)
             if applicable and (require_exact or rescission_gate):
-                revised = note == "SOURCE_MODIFIED_AFTER_CUTOFF"
+                unavailable = note in ("SOURCE_MODIFIED_AFTER_CUTOFF", "ARCHIVE_NOT_AVAILABLE_AT_CUTOFF")
+                missing_capture = usable and clause.clause_id in unresolved
                 later_capture = (require_exact and usable and clause.source_observed_date > cutoff
                                  and self.verified_artifact(clause, cutoff) is None)
-                if revised or later_capture:
-                    if revised:
+                if unavailable or missing_capture or later_capture:
+                    if unavailable:
                         missing.append(note)
                     missing.append(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{clause.clause_id}")
                     continue
@@ -560,11 +570,15 @@ class Registry:
         """(usable, note). Published or observed by the cutoff, and not modified after it unless the registry holds an
         authenticated pre-cutoff artifact for the clause (see verified_artifact; a digest alone is not one).
         A modification date after the cutoff means the wording at the cutoff is unknown.
-        The cutoff is always the fact's effective cutoff. A publication date anchors visibility; it does not move the
-        separate observation date of the snapshot."""
-        anchor = clause.publication_date or clause.source_observed_date
-        if anchor > cutoff:
-            return False, "SOURCE_NOT_YET_PUBLISHED" if clause.publication_date else "SOURCE_NOT_YET_OBSERVED"
+        The cutoff is always the fact's effective cutoff. A verified artifact can establish availability without an
+        issuer publication date. A known later publication still excludes the clause."""
+        if clause.publication_date is not None and clause.publication_date > cutoff:
+            return False, "SOURCE_NOT_YET_PUBLISHED"
+        if clause.publication_date is None and clause.source_observed_date > cutoff \
+                and self.verified_artifact(clause, cutoff) is None:
+            return False, "SOURCE_NOT_YET_OBSERVED"
+        if clause.clause_id in self._archive_only and self.verified_artifact(clause, cutoff) is None:
+            return False, "ARCHIVE_NOT_AVAILABLE_AT_CUTOFF"
         if clause.last_modified_date and clause.last_modified_date > cutoff \
                 and self.verified_artifact(clause, cutoff) is None:
             return False, "SOURCE_MODIFIED_AFTER_CUTOFF"
@@ -576,12 +590,14 @@ class Registry:
         return found[0] if len(found) == 1 else None
 
     def knows(self, scope, subject):
-        return any((c.scope, c.subject) == (scope, subject) for c in self.clauses)
+        return any((c.scope, c.subject) == (scope, subject) for c in (*self.clauses, *self._unresolved_rescissions))
 
     def verified_artifact(self, clause, cutoff):
         """The authenticated pre-cutoff capture for this clause, or None. The digest must be recomputed from held
         bytes, the capture must not precede the clause's publication, and it must not follow the cutoff."""
         digest = clause.pre_cutoff_artifact_sha256
+        if self._reviewed_archive_ids is not None and clause.clause_id not in self._reviewed_archive_ids:
+            return None
         artifact = self._artifacts.get(digest) if isinstance(digest, str) else None
         if artifact is None or artifact.captured_date > cutoff:
             return None
@@ -717,7 +733,11 @@ class _Run:
         if missing:
             return None, missing
         if len(visible) > 1:
-            raise _Conflict(role, visible)
+            visible = [clause for clause in visible if self.registry._potentially_applies(clause, self.fact)]
+            if not visible:
+                return None, ("NO_APPLICABLE_CONTROL:" + role,)
+            if len(visible) > 1:
+                raise _Conflict(role, visible)
         if visible:
             return visible[0], ()
         return None, exclusions or ("SOURCE_MISSING:" + role,)
@@ -982,7 +1002,7 @@ def _evaluate(fact, registry, *, exact_evidence):
     rescissions, _, missing = run.registry._evidence(fact, "RESCISSION", require_exact=exact_evidence, rescission_gate=True)
     if missing:
         return run.abstain(Reason.INSUFFICIENT_EVIDENCE, missing, context=run.context() + rescissions,
-                           text="An applicable rescission exists, but its wording at the evidence cutoff is unavailable.")
+                           text="An applicable rescission lacks verified wording at the evidence cutoff.")
     if rescissions:
         return run.abstain(Reason.SOURCE_CONFLICT, ("VISIBLE_RESCISSION",), context=run.context() + rescissions,
                            text="A visible rescission conflicts with the claims; none is inferred when absent.")

@@ -26,10 +26,13 @@ class ClaimSpans:
     def __post_init__(self):
         object.__setattr__(self, "spans", tuple(tuple(span) for span in self.spans))
 
-    def matches(self, clause, section, content):
+    def binds(self, clause, section):
         artifact = clause.pre_cutoff_artifact_sha256
-        return clause.provenance_status == "FROZEN_PACKET" and self.section == section \
-            and (artifact is None or tp._is_sha256(artifact)) and self.clause_sha256 == clause_fingerprint(clause) and bool(self.spans) and all(
+        return (clause.provenance_status == "FROZEN_PACKET" and self.section == section and bool(self.spans)
+                and (artifact is None or tp._is_sha256(artifact)) and self.clause_sha256 == clause_fingerprint(clause))
+
+    def matches(self, clause, section, content):
+        return self.binds(clause, section) and all(
             0 <= start < end <= len(content) and digest(content[start:end]) == expected
             for start, end, expected in self.spans
         )
@@ -111,7 +114,8 @@ def checklist_fingerprint(checklist):
 
 def _claims(registry, contacts, captures, reviewed_claims):
     """Check each clause before introducing it to the evaluator's scope and cutoff gates."""
-    admitted, issues = {}, {}
+    admitted, issues, unresolved, archives = {}, {}, {}, {}
+    archive_only = set()
     for tag, contact in contacts.items():
         candidates = [clause for clause in registry.clauses if clause.source_id == tag]
         matching = [clause for clause in candidates if (
@@ -124,21 +128,39 @@ def _claims(registry, contacts, captures, reviewed_claims):
         raw = captures.get(tag)
         if not candidates:
             issues[tag] = "SOURCE_NOT_REGISTERED"
-        elif contact["http_status"] != 200 or contact["source_origin"] != "official_verified" \
+            continue
+        if contact["http_status"] != 200 or contact["source_origin"] != "official_verified" \
                 or contact["is_official_source"] is not True:
             issues[tag] = "CONTEXT_WITHOUT_VERIFIED_CAPTURE"
-        elif not matching:
+            continue
+        if not matching:
             issues[tag] = "CAPTURE_METADATA_MISMATCH"
-        elif raw is None:
-            issues[tag] = "CAPTURE_BYTES_MISSING"
-        elif not isinstance(raw, bytes) or len(raw) != contact["bytes"] or digest(raw) != contact["sha256"]:
-            issues[tag] = "CAPTURE_BYTES_MISMATCH"
+            continue
+        current = isinstance(raw, bytes) and len(raw) == contact["bytes"] and digest(raw) == contact["sha256"]
+        if not current:
+            issues[tag] = "CAPTURE_BYTES_MISSING" if raw is None else "CAPTURE_BYTES_MISMATCH"
         else:
-            admitted[tag] = tuple(clause for clause in matching if clause.clause_id in reviewed_claims
-                                  and reviewed_claims[clause.clause_id].matches(clause, contact["section"], raw))
-            if len(admitted[tag]) != len(matching):
-                issues[tag] = "CLAIM_SPAN_NOT_VERIFIED"
-    return admitted, issues
+            admitted[tag] = []
+        section = contact["section"]
+        for clause in matching:
+            key = clause.clause_id
+            review = reviewed_claims.get(key)
+            if review is None or not review.binds(clause, section):
+                continue
+            observed = current and review.matches(clause, section, raw)
+            artifact = registry.verified_artifact(clause, date.max)
+            archived = artifact is not None and review.matches(clause, section, artifact.content)
+            if archived:
+                archives[key] = artifact
+                if not observed:
+                    archive_only.add(key)
+            if observed or archived:
+                admitted.setdefault(tag, []).append(clause)
+            elif clause.role == "RESCISSION":
+                unresolved.setdefault(tag, []).append(clause)
+        if current and len(admitted[tag]) != len(matching):
+            issues[tag] = "CLAIM_SPAN_NOT_VERIFIED"
+    return admitted, issues, unresolved, archives, archive_only
 
 
 def _reviewed_checklists(checklists, admitted, reviews):
@@ -230,7 +252,7 @@ def _case_fields(row):
     return typed
 
 
-def _case(row, fields, admitted, issues, checklists):
+def _case(row, fields, admitted, issues, checklists, unresolved, archives, archive_only):
     data = row["facts"]
     tags = data["source_tags"]
     source_issues = {tag: issues.get(tag, "SOURCE_NOT_REGISTERED") for tag in tags
@@ -260,12 +282,16 @@ def _case(row, fields, admitted, issues, checklists):
             source_issues[tag] = "SOURCE_OUTSIDE_INSTITUTION_SCOPE"
         clauses.extend(selected)
 
-    # Optional rejected contacts stay in the receipt. Only admitted individual clauses can satisfy a required role.
-    if not clauses:
+    # A reviewed rescission without bytes can block a decision, but cannot be cited or supply context.
+    rescissions = [clause for tag in tags for clause in unresolved.get(tag, ())
+                   if (clause.scope, clause.subject) == subjects]
+    if not clauses and not rescissions:
         return unsupported("UNSUPPORTED_REQUIRED_EVIDENCE")
     fact = tp.FactRecord(**fields, source_snapshot_ids=tuple(sorted({clause.source_id for clause in clauses})))
     projected["bound_clause_ids"] = sorted(clause.clause_id for clause in clauses)
-    scoped = tp.Registry(clauses, checklists)
+    scoped = tp.Registry(clauses, checklists,
+                         (archives[clause.clause_id] for clause in clauses if clause.clause_id in archives),
+                         unresolved_rescissions=rescissions, archive_only=archive_only, reviewed_archive_ids=archives)
     answer = tp.evaluate_exact(fact, scoped)
     visible = {clause.clause_id for role in {clause.role for clause in clauses} for clause in scoped.visible(fact, role)[0]}
     cited = set(answer.cited_clause_ids)
@@ -413,14 +439,24 @@ def evaluate_packet(raw, captures, *, expected_sha256, registry=None, reviewed_c
         ids.add(row["case_id"])
     contacts = _packet_contacts(packet, cases)
     registry = tp.default_registry() if registry is None else tp.Registry(
-        tuple(map(replace, registry.clauses)), tuple(map(replace, registry.checklists)))
+        tuple(map(replace, registry.clauses)), tuple(map(replace, registry.checklists)), registry._artifacts.values(),
+        reviewed_archive_ids=registry._reviewed_archive_ids)
     reviews = dict(reviewed_claims)
-    admitted, issues = _claims(registry, contacts, dict(captures), reviews)
+    admitted, issues, unresolved, archives, archive_only = _claims(registry, contacts, dict(captures), reviews)
     checklists = tuple(_reviewed_checklists(registry.checklists, admitted, reviews))
-    rows = [_case(row, fields, admitted, issues, checklists) for row, fields in cases]
-    bindings = {clause.clause_id: {"source_id": clause.source_id, "capture_sha256": clause.source_sha256,
-                                   "clause_sha256": clause_fingerprint(clause)}
-                for clauses in admitted.values() for clause in clauses}
+    rows = [_case(row, fields, admitted, issues, checklists, unresolved, archives, archive_only) for row, fields in cases]
+    bindings = {}
+    for clauses in admitted.values():
+        for clause in clauses:
+            key = clause.clause_id
+            binding = dict(source_id=clause.source_id, capture_sha256=clause.source_sha256,
+                           clause_sha256=clause_fingerprint(clause))
+            if key in archives:
+                binding.update(pre_cutoff_artifact_sha256=archives[key].sha256,
+                               pre_cutoff_artifact_date=_iso(archives[key].captured_date))
+                if key in archive_only:
+                    binding["capture_sha256"] = binding["pre_cutoff_artifact_sha256"]
+            bindings[key] = binding
     return {"facts_sha256": expected_sha256, "clause_bindings": bindings,
             "counts": dict(Counter(row["status"] for row in rows)), "rows": rows}
 

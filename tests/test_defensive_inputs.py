@@ -198,8 +198,15 @@ class DefensiveInputs(unittest.TestCase):
         selected = [row for row in registry["clauses"] if row["clause_id"] in controls]
         gold = dict(polarity="ABSTAIN", status="ABSTAIN", abstain_reason="INSUFFICIENT_EVIDENCE",
                     controlling_clause_ids=[], allowed_version_ids=[])
-        for blocker in ("RESCISSION", "UF_PHY2_TERM_RULE"):
-            with self.subTest(blocker=blocker):
+        for blocker, omit, changes, blocks in (
+            ("RESCISSION", False, {}, True),
+            ("UF_PHY2_TERM_RULE", False, {}, True),
+            ("RESCISSION", True, {}, True),
+            ("RESCISSION", True, {"from_term": "Fall 2027"}, False),
+            ("RESCISSION", True, {"subject": "fictional-other-program"}, False),
+            ("RESCISSION", True, {"publication_date": "2026-12-07"}, False),
+        ):
+            with self.subTest(blocker=blocker, omit=omit, changes=changes):
                 rows = [row.copy() for row in selected]
                 revised = next(row for row in rows if row["role"] == "UF_PHY2_TERM_RULE")
                 if blocker == "RESCISSION":
@@ -210,6 +217,7 @@ class DefensiveInputs(unittest.TestCase):
                     revised["source_id"] = "SYNTHETIC-REVISION"
                 revised.update(publication_date="2026-12-05", last_modified_date="2026-12-07",
                                source_observed_date="2026-12-08")
+                revised.update(changes)
                 marker = f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{revised['clause_id']}"
                 digest = candidate.digest
                 sources, reviews = {}, {}
@@ -237,13 +245,24 @@ class DefensiveInputs(unittest.TestCase):
                     coursework={code: "COMPLETED" for _, alternatives in checklist.requirements for code in alternatives[0]},
                 ))
                 registry_raw = bridge.canonical(dict(registry, clauses=rows))
+                captures = {tag: BODY for tag in sources if not omit or tag != revised["source_id"]}
                 predictions, receipt = bridge._build(
-                    raw, digest(raw), dict.fromkeys(sources, BODY), registry_raw, registry_raw, candidate, baseline, reviews,
+                    raw, digest(raw), captures, registry_raw, registry_raw, candidate, baseline, reviews,
+                    capture_pins={tag: digest(content) for tag, content in captures.items()},
                 )
                 row = receipt["rows"][0]
                 self.assertEqual(row["baseline_output"]["polarity"], "POSITIVE" if blocker == "RESCISSION" else "ABSTAIN")
+                if not blocks:
+                    self.assertEqual(row["candidate"]["status"], "MET")
+                    self.assertEqual(predictions["candidate"]["rows"][0]["output"]["outcome"], "answered")
+                    continue
                 self.assertEqual(row["candidate"]["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
-                self.assertIn(revised["clause_id"], row["candidate"]["bound_clause_ids"])
+                if omit:
+                    self.assertNotIn(revised["clause_id"], row["candidate"]["bound_clause_ids"])
+                    self.assertEqual(row["candidate"]["source_issues"][revised["source_id"]], "CAPTURE_BYTES_MISSING")
+                    self.assertEqual(row["candidate"]["output"]["cited_clause_ids"], [])
+                else:
+                    self.assertIn(revised["clause_id"], row["candidate"]["bound_clause_ids"])
                 self.assertIn(marker, row["candidate"]["output"]["qualifiers"])
                 for runs in predictions.values():
                     output = runs["rows"][0]["output"]
@@ -252,3 +271,59 @@ class DefensiveInputs(unittest.TestCase):
                     self.assertEqual(counts["strict_abstention"], [0, 1])
                     self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
                     self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])
+
+    def test_definitely_inapplicable_controls_do_not_create_duplicate_conflicts(self):
+        base = tp.default_registry()
+        for role in ("UF_COURSE_LIST", "UF_PHY2_TERM_RULE"):
+            clause = next(row for row in base.clauses if row.role == role)
+            for change, expected in (
+                ({"from_term": tp.Term(2028, "SPRING")}, "MET"),
+                ({"term_kind": tp.TermKind.ENTRY}, "MET"),
+                ({"from_term": tp.Term(2026, "FALL"), "applies_onward": False}, "MET"),
+                ({"from_term": tp.Term(2027, "SPRING")}, "ABSTAIN"),
+                ({"from_term": None}, "ABSTAIN"),
+            ):
+                with self.subTest(role=role, change=change):
+                    extra = replace(clause, clause_id="SYNTHETIC-TERM-TWIN", **change)
+                    registry = tp.Registry((*base.clauses, extra), base.checklists)
+                    for evaluate in (tp.evaluate, tp.evaluate_exact):
+                        result = evaluate(clas(), registry)
+                        self.assertEqual(result.status.name, expected)
+                        if expected == "ABSTAIN":
+                            self.assertEqual(result.reason, tp.Reason.SOURCE_CONFLICT)
+
+    def test_retained_archive_can_establish_an_undated_claim(self):
+        import dev_adapter
+
+        cutoff = date(2025, 10, 21)
+        base = tp.default_registry()
+        partner = next(clause for clause in base.clauses if clause.role == "PARTNER_TERM")
+        archive = tp.Artifact(BODY, cutoff)
+        for publication, artifacts, span, expected in (
+            (None, (archive,), sha256(SPAN).hexdigest(), "PRELAUNCH_NOT_AVAILABLE"),
+            (None, (), sha256(SPAN).hexdigest(), "ABSTAIN"),
+            (None, (tp.Artifact(BODY + b"wrong", cutoff),), sha256(SPAN).hexdigest(), "ABSTAIN"),
+            (None, (archive,), "0" * 64, "UNSUPPORTED_REQUIRED_EVIDENCE"),
+            (date(2025, 10, 22), (archive,), sha256(SPAN).hexdigest(), "ABSTAIN"),
+        ):
+            with self.subTest(publication=publication, artifacts=artifacts, span=span):
+                current = BODY + b"late version"
+                clause = replace(partner, source_sha256=dev_adapter.digest(current), publication_date=publication,
+                                 last_modified_date=date(2026, 12, 6), pre_cutoff_artifact_sha256=archive.sha256)
+                review = dev_adapter.ClaimSpans(dev_adapter.clause_fingerprint(clause), "Fictional archive",
+                                                ((3, 3 + len(SPAN), span),))
+                contact = dict(source_id=clause.source_id, url=clause.source_url, sha256=clause.source_sha256,
+                               bytes=len(current), section=review.section, http_status=200, is_official_source=True,
+                               source_origin="official_verified", publication_date=dev_adapter._iso(publication),
+                               last_modified_date="2026-12-06", source_observed_date="2026-12-06")
+                raw = packet(sources=[contact], changes=dict(question="PARTNER_ROUTE", question_as_of="TARGET_TERM",
+                             target_term="Spring 2025", source_tags=[clause.source_id], evidence_cutoff_date=cutoff.isoformat()))
+                registry = tp.Registry([clause], artifacts=artifacts)
+                answer = dev_adapter.evaluate_packet(raw, {clause.source_id: current}, expected_sha256=dev_adapter.digest(raw),
+                                                     registry=registry, reviewed_claims={clause.clause_id: review})
+                self.assertEqual(answer["rows"][0]["status"], expected)
+                if expected == "PRELAUNCH_NOT_AVAILABLE":
+                    no_current = dev_adapter.evaluate_packet(raw, {}, expected_sha256=dev_adapter.digest(raw),
+                                                            registry=registry, reviewed_claims={clause.clause_id: review})
+                    self.assertEqual(no_current["rows"][0]["output"]["cited_clause_ids"], [clause.clause_id])
+                    self.assertEqual(no_current["clause_bindings"][clause.clause_id]["capture_sha256"], archive.sha256)
