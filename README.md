@@ -71,7 +71,7 @@ python3 -B evaluation.py
 python3 -B scripts/replay_historical.py
 ```
 
-The consolidated evaluator reproduced all 120 native and normalized synthetic predictions. See the [consolidation measurements](docs/engineering/consolidation.md) for the code-size and complexity checks.
+The consolidated evaluator reproduced all 120 native and normalized synthetic predictions. See the [product budget report](docs/engineering/product-budget.md) for the complexity table and the reduction from 5,635 to 5,621 lines.
 
 The comparison reports the wrong-version counts under `independent_review.metrics`. Historical replay checks pinned outputs against their recorded digests.
 
