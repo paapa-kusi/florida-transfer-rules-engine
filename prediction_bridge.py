@@ -15,7 +15,7 @@ from types import ModuleType
 
 ROOT = Path(__file__).resolve().parent
 BASELINE = "e1bd7bcdcebb1aefa00976331f3867d2f99f4b87"
-CANDIDATE = "756e7f00bcfc8151fe68ed6b379dcc52a26fe689"
+CANDIDATE = "4a04df672bc39ab1c7669d857813ff4641166c8e"
 REGISTRY = "policy/florida-typed-clauses.json"
 
 
