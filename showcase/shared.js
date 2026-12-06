@@ -415,10 +415,8 @@ function showFlorida(explorer) {
   if (explorer) {
     const unresolvedReasons = record.screen.checks
       .filter(({status}) => status === "Unknown").map(({label}) => label + " is unknown.");
-    announce(record.statewide, {
-      status: record.screen.status,
-      reason: unresolvedReasons.concat(record.screen.reason).join(" "),
-    }, record.admission);
+    const reason = unresolvedReasons.concat([record.screen.reason]).join(" ");
+    announce(record.statewide, {status: record.screen.status, reason}, record.admission);
   }
   const {inputs, sections} = floridaVerdict(record);
   $("verdict").replaceChildren(...caseOrder(inputs, sections, explorer), el("p", data.florida.scope, "fine"));

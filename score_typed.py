@@ -57,7 +57,6 @@ import argparse
 from collections import Counter, defaultdict
 import json
 import math
-from operator import mul
 from pathlib import Path
 import platform
 import random
@@ -381,20 +380,26 @@ def _interval(values, valid, families):
             "family_count": families}
 
 
-def _draw_rates(weights, columns):
-    bn, bd, cn, cd = (sum(map(mul, weights, column)) for column in columns)
+def _draw_rates(weights, counts):
+    bn = bd = cn = cd = 0
+    for weight, (family_bn, family_bd, family_cn, family_cd) in zip(weights, counts):
+        if weight:
+            bn += weight * family_bn
+            bd += weight * family_bd
+            cn += weight * family_cn
+            cd += weight * family_cd
     baseline, candidate = _rate(bn, bd), _rate(cn, cd)
     return baseline, candidate, _delta(baseline, candidate)
 
 
-def _bootstrap(columns, draws):
+def _bootstrap(counts, columns, draws):
     values, valid = [[], [], []], [0, 0, 0]
     baseline_den, candidate_den = columns[1], columns[3]
     denominators = (baseline_den, candidate_den, map(max, baseline_den, candidate_den))
     contributing = tuple(sum(den > 0 for den in column) for column in denominators)
     if any(contributing):
         for weights, frequency in draws.items():
-            for index, value in enumerate(_draw_rates(weights, columns)):
+            for index, value in enumerate(_draw_rates(weights, counts)):
                 if value is not None:
                     valid[index] += frequency
                     if contributing[index] >= 2:
@@ -419,7 +424,7 @@ def _method_metric(name, numerators, denominators, interval):
 
 def _metric(name, counts, draws):
     columns = tuple(zip(*counts)) if counts else ((),) * 4
-    intervals = _bootstrap(columns, draws)
+    intervals = _bootstrap(counts, columns, draws)
     result = {method: _method_metric(name, columns[offset], columns[offset + 1], interval)
               for method, offset, interval in zip(METHODS, (0, 2), intervals)}
     result["delta"] = {"rate": _delta(result["baseline"]["rate"], result["candidate"]["rate"]),
