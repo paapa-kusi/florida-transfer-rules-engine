@@ -104,6 +104,7 @@ def _build(raw, expected_sha256, captures, candidate_raw, baseline_raw, baseline
                              shared_bound_clause_ids=sorted(shared_ids),
                              unshared_bound_clause_ids=sorted(bound - shared_ids)))
     receipt = dict(bindings, scoring_authority=authority, candidate_counts=candidate["counts"],
+                   reviewed_claims={key: asdict(review) for key, review in reviewed_claims.items()},
                    admitted_clause_bindings=candidate["clause_bindings"],
                    capture_sha256={key: adapter.digest(value) for key, value in sorted(captures.items())},
                    native_registry_sha256=dict(baseline=adapter.digest(baseline_raw),
