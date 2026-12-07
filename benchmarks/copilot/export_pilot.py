@@ -1,14 +1,16 @@
-"""Export public source paraphrases and development metrics for the offline showcase."""
+"""Export public source paraphrases and verifier results for the offline showcase."""
 
 import argparse
+from datetime import date
+from itertools import product
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS = Path(__file__).resolve().parent / "qa"
-REPORTS = ROOT / "docs" / "copilot"
 DESTINATION = ROOT / "showcase" / "copilot" / "data.js"
 
 # Preview questions come from the primary development partition. The mapped
@@ -63,51 +65,32 @@ def add_previews(passages, questions, splits):
         passage["faq"] = question["lineage"] == "published_faq_paraphrase"
 
 
-def development_results():
-    retrieval = json.loads((REPORTS / "qa-retrieval-dev.json").read_text(encoding="utf-8"))
-    generation = json.loads((REPORTS / "qa-generation-dev.json").read_text(encoding="utf-8"))
-    if generation["run"]["split"] != "development":
-        raise ValueError("The showcase requires development generation results")
-    generation_fields = (
-        "n", "reference_disposition_matches", "wilson95_disposition",
-        "seconds_p50", "seconds_p95_nearest_rank",
-    )
+def uf_physics_check():
+    # This build-time import keeps the public page free of runtime model/API calls.
+    sys.path.insert(0, str(ROOT))
+    from copilot.verification import verify_policy
+    from typed_policy import AsOf, CourseStatus, FactRecord, Modality, Question, Scope, Term, TermKind, default_registry
+
+    registry = default_registry()
+    observed = date(2026, 12, 6)
+    facts = dict(case_id="public-physics-ii-check", scope=Scope.RESTRICTED_MAJOR, subject="uf-clas-cs",
+                 modality=Modality.RESIDENTIAL, question=Question.SELECTED_PHYSICS_II_LAB,
+                 term_kind=TermKind.APPLICATION, target_term=Term(2027, "SPRING"),
+                 question_as_of=AsOf.TARGET_TERM, evaluation_date=observed, observation_date=observed)
+    choices = CourseStatus.COMPLETE, CourseStatus.MISSING, CourseStatus.UNKNOWN
+    return [physics_result(verify_policy, FactRecord(**facts, physics_ii_lecture=lecture,
+                                                     physics_ii_lab=lab), registry)
+            for lecture, lab in product(choices, repeat=2)]
+
+
+def physics_result(verify, fact, registry):
+    answer = verify(fact, registry)
     return {
-        "retrieval": {key: retrieval[key] for key in ("model", "case_count", "passages", "metrics")},
-        "generation": {
-            "model": generation["run"]["model"],
-            "case_count": generation["run"]["case_count"],
-            "methods": {
-                name: {key: result[key] for key in generation_fields}
-                for name, result in generation["methods"].items()
-            },
-        },
-    }
-
-
-def heldout_retrieval():
-    report = json.loads((REPORTS / "qa-retrieval-holdout.json").read_text(encoding="utf-8"))
-    if report["split"] != "source_family.holdout":
-        raise ValueError("The release requires the primary held-out retrieval cohort")
-    return {key: report[key] for key in ("case_count", "bootstrap", "hit_at_1", "hit_at_5")}
-
-
-def heldout_generation():
-    report = json.loads((REPORTS / "qa-baseline-holdout.json").read_text(encoding="utf-8"))
-    run = report["run"]
-    if run["split"] != "source_family.holdout" or run["case_count"] != report["paired_disposition_matches"]["n"]:
-        raise ValueError("The release requires aligned held-out baseline results")
-    fields = ("disposition_match", "abstention_rate")
-    return {
-        "model": run["model"],
-        "case_count": run["case_count"],
-        "methods": {
-            name: {
-                **{metric: report["metrics"][metric][name] for metric in fields},
-                "latency": result["latency_seconds"],
-            }
-            for name, result in report["methods"].items()
-        },
+        "lecture": fact.physics_ii_lecture.name,
+        "lab": fact.physics_ii_lab.name,
+        "decision": answer["decision"],
+        "reason": answer["reason"],
+        "citations": answer["citations"],
     }
 
 
@@ -123,9 +106,7 @@ def bundle():
     return {
         "sources": {key: public_source(row) for key, row in sources.items()},
         "passages": [passages[passage_id] for passage_id in ordered],
-        "development": development_results(),
-        "holdout_retrieval": heldout_retrieval(),
-        "holdout_generation": heldout_generation(),
+        "physics_check": uf_physics_check(),
     }
 
 

@@ -58,19 +58,6 @@ h1 { margin: 0; font: normal clamp(2.6rem, 5.25vw, 4.25rem)/1.02 Georgia, serif;
 .intro { max-width: 56ch; margin: 1rem 0 0; color: #d9ebe3; font-size: 1.06rem; }
 .intro a { color: var(--mint); }
 .intro a:focus-visible { outline-color: var(--mint); }
-.totals {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 42rem;
-  gap: .65rem 1rem;
-  padding-top: 1.05rem;
-  margin: 1.6rem 0 0;
-  border-top: 1px solid #36535a;
-}
-.totals > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-.totals dt { color: #d9ebe3; font-size: .81rem; }
-.totals dd { margin: 0; color: var(--mint); font: normal 2.1rem/1.18 Georgia, serif; }
-
 .workspace { display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.85fr); gap: 1.5rem; padding-block: 2rem 3.5rem; }
 .side { display: grid; align-content: start; gap: 1rem; }
 .panel, .passage { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
@@ -151,31 +138,25 @@ h3 { margin: 0; font: normal 1.3rem/1.2 Georgia, serif; }
 .course-limit { font-weight: 650; }
 .course-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 
-.development { margin-bottom: 3.5rem; scroll-margin-top: 1rem; }
-.development h2 { margin-bottom: 1rem; font-size: 2rem; }
-.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.development p { margin: .65rem 0 0; color: var(--muted); font-size: .86rem; }
-.development table { width: 100%; margin-top: .85rem; border-collapse: collapse; text-align: left; font-size: .85rem; }
-.development th, .development td { padding: .6rem .45rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-.development thead { background: #edf2eb; }
-.development td { font-variant-numeric: tabular-nums; }
-.development td small { display: block; color: var(--muted); font-size: .76rem; }
+.student-check { margin-block: 1.5rem 0; }
+.student-check p { max-width: 75ch; }
+.check-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.student-check button { margin-block: .8rem; color: white; background: var(--accent); border: 1px solid var(--accent); }
+#check-result:not(:empty) { margin-top: .6rem; padding: .9rem; border-left: 4px solid var(--accent); background: #edf2eb; }
+#check-result p, #check-result ul { margin: .35rem 0 0; }
+.reports { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; margin-bottom: 2rem; }
 
 @media (min-width: 1050px) {
   .hero-content { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
-  .totals { margin: 0; }
 }
 @media (max-width: 740px) {
   .wrap { width: calc(100% - 32px); }
   .hero-content { padding-block: 1.55rem; }
   .intro { font-size: .98rem; }
-  .totals { margin-top: 1.25rem; }
   .workspace { grid-template-columns: minmax(0, 1fr); padding-top: 1.25rem; }
-  .result-grid { grid-template-columns: minmax(0, 1fr); }
+  .check-fields { grid-template-columns: minmax(0, 1fr); }
   .side { display: contents; }
   .scope { order: 1; }
   .passage summary { gap: .45rem; padding-inline: .85rem; }
   .passage-body { padding-inline: .85rem; }
 }
-
-.holdout { margin-top: 1.25rem; }

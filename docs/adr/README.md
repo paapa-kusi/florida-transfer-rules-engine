@@ -15,5 +15,6 @@
 | [0011 · BM25 prefilter](0011-bm25-prefilter.md) | Cut | 6/8 complete chains with prefilter versus 8/8 without. |
 | [0012 · Official course-equivalency labels](0012-official-equivalency-labels.md) | Proposed | [Public label audit](../copilot/equivalency-data-gaps.md) |
 | [0013 · Naive retrieval as a QA baseline](0013-naive-qa-retrieval-baseline.md) | Cut as product component | [Independent development grading](../copilot/qa-7b-8b-development.md) |
+| [0014 · UF Physics II student check](0014-uf-student-check.md) | Scoped browser release | [Finite-domain comparison](../copilot/uf-student-check.md) |
 
 Source admission and independent reference labels are prerequisites for this measurement. Their effect on answer quality requires a separate test. Add a decision and a paired measurement before retaining a new inference component.
