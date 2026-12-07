@@ -1,5 +1,7 @@
 # Task 4 local release custody
 
+This is the archived procedure for the consumed release. Its executable is retained at `14ec23da688e1609ecc7da4d38cf9264e0e0bee0`. Run `python3 -B scripts/check_retired_release.py` for the pinned public regression tests. The real 96-case attempt is closed. [Retirement and replay](copilot/retired-release.md)
+
 The designated custodian runs this command once for the independently reviewed manifest in the reviewer-designated private release root. Obtain the manifest SHA-256 from the reviewer through a separate trusted channel. Keep the original manifest and its pins with the retained release artifacts.
 
 ```sh
@@ -24,7 +26,7 @@ Place the manifest in an existing canonical directory owned by the invoking cust
 | `bridge_sha256`, `scorer_sha256` | SHA-256 of the exact `prediction_bridge.py` and `score_typed.py` bytes |
 | `authority_sha256` | Reviewed digest of canonical JSON for the manifest-based scoring authority |
 
-The pinned `review_manifest` follows the contract in [prediction_bridge.py](../prediction_bridge.py). The scorer expects normalized schema-v1 gold. Its case identities, fixture and registry digests, and complete canonical clause namespace must align. Unknown or incomplete temporal permissions belong in `version_mapping_state` as described in [score_typed.py](../score_typed.py).
+The pinned `review_manifest` follows the contract in [archived prediction_bridge.py](https://github.com/paapa-kusi/florida-transfer-rules-engine/blob/14ec23da688e1609ecc7da4d38cf9264e0e0bee0/prediction_bridge.py). The scorer expects normalized schema-v1 gold. Its case identities, fixture and registry digests, and complete canonical clause namespace must align. Unknown or incomplete temporal permissions belong in `version_mapping_state` as described in [score_typed.py](../score_typed.py).
 
 The reviewer should independently confirm the exact inputs, code, manifests, capture list and authority before issuing the release digest. The wrapper trusts the invoking Python interpreter, standard library, wrapper code, local Git object store and output filesystem. It assumes a single custodian and no malicious third-party writers or processes sharing the custodian's UID. A digest supplied by the same unreviewed source as the manifest establishes byte integrity only.
 

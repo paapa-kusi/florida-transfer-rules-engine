@@ -36,6 +36,14 @@ The fixed 29-question cohort spans four source groups. This retrospective baseli
 
 This is a finite-domain release check. It has no sampling interval or generalization claim. [Evidence and reproduction](copilot/uf-student-check.md)
 
+## Closed release retirement
+
+| Component | Metric | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| One-shot release harness in the live tree | Pinned historical outputs reproduced | 9/9 | 9/9 | 0 pp, exhaustive replay | 9 | Public archived outputs | 1,398 runtime lines removed, latency unmeasured | Cut |
+
+The without arm executes the retained pin. The replay covers every archived output and has no sampling interval. [Retirement verification](copilot/retired-release.md)
+
 ## How to read the interval
 
 Delta is the mean paired difference in percentage points over the same case or edge instances. Cases and edges can be dependent within a catalog edition. The two-sided 95% intervals use Hoeffding's bound for weighted, bounded edition-level means, with weights equal to each edition's share of the fixed denominator. The calculation assumes independent editions and allows arbitrary dependence inside each edition. It clips to the feasible range of minus 100 to plus 100 percentage points. Two editions, or one for the unavailable-edition probe, yield the full range in these comparisons. Neither the intervals nor the source coverage support population-level claims. Descriptive per-arm Wilson intervals in the historical report are not paired intervals.

@@ -175,8 +175,6 @@ class ScoreTests(unittest.TestCase):
             self.assertEqual(metrics[f"{name}_unassessed"]["candidate"]["numerator"], 1)
 
     def test_missing_engine_result_keeps_unsupported_and_both_safety_gates_unassessed(self):
-        from prediction_bridge import normalize
-
         for eligible in (True, False):
             with self.subTest(eligible=eligible):
                 gold, baseline, candidate = documents([
@@ -186,7 +184,8 @@ class ScoreTests(unittest.TestCase):
                              exclusion_reason=None if eligible else "fictional exclusion"),
                 ])
                 self.assertEqual(score(gold, baseline, candidate)["promotion"]["status"], "pass")
-                missing = normalize(None, {}, unsupported="UNSUPPORTED_REQUIRED_EVIDENCE")
+                missing = dict(outcome="unsupported", polarity=None, status="ABSTAIN",
+                               reason="UNSUPPORTED_REQUIRED_EVIDENCE", cited_clause_ids=[], version_id=None)
                 for document in (baseline, candidate):
                     document["rows"][1]["output"] = missing.copy()
                 result = score(gold, baseline, candidate)
