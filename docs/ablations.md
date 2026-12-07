@@ -19,6 +19,15 @@ The catalog pilot uses identical frozen source requirements and investigator-aut
 
 <!-- catalog-ablations:end -->
 
+## Naive RAG development comparison
+
+| Component | Metric(s) | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict (keep / cut) |
+| --- | --- | ---: | ---: | --- | --- | --- | --- | --- |
+| Naive RAG, Qwen2.5 7B | Full accuracy / unsafe affirmative | 2/29 / 2/29 | 14/29 / 1/29 | +41.4 / −3.4 pp, both [−100, +100] pp | 29 | Public-source QA development | p95 4.264 → 4.347 s | Cut as product component |
+| Naive RAG, Llama 3.1 8B | Full accuracy / unsafe affirmative | 0/29 / 4/29 | 2/29 / 2/29 | +6.9 / −6.9 pp, both [−100, +100] pp | 29 | Public-source QA development | p95 3.040 → 2.713 s | Cut as product component |
+
+The fixed 29-question cohort spans four source groups. This retrospective baseline test has no product promotion claim. [Grading and uncertainty](copilot/qa-7b-8b-development.md)
+
 ## How to read the interval
 
 Delta is the mean paired difference in percentage points over the same case or edge instances. Cases and edges can be dependent within a catalog edition. The two-sided 95% intervals use Hoeffding's bound for weighted, bounded edition-level means, with weights equal to each edition's share of the fixed denominator. The calculation assumes independent editions and allows arbitrary dependence inside each edition. It clips to the feasible range of minus 100 to plus 100 percentage points. Two editions, or one for the unavailable-edition probe, yield the full range in these comparisons. Neither the intervals nor the source coverage support population-level claims. Descriptive per-arm Wilson intervals in the historical report are not paired intervals.

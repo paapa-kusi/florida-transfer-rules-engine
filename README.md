@@ -13,13 +13,15 @@ Transfer Copilot is an early Florida transfer evidence assistant that retrieves 
 
 The combined benchmark freezes 211 eligible real FAQ prompts, with 109 development and 102 holdout assignments. The earlier 66-question pilot spans UF, UCF, FSU, and USF and contributes 23 published FAQ paraphrases to the combined cohort. Two independent labeling passes agreed on all 66 answer, clarification, or abstention dispositions. A separate adjudication resolved claim-level differences before sealing the held-out cohort. Held-out answer accuracy and advisor review remain unmeasured. [Pilot protocol](benchmarks/copilot/qa/README.md) · [Adjudication receipt](docs/copilot/qa-adjudication.md)
 
-An official UF business prerequisite table lists 296 positive mappings. Its effective year is unstated and the data audit found no explicit negative decisions, so the matching benchmark has no admitted equivalency cohort. The [public evidence explorer](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) browses 68 attributed passages. The original explorer retains the earlier scoped policy examples. [Source inventory](docs/copilot/data-inventory.md) · [Development plan](docs/copilot/plan.md) · [Model card](docs/copilot/model-card.md)
+An official UF business prerequisite table lists 296 positive mappings. Its effective year is unstated. Separately, a USF public lookup returned 26 explicit no-equivalent records in a 94-row sample. Coverage of dated course descriptions and a second receiving institution is insufficient for the frozen matching benchmark. [Equivalency source audit](docs/copilot/equivalency-data-gaps.md) The [public evidence explorer](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) browses 68 attributed passages. The original explorer retains the earlier scoped policy examples. [Source inventory](docs/copilot/data-inventory.md) · [Development plan](docs/copilot/plan.md) · [Model card](docs/copilot/model-card.md)
 
 The developer benchmark compares BM25, Nomic embeddings, and hybrid retrieval on 29 public development questions. Nomic retrieved a jointly labeled source page in the top five on 29/29 questions, versus 27/29 for BM25. This measures page retrieval. Held-out answer accuracy and safety remain unmeasured. [Development results](docs/copilot/model-card.md#development-retrieval)
 
 On the frozen 37-question holdout, Nomic and hybrid each found a referenced source page at rank one on 31/37 questions, versus 29/37 for BM25. All three found one in the top five on 35/37. The paired 95% source-group intervals include zero. [Held-out retrieval report](docs/copilot/qa-retrieval-holdout.md)
 
 The local held-out generation comparison matched the reference response state on 1/37 questions closed-book and 6/37 with naive RAG. Neither arm has a human-adjudicated answer or safety score. [Local baseline report](docs/copilot/qa-baseline-holdout.md)
+
+Two independent reviews of the 29-question Alienware development run found 2/29 to 14/29 fully accurate responses for Qwen2.5 7B and 0/29 to 2/29 for Llama 3.1 8B, closed-book to naive RAG. Unsafe affirmatives remained in both naive-RAG arms. The development comparison did not promote either model or retrieval configuration. [Accuracy, safety, and intervals](docs/copilot/qa-7b-8b-development.md)
 
 ## Catalog ablations
 
@@ -41,6 +43,15 @@ These are retrospective comparisons on real archived catalog requirements. The e
 | MiniLM cross-encoder | Complete edge sets | 6/8 | 6/8 | +0.0 pp [-100.0, +100.0] | 8 | Catalog pilot | 567.45 ms p95 with, paired time unmeasured | Cut |
 
 <!-- catalog-ablations:end -->
+
+## QA development ablation
+
+| Component | Metric(s) | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict (keep / cut) |
+| --- | --- | ---: | ---: | --- | --- | --- | --- | --- |
+| Naive RAG, Qwen2.5 7B | Full accuracy / unsafe affirmative | 2/29 / 2/29 | 14/29 / 1/29 | +41.4 / −3.4 pp, both [−100, +100] pp | 29 | Public-source QA development | p95 4.264 → 4.347 s | Cut as product component |
+| Naive RAG, Llama 3.1 8B | Full accuracy / unsafe affirmative | 0/29 / 4/29 | 2/29 / 2/29 | +6.9 / −6.9 pp, both [−100, +100] pp | 29 | Public-source QA development | p95 3.040 → 2.713 s | Cut as product component |
+
+The fixed 29-question cohort spans four source groups. This retrospective baseline test has no product promotion claim. [Grading and uncertainty](docs/copilot/qa-7b-8b-development.md)
 
 [Evaluation design and uncertainty](docs/ablations.md) · [Architecture decisions](docs/adr/README.md) · [Negative results](FINDINGS.md)
 

@@ -1,0 +1,202 @@
+{
+  "usf": {
+    "public_lookup_page": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+    "faq": "https://main.d15lv3xo04q0ui.amplifyapp.com/faq",
+    "credit_policy": "https://www.usf.edu/undergrad/transfer-student-success/transfer-resources/transfer-credit-new.aspx",
+    "robots": "https://main.d15lv3xo04q0ui.amplifyapp.com/robots.txt",
+    "semantics": {
+      "negative": "Empty target list and an explicit publisher statement of no equivalent. The public UI describes this as reviewed and not transferable.",
+      "target_listed": "At least one receiving course in the publisher record. Some listed targets may be generic or pseudo courses, so target presence alone does not establish exact equivalent course credit.",
+      "elective": "Preserve separately from named direct equivalence and institutional credit denial. No elective count asserted in this sample.",
+      "unlisted": "An unobserved row is not evidence of a denial.",
+      "dates": "Count source start_date other than 1900-01-01; created_at and retrieval are distinct from validity.",
+      "scope": "Published preliminary equivalencies rather than individual transcript decisions. All samples have the same receiver.",
+      "reuse": "No source-specific dataset redistribution or model training grant verified."
+    },
+    "sampled_receipts": [
+      {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=20",
+        "retrieved_at_utc": "2026-12-07T01:18:25.149043+00:00",
+        "http_status": 200,
+        "sha256": "5ec6e3ccbcec8e9ffd40280c8beb24bfb7e47b4f7fbbdb3fd50a4c2ea3c6ae6f",
+        "public_lookup_body": {
+          "source_university_id": 57,
+          "target_university_id": 1,
+          "course_prefix": "ACG",
+          "sort_by": "source_course"
+        },
+        "total_items": 14,
+        "public_lookup_page": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "sending_institution": "College of Central Florida",
+        "receiving_institution": "University of South Florida",
+        "sampled_rows": 14,
+        "target_listed": 10,
+        "explicit_no_equivalent": 4,
+        "non_sentinel_dated_target_listed": 8,
+        "non_sentinel_dated_no_equivalent": 1,
+        "source_descriptions_missing": 14,
+        "target_descriptions_missing_among_listed": 7,
+        "bilateral_description_joins_in_response": 0
+      },
+      {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=20",
+        "retrieved_at_utc": "2026-12-07T01:18:28.744080+00:00",
+        "http_status": 200,
+        "sha256": "454c1858874c805998f8b35ff7e7b5ee378481bebe15c6e2acf1c43ebd0ee901",
+        "public_lookup_body": {
+          "source_university_id": 57,
+          "target_university_id": 1,
+          "course_prefix": "COP",
+          "sort_by": "source_course"
+        },
+        "total_items": 20,
+        "public_lookup_page": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "sending_institution": "College of Central Florida",
+        "receiving_institution": "University of South Florida",
+        "sampled_rows": 20,
+        "target_listed": 17,
+        "explicit_no_equivalent": 3,
+        "non_sentinel_dated_target_listed": 8,
+        "non_sentinel_dated_no_equivalent": 1,
+        "source_descriptions_missing": 20,
+        "target_descriptions_missing_among_listed": 15,
+        "bilateral_description_joins_in_response": 0
+      },
+      {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=20",
+        "retrieved_at_utc": "2026-12-07T01:18:32.410434+00:00",
+        "http_status": 200,
+        "sha256": "e160e2f081816b2aec4a37d02a4ee1f434f04e554c80096040bb3bc2a5bc87ca",
+        "public_lookup_body": {
+          "source_university_id": 21,
+          "target_university_id": 1,
+          "course_prefix": "ACG",
+          "sort_by": "source_course"
+        },
+        "total_items": 26,
+        "public_lookup_page": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "sending_institution": "Miami Dade College",
+        "receiving_institution": "University of South Florida",
+        "sampled_rows": 20,
+        "target_listed": 10,
+        "explicit_no_equivalent": 10,
+        "non_sentinel_dated_target_listed": 1,
+        "non_sentinel_dated_no_equivalent": 1,
+        "source_descriptions_missing": 20,
+        "target_descriptions_missing_among_listed": 8,
+        "bilateral_description_joins_in_response": 0
+      },
+      {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=20",
+        "retrieved_at_utc": "2026-12-07T01:18:39.737636+00:00",
+        "http_status": 200,
+        "sha256": "3ec60bf213bc0b90ec3779c696236e2147e62274bb6b51204ed2c30abd3e3cfa",
+        "public_lookup_body": {
+          "source_university_id": 38,
+          "target_university_id": 1,
+          "course_prefix": "COP",
+          "sort_by": "source_course"
+        },
+        "total_items": 29,
+        "public_lookup_page": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "sending_institution": "Santa Fe College",
+        "receiving_institution": "University of South Florida",
+        "sampled_rows": 20,
+        "target_listed": 20,
+        "explicit_no_equivalent": 0,
+        "non_sentinel_dated_target_listed": 11,
+        "non_sentinel_dated_no_equivalent": 0,
+        "source_descriptions_missing": 20,
+        "target_descriptions_missing_among_listed": 20,
+        "bilateral_description_joins_in_response": 0
+      },
+      {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=20",
+        "retrieved_at_utc": "2026-12-07T01:18:36.038835+00:00",
+        "http_status": 200,
+        "sha256": "4f7b1dbc6bf912919a9a86d31eebcc938df0e24789cc7f2875b578b7e34360f1",
+        "public_lookup_body": {
+          "source_university_id": 29,
+          "target_university_id": 1,
+          "course_prefix": "ACG",
+          "sort_by": "source_course"
+        },
+        "total_items": 22,
+        "public_lookup_page": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "sending_institution": "Valencia College",
+        "receiving_institution": "University of South Florida",
+        "sampled_rows": 20,
+        "target_listed": 11,
+        "explicit_no_equivalent": 9,
+        "non_sentinel_dated_target_listed": 4,
+        "non_sentinel_dated_no_equivalent": 4,
+        "source_descriptions_missing": 20,
+        "target_descriptions_missing_among_listed": 7,
+        "bilateral_description_joins_in_response": 0
+      }
+    ],
+    "unique_decision_ids": 94,
+    "unique_sender_source_codes_start_keys": 94,
+    "catalog_controls": [
+      {
+        "url": "https://cloud.usf.edu/academic-programs/details/prefix/ACG/code/4341",
+        "resolved_url": "https://cloud.usf.edu/academic-programs/error/Unhandled%20Global%20Application%20Error",
+        "retrieved_at_utc": "2026-12-07T01:19:17.397177+00:00",
+        "http_status": 200,
+        "sha256": "4dc0c7f249fc04ddcbe47143460b7e48fc47a4571ee7be85c4b733dc35791a39",
+        "text_course_identifier_present": false
+      },
+      {
+        "url": "https://cloud.usf.edu/academic-programs/details/prefix/ACG/code/2030C",
+        "resolved_url": "https://cloud.usf.edu/academic-programs/error/Unhandled%20Global%20Application%20Error",
+        "retrieved_at_utc": "2026-12-07T01:19:20.383241+00:00",
+        "http_status": 200,
+        "sha256": "4dc0c7f249fc04ddcbe47143460b7e48fc47a4571ee7be85c4b733dc35791a39",
+        "text_course_identifier_present": false
+      },
+      {
+        "url": "https://cloud.usf.edu/academic-programs/details/prefix/ACG/code/2021",
+        "resolved_url": "https://cloud.usf.edu/academic-programs/details/prefix/ACG/code/2021",
+        "retrieved_at_utc": "2026-12-07T01:19:23.317713+00:00",
+        "http_status": 200,
+        "sha256": "0080a2df27faceff94507f3ab09b5ac13383c76e0affd1eebd9bc465b582be68",
+        "text_course_identifier_present": true
+      }
+    ]
+  },
+  "ole_miss": {
+    "source_url": "https://olemiss.edu/registrar/sap-transfer-equivalencies/?path=schools%2Fcollege_of_central_florida&show-validity=yes&show-nocredit=yes&show-inactive=yes",
+    "retrieved_at_utc": "2026-12-07T01:18:28.010510+00:00",
+    "retrieval_time_basis": "local capture file mtime",
+    "http_status": 200,
+    "sha256": "43b43d618d6ac23148b15bb41a32fa02467e1ec17cffb19f27e73cf3c8cab9a9",
+    "receiving_institution": "University of Mississippi",
+    "displayed_rows": 89,
+    "explicit_no_credit": 8,
+    "displayed_no_credit_validity": "12/31/1949 - 12/31/9999",
+    "non_sentinel_dated_no_credit": 0
+  },
+  "fiu": {
+    "source_url": "https://tts.fiu.edu/ajaxapi/getted",
+    "source_page": "https://tts.fiu.edu/tedweb",
+    "query": {
+      "inst": "Miami Dade College",
+      "state": "FL",
+      "subj": "ACG"
+    },
+    "retrieved_at_utc": "2026-12-07T01:22:26.915228+00:00",
+    "http_status": 200,
+    "sha256": "3e63e6a6b661e59baa6e4233778e1a34fdce1661bcf9f9b415e11afc737e2af7",
+    "count": 7,
+    "row_keys": [
+      "catalogdescr",
+      "combo",
+      "external",
+      "fiureqs",
+      "internal",
+      "ucc"
+    ],
+    "possible_elective": 0,
+    "literal_no_credit": 0
+  }
+}

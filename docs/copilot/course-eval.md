@@ -1,6 +1,6 @@
 # Course ranking benchmark
 
-Real course-ranking results remain unmeasured. The UF Warrington prerequisite tables provide public citations for a named program. Their catalog-year coverage and processing permission remain unresolved, and the tables do not supply adjudicated no-equivalent outcomes. The source inventory records the evidence and reuse limits. [Course data inventory](data-inventory.md)
+Real course-ranking results remain unmeasured. The UF Warrington prerequisite tables provide public citations for a named program. Their catalog-year coverage and processing permission remain unresolved, and the tables do not supply adjudicated no-equivalent outcomes. A bounded USF public lookup provides explicit no-equivalent records and two retrospective catalog join examples. It supplies one receiving institution and no complete dated candidate pool. The source inventory records the evidence and reuse limits. [USF sample and join audit](equivalency-data-gaps.md#december-2026-public-lookup-audit) [Course data inventory](data-inventory.md)
 
 ## Cohort and leakage audit
 
