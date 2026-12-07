@@ -8,7 +8,7 @@
     return;
   }
 
-  const { sources, passages, development, holdout_retrieval: holdout, holdout_generation: baseline } = pilot;
+  const { sources, passages, physics_check: physics } = pilot;
   const search = document.querySelector("#search");
   const institution = document.querySelector("#institution");
   const results = document.querySelector("#passages");
@@ -27,69 +27,73 @@
   let shown = 0;
   let mappingCount = 0;
 
-  function addCell(row, value, detail) {
-    const cell = row.insertCell();
-    const secondary = document.createElement("small");
-    secondary.textContent = detail;
-    cell.append(value, secondary);
+  const summaries = {
+    MET: ["Requirement met", "The reported lecture and lab satisfy this Physics II prerequisite."],
+    NOT_MET: ["Requirement not met", "Both the lecture and its corresponding lab must be complete before transfer."],
+    INSUFFICIENT_EVIDENCE: ["Completion not established", "Confirm whether you will complete both components before transfer."],
+  };
+  const check = document.querySelector("#student-check form");
+  const lecture = check.querySelector("#lecture");
+  const lab = check.querySelector("#lab");
+  const checkResult = document.querySelector("#check-result");
+
+  const ruleUrl = "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/";
+  const sourceTitles = new Map([
+    ["UF-CLAS-CS-PREREQ-AND-LAB", "Course list"],
+    ["UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", "Application-term rule"],
+  ]);
+
+  function checkSummary(row) {
+    if (!Array.isArray(row?.citations)) return null;
+    if (row.decision === null && row.reason === "INSUFFICIENT_EVIDENCE" && !row.citations.length) {
+      return summaries.INSUFFICIENT_EVIDENCE;
+    }
+    if (!["MET", "NOT_MET"].includes(row.decision) || row.reason !== null) return null;
+    return matchingCitations(row.citations) ? summaries[row.decision] : null;
   }
 
-  function addScore(row, hits, n, bounds) {
-    const range = bounds?.map((bound) => (bound * 100).toFixed(1)).join("–");
-    addCell(row, `${hits}/${n}`, range ? `${range}%` : "");
+  function matchingCitations(citations) {
+    const ids = new Set(citations.map(citation => citation?.clause_id));
+    return ids.size === sourceTitles.size && citations.length === sourceTitles.size
+      && citations.every(citation => sourceTitles.has(citation?.clause_id)
+        && citation.source_url === ruleUrl && citation.observed_on === "2026-12-06");
   }
 
-  function showHoldout(dashboard) {
-    dashboard.querySelector("#holdout-cohort").textContent =
-      `${holdout.case_count} held-out questions in ${holdout.bootstrap.cluster_count} source-group clusters.`;
-    for (const row of dashboard.querySelectorAll('[aria-labelledby="holdout-title"] tbody tr')) {
-      for (const depth of ["hit_at_1", "hit_at_5"]) {
-        const { hits, n } = holdout[depth].methods[row.dataset.method];
-        addCell(row, `${hits}/${n}`, "");
-      }
-    }
-    const delta = holdout.hit_at_1.paired.find((entry) => entry.first === "bm25" && entry.second === "embedding");
-    const points = (fraction) => (fraction * 100).toFixed(1);
-    const [lower, upper] = delta.delta_interval_95.map(points);
-    dashboard.querySelector("#holdout-delta").textContent =
-      `Nomic minus BM25 at top 1 was ${points(delta.second_minus_first)} percentage points (95% paired group bootstrap interval ${lower} to ${upper}).`;
+  function sourceLink(citation) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = citation.source_url;
+    link.dataset.clause = citation.clause_id;
+    const title = sourceTitles.get(citation.clause_id);
+    link.textContent = `UF Computer Science · ${title}`;
+    const observed = formatDate.format(new Date(citation.observed_on));
+    item.append(link, ` · observed ${observed}`);
+    return item;
   }
 
-  function showBaseline(dashboard) {
-    dashboard.querySelector("#baseline-cohort").textContent =
-      `${baseline.model} on ${baseline.case_count} held-out questions.`;
-    for (const row of dashboard.querySelectorAll('[aria-labelledby="baseline-title"] tbody tr')) {
-      const result = baseline.methods[row.dataset.method];
-      for (const field of ["disposition_match", "abstention_rate"]) {
-        const { numerator, denominator, bootstrap } = result[field];
-        addScore(row, numerator, denominator, bootstrap.interval);
-      }
-      const { p50, p95 } = result.latency;
-      addCell(row, `p50 ${p50.toFixed(2)} s`, `p95 ${p95.toFixed(2)} s`);
+  function showCheck(event) {
+    event.preventDefault();
+    const row = physics.find(item => item?.lecture === lecture.value && item.lab === lab.value);
+    const summary = checkSummary(row);
+    const fallback = ["Check unavailable", "Use the UF transfer advising link above."];
+    const [title, detail] = summary ?? fallback;
+    const heading = document.createElement("strong");
+    const message = document.createElement("p");
+    const citations = document.createElement("ul");
+    heading.textContent = title;
+    message.textContent = detail;
+    checkResult.replaceChildren(heading, message);
+    if (summary && row.citations.length) {
+      citations.append(...row.citations.map(sourceLink));
+      checkResult.append(citations);
     }
   }
 
-  function showDevelopment() {
-    const { retrieval, generation } = development;
-    const dashboard = document.querySelector("#development");
-    dashboard.querySelector("#retrieval-cohort").textContent =
-      `${retrieval.case_count} development questions across ${retrieval.passages} passages. Embeddings use ${retrieval.model}.`;
-    dashboard.querySelector("#generation-model").textContent =
-      `${generation.model} on ${generation.case_count} UF development questions.`;
-    for (const row of dashboard.querySelectorAll('[aria-labelledby="retrieval-title"] tbody tr')) {
-      for (const k of [1, 5]) {
-        const { hits, n, wilson_95 } = retrieval.metrics[row.dataset.method][k];
-        addScore(row, hits, n, wilson_95);
-      }
-    }
-    for (const row of dashboard.querySelectorAll('[aria-labelledby="generation-title"] tbody tr')) {
-      const result = generation.methods[row.dataset.method];
-      addScore(row, result.reference_disposition_matches, result.n, result.wilson95_disposition);
-      addCell(row, `Median ${result.seconds_p50.toFixed(3)} s`, `p95 ${result.seconds_p95_nearest_rank.toFixed(3)} s`);
-    }
-    showHoldout(dashboard);
-    showBaseline(dashboard);
-    dashboard.hidden = false;
+  if (Array.isArray(physics) && physics.length === 9) {
+    check.addEventListener("submit", showCheck);
+    check.addEventListener("change", () => checkResult.replaceChildren());
+    check.hidden = false;
+    document.querySelector("#check-unavailable").hidden = true;
   }
 
   function formatTerm(term) {
@@ -170,10 +174,7 @@
     showMore(false);
   }
 
-  document.querySelector("#total-passages").textContent = passages.length;
-  document.querySelector("#total-sources").textContent = Object.keys(sources).length;
-  document.querySelector(".totals").hidden = false;
-  document.querySelector(".filters").hidden = false;
+  document.querySelector(".side .filters").hidden = false;
   search.addEventListener("input", filter);
   institution.addEventListener("change", filter);
   tryCourse.addEventListener("click", () => {
@@ -189,6 +190,5 @@
     search.focus();
   });
   more.addEventListener("click", () => showMore(true));
-  showDevelopment();
   filter();
 })();

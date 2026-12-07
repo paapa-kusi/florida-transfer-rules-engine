@@ -22,26 +22,35 @@ async function inspect(page, label) {
   audit.push({ state: label, axeViolations: rules.length, horizontalOverflow: false });
 }
 
-async function verifyDevelopmentResults(page, width) {
-  await page.getByRole("link", { name: "See pilot results" }).click();
-  const retrieval = page.getByRole("table", { name: "Development source-page retrieval" });
-  await page.getByText(/29 development questions across 68 passages.*nomic-embed-text:v1.5/).waitFor();
-  await retrieval.getByRole("row", { name: /BM25.*20\/29.*27\/29/ }).waitFor();
-  await retrieval.getByRole("row", { name: /Nomic embeddings.*25\/29.*29\/29/ }).waitFor();
-  await retrieval.getByRole("row", { name: /Reciprocal-rank fusion.*24\/29.*28\/29/ }).waitFor();
-  const generation = page.getByRole("table", { name: "Local response generation" });
-  await page.getByText("qwen2.5:7b on 8 UF development questions.", { exact: true }).waitFor();
-  await generation.getByRole("row", { name: /Closed book.*1\/8.*17\.792 s.*23\.992 s/ }).waitFor();
-  await generation.getByRole("row", { name: /Naive RAG.*3\/8.*22\.921 s.*27\.648 s/ }).waitFor();
-  await page.getByText("Claim accuracy, safety, and citation precision are unmeasured.", { exact: true }).waitFor();
-  const holdout = page.getByRole("table", { name: "Held-out source-page retrieval" });
-  await holdout.getByRole("row", { name: /BM25.*29\/37.*35\/37/ }).waitFor();
-  await holdout.getByRole("row", { name: /Nomic embeddings.*31\/37.*35\/37/ }).waitFor();
-  await page.getByText("These counts measure source-page retrieval. Held-out answer accuracy and safety remain unmeasured.").waitFor();
-  const baseline = page.getByRole("table", { name: "Held-out response disposition" });
-  await baseline.getByRole("row", { name: /Closed book.*\/37/ }).waitFor();
-  await baseline.getByRole("row", { name: /Naive RAG.*\/37/ }).waitFor();
-  await inspect(page, `${width}-development`);
+async function verifyPrerequisite(page, width) {
+  const form = page.getByRole("form", { name: "Check your Physics II prerequisite" });
+  await form.waitFor({ timeout: 3000 });
+  const result = page.locator("#check-result");
+  const labels = { MET: "Requirement met", NOT_MET: "Requirement not met", UNKNOWN: "Completion not established" };
+  const cases = [
+    ["COMPLETE", "COMPLETE", "MET"], ["COMPLETE", "MISSING", "NOT_MET"], ["COMPLETE", "UNKNOWN", "UNKNOWN"],
+    ["MISSING", "COMPLETE", "NOT_MET"], ["MISSING", "MISSING", "NOT_MET"], ["MISSING", "UNKNOWN", "NOT_MET"],
+    ["UNKNOWN", "COMPLETE", "UNKNOWN"], ["UNKNOWN", "MISSING", "NOT_MET"], ["UNKNOWN", "UNKNOWN", "UNKNOWN"],
+  ];
+  for (const [lecture, lab, expected] of cases) {
+    await form.getByLabel("Physics II lecture").selectOption(lecture);
+    await form.getByLabel("Corresponding Physics II lab").selectOption(lab);
+    assert.equal(await result.textContent(), "");
+    await form.getByRole("button", { name: "Check prerequisite" }).click();
+    await result.getByText(labels[expected], { exact: true }).waitFor();
+    const expectedIds = expected === "UNKNOWN" ? [] : [
+      "UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
+    ];
+    const links = result.getByRole("link");
+    assert.deepEqual(await links.evaluateAll(items => items.map(item => item.dataset.clause).sort()), expectedIds.sort());
+    if (expectedIds.length) {
+      const urls = await links.evaluateAll(items => items.map(item => item.href));
+      assert.deepEqual(urls, Array(2).fill("https://www.advising.ufl.edu/clas-transfer-center/prospective-students/"));
+      assert.equal(await result.getByText(/observed Dec 6, 2026/).count(), 2);
+      if (expected === "MET") await inspect(page, `${width}-met-prerequisite`);
+    }
+  }
+  await inspect(page, `${width}-unknown-prerequisite`);
 }
 
 async function verifyCourseMappings(page, width) {
@@ -83,7 +92,7 @@ async function verifyLayout(width, height) {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(new URL("index.html", import.meta.url).href);
   await page.getByRole("heading", { name: "Transfer policy evidence" }).waitFor();
-  const results = page.getByRole("status");
+  const results = page.locator("#status");
   await results.getByText("Showing 12 of 68 passages").waitFor();
   const first = page.locator("details[open]").first();
   await first.getByText("Course transferability", { exact: true }).waitFor();
@@ -107,10 +116,34 @@ async function verifyLayout(width, height) {
   await page.getByRole("button", { name: "Clear filters" }).click();
   await results.getByText("Showing 12 of 68 passages").waitFor();
   await verifyCourseMappings(page, width);
-  await verifyDevelopmentResults(page, width);
+  await verifyPrerequisite(page, width);
   assert.deepEqual(errors, []);
   assert.deepEqual(network, []);
   await context.close();
+}
+
+async function verifyIncompleteEvidence() {
+  const page = await browser.newPage({ offline: true });
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(globalThis, "transferPilot", {
+        configurable: true,
+        set(data) {
+          data.physics_check[0].citations = [];
+          Object.defineProperty(globalThis, "transferPilot", { value: data });
+        },
+      });
+    });
+    await page.goto(new URL("index.html", import.meta.url).href);
+    await page.getByLabel("Physics II lecture").selectOption("COMPLETE");
+    await page.getByLabel("Corresponding Physics II lab").selectOption("COMPLETE");
+    await page.getByRole("button", { name: "Check prerequisite" }).click();
+    const result = page.locator("#check-result");
+    await result.getByText("Check unavailable", { exact: true }).waitFor();
+    assert.equal(await result.getByRole("link").count(), 0);
+  } finally {
+    await page.close();
+  }
 }
 
 try {
@@ -118,6 +151,7 @@ try {
   await verifyLayout(390, 844);
   await verifyLayout(768, 1024);
   await verifyLayout(1440, 900);
+  await verifyIncompleteEvidence();
   await writeFile(join(outputPath, "audit.json"), JSON.stringify(audit, null, 2) + "\n");
 } finally {
   await browser.close();

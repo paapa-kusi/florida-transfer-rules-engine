@@ -55,6 +55,14 @@ The fixed 29-question cohort spans four source groups. This retrospective baseli
 
 [Evaluation design and uncertainty](docs/ablations.md) · [Architecture decisions](docs/adr/README.md) · [Negative results](FINDINGS.md)
 
+## UF prerequisite workflow comparison
+
+| Component | Metric | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| UF Physics II browser check | Correct scoped result delivered | 0/9 | 9/9 | +100 pp, exhaustive domain | 9 | Official UF Spring 2027 rule, all input pairs | 2,265 fewer asset bytes, no interaction requests | Keep |
+
+This is a finite-domain release check. It has no sampling interval or generalization claim. [Evidence and reproduction](docs/copilot/uf-student-check.md)
+
 ## Why
 
 The same coursework can meet different requirements across terms. A statewide transfer pathway, a named institution route, and a program prerequisite can also have different rules. A reviewer needs to see which question the tool answered, which clause governed it, and what evidence is still missing.
@@ -68,7 +76,7 @@ The same coursework can meet different requirements across terms. A statewide tr
 
 ## Quickstart
 
-Use Python 3.11 or 3.13 from the repository root. The CLI examples require only the standard library. To browse the same examples, open [`showcase/explorer/index.html`](showcase/explorer/index.html) from your local checkout.
+Open [the student page](showcase/copilot/index.html) for an offline Spring 2027 UF CLAS Computer Science Physics II prerequisite check. To try the legacy CLI, use Python 3.11 or 3.13 from the repository root. The CLI examples require only the standard library. To browse the same examples, open [`showcase/explorer/index.html`](showcase/explorer/index.html) from your local checkout.
 
 For a hypothetical UF CLAS Computer Science applicant with all other prerequisites complete and Physics II with lab missing, extract each term's selected check and cited source ID.
 

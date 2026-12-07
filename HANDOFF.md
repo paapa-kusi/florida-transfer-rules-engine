@@ -1,6 +1,6 @@
 # Transfer Copilot handoff
 
-Baseline is `06f3735` on `main` after PR #23. The [public Pages site](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) is an evidence browser. It filters published passages and shows a fixed transfer example. The site does not take a student's course and call the verifier. The legacy CLI and static explorer replay scoped decisions and historical examples.
+Baseline is `06f3735` on `main` after PR #23. The [public Pages site](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) is an evidence browser. It filters published passages and shows a fixed transfer example. The student page includes an offline [Physics II prerequisite check](docs/copilot/uf-student-check.md) generated from the typed verifier. The legacy CLI and static explorer replay scoped decisions and historical examples.
 
 ## Architecture and current workflow
 
@@ -8,11 +8,11 @@ Baseline is `06f3735` on `main` after PR #23. The [public Pages site](https://pa
 - `copilot.ask` takes a typed JSON fact with a pinned local Ollama model. It runs the verifier first. The model can suppress a verified answer by failing to select controlling evidence.
 - `copilot/retrieval.py` and `copilot/course_eval.py` contain retrieval and evaluation utilities. The public evidence browser uses exported benchmark passages. These utilities do not establish actual credit awards.
 
-The CLI runs from a fresh clone with `python3 -B app.py florida-clas-pair`. It uses a hypothetical input. The local model flow has additional setup and no one-command student workflow. See the [release baseline](docs/copilot/release-baseline.md) for measurements and proof.
+The CLI runs from a fresh clone with `python3 -B app.py florida-clas-pair`. It uses a hypothetical input. Open `showcase/copilot/index.html` to run the scoped prerequisite check from a fresh clone. The local model flow has additional setup. See the [release baseline](docs/copilot/release-baseline.md) for measurements and proof.
 
 ## Open queue
 
-1. Connect a bounded student workflow to authoritative evidence and show precisely what was checked, the governing term, links, and the next step when evidence is missing. Verify the local path from a clean clone before claiming broad course coverage.
+1. Extend the bounded student workflow to additional verified questions. Maintain separate credit, prerequisite, and admission scopes.
 2. Admit dated university mappings and catalog descriptions with disjoint institutions before training or reporting held-out equivalency metrics. The Alienware training environment works. The [source audit](docs/copilot/equivalency-data-gaps.md) records the remaining data blockers.
 3. Score accuracy, unsafe affirmatives, exact citations, edition validity, and appropriate abstention against independent held-out references. The [Qwen/Llama development grades](docs/copilot/qa-7b-8b-development.md) and [completed Gemini statute diagnostic](docs/copilot/alienware-inference.md#statute-only-development-diagnostic) have different cohorts.
 4. Remove unearned runtime paths, restore the LOC gate, and verify privacy, keyboard and mobile accessibility, failure handling, and latency. Track [the competition](docs/competitive.md) and release only measured improvements.
