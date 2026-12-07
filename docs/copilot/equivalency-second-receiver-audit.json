@@ -1,0 +1,210 @@
+{
+  "fiu_business": {
+    "scope": "FIU College of Business public decisions on replacing the named FIU course. No institution-wide credit inference. Decision date is not declared to be an effective date, with no validity bounds in response.",
+    "cohort": "purposeful sample of 12 Florida senders exposed in FIU public lookup",
+    "rows": 78,
+    "by_decision": {
+      "Approved": 56,
+      "Denied": 22
+    },
+    "unique_decision_ids": 78,
+    "unique_normalized_institution_course_pairs": 77,
+    "pairs_with_conflicting_states": 0,
+    "decision_date_later_than_observation_count": 1,
+    "source_descriptions_provided": 0,
+    "target_descriptions_provided": 0,
+    "receipts": [
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/1121",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "Florida Gulf Coast University",
+        "observed_utc": "2026-12-07T20:20:35.208418+00:00",
+        "sha256": "574c33e7f3ddb11be2d0caba8e73de83f4deef041329cfd1bea6f04b26d15c88",
+        "n": 6,
+        "states": {
+          "Approved": 5,
+          "Denied": 1
+        },
+        "dated": 6
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/1333",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "University of North Florida",
+        "observed_utc": "2026-12-07T20:21:05.452159+00:00",
+        "sha256": "3fae603d29421a0b18e9fb9f61ff2fc11ed5a72a7eb5315a4c39790ffcbe38de",
+        "n": 2,
+        "states": {
+          "Denied": 2
+        },
+        "dated": 2
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/1554",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "Broward Community College - BCC",
+        "observed_utc": "2026-12-07T20:21:09.727948+00:00",
+        "sha256": "3cdedf18ee87bb7950ac0a54d76def215e12aacc2b0cd6642cc1cd7f55fb1fe8",
+        "n": 18,
+        "states": {
+          "Approved": 15,
+          "Denied": 3
+        },
+        "dated": 18
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/166",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "Florida A&M University",
+        "observed_utc": "2026-12-07T20:20:39.621554+00:00",
+        "sha256": "2658793d7b5aaab87fa402b4a4f32d20784b7c0da478e475704780dfaa5d3fb5",
+        "n": 1,
+        "states": {
+          "Denied": 1
+        },
+        "dated": 1
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/1662",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "State College of Florida",
+        "observed_utc": "2026-12-07T20:20:30.867389+00:00",
+        "sha256": "9787599bddd29ec9ff9f719add7f346865bbb6688799e7ae6302eeca072ccd5f",
+        "n": 3,
+        "states": {
+          "Approved": 2,
+          "Denied": 1
+        },
+        "dated": 3
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/172",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "Florida Atlantic University",
+        "observed_utc": "2026-12-07T20:20:43.915099+00:00",
+        "sha256": "f98474de72b3a17fabf5482e2c2f45cd582d99468bc3db6bf4d0bc452705e3c4",
+        "n": 6,
+        "states": {
+          "Approved": 4,
+          "Denied": 2
+        },
+        "dated": 6
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/1863",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "Florida State College at Jacksonville",
+        "observed_utc": "2026-12-07T20:20:22.246003+00:00",
+        "sha256": "4b10d7fd61e30ff873cc7882e5b2f76e01933d7e5ea4d16f459905a2bc7c24cb",
+        "n": 8,
+        "states": {
+          "Approved": 6,
+          "Denied": 2
+        },
+        "dated": 8
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/516",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "University of Central Florida",
+        "observed_utc": "2026-12-07T20:20:48.245803+00:00",
+        "sha256": "b665db3053aff01de5f7eda8e2d044373c75cdc7dc5a7ca9dc9eab39b3104825",
+        "n": 14,
+        "states": {
+          "Denied": 5,
+          "Approved": 9
+        },
+        "dated": 14
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/521",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "University of Florida",
+        "observed_utc": "2026-12-07T20:20:52.565372+00:00",
+        "sha256": "8bd30bba20e69b6b390c4c1c8a84c2eb65c85dcb3f2ce1a6b97b11d01e1f9bdd",
+        "n": 7,
+        "states": {
+          "Approved": 7
+        },
+        "dated": 7
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/5237",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "Seminole State College of Florida",
+        "observed_utc": "2026-12-07T20:20:26.578018+00:00",
+        "sha256": "20466eb442e3abb0bacdf1aa40c7aa79e9d16add83ae5d83583d671c48269b2b",
+        "n": 1,
+        "states": {
+          "Approved": 1
+        },
+        "dated": 1
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/574",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "University of South Florida",
+        "observed_utc": "2026-12-07T20:20:56.868297+00:00",
+        "sha256": "2d6c3e7ebf7c6204a79d1811907c6fe15445a97889b9a90ded3e29ef5dc65d17",
+        "n": 8,
+        "states": {
+          "Approved": 7,
+          "Denied": 1
+        },
+        "dated": 8
+      },
+      {
+        "url": "https://cobapi.fiu.edu/v1/API/listInstitutionCourses/586",
+        "public_url": "https://business.fiu.edu/students/students-databases/equivalency-database/",
+        "sending_institution": "University of West Florida",
+        "observed_utc": "2026-12-07T20:21:01.162544+00:00",
+        "sha256": "16fc391ddb26d52687afdeafe8e9d2612e0b9d8c86cf9304afa41c7e837935a0",
+        "n": 4,
+        "states": {
+          "Denied": 4
+        },
+        "dated": 4
+      }
+    ],
+    "terms": "Publisher copyright policy identified; explicit training or redistribution grant not verified. Sample preserved only as ignored local evidence. Public lookup did not expose student fields.",
+    "future_date_exclusion_example": {
+      "decision_date": "2026-12-19",
+      "observed_date": "2026-12-07"
+    },
+    "receiver_catalog_bridge": {
+      "record": "FIU official 2023–2024 undergraduate catalog",
+      "url": "https://digitalscholarship.fiu.edu/nanna/record/2189/files/2023___2024_UGRD_PDF.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+      "observed_utc": "2026-12-07T20:22:27.779422+00:00",
+      "sha256": "d5acb8fac74f5d3672c100525947382becbc91ecdd4d3ea5ccb9d1cae59836e3",
+      "verified_reference_pages": {
+        "FIN3403": 301,
+        "MAN3025": 304,
+        "MAN4301": 305
+      },
+      "source_catalog_join_status": "No independently retained date-matched description join on the FSCJ side. Archived Acalog catalog returned a certificate failure on normal local TLS, and the indexed CourseDog PDF host denied its robots request. The 2023–2024 target descriptions are a reusable lookup lead, not a paired label dataset."
+    }
+  },
+  "ucf_valencia": {
+    "public_lookup": "https://csprod-ss.net.ucf.edu/psc/CSPROD/EMPLOYEE/SA/c/FX_TRNSFR_EQUIV_MENU.FX_TRNSFR_EQUIV.GBL",
+    "publisher_scope": "https://registrar.ucf.edu/transfer-student-resources/",
+    "observed_utc": "2026-12-07T20:21:17.212879+00:00",
+    "rendered_visible_text_sha256": "c6e8c50189175ecc9ce447cebe6347ec9c02fd7f92f9a873beb82cf9bb2c057e",
+    "rows": 1838,
+    "target_listed": 1834,
+    "blank_targets": 4,
+    "target_ucf_1000r": 1,
+    "effective_or_decision_date_columns": 0,
+    "explicit_denial_count": 0,
+    "scope_note": "Blank targets lack disposition, so do not train or score them as denials. UCF1000R is a reviewed generic credit code, not an outright denial. Only abbreviated display descriptions; semester and validity unresolved."
+  },
+  "not_collected": {
+    "scns": {
+      "status": "HTTP 403 robots, no acquisition",
+      "url": "https://flscns.fldoe.org/robots.txt"
+    },
+    "uwf": {
+      "status": "HTTP 200 robots globally disallows crawling, no checker acquisition",
+      "url": "https://marina.uwf.edu/robots.txt"
+    }
+  }
+}

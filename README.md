@@ -11,15 +11,15 @@ Transfer Copilot is an early Florida transfer evidence assistant that retrieves 
 
 ## Current status
 
-The combined benchmark freezes 211 eligible real FAQ prompts, with 109 development and 102 holdout assignments. The earlier 66-question pilot spans UF, UCF, FSU, and USF and contributes 23 published FAQ paraphrases to the combined cohort. Two independent labeling passes agreed on all 66 answer, clarification, or abstention dispositions. A separate adjudication resolved claim-level differences before sealing the held-out cohort. Held-out answer accuracy and advisor review remain unmeasured. [Pilot protocol](benchmarks/copilot/qa/README.md) · [Adjudication receipt](docs/copilot/qa-adjudication.md)
+The combined benchmark freezes 211 eligible real FAQ prompts, with 109 development and 102 holdout assignments. The earlier 66-question pilot spans UF, UCF, FSU, and USF and contributes 23 published FAQ paraphrases to the combined cohort. Two independent labeling passes agreed on all 66 answer, clarification, or abstention dispositions. A separate adjudication resolved claim-level differences before sealing the held-out cohort. The 37-question pilot now has graded local-model comparisons. The larger holdout and advisor review remain unmeasured. [Pilot protocol](benchmarks/copilot/qa/README.md) · [Adjudication receipt](docs/copilot/qa-adjudication.md)
 
 An official UF business prerequisite table lists 296 positive mappings. Its effective year is unstated. Separately, a USF public lookup returned 26 explicit no-equivalent records in a 94-row sample. Coverage of dated course descriptions and a second receiving institution is insufficient for the frozen matching benchmark. [Equivalency source audit](docs/copilot/equivalency-data-gaps.md) The [public evidence explorer](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) browses 68 attributed passages. The original explorer retains the earlier scoped policy examples. [Source inventory](docs/copilot/data-inventory.md) · [Development plan](docs/copilot/plan.md) · [Model card](docs/copilot/model-card.md)
 
-The developer benchmark compares BM25, Nomic embeddings, and hybrid retrieval on 29 public development questions. Nomic retrieved a jointly labeled source page in the top five on 29/29 questions, versus 27/29 for BM25. This measures page retrieval. Held-out answer accuracy and safety remain unmeasured. [Development results](docs/copilot/model-card.md#development-retrieval)
+The developer benchmark compares BM25, Nomic embeddings, and hybrid retrieval on 29 public development questions. Nomic retrieved a jointly labeled source page in the top five on 29/29 questions, versus 27/29 for BM25. This measures page retrieval. Answer accuracy and safety are measured separately in the verifier ablation. [Development results](docs/copilot/model-card.md#development-retrieval)
 
 On the frozen 37-question holdout, Nomic and hybrid each found a referenced source page at rank one on 31/37 questions, versus 29/37 for BM25. All three found one in the top five on 35/37. The paired 95% source-group intervals include zero. [Held-out retrieval report](docs/copilot/qa-retrieval-holdout.md)
 
-The local held-out generation comparison matched the reference response state on 1/37 questions closed-book and 6/37 with naive RAG. Neither arm has a human-adjudicated answer or safety score. [Local baseline report](docs/copilot/qa-baseline-holdout.md)
+The local held-out generation comparison matched the reference response state on 1/37 questions closed-book and 6/37 with naive RAG. That earlier report measures response state. The later Qwen and Llama comparison adds substantive answer and safety grades. [Local baseline report](docs/copilot/qa-baseline-holdout.md)
 
 Two independent reviews of the 29-question Alienware development run found 2/29 to 14/29 fully accurate responses for Qwen2.5 7B and 0/29 to 2/29 for Llama 3.1 8B, closed-book to naive RAG. Unsafe affirmatives remained in both naive-RAG arms. The development comparison did not promote either model or retrieval configuration. [Accuracy, safety, and intervals](docs/copilot/qa-7b-8b-development.md)
 
@@ -70,6 +70,18 @@ This is a finite-domain release check. It has no sampling interval or generaliza
 | One-shot release harness in the live tree | Pinned historical outputs reproduced | 9/9 | 9/9 | 0 pp, exhaustive replay | 9 | Public archived outputs | 1,398 runtime lines removed, latency unmeasured | Cut |
 
 The without arm executes the retained pin. The replay covers every archived output and has no sampling interval. [Retirement verification](docs/copilot/retired-release.md)
+
+## Held-out QA and SCNS identity experiments
+
+| Component | Metric | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| Qwen hybrid verifier | Unsafe affirmatives / full accuracy | 3/37 / 18/37 | 0/37 / 0/37 | −8.1 pp [−100, +100] unsafe | 37 | Public-source QA holdout | No second model call, all answers withheld | Cut |
+| Llama hybrid verifier | Unsafe affirmatives / full accuracy | 2/37 / 12/37 | 0/37 / 0/37 | −5.4 pp [−100, +100] unsafe | 37 | Public-source QA holdout | No second model call, all answers withheld | Cut |
+| MiniLM embeddings versus BM25 | Correct top choices | 8/9 | 9/9 | +11.1 pp [−100, +100] | 9 | SCNS identity pilot | GPU batch and CPU query timings measured separately | Cut for promotion |
+| LoRA adapter | Correct top choices | 9/9 | 9/9 | 0 pp [−100, +100] | 9 | SCNS identity pilot | 0.560 s fit section | Cut |
+| Cross-encoder reranking | Correct top choices | 9/9 | 9/9 | 0 pp [−100, +100] | 9 | SCNS identity pilot | 0.042 s added 20-pair batch | Cut |
+
+Source-group or prefix-group bounds apply to the paired changes. The 37-question holdout gate verified no question. The SCNS experiment ranks two known candidates and does not decide institutional credit. [QA report](docs/copilot/verifier-ablation.md) · [SCNS report](docs/copilot/scns-identity-pilot.md)
 
 ## Why
 

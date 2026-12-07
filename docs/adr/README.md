@@ -17,5 +17,7 @@
 | [0013 · Naive retrieval as a QA baseline](0013-naive-qa-retrieval-baseline.md) | Cut as product component | [Independent development grading](../copilot/qa-7b-8b-development.md) |
 | [0014 · UF Physics II student check](0014-uf-student-check.md) | Scoped browser release | [Finite-domain comparison](../copilot/uf-student-check.md) |
 | [0015 · Retire the spent release harness](0015-retire-spent-release.md) | Retired at Git pin | [Paired regression and inventory](../copilot/retired-release.md) |
+| [0016 · Measure verifier coverage explicitly](0016-headline-verifier-ablation.md) | Gate cut | [Paired QA assessment](../copilot/verifier-ablation.md) |
+| [0017 · SCNS course-identity pilot](0017-scns-identity-pilot.md) | No model promoted | [GPU pilot and scope](../copilot/scns-identity-pilot.md) |
 
 Source admission and independent reference labels are prerequisites for this measurement. Their effect on answer quality requires a separate test. Add a decision and a paired measurement before retaining a new inference component.

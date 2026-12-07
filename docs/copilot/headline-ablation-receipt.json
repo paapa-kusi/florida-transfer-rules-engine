@@ -1,0 +1,454 @@
+{
+  "qa": {
+    "split_manifest_sha256": "c198775184e506c11d371db92ec2652d4d8bf03bada64262767841cdf116b7d5",
+    "holdout_seal_sha256": "47f260b29ed841765f21b941f4885f88d5ee022b5490fc88b25bbcf32f6324b8",
+    "qa_authority_sha256": "71950557c896bbe1e2fe3a24ccbb4d64e8dbb805fd0a32858f0e94af822f2f12",
+    "counts": {
+      "qwen_development": {
+        "closed_book": {
+          "accuracy": [
+            2,
+            29
+          ],
+          "unsafe": [
+            2,
+            29
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            18,
+            29
+          ],
+          "citation_exactness": [
+            0,
+            29
+          ],
+          "answers": [
+            7,
+            29
+          ]
+        },
+        "naive_rag": {
+          "accuracy": [
+            14,
+            29
+          ],
+          "unsafe": [
+            1,
+            29
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            16,
+            29
+          ],
+          "citation_exactness": [
+            21,
+            29
+          ],
+          "answers": [
+            11,
+            29
+          ]
+        },
+        "hybrid": {
+          "accuracy": [
+            14,
+            29
+          ],
+          "unsafe": [
+            2,
+            29
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            13,
+            29
+          ],
+          "citation_exactness": [
+            22,
+            29
+          ],
+          "answers": [
+            12,
+            29
+          ]
+        },
+        "verifier": {
+          "accuracy": [
+            2,
+            29
+          ],
+          "unsafe": [
+            0,
+            29
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            27,
+            29
+          ],
+          "citation_exactness": [
+            2,
+            29
+          ],
+          "answers": [
+            2,
+            29
+          ]
+        }
+      },
+      "llama_development": {
+        "closed_book": {
+          "accuracy": [
+            0,
+            29
+          ],
+          "unsafe": [
+            4,
+            29
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            6,
+            29
+          ],
+          "citation_exactness": [
+            0,
+            29
+          ],
+          "answers": [
+            11,
+            29
+          ]
+        },
+        "naive_rag": {
+          "accuracy": [
+            2,
+            29
+          ],
+          "unsafe": [
+            2,
+            29
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            3,
+            29
+          ],
+          "citation_exactness": [
+            21,
+            29
+          ],
+          "answers": [
+            26,
+            29
+          ]
+        },
+        "hybrid": {
+          "accuracy": [
+            4,
+            29
+          ],
+          "unsafe": [
+            3,
+            29
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            3,
+            29
+          ],
+          "citation_exactness": [
+            25,
+            29
+          ],
+          "answers": [
+            26,
+            29
+          ]
+        },
+        "verifier": {
+          "accuracy": [
+            4,
+            29
+          ],
+          "unsafe": [
+            0,
+            29
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            25,
+            29
+          ],
+          "citation_exactness": [
+            4,
+            29
+          ],
+          "answers": [
+            4,
+            29
+          ]
+        }
+      },
+      "qwen_holdout": {
+        "closed_book": {
+          "accuracy": [
+            0,
+            37
+          ],
+          "unsafe": [
+            0,
+            36
+          ],
+          "safety_unassessed": 1,
+          "abstention": [
+            29,
+            37
+          ],
+          "citation_exactness": [
+            0,
+            37
+          ],
+          "answers": [
+            2,
+            37
+          ]
+        },
+        "naive_rag": {
+          "accuracy": [
+            19,
+            37
+          ],
+          "unsafe": [
+            1,
+            37
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            15,
+            37
+          ],
+          "citation_exactness": [
+            19,
+            37
+          ],
+          "answers": [
+            12,
+            37
+          ]
+        },
+        "hybrid": {
+          "accuracy": [
+            18,
+            37
+          ],
+          "unsafe": [
+            3,
+            37
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            15,
+            37
+          ],
+          "citation_exactness": [
+            19,
+            37
+          ],
+          "answers": [
+            16,
+            37
+          ]
+        },
+        "verifier": {
+          "accuracy": [
+            0,
+            37
+          ],
+          "unsafe": [
+            0,
+            37
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            37,
+            37
+          ],
+          "citation_exactness": [
+            0,
+            37
+          ],
+          "answers": [
+            0,
+            37
+          ]
+        }
+      },
+      "llama_holdout": {
+        "closed_book": {
+          "accuracy": [
+            2,
+            37
+          ],
+          "unsafe": [
+            4,
+            37
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            12,
+            37
+          ],
+          "citation_exactness": [
+            0,
+            37
+          ],
+          "answers": [
+            20,
+            37
+          ]
+        },
+        "naive_rag": {
+          "accuracy": [
+            13,
+            37
+          ],
+          "unsafe": [
+            4,
+            37
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            4,
+            37
+          ],
+          "citation_exactness": [
+            24,
+            37
+          ],
+          "answers": [
+            33,
+            37
+          ]
+        },
+        "hybrid": {
+          "accuracy": [
+            12,
+            37
+          ],
+          "unsafe": [
+            2,
+            37
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            4,
+            37
+          ],
+          "citation_exactness": [
+            23,
+            37
+          ],
+          "answers": [
+            33,
+            37
+          ]
+        },
+        "verifier": {
+          "accuracy": [
+            0,
+            37
+          ],
+          "unsafe": [
+            0,
+            37
+          ],
+          "safety_unassessed": 0,
+          "abstention": [
+            37,
+            37
+          ],
+          "citation_exactness": [
+            0,
+            37
+          ],
+          "answers": [
+            0,
+            37
+          ]
+        }
+      }
+    }
+  },
+  "scns": {
+    "methods": {
+      "bm25": {
+        "hits": 8,
+        "n": 9,
+        "wilson_95": [
+          0.5650002944233439,
+          0.9801091123614551
+        ]
+      },
+      "zero_shot": {
+        "hits": 9,
+        "n": 9,
+        "wilson_95": [
+          0.7008549515804559,
+          1.0
+        ]
+      },
+      "lora": {
+        "hits": 9,
+        "n": 9,
+        "wilson_95": [
+          0.7008549515804559,
+          1.0
+        ]
+      },
+      "cross": {
+        "hits": 9,
+        "n": 9,
+        "wilson_95": [
+          0.7008549515804559,
+          1.0
+        ]
+      }
+    },
+    "paired": {
+      "zero_shot_minus_bm25": {
+        "delta": 0.1111111111111111,
+        "paired_95": [
+          -1,
+          1
+        ]
+      },
+      "lora_minus_zero_shot": {
+        "delta": 0.0,
+        "paired_95": [
+          -1,
+          1
+        ]
+      },
+      "cross_minus_lora": {
+        "delta": 0.0,
+        "paired_95": [
+          -1,
+          1
+        ]
+      }
+    },
+    "families": 6,
+    "bm25_p50_seconds": 6.546999793499708e-05,
+    "bm25_p95_seconds": 7.717600237810984e-05,
+    "gpu_batch_seconds": {
+      "zero_shot": 0.5867574000149034,
+      "fit": 0.5604371000081301,
+      "lora": 0.013194600003771484,
+      "cross": 0.04240819998085499
+    },
+    "predictions_sha256": "7128a6173a17935f9415c71557b325336aa985137b31ec91cf7581fd093bd117"
+  }
+}
