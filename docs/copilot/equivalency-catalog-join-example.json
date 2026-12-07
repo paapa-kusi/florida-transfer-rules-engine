@@ -1,0 +1,51 @@
+{
+  "status": "one retrospective development candidate; not admitted as benchmark or training data",
+  "decision_authority": {
+    "scope": "preliminary USF course equivalency",
+    "visible_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+    "lookup_receipt": {
+      "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=20",
+      "retrieved_at_utc": "2026-12-07T01:18:25.149043+00:00",
+      "http_status": 200,
+      "sha256": "5ec6e3ccbcec8e9ffd40280c8beb24bfb7e47b4f7fbbdb3fd50a4c2ea3c6ae6f",
+      "public_lookup_body": {
+        "source_university_id": 57,
+        "target_university_id": 1,
+        "course_prefix": "ACG",
+        "sort_by": "source_course"
+      },
+      "total_items": 14
+    },
+    "decision_id": 1378529,
+    "published_effective_start": "1991-08-01",
+    "published_effective_end": null,
+    "observation_limit": "This December 2026 observation does not establish that the public mapping was visible in 2024 or 1991."
+  },
+  "comparison_term": "Fall 2024",
+  "source": {
+    "institution": "College of Central Florida",
+    "code": "ACG2021",
+    "title": "Financial Accounting",
+    "credits": 3,
+    "description_evidence": {
+      "url": "https://pr.cf.edu/files/college-catalog/CF-2024-2025-College-Catalog.pdf#page=204",
+      "locator": "2024\u20132025 catalog PDF p. 204",
+      "observed_utc": "2026-12-07T01:20:53.105952+00:00",
+      "observation_time_basis": "local capture file mtime",
+      "sha256": "98972ea81292fc0f165748f94aa1637a7ef0183470ed995a6129293fbe7c3a91"
+    }
+  },
+  "target": {
+    "institution": "University of South Florida",
+    "code": "ACG2021",
+    "title": "Principles of Financial Accounting",
+    "credits": 3,
+    "description_evidence": {
+      "url": "https://usfonline.admin.usf.edu/pls/prod/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2021&subj_code_in=ACG",
+      "locator": "official registrar course entry for Fall 2024",
+      "observed_utc": "2026-12-07T01:20:42.354524+00:00",
+      "observation_time_basis": "local capture file mtime",
+      "sha256": "0fdb08ae54c8b50c5296fa4d1361d6785949b2145d32bf1333313adffb13878d"
+    }
+  }
+}

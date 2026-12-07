@@ -6,7 +6,7 @@ The Windows Ollama endpoint was reached through the existing private route. Both
 
 The hardware probes repeat a fixed synthetic counting instruction. Each model has one first observation and five warm measurements, all with a 48-token generation cap and 2,048-token context. A warm p95 is the nearest-rank statistic and therefore the maximum of those five measurements. Residency is the model allocation Ollama reported after the warm requests. First-call GPU residency and whole-device memory were unmeasured.
 
-The local QA runs use the existing 29-question public development split, pairing closed-book with naive BM25 retrieval at temperature zero and seed zero. Each model receives 58 requests and a 256-token output cap. Report schema validity, received token counts and wall time as operational measurements. Request latency covers the pin check, generation, and schema validation. Retrieval candidate selection takes place before that timing. No new judgments about answer correctness, safety, or citation support were applied to these 29 questions.
+The local QA runs use the existing 29-question public development split, pairing closed-book with naive BM25 retrieval at temperature zero and seed zero. Each model receives 58 requests and a 256-token output cap. Report schema validity, received token counts and wall time as operational measurements. Request latency covers the pin check, generation, and schema validation. Retrieval candidate selection takes place before that timing. The inference run measured schema validity. Two subsequent independent reviews scored answer correctness and unsafe affirmatives on the same cached outputs. [Development review](qa-7b-8b-development.md)
 
 ## Hardware probes
 

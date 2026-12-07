@@ -21,6 +21,8 @@ On the frozen 37-question holdout, Nomic and hybrid each found a referenced sour
 
 The local held-out generation comparison matched the reference response state on 1/37 questions closed-book and 6/37 with naive RAG. Neither arm has a human-adjudicated answer or safety score. [Local baseline report](docs/copilot/qa-baseline-holdout.md)
 
+Two independent reviews of the 29-question Alienware development run found 2/29 to 14/29 fully accurate responses for Qwen2.5 7B and 0/29 to 2/29 for Llama 3.1 8B, closed-book to naive RAG. Unsafe affirmatives remained in both naive-RAG arms. The development comparison did not promote either model or retrieval configuration. [Accuracy, safety, and intervals](docs/copilot/qa-7b-8b-development.md)
+
 ## Catalog ablations
 
 These are retrospective comparisons on real archived catalog requirements. The eight investigator-authored queries share two catalog editions. None of the optional implementations qualified for release under the paired evidence gate. The current policy verifier's scope checks remain active.
@@ -41,6 +43,15 @@ These are retrospective comparisons on real archived catalog requirements. The e
 | MiniLM cross-encoder | Complete edge sets | 6/8 | 6/8 | +0.0 pp [-100.0, +100.0] | 8 | Catalog pilot | 567.45 ms p95 with, paired time unmeasured | Cut |
 
 <!-- catalog-ablations:end -->
+
+## QA development ablation
+
+| Component | Metric(s) | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict (keep / cut) |
+| --- | --- | ---: | ---: | --- | --- | --- | --- | --- |
+| Naive RAG, Qwen2.5 7B | Full accuracy / unsafe affirmative | 2/29 / 2/29 | 14/29 / 1/29 | +41.4 / −3.4 pp, both [−100, +100] pp | 29 | Public-source QA development | p95 4.264 → 4.347 s | Cut as product component |
+| Naive RAG, Llama 3.1 8B | Full accuracy / unsafe affirmative | 0/29 / 4/29 | 2/29 / 2/29 | +6.9 / −6.9 pp, both [−100, +100] pp | 29 | Public-source QA development | p95 3.040 → 2.713 s | Cut as product component |
+
+The fixed 29-question cohort spans four source groups. This retrospective baseline test has no product promotion claim. [Grading and uncertainty](docs/copilot/qa-7b-8b-development.md)
 
 [Evaluation design and uncertainty](docs/ablations.md) · [Architecture decisions](docs/adr/README.md) · [Negative results](FINDINGS.md)
 
