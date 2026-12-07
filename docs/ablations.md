@@ -44,6 +44,18 @@ This is a finite-domain release check. It has no sampling interval or generaliza
 
 The without arm executes the retained pin. The replay covers every archived output and has no sampling interval. [Retirement verification](copilot/retired-release.md)
 
+## Held-out QA and SCNS identity experiments
+
+| Component | Metric | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| Qwen hybrid verifier | Unsafe affirmatives / full accuracy | 3/37 / 18/37 | 0/37 / 0/37 | −8.1 pp [−100, +100] unsafe | 37 | Public-source QA holdout | No second model call, all answers withheld | Cut |
+| Llama hybrid verifier | Unsafe affirmatives / full accuracy | 2/37 / 12/37 | 0/37 / 0/37 | −5.4 pp [−100, +100] unsafe | 37 | Public-source QA holdout | No second model call, all answers withheld | Cut |
+| MiniLM embeddings versus BM25 | Correct top choices | 8/9 | 9/9 | +11.1 pp [−100, +100] | 9 | SCNS identity pilot | GPU batch and CPU query timings measured separately | Cut for promotion |
+| LoRA adapter | Correct top choices | 9/9 | 9/9 | 0 pp [−100, +100] | 9 | SCNS identity pilot | 0.560 s fit section | Cut |
+| Cross-encoder reranking | Correct top choices | 9/9 | 9/9 | 0 pp [−100, +100] | 9 | SCNS identity pilot | 0.042 s added 20-pair batch | Cut |
+
+Source-group or prefix-group bounds apply to the paired changes. The 37-question holdout gate verified no question. The SCNS experiment ranks two known candidates and does not decide institutional credit. [QA report](copilot/verifier-ablation.md) · [SCNS report](copilot/scns-identity-pilot.md)
+
 ## How to read the interval
 
 Delta is the mean paired difference in percentage points over the same case or edge instances. Cases and edges can be dependent within a catalog edition. The two-sided 95% intervals use Hoeffding's bound for weighted, bounded edition-level means, with weights equal to each edition's share of the fixed denominator. The calculation assumes independent editions and allows arbitrary dependence inside each edition. It clips to the feasible range of minus 100 to plus 100 percentage points. Two editions, or one for the unavailable-edition probe, yield the full range in these comparisons. Neither the intervals nor the source coverage support population-level claims. Descriptive per-arm Wilson intervals in the historical report are not paired intervals.
