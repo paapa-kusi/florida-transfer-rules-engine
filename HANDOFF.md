@@ -1,18 +1,20 @@
-# Transfer Pathway Auditor handoff
+# Transfer Copilot handoff
 
-Open the static explorer with `open showcase/explorer/index.html`. Run these local checks from a checkout with the pinned Git history:
+Baseline is `06f3735` on `main` after PR #23. The [public Pages site](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) is an evidence browser. It filters published passages and shows a fixed transfer example. The site does not take a student's course and call the verifier. The legacy CLI and static explorer replay scoped decisions and historical examples.
 
-```sh
-python3 -B -m unittest discover -s tests
-python3 -B showcase/export.py --check
-node showcase/test.mjs
-node showcase/explorer/test.mjs
-python3 -B .github/ci/check_pins.py
-python3 -B scripts/replay_historical.py
-```
+## Architecture and current workflow
 
-The one authorized 96-case holdout attempt on `b528794ee3a53a21158f30347b90dfa9556d1069` exited 2 after 0.27 s. The adapter rejected the frozen `IN_PROGRESS` coursework state before prediction sealing or gold access. Keep the failed attempt receipt and sealed packet in local custody. Do not rerun this release.
+- `typed_policy.py` and the policy registry govern scope, term, cutoff, and controlling evidence. `copilot/verification.py` translates those decisions and citations for Copilot.
+- `copilot.ask` takes a typed JSON fact with a pinned local Ollama model. It runs the verifier first. The model can suppress a verified answer by failing to select controlling evidence.
+- `copilot/retrieval.py` and `copilot/course_eval.py` contain retrieval and evaluation utilities. The public evidence browser uses exported benchmark passages. These utilities do not establish actual credit awards.
 
-The local explorer uses hypothetical facts and scoped policy evidence. Admission is undetermined. The holdout provides no scored quality or safety evidence. Exact authority remains limited by missing source captures and the lack of an audited native version ID. Lighthouse, full Actions execution, hosted CI and deployment remain unverified.
+The CLI runs from a fresh clone with `python3 -B app.py florida-clas-pair`. It uses a hypothetical input. The local model flow has additional setup and no one-command student workflow. See the [release baseline](docs/copilot/release-baseline.md) for measurements and proof.
 
-See the [outcome report](archive/overnight/outcome.md) for the measurements, remaining gates and a schema-only preflight for any future authorized evaluation. The [blue review handoff](archive/overnight/blue-review-handoff.md) preserves the original receipt verbatim. Its repository-relative links were written for the root.
+## Open queue
+
+1. Connect a bounded student workflow to authoritative evidence and show precisely what was checked, the governing term, links, and the next step when evidence is missing. Verify the local path from a clean clone before claiming broad course coverage.
+2. Admit dated university mappings and catalog descriptions with disjoint institutions before training or reporting held-out equivalency metrics. The Alienware training environment works. The [source audit](docs/copilot/equivalency-data-gaps.md) records the remaining data blockers.
+3. Score accuracy, unsafe affirmatives, exact citations, edition validity, and appropriate abstention against independent held-out references. The [Qwen/Llama development grades](docs/copilot/qa-7b-8b-development.md) and [completed Gemini statute diagnostic](docs/copilot/alienware-inference.md#statute-only-development-diagnostic) have different cohorts.
+4. Remove unearned runtime paths, restore the LOC gate, and verify privacy, keyboard and mobile accessibility, failure handling, and latency. Track [the competition](docs/competitive.md) and release only measured improvements.
+
+The earlier 96-case release stopped at coursework schema validation before sealing predictions or opening gold. Its attempt remains consumed. The preserved handoff contains paths relative to its former location at the repository root. [Archived outcome](archive/overnight/outcome.md) · [Previous handoff](archive/overnight/pre-copilot-handoff.md)
