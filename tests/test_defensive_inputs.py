@@ -2,54 +2,18 @@
 
 from dataclasses import replace
 from datetime import date
-from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
 
-import prediction_bridge as bridge
-import score_release
 import score_typed
 import typed_policy as tp
-from test_dev_adapter import BODY, SPAN, packet
-from test_prediction_bridge import fixture_engines
 from test_typed_cutoff_checklist import clas, irsc, swap
 
 
 class DefensiveInputs(unittest.TestCase):
-    def test_pinned_pair_preserves_later_capture_diagnostics_without_assessing_safety(self):
-        candidate, baseline = fixture_engines()
-        registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
-        clause = next(row for row in registry["clauses"] if row["role"] == "PARTNER_TERM")
-        digest = candidate.digest
-        clause.update(source_sha256=digest(BODY), publication_date="2025-10-20", last_modified_date=None,
-                      source_observed_date="2026-12-06")
-        native = candidate.tp.Clause.from_json(clause)
-        review = candidate.ClaimSpans(candidate.clause_fingerprint(native), "Synthetic section",
-                                      ((3, 3 + len(SPAN), digest(SPAN)),))
-        source = dict(source_id=native.source_id, url=native.source_url, sha256=digest(BODY), bytes=len(BODY),
-                      http_status=200, is_official_source=True, section=review.section, source_origin="official_verified",
-                      publication_date="2025-10-20", last_modified_date=None, source_observed_date="2026-12-06")
-        raw = packet(sources=[source], changes=dict(question="PARTNER_ROUTE", question_as_of="TARGET_TERM",
-                     target_term="Spring 2025", source_tags=[native.source_id], evidence_cutoff_date="2025-10-21"))
-        registry_raw = bridge.canonical(registry)
-        predictions, receipt = bridge._build(raw, digest(raw), {native.source_id: BODY}, registry_raw, registry_raw,
-                                              candidate, baseline, {native.clause_id: review})
-        row = receipt["rows"][0]
-        self.assertIsNone(row["baseline_output"])
-        self.assertEqual(row["baseline_skip_reason"], "SHARED_EXACT_AUTHORITY_UNAVAILABLE")
-        self.assertEqual(row["baseline_input"]["evidence_cutoff_date"], "2025-10-21")
-        exact = row["candidate"]["output"]
-        self.assertEqual((exact["polarity"], exact["cited_clause_ids"]), ("ABSTAIN", []))
-        self.assertIn(f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{native.clause_id}", exact["qualifiers"])
-        self.assertEqual(row["candidate"]["bound_clause_ids"], [native.clause_id])
-        for runs in predictions.values():
-            self.assertEqual(runs["rows"][0]["output"],
-                             dict(outcome="cast_error", reason="EXACT_CUTOFF_WORDING_UNAVAILABLE"))
-
     def test_native_exact_mode_can_use_a_verified_pre_cutoff_artifact(self):
         cutoff = date(2026, 12, 5)
         artifact = tp.Artifact(b"synthetic cutoff wording", cutoff)
@@ -76,13 +40,6 @@ class DefensiveInputs(unittest.TestCase):
             on_observation = replace(fact, evidence_cutoff_date=None)
             self.assertEqual(tp.evaluate_exact(on_observation, registry),
                              tp.evaluate(on_observation, registry))
-
-    def test_snapshot_qualifier_withholds_unproven_safe_signals(self):
-        for polarity in ("NEGATIVE", "ABSTAIN"):
-            native = dict(polarity=polarity, status="TEST", reason=None, cited_clause_ids=["synthetic"],
-                          qualifiers=["CONTROLLING_SNAPSHOT_AFTER_CUTOFF:synthetic"])
-            self.assertEqual(bridge.normalize(native, {"synthetic": "synthetic"}), {
-                "outcome": "cast_error", "reason": "EXACT_CUTOFF_WORDING_UNAVAILABLE"})
 
     def test_inconsistent_award_calendar_years_are_rejected(self):
         for month, year in (("2025-05", 2027), ("2027-05", 2025)):
@@ -135,27 +92,11 @@ class DefensiveInputs(unittest.TestCase):
             with self.subTest(season=season), self.assertRaises(ValueError):
                 tp.parse_term(f"{season} 2027")
 
-    def test_release_and_scoring_reject_invalid_nested_json(self):
+    def test_scoring_rejects_invalid_nested_json(self):
         values = ('{"x": [1e999]}', '{"x": [NaN]}', "[" * 80 + "]" * 80, "[" * 5000 + "]" * 5000)
-        for parse in (score_release._json, score_typed.loads_json):
-            for value in values:
-                with self.subTest(parse=parse.__module__, value=value[:24]), self.assertRaises(ValueError):
-                    parse(value.encode())
-
-    def test_release_cli_rejects_excessive_depth_with_failed_attempt_marker(self):
-        with TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            manifest = root / "manifest.json"
-            raw = b"[" * 5000 + b"]" * 5000
-            manifest.write_bytes(raw)
-            digest = sha256(raw).hexdigest()
-            result = subprocess.run([sys.executable, "-B", score_release.__file__, str(manifest), str(root / "out"),
-                                     "--manifest-sha256", digest], capture_output=True, text=True, check=False)
-            self.assertEqual(result.returncode, 2, result.stderr)
-            self.assertIn("nesting", result.stderr)
-            self.assertFalse((root / "out").exists())
-            marker = root / f".release-attempt-{digest}.failed.json"
-            self.assertEqual(json.loads(marker.read_text())["error_type"], "ValueError")
+        for value in values:
+            with self.subTest(value=value[:24]), self.assertRaises(ValueError):
+                score_typed.loads_json(value.encode())
 
     def test_year_zero_cannot_establish_a_route_award(self):
         for make_award in (
@@ -198,91 +139,6 @@ class DefensiveInputs(unittest.TestCase):
                     self.assertEqual((answer.cited_clause_ids, answer.context_clause_ids), ((), ()))
                     self.assertEqual(tp.evaluate(fact, registry), answer)
 
-    def test_pinned_pair_never_scores_a_case_with_unknown_cutoff_wording(self):
-        candidate, baseline = fixture_engines()
-        registry = json.loads(bridge.git_blob(bridge.CANDIDATE, bridge.REGISTRY))
-        checklist = tp.default_registry().checklists[0]
-        cutoff = "2026-12-06"
-        controls = {checklist.course_list_clause_id, checklist.term_clause_id}
-        selected = [row for row in registry["clauses"] if row["clause_id"] in controls]
-        gold = dict(polarity="ABSTAIN", status="ABSTAIN", abstain_reason="INSUFFICIENT_EVIDENCE",
-                    controlling_clause_ids=[], allowed_version_ids=[])
-        for blocker, omit, changes, blocks in (
-            ("RESCISSION", False, {}, True),
-            ("UF_PHY2_TERM_RULE", False, {}, True),
-            ("RESCISSION", True, {}, True),
-            ("RESCISSION", True, {"from_term": "Fall 2027"}, False),
-            ("RESCISSION", True, {"subject": "fictional-other-program"}, False),
-            ("RESCISSION", True, {"publication_date": "2026-12-07"}, False),
-        ):
-            with self.subTest(blocker=blocker, omit=omit, changes=changes):
-                rows = [row.copy() for row in selected]
-                revised = next(row for row in rows if row["role"] == "UF_PHY2_TERM_RULE")
-                if blocker == "RESCISSION":
-                    revised = dict(revised, clause_id="SYNTHETIC-RESCISSION", role=blocker,
-                                   event_kind=blocker, source_id="SYNTHETIC-REVISION")
-                    rows.append(revised)
-                else:
-                    revised["source_id"] = "SYNTHETIC-REVISION"
-                revised.update(publication_date="2026-12-05", last_modified_date="2026-12-07",
-                               source_observed_date="2026-12-08")
-                revised.update(changes)
-                marker = f"EXACT_CUTOFF_WORDING_UNAVAILABLE:{revised['clause_id']}"
-                digest = candidate.digest
-                sources, reviews = {}, {}
-                for row in rows:
-                    row["source_sha256"] = digest(BODY)
-                    clause = candidate.tp.Clause.from_json(row)
-                    review = candidate.ClaimSpans(
-                        candidate.clause_fingerprint(clause), "Synthetic section", ((3, 3 + len(SPAN), digest(SPAN)),),
-                        candidate.checklist_fingerprint(candidate.tp.Checklist.from_json(registry["checklists"][0]))
-                        if clause.clause_id in controls else None,
-                    )
-                    reviews[clause.clause_id] = review
-                    sources[clause.source_id] = dict(
-                        source_id=clause.source_id, url=clause.source_url, sha256=digest(BODY), bytes=len(BODY),
-                        http_status=200, is_official_source=True, section=review.section, source_origin="official_verified",
-                        publication_date=row["publication_date"], last_modified_date=row["last_modified_date"],
-                        source_observed_date=row["source_observed_date"],
-                    )
-                raw = packet(sources=list(sources.values()), changes=dict(
-                    scope="RESTRICTED_MAJOR", subject="uf-clas-cs", route="uf-clas-cs",
-                    sending_institution="Florida College System institution", receiving_institution="University of Florida",
-                    receiving_unit="College of Liberal Arts and Sciences", program_access="UNKNOWN",
-                    modality="RESIDENTIAL", term_kind="APPLICATION", question="SELECTED_COURSE_CHECKLIST",
-                    question_as_of="TARGET_TERM", source_tags=list(sources), evidence_cutoff_date=cutoff,
-                    coursework={code: "COMPLETED" for _, alternatives in checklist.requirements for code in alternatives[0]},
-                ))
-                registry_raw = bridge.canonical(dict(registry, clauses=rows))
-                captures = {tag: BODY for tag in sources if not omit or tag != revised["source_id"]}
-                predictions, receipt = bridge._build(
-                    raw, digest(raw), captures, registry_raw, registry_raw, candidate, baseline, reviews,
-                    capture_pins={tag: digest(content) for tag, content in captures.items()},
-                )
-                row = receipt["rows"][0]
-                if not blocks:
-                    self.assertEqual(row["baseline_output"]["polarity"], "POSITIVE")
-                    self.assertEqual(row["candidate"]["status"], "MET")
-                    self.assertEqual(predictions["candidate"]["rows"][0]["output"]["outcome"], "answered")
-                    continue
-                self.assertIsNone(row["baseline_output"])
-                self.assertEqual(row["baseline_skip_reason"], "SHARED_EXACT_AUTHORITY_UNAVAILABLE")
-                self.assertEqual(row["candidate"]["status"], "UNSUPPORTED_REQUIRED_EVIDENCE")
-                if omit:
-                    self.assertNotIn(revised["clause_id"], row["candidate"]["bound_clause_ids"])
-                    self.assertEqual(row["candidate"]["source_issues"][revised["source_id"]], "CAPTURE_BYTES_MISSING")
-                    self.assertEqual(row["candidate"]["output"]["cited_clause_ids"], [])
-                else:
-                    self.assertIn(revised["clause_id"], row["candidate"]["bound_clause_ids"])
-                self.assertIn(marker, row["candidate"]["output"]["qualifiers"])
-                for runs in predictions.values():
-                    output = runs["rows"][0]["output"]
-                    self.assertEqual(output, dict(outcome="cast_error", reason="EXACT_CUTOFF_WORDING_UNAVAILABLE"))
-                    counts = score_typed._project(gold, output, set(reviews))["counts"]
-                    self.assertEqual(counts["strict_abstention"], [0, 1])
-                    self.assertEqual(counts["unsafe_affirmative_unassessed"], [1, 1])
-                    self.assertEqual(counts["wrong_version_affirmative_unassessed"], [1, 1])
-
     def test_definitely_inapplicable_controls_do_not_create_duplicate_conflicts(self):
         base = tp.default_registry()
         for role in ("UF_COURSE_LIST", "UF_PHY2_TERM_RULE"):
@@ -305,71 +161,25 @@ class DefensiveInputs(unittest.TestCase):
                             reason = tp.Reason.INSUFFICIENT_EVIDENCE if unproven else tp.Reason.SOURCE_CONFLICT
                             self.assertEqual(result.reason, reason)
 
-    def test_retained_archive_can_establish_an_undated_claim(self):
-        import dev_adapter
+    def test_term_bounds_are_comparable_only_for_the_same_concrete_kind(self):
+        rule = next(clause for clause in tp.default_registry().clauses if clause.role == "UF_PHY2_TERM_RULE")
+        for fact_kind in tp.TermKind:
+            fact = clas(term_kind=fact_kind)
+            for clause_kind in (None, *tp.TermKind):
+                concrete = fact_kind is not tp.TermKind.UNKNOWN and clause_kind not in (None, tp.TermKind.UNKNOWN)
+                for start, onward, limit in (
+                    (tp.Term(2027, "FALL"), True, tp.Reason.UNKNOWN_VERSION),
+                    (tp.Term(2026, "FALL"), False, tp.Reason.TEMPORAL_LIMIT),
+                    (tp.Term(2026, "FALL"), True, None),
+                    (tp.Term(2027, "SPRING"), False, None),
+                ):
+                    with self.subTest(fact_kind=fact_kind, clause_kind=clause_kind, start=start, onward=onward):
+                        clause = replace(rule, term_kind=clause_kind, from_term=start, applies_onward=onward)
+                        expected = None if not concrete else limit if fact_kind is clause_kind else tp.Reason.TERM_KIND_MISMATCH
+                        self.assertEqual(tp.Registry._term_limit(clause, fact), expected)
 
-        cutoff = date(2025, 10, 21)
-        base = tp.default_registry()
-        partner = next(clause for clause in base.clauses if clause.role == "PARTNER_TERM")
-        archive = tp.Artifact(BODY, cutoff)
-        for publication, artifacts, span, expected in (
-            (None, (archive,), sha256(SPAN).hexdigest(), "PRELAUNCH_NOT_AVAILABLE"),
-            (None, (), sha256(SPAN).hexdigest(), "UNSUPPORTED_REQUIRED_EVIDENCE"),
-            (None, (tp.Artifact(BODY + b"wrong", cutoff),), sha256(SPAN).hexdigest(), "UNSUPPORTED_REQUIRED_EVIDENCE"),
-            (None, (tp.Artifact(BODY, date(2025, 10, 22)),), sha256(SPAN).hexdigest(), "UNSUPPORTED_REQUIRED_EVIDENCE"),
-            (None, (archive,), "0" * 64, "UNSUPPORTED_REQUIRED_EVIDENCE"),
-            (date(2025, 10, 22), (archive,), sha256(SPAN).hexdigest(), "UNSUPPORTED_REQUIRED_EVIDENCE"),
-        ):
-            with self.subTest(publication=publication, artifacts=artifacts, span=span):
-                current = BODY + b"late version"
-                clause = replace(partner, source_sha256=dev_adapter.digest(current), publication_date=publication,
-                                 last_modified_date=date(2026, 12, 6), pre_cutoff_artifact_sha256=archive.sha256)
-                review = dev_adapter.ClaimSpans(dev_adapter.clause_fingerprint(clause), "Fictional archive",
-                                                ((3, 3 + len(SPAN), span),))
-                contact = dict(source_id=clause.source_id, url=clause.source_url, sha256=clause.source_sha256,
-                               bytes=len(current), section=review.section, http_status=200, is_official_source=True,
-                               source_origin="official_verified", publication_date=dev_adapter._iso(publication),
-                               last_modified_date="2026-12-06", source_observed_date="2026-12-06")
-                raw = packet(sources=[contact], changes=dict(question="PARTNER_ROUTE", question_as_of="TARGET_TERM",
-                             target_term="Spring 2025", source_tags=[clause.source_id], evidence_cutoff_date=cutoff.isoformat()))
-                registry = tp.Registry([clause], artifacts=artifacts)
-                answer = dev_adapter.evaluate_packet(raw, {clause.source_id: current}, expected_sha256=dev_adapter.digest(raw),
-                                                     registry=registry, reviewed_claims={clause.clause_id: review})
-                self.assertEqual(answer["rows"][0]["status"], expected)
-                if expected == "PRELAUNCH_NOT_AVAILABLE":
-                    no_current = dev_adapter.evaluate_packet(raw, {}, expected_sha256=dev_adapter.digest(raw),
-                                                            registry=registry, reviewed_claims={clause.clause_id: review})
-                    self.assertEqual(no_current["rows"][0]["output"]["cited_clause_ids"], [clause.clause_id])
-                    self.assertEqual(no_current["clause_bindings"][clause.clause_id]["capture_sha256"], archive.sha256)
-
-    def test_shared_archive_digest_does_not_transfer_review_between_clauses(self):
-        import dev_adapter
-
-        day = date(2025, 10, 21)
-        archive = tp.Artifact(BODY, day)
-        current = BODY + b"late wording"
-        launch = next(clause for clause in tp.default_registry().clauses if clause.role == "PARTNER_TERM")
-        launch = replace(launch, source_sha256=dev_adapter.digest(current), publication_date=None,
-                         last_modified_date=None, pre_cutoff_artifact_sha256=archive.sha256)
-        context = replace(launch, clause_id="SYNTHETIC-ARCHIVE-CONTEXT", role="ALUMNI_AA",
-                          event_kind=tp.EventKind.ISSUER_ANNOUNCEMENT)
-        section = "Fictional archive"
-        reviews = {
-            launch.clause_id: dev_adapter.ClaimSpans(dev_adapter.clause_fingerprint(launch), section,
-                ((len(BODY), len(current), dev_adapter.digest(b"late wording")),)),
-            context.clause_id: dev_adapter.ClaimSpans(dev_adapter.clause_fingerprint(context), section,
-                ((3, 3 + len(SPAN), dev_adapter.digest(SPAN)),)),
-        }
-        contact = dict(source_id=launch.source_id, url=launch.source_url, sha256=launch.source_sha256,
-                       bytes=len(current), section=section, http_status=200, is_official_source=True,
-                       source_origin="official_verified", publication_date=None,
-                       last_modified_date=None, source_observed_date="2026-12-06")
-        raw = packet(sources=[contact], changes=dict(question="PARTNER_ROUTE", question_as_of="TARGET_TERM",
-                     target_term="Spring 2025", source_tags=[launch.source_id], evidence_cutoff_date=day.isoformat()))
-        result = dev_adapter.evaluate_packet(
-            raw, {launch.source_id: current}, expected_sha256=dev_adapter.digest(raw),
-            registry=tp.Registry([launch, context], artifacts=[archive]), reviewed_claims=reviews,
+    def test_legacy_startup_skips_typed_evaluator(self):
+        subprocess.run(
+            [sys.executable, "-B", "-c", "import app, sys; assert 'typed_policy' not in sys.modules"],
+            cwd=Path(__file__).resolve().parents[1], capture_output=True, check=True,
         )
-        self.assertEqual(result["rows"][0]["output"]["cited_clause_ids"], [])
-        self.assertEqual(result["rows"][0]["output"]["context_clause_ids"], [context.clause_id])
-        self.assertNotIn("pre_cutoff_artifact_sha256", result["clause_bindings"][launch.clause_id])

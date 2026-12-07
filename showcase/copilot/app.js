@@ -174,7 +174,7 @@
     showMore(false);
   }
 
-  document.querySelector(".side .filters").hidden = false;
+  search.closest(".filters").hidden = false;
   search.addEventListener("input", filter);
   institution.addEventListener("change", filter);
   tryCourse.addEventListener("click", () => {

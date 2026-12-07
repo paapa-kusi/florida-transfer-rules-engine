@@ -63,6 +63,14 @@ The fixed 29-question cohort spans four source groups. This retrospective baseli
 
 This is a finite-domain release check. It has no sampling interval or generalization claim. [Evidence and reproduction](docs/copilot/uf-student-check.md)
 
+## Closed release retirement
+
+| Component | Metric | Without | With | Δ with 95% CI | n | Eval set | Cost/latency impact | Verdict |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| One-shot release harness in the live tree | Pinned historical outputs reproduced | 9/9 | 9/9 | 0 pp, exhaustive replay | 9 | Public archived outputs | 1,398 runtime lines removed, latency unmeasured | Cut |
+
+The without arm executes the retained pin. The replay covers every archived output and has no sampling interval. [Retirement verification](docs/copilot/retired-release.md)
+
 ## Why
 
 The same coursework can meet different requirements across terms. A statewide transfer pathway, a named institution route, and a program prerequisite can also have different rules. A reviewer needs to see which question the tool answered, which clause governed it, and what evidence is still missing.
@@ -102,7 +110,7 @@ spring-2027 | Selected check not met | uf-clas-cs-required
 | [`app.py`](app.py), [`versions.py`](versions.py), [`retrieval.py`](retrieval.py) | CLI, term-specific checks, and retrieval comparisons |
 | [`typed_policy.py`](typed_policy.py), [`policy/florida-typed-clauses.json`](policy/florida-typed-clauses.json) | Structured policy checks and the curated clause registry |
 | [evidence.py](evidence.py) | Shared rule matching and evidence thresholds for typed, snapshot and fixture decisions |
-| [`dev_adapter.py`](dev_adapter.py), [`prediction_bridge.py`](prediction_bridge.py), [`score_typed.py`](score_typed.py) | Capture validation, pinned prediction, and scoring |
+| [`score_typed.py`](score_typed.py) | Case alignment, paired metrics, and safety gates |
 | [`showcase/export.py`](showcase/export.py), [`showcase/explorer/`](showcase/explorer/) | CLI export and static explorer |
 
 For the authority, cutoff, and scoring rules, see the [design notes](DESIGN.md).
@@ -126,7 +134,7 @@ python3 -B evaluation.py
 python3 -B scripts/replay_historical.py
 ```
 
-The consolidated evaluator reproduced all 120 native and normalized synthetic predictions. See the [product budget report](docs/engineering/product-budget.md) for the complexity table and the reduction from 5,635 to 5,621 lines.
+The earlier consolidated evaluator reproduced all 120 native and normalized synthetic predictions. Run the active product budget with `python3 -B scripts/check_product_budget.py`. The [release retirement report](docs/copilot/retired-release.md) records the paired inventory.
 
 The comparison reports the wrong-version counts under `independent_review.metrics`. Historical replay checks pinned outputs against their recorded digests.
 

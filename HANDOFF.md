@@ -1,6 +1,6 @@
 # Transfer Copilot handoff
 
-Baseline is `06f3735` on `main` after PR #23. The [public Pages site](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) is an evidence browser. It filters published passages and shows a fixed transfer example. The student page includes an offline [Physics II prerequisite check](docs/copilot/uf-student-check.md) generated from the typed verifier. The legacy CLI and static explorer replay scoped decisions and historical examples.
+The UF prerequisite workflow shipped in PR #25. The [public Pages site](https://paapa-kusi.github.io/florida-transfer-rules-engine/showcase/copilot/) is an evidence browser. It filters published passages and shows a fixed transfer example. The student page includes an offline [Physics II prerequisite check](docs/copilot/uf-student-check.md) generated from the typed verifier. The legacy CLI and static explorer replay scoped decisions and historical examples.
 
 ## Architecture and current workflow
 
@@ -15,6 +15,6 @@ The CLI runs from a fresh clone with `python3 -B app.py florida-clas-pair`. It u
 1. Extend the bounded student workflow to additional verified questions. Maintain separate credit, prerequisite, and admission scopes.
 2. Admit dated university mappings and catalog descriptions with disjoint institutions before training or reporting held-out equivalency metrics. The Alienware training environment works. The [source audit](docs/copilot/equivalency-data-gaps.md) records the remaining data blockers.
 3. Score accuracy, unsafe affirmatives, exact citations, edition validity, and appropriate abstention against independent held-out references. The [Qwen/Llama development grades](docs/copilot/qa-7b-8b-development.md) and [completed Gemini statute diagnostic](docs/copilot/alienware-inference.md#statute-only-development-diagnostic) have different cohorts.
-4. Remove unearned runtime paths, restore the LOC gate, and verify privacy, keyboard and mobile accessibility, failure handling, and latency. Track [the competition](docs/competitive.md) and release only measured improvements.
+4. The active LOC gate passes after retiring the spent release harness. Keep native validation live and preserve the pinned [retired release regressions](docs/copilot/retired-release.md). Verify privacy, keyboard and mobile accessibility, failure handling, and end-to-end latency as coverage expands. Track [the competition](docs/competitive.md) and release only measured improvements.
 
 The earlier 96-case release stopped at coursework schema validation before sealing predictions or opening gold. Its attempt remains consumed. The preserved handoff contains paths relative to its former location at the repository root. [Archived outcome](archive/overnight/outcome.md) · [Previous handoff](archive/overnight/pre-copilot-handoff.md)
