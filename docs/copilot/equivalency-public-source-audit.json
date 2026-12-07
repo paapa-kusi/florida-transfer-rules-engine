@@ -175,5 +175,28 @@
     "explicit_no_credit": 8,
     "displayed_no_credit_validity": "12/31/1949 - 12/31/9999",
     "non_sentinel_dated_no_credit": 0
+  },
+  "fiu": {
+    "source_url": "https://tts.fiu.edu/ajaxapi/getted",
+    "source_page": "https://tts.fiu.edu/tedweb",
+    "query": {
+      "inst": "Miami Dade College",
+      "state": "FL",
+      "subj": "ACG"
+    },
+    "retrieved_at_utc": "2026-12-07T01:22:26.915228+00:00",
+    "http_status": 200,
+    "sha256": "3e63e6a6b661e59baa6e4233778e1a34fdce1661bcf9f9b415e11afc737e2af7",
+    "count": 7,
+    "row_keys": [
+      "catalogdescr",
+      "combo",
+      "external",
+      "fiureqs",
+      "internal",
+      "ucc"
+    ],
+    "possible_elective": 0,
+    "literal_no_credit": 0
   }
 }
