@@ -11,3 +11,8 @@ Pinned protocol [research-depth](https://github.com/vtrivedy/skills/blob/0bfbf8c
 | version-staleness.md | Gemini via Antigravity | `gemini-4-neon` | [Superseded policy decisions](t3-thread://v2/f063e254-81ca-447d-a5bc-967c0f5354b8/thread:delegated-task:command%3Amcp%3Af04ef9a0-0c2e-47eb-8d23-782bad40bd47%3Adelegate-task%3Affd85cc0-c621-4608-bac4-918b244b22ce) | `thread:delegated-task:command%3Amcp%3Af04ef9a0-0c2e-47eb-8d23-782bad40bd47%3Adelegate-task%3Affd85cc0-c621-4608-bac4-918b244b22ce` | Codex, pending |
 
 A defense should reproduce the decisive number, assess whether cohort selection or prior exposure supplies the result, and check that the comparison uses the same eligible cases and scoring rules. A claim that fails this check stays out of the resume or README headline.
+
+## Selective policy prediction
+
+- Codex executed `gpt-6.2-astra`. The retrospective preregistration is `0ffddc9`, and the submitted result is `29351df`. The report and offline replay are in this branch. The coordinator reproduced eight rows and the binomial calculation.
+- Claude Opus 5.5 is assigned to the [Defense 1 — Selective policy prediction](t3-thread://v2/f063e254-81ca-447d-a5bc-967c0f5354b8/thread:delegated-task:command%3Amcp%3Af04ef9a0-0c2e-47eb-8d23-782bad40bd47%3Adelegate-task%3A086ce5e3-21d0-48e0-b9de-2a3903089647). The verdict is pending.
