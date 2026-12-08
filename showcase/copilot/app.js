@@ -3,6 +3,8 @@
 
   const pilot = globalThis.transferPilot;
   const status = document.querySelector("#status");
+  const unavailable = document.querySelector("#check-unavailable");
+  unavailable.textContent = "Check unavailable. Reopen this page with its included evidence or use UF transfer advising below.";
   if (!pilot) {
     status.textContent = "Evidence data is unavailable. Open this page with its companion files.";
     return;
@@ -28,9 +30,9 @@
   let mappingCount = 0;
 
   const summaries = {
-    MET: ["Requirement met", "The reported lecture and lab satisfy this Physics II prerequisite."],
+    MET: ["Requirement met", "Based on your answers, this prerequisite is complete if UF accepts your lecture and lab as the required courses."],
     NOT_MET: ["Requirement not met", "Both the lecture and its corresponding lab must be complete before transfer."],
-    INSUFFICIENT_EVIDENCE: ["Completion not established", "Confirm whether you will complete both components before transfer."],
+    INSUFFICIENT_EVIDENCE: ["Completion not established", "Your answers leave completion by transfer uncertain. Your current school can confirm your schedule. UF can confirm which courses count."],
   };
   const check = document.querySelector("#student-check form");
   const lecture = check.querySelector("#lecture");
@@ -38,9 +40,9 @@
   const checkResult = document.querySelector("#check-result");
 
   const ruleUrl = "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/";
-  const sourceTitles = new Map([
-    ["UF-CLAS-CS-PREREQ-AND-LAB", "Course list"],
-    ["UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", "Application-term rule"],
+  const sourceNotes = new Map([
+    ["UF-CLAS-CS-PREREQ-AND-LAB", ["Physics II with lab", "PHY 2054 or PHY 2049 requires its corresponding lab."]],
+    ["UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE", ["Application-term rule", "Starting with Spring 2027 applications, complete Physics II with lab before transfer."]],
   ]);
 
   function checkSummary(row) {
@@ -54,8 +56,10 @@
 
   function matchingCitations(citations) {
     const ids = new Set(citations.map(citation => citation?.clause_id));
-    return ids.size === sourceTitles.size && citations.length === sourceTitles.size
-      && citations.every(citation => sourceTitles.has(citation?.clause_id)
+    return ids.size === sourceNotes.size && citations.length === sourceNotes.size
+      && citations.every(citation => sourceNotes.has(citation?.clause_id)
+        && citation.capture_kind === "registry"
+        && citation.source_sha256 === "6b31d60d1af12054633b1295cd0e3210b3805c186646539d4f2a7e47e2f48c4f"
         && citation.source_url === ruleUrl && citation.observed_on === "2026-12-06");
   }
 
@@ -64,36 +68,85 @@
     const link = document.createElement("a");
     link.href = citation.source_url;
     link.dataset.clause = citation.clause_id;
-    const title = sourceTitles.get(citation.clause_id);
+    const [title, rule] = sourceNotes.get(citation.clause_id);
     link.textContent = `UF Computer Science · ${title}`;
     const observed = formatDate.format(new Date(citation.observed_on));
-    item.append(link, ` · observed ${observed}`);
+    item.append(rule + " ", link, ` · observed ${observed}`);
     return item;
   }
 
   function showCheck(event) {
     event.preventDefault();
-    const row = physics.find(item => item?.lecture === lecture.value && item.lab === lab.value);
+    const outside = unsupported();
+    if (outside) return display("Not covered yet",
+      "On your destination’s official admissions site, look for Transfer Admissions or search for “transfer advising”. Bring your course code, planned major, and entry term. " +
+      `You can also revise the “${outside}” selection. Coverage is UF residential CLAS Computer Science, Spring 2027 application, Physics II with lab.`);
+    if (!application.checked) return display("Confirm your UF application term", "Check the Spring 2027 confirmation or ask UF transfer advising.");
+    const rows = physics.filter(item => item?.lecture === lecture.value && item.lab === lab.value);
+    const row = rows.length === 1 && rows[0];
     const summary = checkSummary(row);
-    const fallback = ["Check unavailable", "Use the UF transfer advising link above."];
-    const [title, detail] = summary ?? fallback;
-    const heading = document.createElement("strong");
-    const message = document.createElement("p");
-    const citations = document.createElement("ul");
-    heading.textContent = title;
-    message.textContent = detail;
-    checkResult.replaceChildren(heading, message);
-    if (summary && row.citations.length) {
+    if (!summary) return display("Check unavailable", "Reopen the page with its companion files or use UF transfer advising below.");
+    const missing = componentsWith("MISSING");
+    const uncertain = componentsWith("UNKNOWN");
+    const action = missing ? `Plan to complete ${missing} before transfer` : uncertain
+      ? `Check your completion plans for ${uncertain}` : "Confirm with UF that your courses count";
+    const completion = missing && uncertain ? ` Also confirm with your current school whether you will finish ${uncertain}.` : "";
+    display(action, resultItem("▣", "Major prerequisite", `${summary[0]}. ${summary[1]}${completion}`));
+    if (row.citations.length) {
+      const citations = document.createElement("ul");
       citations.append(...row.citations.map(sourceLink));
       checkResult.append(citations);
     }
+    checkResult.append(resultItem("◇", "Transfer credit", "This check can’t determine whether UF will award transfer credit."),
+      resultItem("?", "We can’t determine this from published evidence",
+        `Bring your sending school’s lecture and lab descriptions or syllabi to UF advising. Ask which courses count toward this prerequisite and what else the application requires.`));
+  }
+
+  function resultItem(icon, title, text) {
+    const item = document.createElement("p");
+    const label = document.createElement("strong");
+    const symbol = document.createElement("span");
+    symbol.setAttribute("aria-hidden", "true");
+    symbol.textContent = icon + " ";
+    label.append(symbol, title);
+    item.append(label, text);
+    return item;
+  }
+
+  function display(title, detail) {
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    checkResult.replaceChildren(heading, detail);
+  }
+
+  function componentsWith(value) {
+    return [lecture, lab].filter(field => field.value === value)
+      .map(field => field === lecture ? "the lecture" : "the corresponding lab").join(" and ");
+  }
+
+  const application = check.querySelector("#application");
+  const supported = { origin: ["sf", "fscj", "other"], destination: ["uf"], major: ["cs"], term: ["spring"], course: ["2049", "2054"] };
+  function unsupported() {
+    const field = Object.keys(supported).find(id => !supported[id].includes(check.elements[id].value));
+    return field && check.elements[field].labels[0].firstChild.textContent.trim();
+  }
+
+  function updatePlan(event) {
+    checkResult.replaceChildren();
+    if (event.target.id === "course") lecture.value = lab.value = "UNKNOWN";
+    if (event.target.id !== "origin" && Object.hasOwn(supported, event.target.id)) application.checked = false;
+    document.querySelector("#scope").hidden = Boolean(unsupported());
+    document.querySelector("#components").hidden = !application.checked || Boolean(unsupported());
   }
 
   if (Array.isArray(physics) && physics.length === 9) {
-    check.addEventListener("submit", showCheck);
-    check.addEventListener("change", () => checkResult.replaceChildren());
+    check.addEventListener("submit", event => {
+      showCheck(event);
+      checkResult.focus();
+    });
+    check.addEventListener("change", updatePlan);
     check.hidden = false;
-    document.querySelector("#check-unavailable").hidden = true;
+    unavailable.hidden = true;
   }
 
   function formatTerm(term) {
@@ -102,7 +155,8 @@
 
   function recordMatches(record, words) {
     const source = sources[record.source_id];
-    const text = [institutionNames[source.institution], source.title,
+    const courseName = /\bPHY\s*20(?:49|54)\b/i.test(record.text) ? "Physics II" : "";
+    const text = [courseName, institutionNames[source.institution], source.title,
       record.question, record.locator, record.text, formatTerm(record.target_term)].join(" ").toLowerCase();
     return (!institution.value || source.institution === institution.value)
       && words.every((word) => text.includes(word));

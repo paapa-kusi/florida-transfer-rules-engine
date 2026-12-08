@@ -22,9 +22,17 @@ async function inspect(page, label) {
   audit.push({ state: label, axeViolations: rules.length, horizontalOverflow: false });
 }
 
+async function chooseCoveredPlan(page) {
+  for (const id of ["origin", "destination", "major", "term", "course"]) {
+    await page.locator("#" + id).selectOption({index: 1});
+  }
+  await page.locator("#application").check();
+}
+
 async function verifyPrerequisite(page, width) {
   const form = page.getByRole("form", { name: "Check your Physics II prerequisite" });
   await form.waitFor({ timeout: 3000 });
+  await chooseCoveredPlan(page);
   const result = page.locator("#check-result");
   const labels = { MET: "Requirement met", NOT_MET: "Requirement not met", UNKNOWN: "Completion not established" };
   const cases = [
@@ -37,7 +45,7 @@ async function verifyPrerequisite(page, width) {
     await form.getByLabel("Corresponding Physics II lab").selectOption(lab);
     assert.equal(await result.textContent(), "");
     await form.getByRole("button", { name: "Check prerequisite" }).click();
-    await result.getByText(labels[expected], { exact: true }).waitFor();
+    assert.ok((await result.textContent()).includes(labels[expected]));
     const expectedIds = expected === "UNKNOWN" ? [] : [
       "UF-CLAS-CS-PREREQ-AND-LAB", "UF-CLAS-CS-PHY2-SPRING2027-EFFECTIVE",
     ];
@@ -91,18 +99,21 @@ async function verifyLayout(width, height) {
   });
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(new URL("index.html", import.meta.url).href);
-  await page.getByRole("heading", { name: "Transfer policy evidence" }).waitFor();
+  await page.locator("#origin").waitFor();
+  await page.getByRole("link", { name: "View evidence" }).click();
   const results = page.locator("#status");
   await results.getByText("Showing 12 of 68 passages").waitFor();
   const first = page.locator("details[open]").first();
   await first.getByText("Course transferability", { exact: true }).waitFor();
   assert.equal(await first.getByRole("link").getAttribute("href"), "https://admissions.ufl.edu/apply/transfer/transferfaq.html");
+  await page.goto(new URL("index.html", import.meta.url).href);
   await page.keyboard.press("Tab");
   assert.equal(await page.locator(":focus").innerText(), "Skip to content");
   await page.keyboard.press("Enter");
   assert.equal(await page.locator(":focus").getAttribute("id"), "main");
   await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
   await inspect(page, `${width}-default`);
+  await page.getByRole("link", { name: "View evidence" }).click();
   await page.getByRole("button", { name: "Show more passages" }).click();
   await results.getByText("Showing 24 of 68 passages").waitFor();
   await page.getByLabel("Institution").selectOption("USF");
@@ -116,6 +127,7 @@ async function verifyLayout(width, height) {
   await page.getByRole("button", { name: "Clear filters" }).click();
   await results.getByText("Showing 12 of 68 passages").waitFor();
   await verifyCourseMappings(page, width);
+  await page.getByRole("link", { name: "Student check" }).click();
   await verifyPrerequisite(page, width);
   assert.deepEqual(errors, []);
   assert.deepEqual(network, []);
@@ -135,6 +147,7 @@ async function verifyIncompleteEvidence() {
       });
     });
     await page.goto(new URL("index.html", import.meta.url).href);
+    await chooseCoveredPlan(page);
     await page.getByLabel("Physics II lecture").selectOption("COMPLETE");
     await page.getByLabel("Corresponding Physics II lab").selectOption("COMPLETE");
     await page.getByRole("button", { name: "Check prerequisite" }).click();

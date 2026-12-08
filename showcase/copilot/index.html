@@ -3,53 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transfer Copilot | Policy evidence</title>
+  <title>Check your next transfer step | Transfer Copilot</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap bar">
-      <p class="brand">Transfer Copilot</p>
-      <a href="../explorer/index.html">Case explorer <span aria-hidden="true">→</span></a>
-    </div>
-  </header>
+  <a class="skip-link proof-skip" href="#proof">Skip to evidence</a>
+  <header class="bar wrap"><strong>Transfer Copilot</strong><nav><a href="#proof">View evidence</a><a href="#student-check">Student check</a></nav></header>
   <main id="main" tabindex="-1">
-    <div class="hero">
-      <div class="wrap hero-content">
-        <div>
-          <h1>Transfer policy evidence</h1>
-          <p class="intro">Find university guidance on transfer credit, application requirements, and entry terms. Each paraphrase links to its official source and shows when it was reviewed. <a href="#student-check">Check a prerequisite</a>.</p>
-        </div>
-      </div>
-    </div>
-    <section class="wrap panel filters student-check" id="student-check" aria-labelledby="check-title">
-      <h2 id="check-title">Check your Physics II prerequisite</h2>
-      <p><strong>University of Florida · Residential CLAS Computer Science · Spring 2027 application term</strong></p>
-      <p>Use this check for PHY 2054 or PHY 2049 and its corresponding lab. If you are still taking a component and do not know whether it will be complete before transfer, choose “Not sure”.</p>
-      <p>For other courses, terms or study modes, consult <a href="https://www.advising.ufl.edu/clas-transfer-center/prospective-students/">UF transfer advising</a>. This check covers one prerequisite. UF determines credit awards and admission.</p>
-      <p id="check-unavailable">The prerequisite check requires the included evidence and scripts.</p>
-      <form aria-labelledby="check-title" hidden>
+    <section class="wrap" id="student-check">
+      <h1>Check your next transfer step</h1>
+      <p>Check the Physics II requirement for UF residential CLAS Computer Science, Spring 2027 applications.</p>
+      <p id="check-unavailable">Loading the prerequisite check. If it stays here, reopen the page with its included files or use UF transfer advising below.</p>
+      <form class="panel" aria-label="Check your Physics II prerequisite" hidden>
+        <h2>Your transfer plan</h2>
         <div class="check-fields">
-          <div>
-            <label for="lecture">Physics II lecture</label>
-            <select id="lecture">
-              <option value="UNKNOWN">Not sure</option><option value="COMPLETE">Complete by transfer</option><option value="MISSING">Will be incomplete at transfer</option>
-            </select>
-          </div>
-          <div>
-            <label for="lab">Corresponding Physics II lab</label>
-            <select id="lab">
-              <option value="UNKNOWN">Not sure</option><option value="COMPLETE">Complete by transfer</option><option value="MISSING">Will be incomplete at transfer</option>
-            </select>
-          </div>
+          <label>Transferring from
+            <select id="origin" required>
+              <option value="">Choose your school</option>
+              <option value="sf">Santa Fe College</option>
+              <option value="fscj">Florida State College at Jacksonville</option>
+              <option value="other">Another Florida school</option>
+            </select></label>
+          <label>Transferring to
+            <select id="destination" required>
+              <option value="">Choose a destination</option>
+              <option value="uf">University of Florida</option>
+              <option value="ucf">University of Central Florida</option>
+              <option value="other">Another destination</option>
+            </select></label>
+          <label>Intended major
+            <select id="major" required>
+              <option value="">Choose a major</option>
+              <option value="cs">Residential CLAS Computer Science</option>
+              <option value="other">Another major or study mode</option>
+            </select></label>
+          <label>Planned entry term
+            <select id="term" required>
+              <option value="">Choose an entry term</option>
+              <option value="spring">Spring 2027</option>
+              <option value="other">Another entry term</option>
+            </select></label>
+          <label>Course or requirement to check
+            <select id="course" required>
+              <option value="">Choose a requirement</option>
+              <option value="2054">Physics II (PHY 2054) with corresponding lab</option>
+              <option value="2049">Physics II (PHY 2049) with corresponding lab</option>
+              <option value="other">Another requirement</option>
+            </select></label>
         </div>
-        <button type="submit">Check prerequisite</button>
+        <p>Your school is planning context. Ask UF how your courses count toward its requirements.</p>
+        <div id="scope" hidden><label><input id="application" type="checkbox"> I confirm my UF application term is Spring 2027.</label>
+        <p>The application term is the term UF uses for your application. Confirm it separately from when you plan to start.</p></div>
+        <fieldset id="components" hidden><legend>Will you complete each component before transfer?</legend>
+        <p>Report when you expect to finish each course. Choose “Not sure” if completion by transfer is uncertain. Ask UF separately whether your course counts.</p>
+        <div class="check-fields">
+          <label>Physics II lecture
+            <select id="lecture" required>
+              <option value="UNKNOWN">Not sure</option>
+              <option value="COMPLETE">Complete by transfer</option>
+              <option value="MISSING">Will be incomplete at transfer</option>
+            </select></label>
+          <label>Corresponding Physics II lab
+            <select id="lab" required>
+              <option value="UNKNOWN">Not sure</option>
+              <option value="COMPLETE">Complete by transfer</option>
+              <option value="MISSING">Will be incomplete at transfer</option>
+            </select></label>
+        </div></fieldset>
+        <button>Check prerequisite</button>
       </form>
-      <div id="check-result" role="status"></div>
+      <div id="check-result" tabindex="-1"></div>
+      <p class="advising">Use this check for planning. UF determines course equivalency, transfer credit, and admission. <a href="https://www.advising.ufl.edu/clas-transfer-center/prospective-students/">UF transfer advising</a> · <a href="#proof">Browse all evidence</a></p>
     </section>
+    <section id="proof" tabindex="-1"><div class="wrap"><h1>Transfer policy evidence</h1><a href="../explorer/index.html">Case explorer</a></div>
     <div class="wrap workspace">
       <section class="panel filters" aria-labelledby="filter-title" hidden>
         <div class="filter-heading">
@@ -57,7 +86,7 @@
           <button type="button" id="clear" hidden>Clear filters</button>
         </div>
         <label for="search">Search passages</label>
-        <input id="search" type="search" placeholder="Try physics or spring 2028">
+        <input id="search" type="search" placeholder="Try Physics II or Spring 2027">
         <button type="button" class="text-button" id="try-course">Try ACG 2021</button>
         <label for="institution">Institution</label>
         <select id="institution">
@@ -94,6 +123,7 @@
       <a href="https://github.com/paapa-kusi/florida-transfer-rules-engine/blob/main/docs/copilot/qa-retrieval-holdout.md">Held-out retrieval report</a>
       <a href="https://github.com/paapa-kusi/florida-transfer-rules-engine/blob/main/docs/copilot/qa-baseline-holdout.md">Held-out generation report</a>
     </footer>
+    </section>
   </main>
   <template id="passage-template">
     <details class="passage">
