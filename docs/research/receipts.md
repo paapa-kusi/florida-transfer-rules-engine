@@ -16,3 +16,8 @@ A defense should reproduce the decisive number, assess whether cohort selection 
 
 - Codex executed `gpt-6.2-astra`. The retrospective preregistration is `0ffddc9`, and the submitted result is `29351df`. The report and offline replay are in this branch. The coordinator reproduced eight rows and the binomial calculation.
 - Claude executed `claude-opus-5-5` in [Defense 1 — Selective policy prediction](t3-thread://v2/f063e254-81ca-447d-a5bc-967c0f5354b8/thread:delegated-task:command%3Amcp%3Af04ef9a0-0c2e-47eb-8d23-782bad40bd47%3Adelegate-task%3A086ce5e3-21d0-48e0-b9de-2a3903089647). Its verdict was **revise (minor)** on `29351df`. The independent recount reproduced the central finding and every reported count. The coordinator applied all four requested revisions and replayed the defense script. Independent review covered consistency with the existing grades. The grades themselves received no new adjudication. [Defense and reproduction](selective-policy-prediction-defense.md)
+
+## SCNS descriptor audit
+
+- Claude executed `claude-opus-5-5`. The preregistration is `1f20dcb` and the submitted study is `4b4b7d0`. This branch preserves the report, aggregate results, and research scripts. The six parser and schema tests passed here. The author's local worktree retains the catalog prose, predictions, and adjudication files required for a full replay. [Study and reproduction](scns-descriptor-audit.md)
+- Gemini 4 Neon is assigned to [Defense 2 — SCNS descriptor audit](t3-thread://v2/f063e254-81ca-447d-a5bc-967c0f5354b8/thread:delegated-task:command%3Amcp%3Af04ef9a0-0c2e-47eb-8d23-782bad40bd47%3Adelegate-task%3A4f416e81-990d-49fb-aae0-7ea6fc3b8b99). The verdict is pending.
