@@ -21,3 +21,8 @@ A defense should reproduce the decisive number, assess whether cohort selection 
 
 - Claude executed `claude-opus-5-5`. The preregistration is `1f20dcb` and the submitted study is `4b4b7d0`. This branch preserves the report, aggregate results, and research scripts. The six parser and schema tests passed here. The author's local worktree retains the catalog prose, predictions, and adjudication files required for a full replay. [Study and reproduction](scns-descriptor-audit.md)
 - Gemini 4 Neon was assigned to [Defense 2 — SCNS descriptor audit](t3-thread://v2/f063e254-81ca-447d-a5bc-967c0f5354b8/thread:delegated-task:command%3Amcp%3Af04ef9a0-0c2e-47eb-8d23-782bad40bd47%3Adelegate-task%3A4f416e81-990d-49fb-aae0-7ea6fc3b8b99). T3 reports the provider and assigned model and leaves the executed-model field empty. The verdict in `9351c84` is **revise** on `4b4b7d0`. The defense reproduced the primary result and verified the published catalog anomaly. The coordinator added a stricter input-masking rerun and a triage recount. [Defense](scns-descriptor-audit-defense.md)
+
+## Superseded policy decisions
+
+- Gemini 4 Neon was assigned to the study. T3 reports the provider and assigned model and leaves the executed-model field empty. The submitted study is `c2dfb731`. The coordinator checked the four data artifact hashes and replayed all five harness tests. [Study and reproduction](version-staleness.md)
+- Codex GPT-6.2 Astra is assigned to [Defense 3 — Superseded policy decisions](t3-thread://v2/f063e254-81ca-447d-a5bc-967c0f5354b8/thread:delegated-task:command%3Amcp%3A57045ef7-a4d5-4fd5-9980-d5d3e7664a34%3Adelegate-task%3Aeab4e8b0-4611-4bf7-9a67-a051476cd80b). The verdict is pending.
