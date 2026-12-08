@@ -173,3 +173,18 @@ Remaining concerns:
 - The RTE cluster dominates the D labels.
 - The exploratory baseline was run after unblinding.
 - The parser still skips 20 IRSC and 1 HCC line-start headings that lack a parseable units clause. Boundaries prevent bleed.
+
+## Independent defense and follow-up
+
+Gemini reproduced extraction and scoring byte for byte from the pinned catalogs and model and returned **revise**. The original scorer left hyphenated course codes in six eligible records, with three on the primary query side. The review also found two section banners and some institution names. The masking pattern widened in `0b912e1` after extraction. Four clinic courses and three zero-credit records survived the original exclusions. The two directions share 141 of their 146 identities. The reverse BM25 arm contains one exact tie where the saved chosen key and the conservative rank disagree. Its published hit count uses the conservative rank.
+
+On the same eligible corpus, an exploratory rerun masked hyphenated course codes and institution names for both arms. MiniLM retained 113/146 against BM25's 97/146, a gain of 11.0 percentage points (paired prefix-bootstrap 95% interval +4.7 to +17.6). The reverse totals also held at 111/146 against 100/146. The reviewer separately reproduced a lead when dropping titles (+9.6 points), dropping prerequisites (+13.0 points), and searching all 784 eligible receiving courses (+12.3 points). Those are sensitivity checks on the same evaluation cohort. [Independent defense](scns-descriptor-audit-defense.md)
+
+The divergence labels came from blinded same-family LLM adjudicators. The 11-pair retest selected clear examples and measures agreement on those examples. Errors and controls share only eight prefixes. Within the seven shared prefixes outside radiography, divergence was flagged in 3/10 errors and 1/14 controls. The exploratory lowest-33 cosine rule produced 13 divergence flags, including five radiography cases, and missed the RET 2264C catalog anomaly that rank-error triage surfaced. The second labeler's blind input file was not saved. The saved labels and mapping support recounting all reported exploratory yields.
+
+From the research branch, set `AUTHOR_CHECKOUT` to the original SCNS worktree. The commands read the pinned corpus and print aggregates.
+
+```sh
+"${AUTHOR_CHECKOUT}/.venv/bin/python" -B research/scns_descriptor_audit/strict_mask_check.py "${AUTHOR_CHECKOUT}"
+python3 -B research/scns_descriptor_audit/triage_check.py "${AUTHOR_CHECKOUT}/build/research/scns-descriptor-audit"
+```
