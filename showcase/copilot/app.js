@@ -199,7 +199,10 @@
     card.querySelector(".paraphrase").textContent = record.text;
     fillProvenance(card, record, source);
     const citation = card.querySelector(".citation");
-    citation.href = record.url;
+    if (typeof record.url === "string" && URL.canParse(record.url)) {
+      const url = new URL(record.url);
+      if (url.protocol === "https:" && !url.username && !url.password) citation.href = url.href;
+    }
     citation.textContent = `Read ${source.title}\u00A0↗`;
     card.querySelector(".publisher").textContent = source.publisher;
     return card;

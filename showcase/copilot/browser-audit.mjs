@@ -150,11 +150,15 @@ async function verifyIncompleteEvidence() {
         configurable: true,
         set(data) {
           data.physics_check[0].citations = [];
+          data.passages[0].url = "http://example.invalid/catalog";
           Object.defineProperty(globalThis, "transferPilot", { value: data });
         },
       });
     });
     await page.goto(new URL("index.html", import.meta.url).href);
+    const citation = page.locator("#passages .citation").first();
+    await citation.waitFor();
+    assert.equal(await citation.getAttribute("href"), null);
     await chooseCoveredPlan(page);
     await page.getByLabel("Physics II lecture").selectOption("COMPLETE");
     await page.getByLabel("Corresponding Physics II lab").selectOption("COMPLETE");

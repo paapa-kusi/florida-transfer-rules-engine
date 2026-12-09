@@ -31,7 +31,10 @@ function badge(status) {
 
 function linkedSource(source) {
   const link = el("a", source.label);
-  link.href = source.url;
+  if (typeof source.url === "string" && URL.canParse(source.url)) {
+    const url = new URL(source.url);
+    if (url.protocol === "https:" && !url.username && !url.password) link.href = url.href;
+  }
   return link;
 }
 
@@ -298,8 +301,7 @@ function selectedAudit(historical) {
 
 function renderHistoricalEvidence(record, showId = false) {
   const p = record.policy;
-  const source = el("a", p.publisher + " · " + p.section);
-  source.href = p.url;
+  const source = linkedSource({label: p.publisher + " · " + p.section, url: p.url});
   const approval = record.approval.approved_areas;
   $("evidence").replaceChildren(
     el("p", "Official rule · v" + p.version, "rule-label"),

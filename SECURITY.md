@@ -19,7 +19,7 @@ Scope covers the public GitHub Pages site, the checked-in Python CLI and benchma
 | 9. AI rate limits | N/A | Pages has no model endpoint or provider credential. The shipped Ollama CLI uses loopback and makes one selection call per verified question. |
 | 10. AI and cloud spending | — | Production Pages has no billed inference path. Checked-in frontier code requires a caller-supplied transport. Account-level Gemini billing and Colab unit settings were outside the repo review. |
 | 11. SQL parameters | PASS | Product and Pages code do not use SQL. The local swarm board uses parameter binding for application data and constant SQL for schema and operator statements. |
-| 12. Browser rendering | PASS | The showcase uses DOM nodes and `textContent`. A source scan found zero HTML insertion sinks in production scripts. Citation destinations are checked before links are rendered. |
+| 12. Browser rendering | FIXED | The showcase renders external text using DOM nodes and `textContent`. Bundled citation URLs receive an HTTPS and URL-credential check before becoming links. The browser audit checks that a non-HTTPS corpus URL stays inert. |
 | 13. CORS | N/A | The site has no app server or browser API integration. The Ollama CLI is a local Python client. |
 | 14. HTTPS and HSTS | PASS | The Pages API reports HTTPS enforcement and the live response includes HSTS. No HTTP asset or link appeared in shipped HTML, CSS or JS. |
 | 15. Cookies | N/A | The app sets no cookies. |
@@ -32,12 +32,12 @@ Scope covers the public GitHub Pages site, the checked-in Python CLI and benchma
 | 22. Error reporting | FIXED | The typed-question CLI returns a generic message and exit 2 for malformed input or unavailable evidence. The student UI already uses a fixed unavailable-evidence message. |
 | 23. Logs and evidence privacy | — | The scan found operator filesystem details in historical handoffs. Existing archived evidence needs a separate disposition before this row can pass. |
 | 24. Dependency advisories | FIXED | npm audit found zero advisories. pip-audit flagged Black 24.10.0. The patched Black 26.10.1 lock set audits cleanly. |
-| 25. Dependency identity and pins | PASS | The Python CI requirement set resolved by exact version on PyPI. npm resolved the integrity-pinned browser lock. Action commit IDs were resolved against each upstream tag. |
-| 26. Untrusted catalog text | FIXED | `copilot/agent.py` serializes the question and passages as JSON data. The new `test_catalog_text_cannot_supply_a_policy_decision` puts misleading text in a catalog comment and checks that an unsupported model proposal is withheld. |
+| 25. Dependency identity and pins | PASS | The Python CI requirement set resolved by exact version on PyPI. Python requirements use version pins, while npm also verifies package integrity hashes. npm resolved the integrity-pinned browser lock. Action commit IDs were resolved against each upstream tag. |
+| 26. Untrusted catalog text | PASS | `copilot/agent.py` serializes the question and passages as JSON data. The new `test_catalog_text_cannot_supply_a_policy_decision` puts misleading text in a catalog comment and checks that a model-supplied decision is withheld and a valid source selection preserves the existing policy decision. |
 | 27. Agent inputs and compute boundaries | — | The security track ran local scanners and tests. No model calls ran. Credentials and full historical compute access could not be attested from repository contents. |
-| 28. Actions, tools and skills | FIXED | External Actions use full commit pins. This audit used local Git, GitHub/T3 PR tools, Gitleaks, pip-audit, npm audit and Playwright/axe. The independent reviewer is provisioned through T3 Code. The local project review workflow is documented in `.omp/skills/independent-review/SKILL.md`. |
+| 28. Actions, tools and skills | FIXED | External Actions use full commit pins. This audit used local Git, GitHub/T3 PR tools, Gitleaks, pip-audit, npm audit and Playwright/axe. A Claude reviewer checked the candidate through T3 Code. The audit resolved the Action pins directly from the upstream Git tags. The local project review workflow is documented in `.omp/skills/independent-review/SKILL.md`. |
 | 29. Security headers | FIXED | Each Pages entry point declares a strict CSP and no-referrer policy. Pages supplies HSTS. Pages cannot configure custom response headers here, so framing remains possible and nosniff is controlled by the host. CSP meta cannot set frame-ancestors or HSTS. |
-| 30. Independent defensive review | — | Pending cross-family review of the checklist and candidate. CUDA kernels and tensor deserialization are outside this Python/Pages repository. |
+| 30. Independent defensive review | FIXED | A blind cross-family review identified missing URL checks and an incomplete prompt-boundary test. The candidate addresses those findings. The review used source inspection and neutral local tests. CUDA kernels and tensor deserialization are outside this repository. |
 
 ## CI and settings
 
