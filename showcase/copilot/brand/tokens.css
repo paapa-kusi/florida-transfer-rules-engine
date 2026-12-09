@@ -1,0 +1,18 @@
+/* Florida Transfer Pathway tokens. Figtree subset: OFL 1.1, see OFL.txt and docs/brand/guidelines.md. */
+@font-face { font-family: Figtree; src: url("figtree-latin.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  --fp-ink: #14302A; --fp-palm: #0F5C46; --fp-gulf: #0A5F86; --fp-citrus: #F28C1B; --fp-citrus-ink: #9E4A06;
+  --fp-sand: #F7EEDF; --fp-shell: #FFFCF6; --fp-muted: #4A5D55; --fp-line: #D9CBB3;
+  --fp-leaf: #DCEBDD; --fp-sky: #D8ECF2; --fp-peach: #FBE3C8;
+  --fp-font: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; --fp-display-weight: 800;
+  --fp-step--1: .875rem; --fp-step-0: 1rem; --fp-step-1: 1.25rem; --fp-step-2: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --fp-step-3: clamp(1.8rem, 1.4rem + 2vw, 2.6rem); --fp-step-4: clamp(2.3rem, 1.6rem + 3.4vw, 4rem); --fp-step-5: clamp(2.8rem, 1.6rem + 6vw, 6.5rem);
+  --fp-space-1: .25rem; --fp-space-2: .5rem; --fp-space-3: 1rem; --fp-space-4: 1.5rem; --fp-space-5: 2.5rem; --fp-space-6: 4rem; --fp-space-7: 6rem;
+  --fp-radius-s: 8px; --fp-radius-m: 16px; --fp-radius-l: 28px;
+  --fp-shadow-1: 0 1px 2px rgb(20 48 42 / .08), 0 4px 12px rgb(120 80 20 / .08);
+  --fp-shadow-2: 0 2px 4px rgb(20 48 42 / .08), 0 18px 40px -12px rgb(120 80 20 / .25);
+  --fp-focus: 0 0 0 2px var(--fp-shell), 0 0 0 5px var(--fp-gulf);
+  --fp-ok-fg: var(--fp-palm); --fp-ok-bg: var(--fp-leaf);
+  --fp-warn-fg: var(--fp-citrus-ink); --fp-warn-bg: var(--fp-peach);
+  --fp-unknown-fg: var(--fp-gulf); --fp-unknown-bg: var(--fp-sky);
+}

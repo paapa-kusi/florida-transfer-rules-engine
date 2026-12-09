@@ -6,6 +6,9 @@ assets=(
   showcase/index.html showcase/styles.css showcase/data.js showcase/shared.js showcase/app.js
   showcase/explorer/index.html showcase/explorer/styles.css showcase/explorer/explorer.js
   showcase/copilot/index.html showcase/copilot/styles.css showcase/copilot/app.js showcase/copilot/data.js
+  showcase/copilot/motion.css showcase/copilot/brand/tokens.css showcase/copilot/brand/brand.css
+  showcase/copilot/brand/index.html showcase/copilot/brand/landscape.svg showcase/copilot/brand/logo.svg
+  showcase/copilot/brand/figtree-latin.woff2 showcase/copilot/brand/OFL.txt
 )
 for asset in "${assets[@]}"; do
   if [[ -L "$asset" || ! -f "$asset" ]]; then
@@ -16,7 +19,7 @@ done
 
 mkdir -p build
 staging=$(mktemp -d "$PWD/build/pages.XXXXXX")
-mkdir -p "$staging/showcase/explorer" "$staging/showcase/copilot"
+mkdir -p "$staging/showcase/explorer" "$staging/showcase/copilot/brand"
 for asset in "${assets[@]}"; do
   cp "$asset" "$staging/$asset"
 done
