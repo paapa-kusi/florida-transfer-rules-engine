@@ -20,6 +20,7 @@ set("college", "Letters-and-Science");
 set("continuity", "unknown");
 set("historical-case", "matching");
 const context = createContext({
+  URL,
   document: { createElement: () => new Node(), getElementById: (id) => ids.get(id) },
 });
 for (const name of ["../data.js", "../shared.js", "explorer.js"]) {

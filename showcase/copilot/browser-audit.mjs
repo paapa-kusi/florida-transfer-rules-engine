@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { mkdir, writeFile } from "node:fs/promises";
+import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
 const [playwrightPath, axePath, chromePath, outputPath] = process.argv.slice(2);
@@ -13,7 +13,7 @@ const browser = await chromium.launch({ executablePath: chromePath });
 const audit = [];
 
 async function inspect(page, label) {
-  await page.addScriptTag({ path: join(resolve(axePath), "axe.min.js") });
+  await page.evaluate(await readFile(join(resolve(axePath), "axe.min.js"), "utf8"));
   const { violations } = await page.evaluate(() => axe.run());
   const rules = violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]);
   assert.deepEqual(rules, [], label);
@@ -150,11 +150,15 @@ async function verifyIncompleteEvidence() {
         configurable: true,
         set(data) {
           data.physics_check[0].citations = [];
+          data.passages[0].url = "http://example.invalid/catalog";
           Object.defineProperty(globalThis, "transferPilot", { value: data });
         },
       });
     });
     await page.goto(new URL("index.html", import.meta.url).href);
+    const citation = page.locator("#passages .citation").first();
+    await citation.waitFor({state: "attached"});
+    assert.equal(await citation.getAttribute("href"), null);
     await chooseCoveredPlan(page);
     await page.getByLabel("Physics II lecture").selectOption("COMPLETE");
     await page.getByLabel("Corresponding Physics II lab").selectOption("COMPLETE");

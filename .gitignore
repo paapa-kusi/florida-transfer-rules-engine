@@ -30,3 +30,8 @@ release.json
 /benchmarks/copilot/qa/expansion/sources.jsonl
 /benchmarks/copilot/qa/expansion/intake_manifest.json
 /benchmarks/copilot/qa/expansion/README.md
+
+# Local credentials and restricted inputs
+access_token
+kaggle.json
+private-data/
