@@ -157,7 +157,7 @@ async function verifyIncompleteEvidence() {
     });
     await page.goto(new URL("index.html", import.meta.url).href);
     const citation = page.locator("#passages .citation").first();
-    await citation.waitFor();
+    await citation.waitFor({state: "attached"});
     assert.equal(await citation.getAttribute("href"), null);
     await chooseCoveredPlan(page);
     await page.getByLabel("Physics II lecture").selectOption("COMPLETE");
