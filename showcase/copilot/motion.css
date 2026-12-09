@@ -1,5 +1,8 @@
 @media (prefers-reduced-motion: no-preference) {
-  #check-result > *, #scope, #components { transition: opacity .2s cubic-bezier(.23, 1, .32, 1), translate .2s cubic-bezier(.23, 1, .32, 1); @starting-style { opacity: .4; translate: 0 .25rem; } }
+  #check-result > *, #scope, #components {
+    transition: translate .2s cubic-bezier(.23, 1, .32, 1);
+    @starting-style { translate: 0 .25rem; }
+  }
   @media (hover: hover) and (pointer: fine) {
     #student-check :is(button, select) { transition: background-color .15s ease, border-color .15s ease, scale .12s cubic-bezier(.23, 1, .32, 1); }
     #student-check select:hover { border-color: var(--fp-palm); } #student-check button:hover { background: var(--fp-ink); }
