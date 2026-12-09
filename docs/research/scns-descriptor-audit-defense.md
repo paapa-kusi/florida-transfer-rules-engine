@@ -1,7 +1,7 @@
 # Independent Defense & Falsification Audit: SCNS Descriptor Audit (`4b4b7d0`)
 
 - **Reviewer:** Independent cross-family review (Gemini)
-- **Target under audit:** Commit `4b4b7d0` (preregistration `1f20dcb`, extraction `aea2bb7`, scoring `0b912e1`) on `t3/scns-identity-audit` in `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-183b6256-44bf3a0d1e6b6448`
+- **Target under audit:** Commit `4b4b7d0` (preregistration `1f20dcb`, extraction `aea2bb7`, scoring `0b912e1`) on `t3/scns-identity-audit`
 - **Overall verdict:** **REVISE** — Core H1 retrieval result (`113/146` vs `97/146`), bit-for-bit reproducibility, and official-PDF catalog-copy anomaly (`IRSC RET 2264C`) **PASS**; H2 enrichment passes its preregistered bar with real clustering/sampling caveats; concrete masking-leak, reproducibility-script, tie-bug, and wording items require revision before promotion.
 - **Preservation:** Author tree (`4b4b7d0`), existing data/evidence, `showcase/` UI, and protected 96-case materials were left completely untouched. Zero network requests, zero forms submitted, zero paid APIs, and zero raw catalog prose committed.
 

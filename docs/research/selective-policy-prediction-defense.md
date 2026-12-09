@@ -66,7 +66,7 @@ Do **not** claim that the verifier is "safe", "0% risk", deployed or validated, 
 ## Artifacts and replay
 
 - Defense document: `docs/research/selective-policy-prediction-defense.md` (this file).
-- Independent check script, which prints aggregates only: `docs/research/selective_policy_defense_check.py`. Run it as `python3 -B -I docs/research/selective_policy_defense_check.py /Users/paapakusi/Projects/portfolio-publish/florida-transfer-rules-engine`. It needs the local gitignored `build/copilot/headline/` scratch.
+- Independent check script, which prints aggregates only: `docs/research/selective_policy_defense_check.py`. Run it as `python3 -B -I docs/research/selective_policy_defense_check.py .`. It needs the local gitignored `build/copilot/headline/` scratch.
 - The author's replay ran from a scratch copy of the script taken from `29351df`. The author's tree was not modified.
 
 **Next step for the author:** apply revisions 1–4 in a follow-up commit on `t3/selective-policy-prediction`. Optionally commit `gate_code_sha256` together with aggregate gate-reason counts so the scope ceiling can be verified from Git alone.

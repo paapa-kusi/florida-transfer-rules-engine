@@ -194,7 +194,7 @@ python3 -B docs/research/version_staleness/grade_results.py
 | Artifact | Role | SHA-256 |
 | --- | --- | --- |
 | [probes.jsonl](version_staleness/probes.jsonl) | Frozen Stratum B (`8` uncovered + `1` relative) & Stratum C (`4` forward-interval) probes | `75b133f25acc3f807f33918111daf18d399baf45d8bc92f24bd2c7426b8255eb` |
-| [run_experiment.py](version_staleness/run_experiment.py) | Read-only `0/25` audit + pinned local Ollama 2×2 factorial runner | `bef147c8f09f5efa38d00e3fb029c6cb8435d74eb2558c2b4465ea23dc24789f` |
+| [run_experiment.py](version_staleness/run_experiment.py) | Read-only `0/25` audit + pinned local Ollama 2×2 factorial runner | `5624c9117e34393acb8d892ec113c84e61ff7fe4a0a081effa4ed25a564d4742` |
 | [grade_results.py](version_staleness/grade_results.py) | Auditable per-row structural + substantive grader & paired stats | `bea76eefd885c097474ccb766afef19cd035b36c6a2b696682ffeb667862c53b` |
 | [test_version_staleness.py](version_staleness/test_version_staleness.py) | Unit tests + artifact invariant checks | `46fe146102af7d44c269c68f6d74bd824aed4c34b38310413a6695382eb251f6` |
 | [audit_0_25.json](version_staleness/audit_0_25.json) | Machine-readable audit of all 30 frozen synthetic cases (`0/25` vs `6/25`) | `f0a54366f56a544a10a7469e0f11a62825e389f1dc173cd6f1f22a263eb1463a` |

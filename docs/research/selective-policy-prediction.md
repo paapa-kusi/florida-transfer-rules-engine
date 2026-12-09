@@ -52,7 +52,7 @@ The preregistration commit is `0ffddc9527a4e4ea6e4dfc5efd120c978590fd16`. The lo
 Run from the research worktree with Python 3 and the original local public-QA build files available.
 
 ```sh
-python3 -B docs/research/selective_policy_prediction.py /Users/paapakusi/Projects/portfolio-publish/florida-transfer-rules-engine
+python3 -B docs/research/selective_policy_prediction.py .
 ```
 
 As a separate code-path check, rerunning the original matcher on the frozen public question text against the five registered citation IDs admitted 5/29 development and 0/37 holdout questions. The matcher SHA-256 was `e0811cc6abc781c90f3699e725d03589fad8ad17fe857384c521215c999198ec`. Integer enumeration across every answer-pool size from 1 to 66 and every possible unsafe count reproduced the analytic ceiling.

@@ -66,7 +66,7 @@ Run from a local repository containing both Git objects, with Bash or zsh and Py
 
 ```sh
 set -eu
-candidate=c2dfb731bce2e7c53afa99071e9c6cb21f2678d4
+candidate=16fb0e9
 baseline=09e0ff4e4adc6cc35b4392e20a1e981580f3c6ae
 scratch=$(mktemp -d)
 a="$scratch/docs/research/version_staleness"

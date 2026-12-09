@@ -24,7 +24,7 @@ from urllib.error import URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 PINNED_COMMIT = "09e0ff4"
-DEFAULT_REPO = Path("/Users/paapakusi/Projects/portfolio-publish/florida-transfer-rules-engine")
+DEFAULT_REPO = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 
 EXPECTED_SHA256 = {

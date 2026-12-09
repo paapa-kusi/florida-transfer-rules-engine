@@ -1,12 +1,10 @@
 # Research round finding
 
-Zero-shot MiniLM ranked the matching Statewide Course Numbering System identity first on 113 of 146 IRSC-to-Hillsborough queries, compared with 97 for BM25. The 11.0 percentage-point gain had a paired prefix-bootstrap 95% interval of +4.7 to +17.6 points across 54 prefixes. The search candidates shared the query's subject prefix. Independent replay reproduced the original ranks, and a follow-up that masked hyphenated course codes and institution names reproduced both hit totals. The study measures course identity retrieval from two official catalog editions, with statewide identity assigned from their published codes. [Study](scns-descriptor-audit.md) · [Independent defense](scns-descriptor-audit-defense.md)
-
-After correcting the extraction, masking and tie-handling issues flagged in defense, MiniLM ranked the match first on 108 of 141 queries, compared with 97 for BM25. The gain was 7.8 points (paired 95% interval +2.8 to +12.8). Use the hardened replay for the headline. [Hardened replay](scns-descriptor-hardened-results.json)
+In the exploratory replay after defense, zero-shot MiniLM ranked the matching Statewide Course Numbering System identity first on 108 of 141 IRSC-to-Hillsborough queries, compared with 97 for BM25. The gain was 7.8 percentage points, with a paired prefix-bootstrap 95% interval of +2.8 to +12.8. The query and candidates shared a subject prefix. In the preregistered run, the gain was 11.0 points on 146 queries. The hardened exclusions removed five clinic or zero-credit queries that MiniLM alone had ranked correctly. Both rankers' top-one outcomes held on the 141 retained queries. [Study](scns-descriptor-audit.md) · [Hardened replay](scns-descriptor-hardened-results.json)
 
 ## Résumé bullet
 
-- Improved top-1 matching of Florida statewide course identities by 7.8 percentage points over BM25 (76.6% vs. 68.8%, 141 catalog queries) using zero-shot MiniLM on two held-out college catalogs.
+- Measured a 7.8-point top-1 gain for zero-shot MiniLM over BM25 in Florida course identity matching (76.6% vs. 68.8% on 141 queries across two held-out college catalogs) in a post-defense replay.
 
 ## README recommendation
 
