@@ -38,8 +38,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         result = answer(args.fact.read_bytes(), LocalModel(MODEL, MODEL_DIGEST))
-    except (OSError, ValueError, KeyError, TypeError) as error:
-        parser.exit(2, f"Invalid typed question: {error}\n")
+    except (OSError, ValueError, KeyError, TypeError):
+        parser.exit(2, "Invalid typed question or unavailable evidence.\n")
     print(json.dumps(result, indent=2))
 
 

@@ -58,3 +58,12 @@ main > section:not(.hero) { padding-block: var(--fp-space-6) 0; }
   .road svg { height: 3.5rem; }
   .spec { grid-template-columns: 1fr; }
 }
+
+.tile-sand { background:var(--fp-sand); }
+.tile-shell { background:var(--fp-shell); }
+.swatch-palm { --c:var(--fp-palm);--t:#fff; }
+.swatch-citrus { --c:var(--fp-citrus);--t:var(--fp-ink); }
+.swatch-gulf { --c:var(--fp-gulf);--t:#fff; }
+.swatch-sand { --c:var(--fp-sand);--t:var(--fp-ink); }
+.swatch-ink { --c:var(--fp-ink);--t:var(--fp-sand); }
+.swatch-citrus-ink { --c:var(--fp-shell);--t:var(--fp-citrus-ink); }

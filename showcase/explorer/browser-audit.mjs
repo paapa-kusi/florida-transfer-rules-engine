@@ -144,7 +144,7 @@ try {
       const check = async (state, verdict, { capture = true } = {}) => {
         const id = width + "-" + state + (colorScheme === "dark" ? "-dark" : "");
         assert.match(await page.locator("#verdict").innerText(), verdict, id);
-        await page.addScriptTag({ path: join(resolve(axePath), "axe.min.js") });
+        await page.evaluate(await readFile(join(resolve(axePath), "axe.min.js"), "utf8"));
         const metrics = await page.evaluate(async () => {
           const result = await axe.run();
           const targets = [...document.querySelectorAll("select, summary, a")]
