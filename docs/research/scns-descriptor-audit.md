@@ -188,3 +188,11 @@ From the research branch, set `AUTHOR_CHECKOUT` to the original SCNS worktree. T
 "${AUTHOR_CHECKOUT}/.venv/bin/python" -B research/scns_descriptor_audit/strict_mask_check.py "${AUTHOR_CHECKOUT}"
 python3 -B research/scns_descriptor_audit/triage_check.py "${AUTHOR_CHECKOUT}/build/research/scns-descriptor-audit"
 ```
+
+## Hardened extraction and ranking replay
+
+A second exploratory replay re-extracted both catalogs with the defense fixes. The extractor removes section banners without a space before the dash and excludes clinic titles and all-zero credit units. Both rankers mask hyphenated course codes and school names. Exact top-score ties have no selected record, and the conservative rank continues to count those ties against top-one accuracy.
+
+The primary cohort has 141 queries across 54 prefixes. MiniLM ranks first on 108/141 (76.6%, Wilson 95% interval 69.0–82.8%), and BM25 ranks first on 97/141 (68.8%, 60.7–75.9%). The paired prefix-bootstrap interval for the +7.8 percentage-point difference is +2.8 to +12.8 points. In reverse, the counts are 111/141 and 99/141. The hardened corpus changes membership and candidate pools. The difference from the original 146-query experiment is a sensitivity result with several corrections applied together. The original triage labels describe the original cohort. [Aggregate replay](scns-descriptor-hardened-results.json)
+
+The original scripts are preserved at `dcda53d` for reproducing the initial results with the original scratch inputs. The replay commands above use the hardened extraction and scorer in the current branch. The two added checks recount the saved exploratory labels and rerun masking on the original cohort. The second adjudicator's original blind input and selection procedure remain unavailable. The paper's claims use the saved adjudication, with the same-family and sampling limits documented in the defense.

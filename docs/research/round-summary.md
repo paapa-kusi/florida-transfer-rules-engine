@@ -2,9 +2,11 @@
 
 Zero-shot MiniLM ranked the matching Statewide Course Numbering System identity first on 113 of 146 IRSC-to-Hillsborough queries, compared with 97 for BM25. The 11.0 percentage-point gain had a paired prefix-bootstrap 95% interval of +4.7 to +17.6 points across 54 prefixes. The search candidates shared the query's subject prefix. Independent replay reproduced the original ranks, and a follow-up that masked hyphenated course codes and institution names reproduced both hit totals. The study measures course identity retrieval from two official catalog editions, with statewide identity assigned from their published codes. [Study](scns-descriptor-audit.md) · [Independent defense](scns-descriptor-audit-defense.md)
 
+After correcting the extraction, masking and tie-handling issues flagged in defense, MiniLM ranked the match first on 108 of 141 queries, compared with 97 for BM25. The gain was 7.8 points (paired 95% interval +2.8 to +12.8). Use the hardened replay for the headline. [Hardened replay](scns-descriptor-hardened-results.json)
+
 ## Résumé bullet
 
-- Improved top-1 matching of Florida statewide course identities by 11 percentage points over BM25 (77.4% vs. 66.4%, 146 catalog queries) using zero-shot MiniLM on two held-out college catalogs.
+- Improved top-1 matching of Florida statewide course identities by 7.8 percentage points over BM25 (76.6% vs. 68.8%, 141 catalog queries) using zero-shot MiniLM on two held-out college catalogs.
 
 ## README recommendation
 

@@ -53,6 +53,19 @@ class Exclusions(unittest.TestCase):
 
 
 class Masking(unittest.TestCase):
+    def test_banner_and_hyphenated_course_codes(self):
+        text = R.clean_body("IRSC", "MUT- MUSIC THEORY\nStudy scoring with MUT–2117 and mut-2118.")
+        self.assertEqual(R.mask_codes(text), "Study scoring with [COURSE] and [COURSE].")
+
+    def test_clinic_and_zero_credit_exclusions(self):
+        self.assertEqual(R.exclusion_reason(row(title="Radiography Clinic I")), "exception_title")
+        self.assertEqual(R.exclusion_reason(row(units="0.0")), "non_credit_units")
+        self.assertIsNone(R.exclusion_reason(row(units="0–3")))
+
+    def test_exact_tie_has_no_chosen_index(self):
+        self.assertIsNone(R.unique_top_index([0.4, 0.8, 0.8]))
+        self.assertEqual(R.unique_top_index([0.4, 0.8, 0.5]), 1)
+
     def test_codes_never_reach_model_text(self):
         text = R.model_text(row(description="Prerequisite: XYZ 1233 or XYZ1232L or XYZ 20935l. Covers many topics in depth today."))
         self.assertNotRegex(text, r"[A-Z]{3} ?\d{4}")

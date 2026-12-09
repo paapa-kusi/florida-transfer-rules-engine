@@ -4,7 +4,7 @@ Usage: .venv/bin/python -I research/scns_descriptor_audit/score.py
 Inputs: build/research/scns-descriptor-audit/eligible.json, pinned MiniLM ONNX.
 Outputs (local, gitignored): predictions.json, adjudication-blind.json, adjudication-key.json, h1.json
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 import math
@@ -95,9 +95,9 @@ def evaluate(direction, eligible, shared, vectors, bm25, index):
         row = {"key": key, "prefix": key.split("|")[0], "pool_size": len(pool)}
         for arm, scores in (("bm25", lexical), ("minilm", dense)):
             rank = rank_of_gold(scores, gold)
-            top = max(range(len(pool)), key=lambda i: (scores[i], i == gold))
-            row[arm] = {"rank": rank, "top1": rank == 1, "chosen": pool[top],
-                        "gold_score": scores[gold], "chosen_score": scores[top]}
+            top = R.unique_top_index(scores)
+            row[arm] = {"rank": rank, "top1": rank == 1, "chosen": pool[top] if top is not None else None,
+                        "gold_score": scores[gold], "chosen_score": max(scores)}
         rows.append(row)
     return rows
 
@@ -127,6 +127,8 @@ def summarize(rows):
 
 
 def chosen_type(gold_key, chosen_key):
+    if chosen_key is None:
+        return "tied_top_score"
     gp, gn, gs = gold_key.split("|")
     cp, cn, cs = chosen_key.split("|")
     if cn == gn and cs != gs:
@@ -134,6 +136,30 @@ def chosen_type(gold_key, chosen_key):
     if abs(int(cn) - int(gn)) <= 10:
         return "nearby_number_sibling"
     return "other_same_prefix"
+
+
+def write_blind_pairs(eligible, primary, errors):
+    def seeded(rows):
+        return sorted(rows, key=lambda r: sha256(f"scns-descriptor-audit-v1:{r['key']}".encode()).hexdigest())
+    chosen_errors = seeded(errors)[:CAP]
+    controls = seeded([r for r in primary if r["minilm"]["top1"]])[:len(chosen_errors)]
+    items, key_rows = [], []
+    for group, rows in (("error", chosen_errors), ("control", controls)):
+        for r in rows:
+            opaque = sha256(f"adj-v1:{r['key']}".encode()).hexdigest()[:10]
+            a, b = eligible["IRSC"][r["key"]], eligible["HCC"][r["key"]]
+            items.append({"id": opaque,
+                          "course_A": {"title": R.mask_identifiers(a["title"]),
+                                       "description": R.mask_identifiers(a["description"])},
+                          "course_B": {"title": R.mask_identifiers(b["title"]),
+                                       "description": R.mask_identifiers(b["description"])}})
+            key_rows.append({"id": opaque, "key": r["key"], "group": group,
+                             "chosen": r["minilm"]["chosen"], "choice_type": chosen_type(r["key"], r["minilm"]["chosen"])
+                             if group == "error" else None})
+    items.sort(key=lambda item: item["id"])
+    (OUT / "adjudication-blind.json").write_text(json.dumps(items, indent=1, ensure_ascii=False))
+    (OUT / "adjudication-key.json").write_text(json.dumps(key_rows, indent=1))
+    return len(chosen_errors), len(controls)
 
 
 def main():
@@ -160,30 +186,12 @@ def main():
           "encode_seconds_cpu": round(encode_seconds, 2), "records_encoded": len(texts),
           "IRSC_to_HCC": summarize(primary), "HCC_to_IRSC": summarize(secondary)}
     errors = [r for r in primary if not r["minilm"]["top1"]]
-    h1["IRSC_to_HCC"]["minilm_error_choice_types"] = {}
-    for r in errors:
-        kind = chosen_type(r["key"], r["minilm"]["chosen"])
-        h1["IRSC_to_HCC"]["minilm_error_choice_types"][kind] = h1["IRSC_to_HCC"]["minilm_error_choice_types"].get(kind, 0) + 1
+    h1["IRSC_to_HCC"]["minilm_error_choice_types"] = Counter(
+        chosen_type(row["key"], row["minilm"]["chosen"]) for row in errors
+    )
 
-    def seeded(rows):
-        return sorted(rows, key=lambda r: sha256(f"scns-descriptor-audit-v1:{r['key']}".encode()).hexdigest())
-    chosen_errors = seeded(errors)[:CAP]
-    controls = seeded([r for r in primary if r["minilm"]["top1"]])[:len(chosen_errors)]
-    items, key_rows = [], []
-    for group, rows in (("error", chosen_errors), ("control", controls)):
-        for r in rows:
-            opaque = sha256(f"adj-v1:{r['key']}".encode()).hexdigest()[:10]
-            a, b = eligible["IRSC"][r["key"]], eligible["HCC"][r["key"]]
-            items.append({"id": opaque,
-                          "course_A": {"title": R.mask_codes(a["title"]), "description": R.mask_codes(a["description"])},
-                          "course_B": {"title": R.mask_codes(b["title"]), "description": R.mask_codes(b["description"])}})
-            key_rows.append({"id": opaque, "key": r["key"], "group": group,
-                             "chosen": r["minilm"]["chosen"], "choice_type": chosen_type(r["key"], r["minilm"]["chosen"])
-                             if group == "error" else None})
-    items.sort(key=lambda item: item["id"])
-    (OUT / "adjudication-blind.json").write_text(json.dumps(items, indent=1, ensure_ascii=False))
-    (OUT / "adjudication-key.json").write_text(json.dumps(key_rows, indent=1))
-    h1["h2_sample"] = {"errors": len(chosen_errors), "controls": len(controls),
+    error_count, control_count = write_blind_pairs(eligible, primary, errors)
+    h1["h2_sample"] = {"errors": error_count, "controls": control_count,
                        "blind_sha256": sha256((OUT / "adjudication-blind.json").read_bytes()).hexdigest()}
     (OUT / "h1.json").write_text(json.dumps(h1, indent=2))
     print(json.dumps(h1, indent=2))

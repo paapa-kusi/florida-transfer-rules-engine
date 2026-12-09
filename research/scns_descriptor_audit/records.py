@@ -11,10 +11,14 @@ PILOT_PREFIXES = frozenset("ANT ARH BSC ECO MAN POS".split())
 APPLIED_ARTS = frozenset("MVB MVH MVJ MVK MVO MVP MVS MVV MVW DAA".split())
 ACADEMY = frozenset({"CJK"})
 EXCEPTION_TITLE = re.compile(
-    r"\b(special topics?|topics in|internship|practicum|practica|clinical|co-?op|cooperative education|"
+    r"\b(special topics?|topics in|internship|practicum|practica|clinic(?:al)?|co-?op|cooperative education|"
     r"study abroad|seminar|independent study|directed (?:study|individual)|honors?)\b", re.I)
 CROSSREF = re.compile(r"\b(same as|same course description as|equivalent to|cross-listed|also offered as)\b", re.I)
-CODE_TOKEN = re.compile(r"\b[A-Z]{3}[ \t]?[0-9]{4,5}[A-Za-z]?\b")
+CODE_TOKEN = re.compile(r"\b[A-Z]{3}[ \t–-]*[0-9]{4,5}[A-Z]?\b", re.I)
+SCHOOL_NAME = re.compile(
+    r"\b(?:Indian River State College|Hillsborough (?:Community )?College|IRSC|HCC)\b", re.I
+)
+ZERO_CREDITS = re.compile(r"0+(?:\.0+)?")
 
 # Headings. IRSC: "ACG 2001 - Title  (3 credits)" with optional title wrap.
 # HCC: code line, title line(s), "3 Credits" line.
@@ -43,7 +47,7 @@ RUNNING_HEADER = {
     "HCC": re.compile(r"^[ \t]*(?:HILLSBOROUGH COMMUNITY COLLEGE CATALOG[^\n]*|www\.hccfl\.edu[ \t]+\d{1,3})[ \t]*$", re.M),
 }
 # IRSC section banners such as "ACR - AIR CONDITIONING, \nREFRIGERATION, AND HEATING".
-BANNER = re.compile(r"^[ \t]*[A-Z]{3}[ \t]+-[ \t]+[A-Z][A-Z ,&/()'’\-]+$(?:\n^[ \t]*[A-Z][A-Z ,&/()'’\-]+$)*", re.M)
+BANNER = re.compile(r"^[ \t]*[A-Z]{3}[ \t]*[-–][ \t]+[A-Z][A-Z ,&/()'’\-]+$(?:\n^[ \t]*[A-Z][A-Z ,&/()'’\-]+$)*", re.M)
 
 
 def normalize(text):
@@ -60,14 +64,27 @@ def mask_codes(text):
     return CODE_TOKEN.sub("[COURSE]", text)
 
 
+def mask_identifiers(text):
+    return mask_codes(SCHOOL_NAME.sub("[SCHOOL]", text))
+
+
+def unique_top_index(scores):
+    top_score = max(scores)
+    matches = [index for index, score in enumerate(scores) if score == top_score]
+    return matches[0] if len(matches) == 1 else None
+
+
 def clean_body(institution, body):
     body = RUNNING_HEADER[institution].sub("", body)
     body = BANNER.sub("", body)
     return " ".join(body.split())
 
 
-def exclusion_reason(record):
-    """Return the first preregistered exclusion that applies, else None."""
+def _has_credit_units(record):
+    return record["unit_kind"].lower().startswith("credit") and not ZERO_CREDITS.fullmatch(record.get("units", ""))
+
+
+def _excluded_identity(record):
     prefix, number, suffix = record["prefix"], record["number"], record["suffix"]
     if prefix in TRAINING_PREFIXES:
         return "training_prefix"
@@ -79,12 +96,17 @@ def exclusion_reason(record):
         return "x900_series"
     if record.get("non_transfer"):
         return "non_transfer_flag"
-    if not record["unit_kind"].lower().startswith("credit"):
+    if not _has_credit_units(record):
         return "non_credit_units"
     if suffix == "H":
         return "honors_variant"
     if suffix and suffix not in ("C", "L"):
         return "other_suffix"
+    return None
+
+
+def _excluded_content(record):
+    prefix, number = record["prefix"], record["number"]
     if prefix in APPLIED_ARTS:
         return "applied_performing_arts"
     if prefix == "TPP" and int(number[1:]) < 300:
@@ -100,5 +122,10 @@ def exclusion_reason(record):
     return None
 
 
+def exclusion_reason(record):
+    """Return the first exclusion that applies, else None."""
+    return _excluded_identity(record) or _excluded_content(record)
+
+
 def model_text(record):
-    return mask_codes(f"{record['title']}. {record['description']}")
+    return mask_identifiers(f"{record['title']}. {record['description']}")
