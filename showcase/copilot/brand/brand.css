@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fp-sand); color: var(--fp-ink); font: 400 var(--fp-step-0)/1.55 var(--fp-font); }
 a { color: var(--fp-gulf); text-underline-offset: .2em; }
-:focus-visible { outline: none; box-shadow: var(--fp-focus); border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--fp-gulf); outline-offset: 3px; border-radius: 4px; }
 .skip { position: absolute; left: 1rem; top: 1rem; padding: .75rem 1rem; background: var(--fp-shell); }
 .skip:not(:focus) { clip-path: inset(50%); }
 .top, main, .foot { width: min(100% - 2rem, 68rem); margin-inline: auto; }

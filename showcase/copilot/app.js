@@ -123,7 +123,13 @@
     delete checkResult.dataset.state;
     const heading = document.createElement("h2");
     heading.textContent = title;
-    checkResult.replaceChildren(heading, detail);
+    if (typeof detail === "string") {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = detail;
+      checkResult.replaceChildren(heading, paragraph);
+    } else {
+      checkResult.replaceChildren(heading, detail);
+    }
   }
 
   function componentsWith(value) {

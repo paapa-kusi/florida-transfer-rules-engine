@@ -47,22 +47,26 @@ These are the builder's final runs on this machine, taken from their logs.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Playwright, desktop 1440 and phone 390 | 24/24 passed in 1.8 min, including the original 20 scenarios | `build/product/iteration-2/verified.log` |
+| Playwright, desktop 1440 and phone 390 | 24/24 passed, including the original 20 scenarios | `build/product/iteration-2/verified.log` |
 | Chrome audit, 390/768/1440 | 24 views, zero axe violations, zero horizontal overflow | `build/product/iteration-2/final-audit/audit.json` |
 | Python suite | 291 tests OK | `build/product/iteration-2/unit.log` |
 | Package comparison | 20 assets and LICENSE match | `build/product/iteration-2/package.log` |
-| Product budget | **Fails.** 6,039 physical lines in 37 files against the strict 5,635 comparator, measured. The scanner counts 99 lines from the WOFF2 font and 93 license lines. The gate was not changed. | `build/product/iteration-2/budget.json` |
-| Page weight | 56,816 bytes at baseline and 76,774 bytes for the candidate, +19,958 bytes (+35.1%) | `build/product/iteration-2/before.json`, `after.json` |
-| Median LCP, 1440×900 | 112 ms before, 212 ms after (+100 ms) | same files, local `file://` |
-| Median LCP, 390×844 | 96 ms before, 188 ms after (+92 ms) | same files, local `file://` |
+| Product budget | **Fails.** 6,045 physical lines in 37 files against the strict 5,635 comparator, measured. The scanner counts 99 lines from the WOFF2 font and 93 license lines. The gate was not changed. | `build/product/iteration-2/budget.json` |
+| Page weight | 56,816 bytes at baseline and 77,098 bytes for the candidate, +20,282 bytes (+35.7%) | `build/product/iteration-2/before.json`, `after.json` |
+| Median LCP, 1440×900 | 112 ms before, 140 ms after (+28 ms) | same files, local `file://` |
+| Median LCP, 390×844 | 96 ms before, 152 ms after (+56 ms) | same files, local `file://` |
 
 The LCP figures are local disk loads with five fresh contexts per size. Hosted and field LCP remain unmeasured.
 
 The motion probe ran with full and reduced motion at both widths. It found no geometry changes and zero running animations under reduced motion, as reported by the coordinator; the probe's log path was not handed to this receipt. An earlier pinned baseline test flaked once and then passed when run on its own. The final 24/24 suite run above is the result of record.
 
-The fresh-eyes reviewer completed the task at both viewports. They flagged an initial phone fold problem and a result that didn't show which course and school it was about. The builder then compacted the phone layout so the submit button ends at y=762, added the selected course and origin to the result, added outcome tints, and ran a regression check. The existing Fall evidence sort remains, with explicit dates.
+The fresh-eyes reviewer completed the task at both viewports. They flagged an initial phone fold problem and a result that didn't show which course and school it was about. The builder then compacted the phone layout so the submit button ends at y=759, added the selected course and origin to the result, added outcome tints, and ran a regression check. The existing Fall evidence sort remains, with explicit dates.
 
-When the brand guide is opened from disk, the font preload logs a console warning. The font itself loads, confirmed by both the brand designer's render and the builder's measurement. PR #29 iteration 1 CI was green, with the publish step skipped.
+## Post-critic cleanup
+
+The after critic found the identity cohesive and verified the mobile fold, typography, and scope boundaries. The completed-check specimen now says “Prerequisite met.” Removing the redundant font preload resolves the local console error. A Playwright assertion checks that Figtree loads from disk. The phone probe records the five picker heights, submit position, font status, and console errors in `build/product/iteration-2/critic-probe.json`.
+
+The student and brand pages now use one Gulf focus outline. Unsupported-result guidance has a paragraph below its heading. Only determinate results carry the forward arrow, and evidence utility buttons use an outlined secondary style. Chrome rendered three native picker text baselines a pixel higher or lower when fractional row spacing accumulated. The mobile layout now uses a 6 px row gap and a 2 px select margin at the default font size. Picker text shares a consistent subpixel offset. The original 44 px minimum, fold assertion and pixel tolerance still apply. PR #29 iteration 1 CI was green, with the publish step skipped.
 
 ## Artifacts
 

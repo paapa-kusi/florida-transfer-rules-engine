@@ -194,8 +194,17 @@ test("Physics II search includes the current rule and the earlier transition", a
 
 test("student brand guide opens offline", async ({page}) => {
   await page.goto(url(__dirname));
+  const errors = [];
+  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   await page.getByRole("link", {name:"Brand guide"}).click();
   await expect(page).toHaveURL(/brand\/index\.html$/);
+  await expect(page.getByText("Prerequisite met", {exact: true})).toHaveCount(1);
+  const loaded = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].some(face => face.family === "Figtree" && face.status === "loaded");
+  });
+  expect(loaded).toBe(true);
+  expect(errors).toEqual([]);
   await inspect(page);
   await expect(page).toHaveScreenshot("iteration-2-brand.png");
 });
