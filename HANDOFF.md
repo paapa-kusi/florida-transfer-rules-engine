@@ -28,3 +28,45 @@ The independently reviewed candidate had no blocking defects. The builder and ve
 After independent review, the unsupported-destination result gained directions for finding transfer advising. The final Playwright run passed 20/20 with the UCF recovery assertion. The budget passed at 5,630 of 5,635 product lines, all seven protected checksums matched, and the final local package matched all 12 assets and LICENSE. [Final Playwright log](build/product/verification.log) · [Phone journey trace](build/product/test-results/student-after-student-journey-390/trace.zip) · [Final packaged student page](build/product/package-check/build/pages.4npiPW/showcase/copilot/index.html)
 
 Real screen-reader announcements remain unverified. Next, exercise result focus and spoken feedback with VoiceOver or NVDA using a complete plan and an unavailable result.
+
+## Iteration 2 student experience
+
+Open [the student check](showcase/copilot/index.html) or [the brand guide](showcase/copilot/brand/index.html) from disk. The desktop landing pairs the scope and illustration with the form. On a 390×844 phone the five collapsed pickers are each 44 px tall and the 46 px submit button ends at y=762. The illustration follows the form. Results lead with the next action and keep determinate prerequisite claims beside the dated UF source links.
+
+The baseline uses Git archive `d0ac0b74c7717d9b3b01886577a0137cf74f0867`. The existing before and after goldens and the exported evidence bundle match that revision. The new checks pin the historical journeys to their original assets and exercise the current workflow independently. The [phone baseline](build/product/iteration-2/before-390.png) and [desktop baseline](build/product/iteration-2/before-1440.png) were captured before editing. Current [phone](showcase/copilot/goldens/390/iteration-2-default.png), [desktop](showcase/copilot/goldens/1440/iteration-2-default.png), [phone brand](showcase/copilot/goldens/390/iteration-2-brand.png) and [desktop brand](showcase/copilot/goldens/1440/iteration-2-brand.png) screenshots accompany the visual tests.
+
+The three-width Chrome audit covered 24 views, all nine frozen outcomes at each width, empty search, unsupported plans, evidence citations, and the brand guide. It recorded zero axe violations and zero horizontal overflow. The corrupt-bundle probe also passed. Both export freshness checks, both Node smoke suites, 291 Python tests and the byte comparison of all 20 packaged assets plus LICENSE passed. The unchanged product-size gate fails at 6,039 physical lines across 37 files against the strict limit of fewer than 5,635. Its scanner counts 99 lines from splitting the 11,248-byte WOFF2 on line boundaries and 93 license lines. Maximum measured complexity was 10 in Python and 8 in JavaScript. [Audit](build/product/iteration-2/final-audit/audit.json) · [Python suite](build/product/iteration-2/unit.log) · [Package comparison](build/product/iteration-2/package.log) · [Budget](build/product/iteration-2/budget.json)
+
+On this Mac, Chrome 158.0.8127.108 loaded 56,816 bytes from disk at baseline and 76,774 bytes for the candidate at each viewport, an increase of 19,958 bytes (+35.1%). The candidate loaded nine distinct local files including the 11,248-byte font, both original SVGs and the frozen evidence bundle. The measurement sums raw lengths of completed local file requests. Each size used one discarded warm-up and five fresh offline contexts with reduced motion, a buffered LCP observer installed before navigation, and a 750 ms observation window after the first picker became visible.
+
+| Viewport | Baseline median LCP | Iteration 2 median LCP | Measured increase |
+| --- | ---: | ---: | ---: |
+| 1440×900 | 112 ms | 212 ms | +100 ms |
+| 390×844 | 96 ms | 188 ms | +92 ms |
+
+These local file measurements include normal machine-load variation. Hosted network transfer and field LCP remain unmeasured. [Baseline bytes and samples](build/product/iteration-2/before.json) · [Candidate bytes and samples](build/product/iteration-2/after.json) · [Measurement script](build/product/iteration-2/measure.cjs) · [Final desktop capture](build/product/iteration-2/after-1440.png) · [Final phone capture](build/product/iteration-2/after-390.png)
+
+Reproduction from the worktree root uses the existing local dependencies and system Chrome.
+
+```sh
+out=build/product/iteration-2
+mkdir -p "$out/baseline"
+git archive d0ac0b74c7717d9b3b01886577a0137cf74f0867 showcase/copilot | tar -x -C "$out/baseline"
+node "$out/measure.cjs" before "$out/baseline/showcase/copilot"
+node "$out/measure.cjs" after showcase/copilot
+.github/ci/browser/node_modules/.bin/playwright test -c showcase/copilot/playwright.config.cjs --output=build/product/iteration-2/verified-traces
+node showcase/copilot/browser-audit.mjs .github/ci/browser/node_modules/playwright .github/ci/browser/node_modules/axe-core '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' "$out/final-audit"
+node showcase/test.mjs
+node showcase/explorer/test.mjs
+python3 -B benchmarks/copilot/export_pilot.py --check
+python3 -B showcase/export.py --check
+python3 -B -m unittest discover -s tests
+python3 -B scripts/check_product_budget.py --offline
+python3 -B "$out/check-package.py"
+shasum -a 256 -c build/product/pre-review-protected.sha256
+git diff --check
+```
+
+The final run passed all 24 Playwright tests in 1.8 minutes, including the original 20 scenarios. The current student journey checks return focus, separate scope labels, dated sources, and zero active animation under reduced motion. The keyboard path uses native controls. [Verification log](build/product/iteration-2/verified.log) · [Desktop journey trace](build/product/iteration-2/verified-traces/student-iteration-2-student-journey-1440/trace.zip) · [Phone journey trace](build/product/iteration-2/verified-traces/student-iteration-2-student-journey-390/trace.zip)
+
+Next, resolve the 405-line gap to the permitted maximum of 5,634 with a separately scoped simplification. The independent reviewer reported a font preload console error when opening the brand guide from disk. The landing-page measurement recorded the font loading successfully. VoiceOver and NVDA speech remain unverified.

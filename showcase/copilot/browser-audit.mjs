@@ -129,6 +129,14 @@ async function verifyLayout(width, height) {
   await verifyCourseMappings(page, width);
   await page.getByRole("link", { name: "Student check" }).click();
   await verifyPrerequisite(page, width);
+  await page.locator("#destination").selectOption("ucf");
+  await page.locator("#student-check button").click();
+  assert.match(await page.locator("#check-result").innerText(), /Not covered yet/);
+  assert.equal(await page.locator(":focus").getAttribute("id"), "check-result");
+  await inspect(page, `${width}-unsupported`);
+  await page.getByRole("link", {name: "Brand guide"}).click();
+  await page.getByRole("heading", {level: 1}).waitFor();
+  await inspect(page, `${width}-brand`);
   assert.deepEqual(errors, []);
   assert.deepEqual(network, []);
   await context.close();

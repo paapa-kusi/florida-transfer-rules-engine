@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8ECF2"/><stop offset=".75" stop-color="#FBE3C8"/></linearGradient><pattern id="g" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#14302A" opacity=".07"/></pattern></defs>
+<rect width="1200" height="420" fill="url(#s)"/><circle cx="905" cy="190" r="92" fill="#F28C1B"/><circle cx="905" cy="190" r="128" fill="#F28C1B" opacity=".18"/>
+<path d="M0 252h1200v60H0z" fill="#0A5F86"/><path d="M0 262h1200M80 276h260M620 272h340M300 290h420" stroke="#D8ECF2" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<path d="M0 300c160-36 330-30 520-6s420 26 680-14v140H0z" fill="#E9D7B8"/><path d="M0 352c220-40 470-36 700-12s340 10 500-6v86H0z" fill="#DCEBDD"/>
+<path d="M120 420c40-70 340-64 420-104 60-30-110-38-30-56 50-11 150-6 240-8" fill="none" stroke="#14302A" stroke-width="40" stroke-linecap="round" opacity=".9"/>
+<path d="M120 420c40-70 340-64 420-104 60-30-110-38-30-56 50-11 150-6 240-8" fill="none" stroke="#F28C1B" stroke-width="5" stroke-dasharray="18 16" stroke-linecap="round"/>
+<path d="M752 236l40 16-40 16" fill="none" stroke="#F28C1B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke-linecap="round"><path d="M1010 372c-6-70 2-130 22-180" stroke="#14302A" stroke-width="9"/><path d="M262 360c4-56-4-100-20-140" stroke="#14302A" stroke-width="7"/></g>
+<g fill="#0F5C46"><path d="M1032 190c-40-18-78-6-100 18 34-12 66-10 100-18zM1032 190c18-36 56-48 92-38-36 4-64 18-92 38zM1032 190c40-6 74 14 88 44-26-24-56-34-88-44zM1032 190c-10-34-36-54-70-56 28 14 48 32 70 56zM1032 190c-30 10-52 36-56 70 16-30 34-50 56-70z"/><path d="M242 220c-30-14-60-4-76 14 26-9 50-8 76-14zM242 220c14-28 44-36 70-28-28 3-48 14-70 28zM242 220c30-4 56 10 66 34-20-18-42-26-66-34zM242 220c-8-26-28-40-54-42 22 10 38 24 54 42z"/></g>
+<rect width="1200" height="420" fill="url(#g)"/></svg>

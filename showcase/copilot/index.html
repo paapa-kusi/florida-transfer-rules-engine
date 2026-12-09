@@ -3,22 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Check your next transfer step | Transfer Copilot</title>
+  <title>Check your next transfer step | Florida Transfer Pathway</title>
+  <link rel="stylesheet" href="brand/tokens.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <a class="skip-link proof-skip" href="#proof">Skip to evidence</a>
-  <header class="bar wrap"><strong>Transfer Copilot</strong><nav><a href="#proof">View evidence</a><a href="#student-check">Student check</a></nav></header>
+  <header class="bar wrap"><strong class="wordmark"><img src="brand/logo.svg" width="36" height="36" alt=""><span>Florida Transfer <b>Pathway</b></span></strong><nav><a href="#proof" aria-label="View evidence"><span class="nav-verb">View </span>evidence</a><a href="#student-check">Student check</a></nav></header>
   <main id="main" tabindex="-1">
     <section class="wrap" id="student-check">
-      <h1>Check your next transfer step</h1>
+      <div class="introduction"><h1>Know your next step <em>before</em> you transfer.</h1>
       <p>Check the Physics II requirement for UF residential CLAS Computer Science, Spring 2027 applications.</p>
+      <p class="scope-note">For planning only. UF determines course equivalency, transfer credit, and admission.</p>
+      <img class="landscape" src="brand/landscape.svg" alt="">
+      </div>
       <p id="check-unavailable">Loading the prerequisite check. If it stays here, reopen the page with its included files or use UF transfer advising below.</p>
       <form class="panel" aria-label="Check your Physics II prerequisite" hidden>
-        <h2>Your transfer plan</h2>
+        <h2 class="route-heading">Your transfer plan</h2>
         <div class="check-fields">
           <label>Transferring from
             <select id="origin" required>
@@ -76,7 +81,7 @@
         <button>Check prerequisite</button>
       </form>
       <div id="check-result" tabindex="-1"></div>
-      <p class="advising">Use this check for planning. UF determines course equivalency, transfer credit, and admission. <a href="https://www.advising.ufl.edu/clas-transfer-center/prospective-students/">UF transfer advising</a> · <a href="#proof">Browse all evidence</a></p>
+      <p class="advising"><span>Use this check for planning. UF determines course equivalency, transfer credit, and admission.</span> <a href="https://www.advising.ufl.edu/clas-transfer-center/prospective-students/">UF transfer advising</a> · <a href="#proof">Browse all evidence</a></p>
     </section>
     <section id="proof" tabindex="-1"><div class="wrap"><h1>Transfer policy evidence</h1><a href="../explorer/index.html">Case explorer</a></div>
     <div class="wrap workspace">
@@ -125,6 +130,7 @@
     </footer>
     </section>
   </main>
+  <footer class="wrap imprint"><a href="./brand/index.html">Brand guide</a></footer>
   <template id="passage-template">
     <details class="passage">
       <summary>

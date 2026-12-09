@@ -4,14 +4,17 @@ const fs = require("node:fs");
 const { pathToFileURL } = require("node:url");
 const { execFileSync } = require("node:child_process");
 const root = path.resolve(__dirname, "../..");
-const baseline = path.join(root, "build/product/baseline");
+const baseline = path.join(root, "build/product/iteration-2/pre-round-one");
+const roundOne = path.join(root, "build/product/iteration-2/round-one-tests");
 const axe = require.resolve("../../.github/ci/browser/node_modules/axe-core/axe.min.js");
 const url = dir => pathToFileURL(path.join(dir, "index.html")).href;
 
 test.beforeAll(() => {
-  fs.mkdirSync(baseline, {recursive: true});
-  for (const name of ["index.html", "app.js", "data.js", "styles.css"]) {
-    fs.writeFileSync(path.join(baseline, name), execFileSync("git", ["show", "1f95f7ba:showcase/copilot/" + name], {cwd: root}));
+  for (const [dir, revision] of [[baseline, "1f95f7ba"], [roundOne, "d0ac0b74c7717d9b3b01886577a0137cf74f0867"]]) {
+    fs.mkdirSync(dir, {recursive: true});
+    for (const name of ["index.html", "app.js", "data.js", "styles.css"]) {
+      fs.writeFileSync(path.join(dir, name), execFileSync("git", ["show", revision + ":showcase/copilot/" + name], {cwd: root}));
+    }
   }
 });
 
@@ -27,9 +30,16 @@ async function inspect(page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 }
 
-for (const [stage, dir] of [["before", baseline], ["after", __dirname]]) {
+for (const [stage, dir] of [["before", baseline], ["after", roundOne], ["iteration-2", __dirname]]) {
   test(stage + " student journey", async ({ page }) => {
     await page.goto(url(dir));
+    if (stage === "iteration-2" && page.viewportSize().width === 390) {
+      const action = await page.locator("#student-check button").boundingBox();
+      expect(action.y + action.height).toBeLessThanOrEqual(844);
+      for (const field of await page.locator(".check-fields select:visible").all()) {
+        expect((await field.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      }
+    }
     await expect(page).toHaveScreenshot(stage + "-default.png");
     if (stage === "before") await page.locator('a[href="#student-check"]').click();
     else {
@@ -43,7 +53,12 @@ for (const [stage, dir] of [["before", baseline], ["after", __dirname]]) {
       await page.locator("#student-check button").click();
       const result = page.locator("#check-result");
       await expect(result).toContainText(lab === "COMPLETE" ? "Requirement met" : "Requirement not met");
-      if (stage === "after") {
+      if (stage === "iteration-2") {
+        await expect(result).toContainText("UF requirement: Physics II (PHY 2054)");
+        await expect(result).toContainText("Sending-school planning context: Santa Fe College");
+      }
+      if (stage !== "before") {
+        await expect(result).toBeFocused();
         await expect(result).toContainText("This check can’t determine whether UF will award transfer credit");
         await expect(result.getByRole("listitem").first()).toContainText("Starting with Spring 2027 applications");
         if (page.viewportSize().width === 390) {
@@ -175,4 +190,12 @@ test("Physics II search includes the current rule and the earlier transition", a
   if (page.viewportSize().width === 390) {
     expect((await page.getByRole("link", {name: "Case explorer"}).boundingBox()).height).toBeGreaterThanOrEqual(44);
   }
+});
+
+test("student brand guide opens offline", async ({page}) => {
+  await page.goto(url(__dirname));
+  await page.getByRole("link", {name:"Brand guide"}).click();
+  await expect(page).toHaveURL(/brand\/index\.html$/);
+  await inspect(page);
+  await expect(page).toHaveScreenshot("iteration-2-brand.png");
 });

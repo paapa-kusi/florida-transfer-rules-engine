@@ -91,7 +91,12 @@
     const action = missing ? `Plan to complete ${missing} before transfer` : uncertain
       ? `Check your completion plans for ${uncertain}` : "Confirm with UF that your courses count";
     const completion = missing && uncertain ? ` Also confirm with your current school whether you will finish ${uncertain}.` : "";
-    display(action, resultItem("▣", "Major prerequisite", `${summary[0]}. ${summary[1]}${completion}`));
+    display(action, resultItem({MET:"✓", NOT_MET:"△", INSUFFICIENT_EVIDENCE:"?"}[row.decision ?? row.reason], "Major prerequisite", `${summary[0]}. ${summary[1]}${completion}`));
+    checkResult.dataset.state = row.decision ?? row.reason;
+    const context = document.createElement("p");
+    const selected = field => check.elements[field].selectedOptions[0].textContent;
+    context.textContent = `UF requirement: ${selected("course")}. Sending-school planning context: ${selected("origin")}.`;
+    checkResult.firstElementChild.after(context);
     if (row.citations.length) {
       const citations = document.createElement("ul");
       citations.append(...row.citations.map(sourceLink));
@@ -104,6 +109,7 @@
 
   function resultItem(icon, title, text) {
     const item = document.createElement("p");
+    item.className = "result-item";
     const label = document.createElement("strong");
     const symbol = document.createElement("span");
     symbol.setAttribute("aria-hidden", "true");
@@ -114,6 +120,7 @@
   }
 
   function display(title, detail) {
+    delete checkResult.dataset.state;
     const heading = document.createElement("h2");
     heading.textContent = title;
     checkResult.replaceChildren(heading, detail);
@@ -231,18 +238,14 @@
   search.closest(".filters").hidden = false;
   search.addEventListener("input", filter);
   institution.addEventListener("change", filter);
-  tryCourse.addEventListener("click", () => {
-    search.value = "ACG 2021";
+  function setQuery(query) {
+    search.value = query;
     institution.value = "";
     filter();
     search.focus();
-  });
-  clear.addEventListener("click", () => {
-    search.value = "";
-    institution.value = "";
-    filter();
-    search.focus();
-  });
+  }
+  tryCourse.addEventListener("click", () => setQuery("ACG 2021"));
+  clear.addEventListener("click", () => setQuery(""));
   more.addEventListener("click", () => showMore(true));
   filter();
 })();
