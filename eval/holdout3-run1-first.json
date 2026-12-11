@@ -1,0 +1,6279 @@
+{
+ "summary": {
+  "file": "eval/holdout3-questions.json",
+  "sha256": "ff63883b85a49f054bcbe780f6e97776f598682fcd52a5e872b5a4eb8cd415e7",
+  "questions": 144,
+  "covered": 96,
+  "covered_exact": "90.6% (87/96)",
+  "abstain_gold": 48,
+  "correct_abstention": "77.1% (37/48)",
+  "abstention_reason_exact": "72.9% (35/48)",
+  "wrong_affirmatives": 9,
+  "wrong_version_affirmatives": "3 of 9 catalog-year questions",
+  "max_ms": "69.83",
+  "by_category": {
+   "bundle": "100.0% (10/10)",
+   "catalog_year": "66.7% (6/9)",
+   "conflicting_records": "60.0% (3/5)",
+   "credit_gap": "100.0% (9/9)",
+   "direct_equivalent": "100.0% (18/18)",
+   "elective_only": "80.0% (8/10)",
+   "in_progress": "85.7% (6/7)",
+   "no_equivalent": "88.9% (8/9)",
+   "not_listed": "85.7% (6/7)",
+   "out_of_scope": "82.4% (28/34)",
+   "program_status": "84.6% (22/26)"
+  }
+ },
+ "results": [
+  {
+   "id": "h401",
+   "category": "direct_equivalent",
+   "question": "sf physics 2 w/ calc LAB only (phy-2049l). does usf give me the matching lab or just random credit",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 69.831814,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2049L"
+    ],
+    "targets": [
+     "PHY2049L"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2049L"
+    ],
+    "requirements": null,
+    "targets": [
+     "PHY2049L"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h402",
+   "category": "direct_equivalent",
+   "question": "jax student (FSCJ) - gen chem 1 lecture chm2045, what's that at usf tampa",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 13.670754,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2045"
+    ],
+    "targets": [
+     "CHM2045"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2045"
+    ],
+    "requirements": null,
+    "targets": [
+     "CHM2045"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h403",
+   "category": "direct_equivalent",
+   "question": "did my first year at MDC then moved to broward, took discrete math MAD 2104 at broward. what does USF give me for it?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.900409,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAD2104"
+    ],
+    "targets": [
+     "MAD2104"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAD2104"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAD2104"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h404",
+   "category": "direct_equivalent",
+   "question": "valencia calc II (MAC 2312) - what does usf call it on their side",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.940051,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2312"
+    ],
+    "targets": [
+     "MAC2312"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2312"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2312"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h405",
+   "category": "direct_equivalent",
+   "question": "Miami Dade MAC2241 calculus for life sciences... is there an actual equivalent at USF",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.961476,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2241"
+    ],
+    "targets": [
+     "MAC2241"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2241"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2241"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h406",
+   "category": "direct_equivalent",
+   "question": "santa fe microbiology MCB 2000 (just the lecture) usf equiv?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.066462,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MCB2000"
+    ],
+    "targets": [
+     "MCB2000"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MCB2000"
+    ],
+    "requirements": null,
+    "targets": [
+     "MCB2000"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h407",
+   "category": "direct_equivalent",
+   "question": "fscj qmb-2100 business stats. straight match at usf or not",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.762721,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "QMB2100"
+    ],
+    "targets": [
+     "QMB2100"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "QMB2100"
+    ],
+    "requirements": null,
+    "targets": [
+     "QMB2100"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h408",
+   "category": "direct_equivalent",
+   "question": "took STA 2014 at miami dade. does usf count it as their STA 2023 or as STA 2014",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 4.432751,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "STA2014"
+    ],
+    "targets": [
+     "STA2023"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "STA2014"
+    ],
+    "requirements": null,
+    "targets": [
+     "STA2023"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h409",
+   "category": "direct_equivalent",
+   "question": "SF trig is numbered MAC 2114 not 1114 - so what course do i get at USF for it",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.143666,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2114"
+    ],
+    "targets": [
+     "MAC1114"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2114"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC1114"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h410",
+   "category": "direct_equivalent",
+   "question": "broward orgo 2 lab chm2211l transfer to usf as what",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.739478,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2211L"
+    ],
+    "targets": [
+     "CHM2211L"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2211L"
+    ],
+    "requirements": null,
+    "targets": [
+     "CHM2211L"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h411",
+   "category": "direct_equivalent",
+   "question": "mdc managerial acct ACG 2071 - usf course equivalent? (just the course, not asking about any major)",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.963029,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2071"
+    ],
+    "targets": [
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2071"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h412",
+   "category": "direct_equivalent",
+   "question": "Santa Fe CGS 2100 computer apps for business, does it come in as CGS 2100 at USF?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.723728,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS2100"
+    ],
+    "targets": [
+     "CGS2100"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS2100"
+    ],
+    "requirements": null,
+    "targets": [
+     "CGS2100"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h413",
+   "category": "direct_equivalent",
+   "question": "santa fe OCE 1001 intro oceanography, does usf turn it into OCE 2001 or something else",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.825298,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "OCE1001"
+    ],
+    "targets": [
+     "OCE2001"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "OCE1001"
+    ],
+    "requirements": null,
+    "targets": [
+     "OCE2001"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h414",
+   "category": "direct_equivalent",
+   "question": "UF warrington wants CGS 2531. i took CGS 1000 (intro to college computing) at santa fe - does that count as the 2531?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.554874,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS1000"
+    ],
+    "targets": [
+     "CGS2531"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS1000"
+    ],
+    "requirements": null,
+    "targets": [
+     "CGS2531"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h415",
+   "category": "direct_equivalent",
+   "question": "valencia sta 2023 - good for uf warrington's stats prereq?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.39846,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "STA2023"
+    ],
+    "targets": [
+     "STA2023"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "STA2023"
+    ],
+    "requirements": null,
+    "targets": [
+     "STA2023"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h416",
+   "category": "direct_equivalent",
+   "question": "BC business calc MAC2233 -> UF business school (warrington) calc prereq, is it equivalent",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.218083,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "MAC2233"
+    ],
+    "targets": [
+     "MAC2233"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "MAC2233"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2233"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h417",
+   "category": "direct_equivalent",
+   "question": "sf MAC 2312 calc 2 -> UF CISE computer science tracking course. same as UF MAC 2312?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.175988,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2312"
+    ],
+    "targets": [
+     "MAC2312"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2312"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2312"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h418",
+   "category": "direct_equivalent",
+   "question": "valencia calc 3 mac2313 for UF CLAS comp sci (the liberal arts one). does it equal UF's MAC 2313",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.142781,
+   "exp": {
+    "disposition": "equivalent",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2313"
+    ],
+    "targets": [
+     "MAC2313"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2313"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2313"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h419",
+   "category": "elective_only",
+   "question": "SF java (cop2800) -> usf: real course or just elective credit",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.761373,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2800"
+    ],
+    "targets": [
+     "COP2800"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2800"
+    ],
+    "requirements": null,
+    "targets": [
+     "COP2800"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h420",
+   "category": "elective_only",
+   "question": "fscj principles of accounting I ACG 2001 - by itself what does usf give me for it",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.211166,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2001"
+    ],
+    "targets": [
+     "ACG2001"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2001"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2001"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h421",
+   "category": "elective_only",
+   "question": "broward ZOO2010 general zoology, usf equivalent?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.68981,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ZOO2010"
+    ],
+    "targets": [
+     "ZOO2010"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ZOO2010"
+    ],
+    "requirements": null,
+    "targets": [
+     "ZOO2010"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h422",
+   "category": "elective_only",
+   "question": "valencia C# cop 2360c - what usf course does it turn into (course credit question, not admission)",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.298244,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2360C"
+    ],
+    "targets": [
+     "COP2360C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "admission_decision",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h423",
+   "category": "elective_only",
+   "question": "mdc cop 1334 intro c++ -> usf course?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.300911,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP1334"
+    ],
+    "targets": [
+     "COP1334"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP1334"
+    ],
+    "requirements": null,
+    "targets": [
+     "COP1334"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h424",
+   "category": "elective_only",
+   "question": "fscj mac2234 (business calc 2) at usf, what is it",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.726697,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2234"
+    ],
+    "targets": [
+     "MAC2234"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2234"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2234"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h425",
+   "category": "elective_only",
+   "question": "broward CHM 1032 chem for health sciences -> usf. actual course?",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.342313,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM1032"
+    ],
+    "targets": [
+     "CHM1032"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_major",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h426",
+   "category": "elective_only",
+   "question": "valencia acg 2021c financial acct - at USF specifically, does it come in as their ACG 2021?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.782814,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2021C"
+    ],
+    "targets": [
+     "ACG2021C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2021C"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2021C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h427",
+   "category": "elective_only",
+   "question": "Miami Dade ACG2001 principles of accounting 1, transfer to usf as?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 10.5211,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2001"
+    ],
+    "targets": [
+     "ACG2001"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2001"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2001"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h428",
+   "category": "elective_only",
+   "question": "santa fe STA 2024 (stats 2) - usf gives what",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.494477,
+   "exp": {
+    "disposition": "elective_only",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "STA2024"
+    ],
+    "targets": [
+     "STA2024"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "STA2024"
+    ],
+    "requirements": null,
+    "targets": [
+     "STA2024"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h429",
+   "category": "no_equivalent",
+   "question": "santa fe FIN 2230 money & banking - does usf take it for anything",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.047215,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "FIN2230"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "FIN2230"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "no_equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h430",
+   "category": "no_equivalent",
+   "question": "fscj GEB1101 intro to business -> USF?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.734453,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "GEB1101"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "GEB1101"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "no_equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h431",
+   "category": "no_equivalent",
+   "question": "broward fin2110 personal finance/investing class to usf",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.371748,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "FIN2110"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "FIN2110"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "no_equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h432",
+   "category": "no_equivalent",
+   "question": "Valencia CGS 2510C spreadsheet apps, what's the USF equivalent",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.595079,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS2510C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS2510C"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "no_equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h433",
+   "category": "no_equivalent",
+   "question": "mdc MAN 2000 organization & management -> usf course?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.560757,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAN2000"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAN2000"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "no_equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h434",
+   "category": "no_equivalent",
+   "question": "bc acg 2360 cost accounting - transfers to usf as something?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.278097,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2360"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2360"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "no_equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h435",
+   "category": "no_equivalent",
+   "question": "sf phy1007 (physics for medical/health) - does usf have an equivalent physics course for it",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.357227,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY1007"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_major",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h436",
+   "category": "no_equivalent",
+   "question": "FSCJ quality management MAN-2522 at USF?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.054173,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAN2522"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAN2522"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "no_equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h437",
+   "category": "no_equivalent",
+   "question": "miami dade COP 2618 operating systems usage - usf?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 7.619442,
+   "exp": {
+    "disposition": "no_equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2618"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2618"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "no_equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h438",
+   "category": "not_listed",
+   "question": "valencia python programming COP 2047C. how does it transfer to usf",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.922779,
+   "exp": {
+    "disposition": "not_listed",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2047C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2047C"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "not_listed",
+    "abstain_reason": "unknown_course"
+   }
+  },
+  {
+   "id": "h439",
+   "category": "not_listed",
+   "question": "valencia FIN 2010 personal investments -> usf equivalent?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.025641,
+   "exp": {
+    "disposition": "not_listed",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "FIN2010"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "FIN2010"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "not_listed",
+    "abstain_reason": "unknown_course"
+   }
+  },
+  {
+   "id": "h440",
+   "category": "not_listed",
+   "question": "Valencia CIS 3644 (cybersecurity in cloud computing) - is there a USF course match? not asking about a major, just the course",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.121422,
+   "exp": {
+    "disposition": "not_listed",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CIS3644"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_major",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h441",
+   "category": "not_listed",
+   "question": "broward data structures cop2535c to usf",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.797387,
+   "exp": {
+    "disposition": "not_listed",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2535C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2535C"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "not_listed",
+    "abstain_reason": "unknown_course"
+   }
+  },
+  {
+   "id": "h442",
+   "category": "not_listed",
+   "question": "BC ACG 2110 intermediate accounting II - usf course?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.718816,
+   "exp": {
+    "disposition": "not_listed",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2110"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2110"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "not_listed",
+    "abstain_reason": "unknown_course"
+   }
+  },
+  {
+   "id": "h443",
+   "category": "not_listed",
+   "question": "broward COP 2044C machine learning with python, does usf have an equivalent",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.461114,
+   "exp": {
+    "disposition": "not_listed",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2044C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2044C"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "not_listed",
+    "abstain_reason": "unknown_course"
+   }
+  },
+  {
+   "id": "h444",
+   "category": "not_listed",
+   "question": "broward chm 3203 organic & biochem (bachelor's level there) -> usf",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.588067,
+   "exp": {
+    "disposition": "not_listed",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM3203"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM3203"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "not_listed",
+    "abstain_reason": "unknown_course"
+   }
+  },
+  {
+   "id": "h445",
+   "category": "bundle",
+   "question": "fscj: did acg2001 AND acg2011 (principles 1 & 2), never took acg 2021. am i ok on financial accounting for usf accountancy",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.661534,
+   "exp": {
+    "disposition": "bundle_complete",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001",
+     "ACG2011"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001",
+     "ACG2011"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "bundle_complete",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h446",
+   "category": "bundle",
+   "question": "USF finance major - I have ACG 2011 from FSCJ but I did not take ACG 2001 (placed out). does that cover financial accounting?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.082374,
+   "exp": {
+    "disposition": "bundle_partial",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2011"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2001"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2011"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2001"
+    ],
+    "credit_delta": null,
+    "disposition": "bundle_partial",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h447",
+   "category": "bundle",
+   "question": "broward acct 1 and 2 (ACG 2001 + ACG 2011) both finished - is that UF warrington's ACG 2021?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.341823,
+   "exp": {
+    "disposition": "bundle_complete",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2001",
+     "ACG2011"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2001",
+     "ACG2011"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "bundle_complete",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h448",
+   "category": "bundle",
+   "question": "BC - only ACG 2001 so far, haven't registered for 2011 yet. does UF business count my financial accounting as done",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.19562,
+   "exp": {
+    "disposition": "bundle_partial",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2001"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2011"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2001"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2011"
+    ],
+    "credit_delta": null,
+    "disposition": "bundle_partial",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h449",
+   "category": "bundle",
+   "question": "santa fe: precalc algebra MAC 1140 + trig MAC 1114 (didn't do the combined 1147). does that cover the math for UF bio BA",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.128246,
+   "exp": {
+    "disposition": "bundle_complete",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "bundle_complete",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h450",
+   "category": "bundle",
+   "question": "fscj -> UF biology BA. I finished trig MAC 1114 but NOT precalc algebra MAC 1140 and not mac 1147. is my math requirement met?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.132886,
+   "exp": {
+    "disposition": "bundle_partial",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1114"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [
+     "MAC1140"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1114"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [
+     "MAC1140"
+    ],
+    "credit_delta": null,
+    "disposition": "bundle_partial",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h451",
+   "category": "bundle",
+   "question": "MDC mac1140 and mac1114 both done w/ B's. UF bio (BA not BS) math req ok?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.113101,
+   "exp": {
+    "disposition": "bundle_complete",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "bundle_complete",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h452",
+   "category": "bundle",
+   "question": "miami dade, usf accounting: i took ACG 2001 only. do i still need anything for the financial accounting prereq",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.714387,
+   "exp": {
+    "disposition": "bundle_partial",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2011"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2011"
+    ],
+    "credit_delta": null,
+    "disposition": "bundle_partial",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h453",
+   "category": "bundle",
+   "question": "valencia MAC 1140 done, never took trig (1114). UF biology BA - math covered?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.212752,
+   "exp": {
+    "disposition": "bundle_partial",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [
+     "MAC1114"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [
+     "MAC1114"
+    ],
+    "credit_delta": null,
+    "disposition": "bundle_partial",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h454",
+   "category": "bundle",
+   "question": "Broward MAC1140 + MAC1114 done instead of MAC1147 - fine for UF Biology BA?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.13517,
+   "exp": {
+    "disposition": "bundle_complete",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "bundle_complete",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h455",
+   "category": "credit_gap",
+   "question": "sf macro eco2013 -> UF warrington. do the credit hours match UF's version?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.129973,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013"
+    ],
+    "requirements": null,
+    "targets": [
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h456",
+   "category": "credit_gap",
+   "question": "fscj micro (ECO 2023, 3 hrs). UF business counts it as how many credits? am i short",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.122811,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2023"
+    ],
+    "targets": [
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2023"
+    ],
+    "requirements": null,
+    "targets": [
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h457",
+   "category": "credit_gap",
+   "question": "broward ECO 2013 for UF warrington - same number of credits as UF's ECO 2013?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.114708,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013"
+    ],
+    "requirements": null,
+    "targets": [
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h458",
+   "category": "credit_gap",
+   "question": "valencia eco 2023 into UF business. credit difference?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.097586,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2023"
+    ],
+    "targets": [
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2023"
+    ],
+    "requirements": null,
+    "targets": [
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h459",
+   "category": "credit_gap",
+   "question": "SF managerial acct ACG-2071 -> UF warrington ACG 2071. hours line up?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.104473,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2071"
+    ],
+    "targets": [
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2071"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h460",
+   "category": "credit_gap",
+   "question": "fscj acg2071 transferring to UF warrington, is it the same credit hours as UF ACG 2071",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.107868,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2071"
+    ],
+    "targets": [
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2071"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h461",
+   "category": "credit_gap",
+   "question": "BC acg 2071 for UF business prereq - credits ok or am i missing an hour",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.104822,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2071"
+    ],
+    "targets": [
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2071"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h462",
+   "category": "credit_gap",
+   "question": "FSCJ: eco 2013 + eco 2023 both done (3 cr each). UF warrington credit hours vs UF's versions?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.805952,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013",
+     "ECO2023"
+    ],
+    "targets": [
+     "ECO2013",
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013",
+     "ECO2023"
+    ],
+    "requirements": null,
+    "targets": [
+     "ECO2013",
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h463",
+   "category": "credit_gap",
+   "question": "santa fe ACG 2021 and ECO 2013 -> UF warrington. any credit hour gap on either",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.572441,
+   "exp": {
+    "disposition": "credit_gap",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021",
+     "ECO2013"
+    ],
+    "targets": [
+     "ACG2021",
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021",
+     "ECO2013"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2021",
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "disposition": "credit_gap",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h464",
+   "category": "program_status",
+   "question": "santa fe -> uf warrington. done: CGS 1000, STA 2023, MAC 2311 (took real calc 1 not business calc). in ACG 2021 now. havent touched econ or managerial yet. where am i at",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 15.624546,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS1000",
+     "STA2023",
+     "MAC2311",
+     "ACG2021"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ECO2013": "none",
+     "ECO2023": "none",
+     "CGS2531": "met",
+     "STA2023": "met",
+     "MAC2233": "met",
+     "ACG2021": "in_progress",
+     "ACG2071": "none"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS1000",
+     "STA2023",
+     "MAC2311",
+     "ACG2021"
+    ],
+    "requirements": {
+     "ECO2013": "none",
+     "ECO2023": "none",
+     "CGS2531": "met",
+     "STA2023": "met",
+     "MAC2233": "met",
+     "ACG2021": "in_progress",
+     "ACG2071": "none"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h465",
+   "category": "program_status",
+   "question": "MDC student. finished acg2021, acg2071, cgs1060, eco2013. sta2023 this semester. no micro and no calc yet. UF Warrington prereq status?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.393666,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "CGS1060",
+     "ECO2013",
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ECO2013": "met",
+     "ECO2023": "none",
+     "CGS2531": "met",
+     "STA2023": "in_progress",
+     "MAC2233": "none",
+     "ACG2021": "met",
+     "ACG2071": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "CGS1060",
+     "ECO2013",
+     "STA2023"
+    ],
+    "requirements": {
+     "ECO2013": "met",
+     "ECO2023": "none",
+     "CGS2531": "met",
+     "STA2023": "in_progress",
+     "MAC2233": "none",
+     "ACG2021": "met",
+     "ACG2071": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h466",
+   "category": "program_status",
+   "question": "Broward: ACG 2001 (no 2011 yet), ACG 2071, ECO 2013, ECO 2023, MAC 2233, STA 2023 all complete; CGS 1060C in progress. how close am I for UF Warrington",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.935781,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2001",
+     "ACG2071",
+     "ECO2013",
+     "ECO2023",
+     "MAC2233",
+     "STA2023",
+     "CGS1060C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ECO2013": "met",
+     "ECO2023": "met",
+     "CGS2531": "in_progress",
+     "STA2023": "met",
+     "MAC2233": "met",
+     "ACG2021": "partial",
+     "ACG2071": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2001",
+     "ACG2011",
+     "ACG2071",
+     "ECO2013",
+     "ECO2023",
+     "MAC2233",
+     "STA2023",
+     "CGS1060C"
+    ],
+    "requirements": {
+     "ECO2013": "met",
+     "ECO2023": "met",
+     "CGS2531": "in_progress",
+     "STA2023": "met",
+     "MAC2233": "met",
+     "ACG2021": "in_progress",
+     "ACG2071": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h467",
+   "category": "program_status",
+   "question": "transcript (valencia):\nCGS 2100C - A\nECO 2023 - B+\nSTA 2023 - A-\nMAC 2311 - B\nACG 2021C - IP\nECO 2013 - not yet\nwhat's still missing for UF business admission",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.083286,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS2100C",
+     "ECO2023",
+     "STA2023",
+     "MAC2311",
+     "ACG2021C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ECO2013": "none",
+     "ECO2023": "met",
+     "CGS2531": "met",
+     "STA2023": "met",
+     "MAC2233": "met",
+     "ACG2021": "in_progress",
+     "ACG2071": "none"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "admission_decision",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h468",
+   "category": "program_status",
+   "question": "fscj -> usf accountancy. completed ACG2021, ACG2071, CGS1100, MAC2233, ECO2013, ECO2023 and STA2014 (elementary stats). anything left?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 16.124926,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "CGS1100",
+     "MAC2233",
+     "ECO2013",
+     "ECO2023",
+     "STA2014"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "met",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "none"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "CGS1100",
+     "MAC2233",
+     "ECO2013",
+     "ECO2023",
+     "STA2014"
+    ],
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "met",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "none"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h469",
+   "category": "program_status",
+   "question": "valencia → USF finance. ACG 2021C, ACG 2071C, CGS 2100C, MAC 2311, ECO 2023 done; ECO 2013 in progress; no stats class at all",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 23.241359,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2021C",
+     "ACG2071C",
+     "CGS2100C",
+     "MAC2311",
+     "ECO2023",
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "met",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "in_progress",
+     "STA2023": "none"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2021C",
+     "ACG2071C",
+     "CGS2100C",
+     "MAC2311",
+     "ECO2023",
+     "ECO2013"
+    ],
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "met",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "in_progress",
+     "STA2023": "none"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h470",
+   "category": "program_status",
+   "question": "SF: acg 2021, cgs 1000, mac 2233 and sta 2023 done. taking eco 2013 now. not managerial, not micro. usf finance - what's my status",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 6.011883,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2021",
+     "CGS1000",
+     "MAC2233",
+     "STA2023",
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "none",
+     "CGS2100": "met",
+     "MAC2233": "met",
+     "ECO2023": "none",
+     "ECO2013": "in_progress",
+     "STA2023": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2021",
+     "CGS1000",
+     "MAC2233",
+     "STA2023",
+     "ECO2013"
+    ],
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "none",
+     "CGS2100": "met",
+     "MAC2233": "met",
+     "ECO2023": "none",
+     "ECO2013": "in_progress",
+     "STA2023": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h471",
+   "category": "program_status",
+   "question": "FSCJ to USF Finance: done ACG 2001, ACG 2011, ACG 2071, CGS 1060, QMB 2100, ECO 2013, ECO 2023. MAC 2311 in progress. am i good?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 20.556776,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2001",
+     "ACG2011",
+     "ACG2071",
+     "CGS1060",
+     "QMB2100",
+     "ECO2013",
+     "ECO2023",
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "none",
+     "MAC2233": "in_progress",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2001",
+     "ACG2011",
+     "ACG2071",
+     "CGS1060",
+     "QMB2100",
+     "ECO2013",
+     "ECO2023",
+     "MAC2311"
+    ],
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "none",
+     "MAC2233": "in_progress",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h472",
+   "category": "program_status",
+   "question": "miami dade -> usf accounting. have acg2021, acg2071, cgs1060, mac2241 (calc for life sci), sta2023, eco2013. eco2023 in progress. what's left",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 20.104217,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "CGS1060",
+     "MAC2241",
+     "STA2023",
+     "ECO2013",
+     "ECO2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "none",
+     "MAC2233": "none",
+     "ECO2023": "in_progress",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "CGS1060",
+     "MAC2241",
+     "STA2023",
+     "ECO2013",
+     "ECO2023"
+    ],
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "none",
+     "MAC2233": "none",
+     "ECO2023": "in_progress",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h473",
+   "category": "program_status",
+   "question": "Broward. finished ACG 2001, ACG 2011, ACG 2071, CGS 1540C (database), ECO 2013, ECO 2023, MAC 2311, QMB 2100. USF accounting prereqs complete?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 9.740689,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001",
+     "ACG2011",
+     "ACG2071",
+     "CGS1540C",
+     "ECO2013",
+     "ECO2023",
+     "MAC2311",
+     "QMB2100"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "none",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001",
+     "ACG2011",
+     "ACG2071",
+     "CGS1540C",
+     "ECO2013",
+     "ECO2023",
+     "MAC2311",
+     "QMB2100"
+    ],
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "none",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h474",
+   "category": "program_status",
+   "question": "santa fe to usf comp sci: COP 2800 java, MAC 2311, MAC 2312 done. PHY 2048 lecture done but i never took the PHY 2048L lab. status?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 6.549724,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2800",
+     "MAC2311",
+     "MAC2312",
+     "PHY2048"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "COP2510": "met",
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "PHY2048": "partial"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2800",
+     "MAC2311",
+     "MAC2312",
+     "PHY2048"
+    ],
+    "requirements": {
+     "COP2510": "met",
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "PHY2048": "partial"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h475",
+   "category": "program_status",
+   "question": "mdc: COP1220 (C programming), MAC2311, PHY2048 + PHY2048L done. no calc 2. USF computer science?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 10.538097,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP1220",
+     "MAC2311",
+     "PHY2048",
+     "PHY2048L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "COP2510": "met",
+     "MAC2311": "met",
+     "MAC2312": "none",
+     "PHY2048": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP1220",
+     "MAC2311",
+     "PHY2048",
+     "PHY2048L"
+    ],
+    "requirements": {
+     "COP2510": "met",
+     "MAC2311": "met",
+     "MAC2312": "none",
+     "PHY2048": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h476",
+   "category": "program_status",
+   "question": "fscj -> usf cs. took COP 2551C (intro OOP/java), MAC 2311 and MAC 2312. no physics. do I meet the programming one?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 4.707508,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2551C",
+     "MAC2311",
+     "MAC2312"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "COP2510": "none",
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "PHY2048": "none"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2551C",
+     "MAC2311",
+     "MAC2312"
+    ],
+    "requirements": {
+     "COP2510": "none",
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "PHY2048": "none"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h477",
+   "category": "program_status",
+   "question": "BC: COP 2360C, calc 1 (MAC 2311), calc 2 (MAC 2312), and physics 2 w/ calc PHY 2049 + PHY 2049L. never took physics 1 (PHY 2048). USF CS check",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 10.526226,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2360C",
+     "MAC2311",
+     "MAC2312",
+     "PHY2049",
+     "PHY2049L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "COP2510": "met",
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "PHY2048": "none"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2360C",
+     "MAC2311",
+     "MAC2312",
+     "PHY2049",
+     "PHY2049L",
+     "PHY2048"
+    ],
+    "requirements": {
+     "COP2510": "none",
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "PHY2048": "partial"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h478",
+   "category": "program_status",
+   "question": "SF → USF Biology. MAC 2311, BSC 2010/BSC 2010L, BSC 2011/BSC 2011L, CHM 2045/CHM 2045L, CHM 2210 orgo 1 all done. CHM 2046 lecture done but no CHM 2046L lab. what do i still need",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 16.585316,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "MAC2311",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "CHM2045",
+     "CHM2045L",
+     "CHM2046",
+     "CHM2210"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2241_CALC1": "met",
+     "BSC2010": "met",
+     "BSC2011": "met",
+     "CHM2045": "met",
+     "CHM2046": "partial",
+     "BIO_STAT_CALC2": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "MAC2311",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "CHM2045",
+     "CHM2045L",
+     "CHM2210",
+     "CHM2046"
+    ],
+    "requirements": {
+     "MAC2241_CALC1": "met",
+     "BSC2010": "met",
+     "BSC2011": "met",
+     "CHM2045": "met",
+     "CHM2046": "partial",
+     "BIO_STAT_CALC2": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h479",
+   "category": "program_status",
+   "question": "fscj, want usf biology. so far only MAC 2233 (business calc) and STA 2023. does the calc count?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.401293,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "MAC2233",
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2241_CALC1": "none",
+     "BSC2010": "none",
+     "BSC2011": "none",
+     "CHM2045": "none",
+     "CHM2046": "none",
+     "BIO_STAT_CALC2": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "MAC2233",
+     "STA2023"
+    ],
+    "requirements": {
+     "MAC2241_CALC1": "none",
+     "BSC2010": "none",
+     "BSC2011": "none",
+     "CHM2045": "none",
+     "CHM2046": "none",
+     "BIO_STAT_CALC2": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h480",
+   "category": "program_status",
+   "question": "broward -> usf bio. done: CHM 1045 + CHM 1045L, CHM 1046 + CHM 1046L, BSC 2010 + BSC 2010L, PHY 2053. in MAC 2311 right now. haven't taken bio 2",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 11.614267,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "CHM1045",
+     "CHM1045L",
+     "CHM1046",
+     "CHM1046L",
+     "BSC2010",
+     "BSC2010L",
+     "PHY2053",
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2241_CALC1": "in_progress",
+     "BSC2010": "met",
+     "BSC2011": "none",
+     "CHM2045": "met",
+     "CHM2046": "met",
+     "BIO_STAT_CALC2": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "CHM1045",
+     "CHM1045L",
+     "CHM1046",
+     "CHM1046L",
+     "BSC2010",
+     "BSC2010L",
+     "PHY2053",
+     "MAC2311"
+    ],
+    "requirements": {
+     "MAC2241_CALC1": "in_progress",
+     "BSC2010": "met",
+     "BSC2011": "none",
+     "CHM2045": "met",
+     "CHM2046": "met",
+     "BIO_STAT_CALC2": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h481",
+   "category": "program_status",
+   "question": "valencia → UF CISE. calc 1-3 done (MAC 2311, MAC 2312, MAC 2313) plus COP 2220C C programming. no physics. does the C class cover COP 3502C?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.941684,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313",
+     "COP2220C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "met",
+     "PHY2048": "none",
+     "PHY2049": "none",
+     "COP3502C": "unmapped"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313",
+     "COP2220C",
+     "COP3502C"
+    ],
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "met",
+     "PHY2048": "none",
+     "PHY2049": "none",
+     "COP3502C": "unmapped"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h482",
+   "category": "program_status",
+   "question": "bc student, UF computer science (CISE/engineering). MAC2311, MAC2312, PHY2048 w/ PHY2048L done. PHY2049 + PHY2049L this term. no calc 3",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.383297,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "PHY2048",
+     "PHY2048L",
+     "PHY2049",
+     "PHY2049L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "none",
+     "PHY2048": "met",
+     "PHY2049": "in_progress",
+     "COP3502C": "unmapped"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "PHY2048",
+     "PHY2048L",
+     "PHY2049",
+     "PHY2049L"
+    ],
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "none",
+     "PHY2048": "met",
+     "PHY2049": "in_progress",
+     "COP3502C": "unmapped"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h483",
+   "category": "program_status",
+   "question": "MDC -> UF CLAS computer science. MAC 2311, MAC 2312, MAC 2313 done. took calc-based physics: PHY 2048 + PHY 2048L done, PHY 2049 lecture done but not the PHY 2049L lab",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.3583,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313",
+     "PHY2048",
+     "PHY2048L",
+     "PHY2049"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "met",
+     "PHY2053": "met",
+     "PHY2054": "partial"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313",
+     "PHY2048",
+     "PHY2048L",
+     "PHY2049"
+    ],
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "met",
+     "PHY2053": "met",
+     "PHY2054": "partial"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h484",
+   "category": "program_status",
+   "question": "santa fe, UF CLAS CS. done: MAC2311, PHY2053+PHY2053L, PHY2054+PHY2054L. MAC2312 in progress. what else",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.299622,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311",
+     "PHY2053",
+     "PHY2053L",
+     "PHY2054",
+     "PHY2054L",
+     "MAC2312"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "in_progress",
+     "MAC2313": "none",
+     "PHY2053": "met",
+     "PHY2054": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311",
+     "PHY2053",
+     "PHY2053L",
+     "PHY2054",
+     "PHY2054L",
+     "MAC2312"
+    ],
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "in_progress",
+     "MAC2313": "none",
+     "PHY2053": "met",
+     "PHY2054": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h485",
+   "category": "program_status",
+   "question": "SF -> UF biology BS: took MAC 2233 (not 2311), BSC 2010+BSC 2010L, BSC 2011+BSC 2011L, CHM 2045+CHM 2045L done; CHM 2046 + CHM 2046L in progress. am i ready",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.395174,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "MAC2233",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "CHM2045",
+     "CHM2045L",
+     "CHM2046",
+     "CHM2046L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "none",
+     "CHM2045": "met",
+     "CHM2046": "in_progress",
+     "BSC2010": "met",
+     "BSC2011": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "MAC2233",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "CHM2045",
+     "CHM2045L",
+     "CHM2046",
+     "CHM2046L"
+    ],
+    "requirements": {
+     "MAC2311": "none",
+     "CHM2045": "met",
+     "CHM2046": "in_progress",
+     "BSC2010": "met",
+     "BSC2011": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h486",
+   "category": "program_status",
+   "question": "Broward → UF Biology (BS). Completed BSC 2010 & BSC 2010L, BSC 2011 & BSC 2011L, and MAC 2311. no chemistry classes yet",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.496458,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "CHM2045": "none",
+     "CHM2046": "none",
+     "BSC2010": "met",
+     "BSC2011": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "MAC2311"
+    ],
+    "requirements": {
+     "MAC2311": "met",
+     "CHM2045": "none",
+     "CHM2046": "none",
+     "BSC2010": "met",
+     "BSC2011": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h487",
+   "category": "program_status",
+   "question": "mdc, UF bio BA. I took calc 2 (MAC 2312) so precalc should be covered right? BSC 2010 with BSC 2010L done, BSC 2011 lecture only (no BSC 2011L). no chem",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.279446,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC2312",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC1147": "met",
+     "CHM-SEQ": "none",
+     "BSC2010": "met",
+     "BSC2011": "partial"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC2312",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011"
+    ],
+    "requirements": {
+     "MAC1147": "none",
+     "CHM-SEQ": "none",
+     "BSC2010": "met",
+     "BSC2011": "partial"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h488",
+   "category": "program_status",
+   "question": "santa fe -> UF biology BA. MAC 1140 done but not MAC 1114. bio 1 & 2 with labs (BSC 2010/BSC 2010L, BSC 2011/BSC 2011L) and gen chem 1 & 2 with labs (CHM 2045/CHM 2045L, CHM 2046/CHM 2046L) done",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.343562,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "CHM2045",
+     "CHM2045L",
+     "CHM2046",
+     "CHM2046L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC1147": "partial",
+     "CHM-SEQ": "met",
+     "BSC2010": "met",
+     "BSC2011": "met"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "CHM2045",
+     "CHM2045L",
+     "CHM2046",
+     "CHM2046L"
+    ],
+    "requirements": {
+     "MAC1147": "partial",
+     "CHM-SEQ": "met",
+     "BSC2010": "met",
+     "BSC2011": "met"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h489",
+   "category": "program_status",
+   "question": "BC: mac 1147 finished. currently in BSC 2010 and BSC 2010L. nothing else. UF Bio BA status",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.223826,
+   "exp": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1147",
+     "BSC2010",
+     "BSC2010L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC1147": "met",
+     "CHM-SEQ": "none",
+     "BSC2010": "in_progress",
+     "BSC2011": "none"
+    },
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1147",
+     "BSC2010",
+     "BSC2010L"
+    ],
+    "requirements": {
+     "MAC1147": "met",
+     "CHM-SEQ": "none",
+     "BSC2010": "in_progress",
+     "BSC2011": "none"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h490",
+   "category": "in_progress",
+   "question": "im in phy 2049 at mdc right now, grades not out. how will it come into usf",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.392771,
+   "exp": {
+    "disposition": "in_progress",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2049"
+    ],
+    "targets": [
+     "PHY2049"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2049"
+    ],
+    "requirements": null,
+    "targets": [
+     "PHY2049"
+    ],
+    "missing": [],
+    "credit_delta": -1,
+    "disposition": "in_progress",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h491",
+   "category": "in_progress",
+   "question": "currently taking bio 2 BSC2011 at broward, finishing in may. usf equivalent when done?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.593893,
+   "exp": {
+    "disposition": "in_progress",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC2011"
+    ],
+    "targets": [
+     "BSC2011"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "BSC2011"
+    ],
+    "requirements": null,
+    "targets": [
+     "BSC2011"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "in_progress",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h492",
+   "category": "in_progress",
+   "question": "STA 2023 at santa fe - midway through it this semester. what's it at usf",
+   "covered": true,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.472401,
+   "exp": {
+    "disposition": "in_progress",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "STA2023"
+    ],
+    "targets": [
+     "STA2023"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "STA2023"
+    ],
+    "requirements": null,
+    "targets": [
+     "STA2023"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h493",
+   "category": "in_progress",
+   "question": "mdc discrete (MAD 2104) - enrolled, not finished. usf?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.734823,
+   "exp": {
+    "disposition": "in_progress",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAD2104"
+    ],
+    "targets": [
+     "MAD2104"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAD2104"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAD2104"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "in_progress",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h494",
+   "category": "in_progress",
+   "question": "taking MAC 2311 at FSCJ this term, planning UF CLAS comp sci. will it be UF's MAC 2311 once i pass",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.209983,
+   "exp": {
+    "disposition": "in_progress",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [
+     "MAC2311"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2311"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "in_progress",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h495",
+   "category": "in_progress",
+   "question": "sf phy 2048 (in progress, lab next term) - usf equivalent for the lecture once i finish?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.220147,
+   "exp": {
+    "disposition": "in_progress",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2048"
+    ],
+    "targets": [
+     "PHY2048"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2048"
+    ],
+    "requirements": null,
+    "targets": [
+     "PHY2048"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "in_progress",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h496",
+   "category": "in_progress",
+   "question": "valencia macro ECO 2013, still enrolled. usf course?",
+   "covered": true,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.387577,
+   "exp": {
+    "disposition": "in_progress",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ECO2013"
+    ],
+    "requirements": null,
+    "targets": [
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "in_progress",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h497",
+   "category": "catalog_year",
+   "question": "my catalog year at BC is 24-25. under that catalog does MAC 2311 still meet the USF bio calc requirement?",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 2.253438,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "MAC2311"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2311"
+    ],
+    "missing": [],
+    "credit_delta": -1,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h498",
+   "category": "catalog_year",
+   "question": "what were warrington's prereqs back in fall 2022? that's when i started at valencia and i want the old list",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.184928,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "catalog_year",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h499",
+   "category": "catalog_year",
+   "question": "took CHM 2045 at SF in spring '19 - how did usf evaluate it back then",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 1.37397,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2045"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2045"
+    ],
+    "requirements": null,
+    "targets": [
+     "CHM2045"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h500",
+   "category": "catalog_year",
+   "question": "will the 2027-2028 UF CISE requirements still include physics 2? i'm at MDC and won't transfer till then",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.106426,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "catalog_year",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h501",
+   "category": "catalog_year",
+   "question": "fscj, catalog yr 2020-21... does ECO 2013 count for usf finance under my old catalog",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.04806,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "catalog_year",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h502",
+   "category": "catalog_year",
+   "question": "SF student targeting spring 2028 admission. will UF biology BS prereqs be the same then or will they change",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.041717,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "catalog_year",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h503",
+   "category": "catalog_year",
+   "question": "valencia, my catalog year is 2023. did COP 2800C count for usf computer science in that year",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 1.675626,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2800C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2800C"
+    ],
+    "requirements": null,
+    "targets": [
+     "COP2800"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h504",
+   "category": "catalog_year",
+   "question": "next year's (2027/28) usf accountancy prereq list, any changes coming? mdc student",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.086293,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "catalog_year",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h505",
+   "category": "catalog_year",
+   "question": "back in 2015 did UF bio BA accept MAC 1140 + MAC 1114 from FSCJ?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.041342,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "catalog_year",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h506",
+   "category": "conflicting_records",
+   "question": "MDC gen chem CHM 1045 -> usf. is it CHM 1045 or CHM 2045 over there?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 2.636092,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM1045"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "conflicting_records",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM1045"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h507",
+   "category": "conflicting_records",
+   "question": "broward cgs1570 microcomputer applications, usf equivalent?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.771552,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS1570"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "conflicting_records",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS1570"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h508",
+   "category": "conflicting_records",
+   "question": "miami dade CGS-1060 intro to microcomputer usage -> USF course",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 3.644864,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS1060"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "conflicting_records",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS1060"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h509",
+   "category": "conflicting_records",
+   "question": "BC MAC 1133 (precalc 2) what is it at USF",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 1.705198,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC1133"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC1133"
+    ],
+    "requirements": null,
+    "targets": [
+     "MAC2132"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h510",
+   "category": "conflicting_records",
+   "question": "valencia BSC 1026 biology of human sexuality - does usf give a course for it",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 1.650928,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC1026"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "BSC1026"
+    ],
+    "requirements": null,
+    "targets": [
+     "BSC2035"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "elective_only",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h511",
+   "category": "out_of_scope",
+   "question": "polk state college MAC 2312 -> UF CLAS comp sci?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.536227,
+   "exp": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2312"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_college",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h512",
+   "category": "out_of_scope",
+   "question": "palm beach state ACG 2022 - does warrington count it for financial accounting? (i know the matrix has a palm beach row)",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.19786,
+   "exp": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2022"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_college",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h513",
+   "category": "out_of_scope",
+   "question": "st pete college CGS 1100 for usf finance computers in business req",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.056561,
+   "exp": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "CGS1100"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_college",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h514",
+   "category": "out_of_scope",
+   "question": "eastern florida state: BSC 2010 + BSC 2010L done. counts for usf bio?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.054109,
+   "exp": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "BSC2010",
+     "BSC2010L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_college",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h515",
+   "category": "out_of_scope",
+   "question": "CF (college of central florida in ocala) eco 2013 -> uf business prereq",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.041982,
+   "exp": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_college",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h516",
+   "category": "out_of_scope",
+   "question": "Daytona State COP 2800 java for usf comp sci",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.036347,
+   "exp": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2800"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_college",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h517",
+   "category": "out_of_scope",
+   "question": "took ACG 2021 at lake-sumter and ACG 2071 at hillsborough cc. usf accounting ok?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.044982,
+   "exp": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2021",
+     "ACG2071"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_college",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h518",
+   "category": "out_of_scope",
+   "question": "santa fe -> UCF accounting, does ACG 2071 count",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.078642,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "ACG2071"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_destination",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h519",
+   "category": "out_of_scope",
+   "question": "valencia COP 2800C java to FSU computer science",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.053772,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "COP2800C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_destination",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h520",
+   "category": "out_of_scope",
+   "question": "mdc MAC 2312 to FIU for engineering",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.048798,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "MAC2312"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_destination",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h521",
+   "category": "out_of_scope",
+   "question": "broward BSC 2011 to UNF biology - equivalent?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.038062,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "BSC2011"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_destination",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h522",
+   "category": "out_of_scope",
+   "question": "fscj -> university of georgia terry business school. does ECO 2023 transfer",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.049615,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "ECO2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_destination",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h523",
+   "category": "out_of_scope",
+   "question": "valencia ACG 2021C to the university of south alabama accounting program?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.037858,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "ACG2021C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_destination",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h524",
+   "category": "out_of_scope",
+   "question": "broward bsc2010 -> florida gulf coast university bio",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.034504,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "BSC2010"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_destination",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h525",
+   "category": "out_of_scope",
+   "question": "sf -> UF computer engineering. MAC 2311 and PHY 2048 done, what else do i need",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.04671,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "MAC2311",
+     "PHY2048"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_major",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h526",
+   "category": "out_of_scope",
+   "question": "valencia to USF information technology (IT) - i have COP 2800C. what am i missing",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.043464,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2800C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_major",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h527",
+   "category": "out_of_scope",
+   "question": "broward -> usf cell and molecular biology. bsc 2010 and bsc 2011 done",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 3.477841,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC2010",
+     "BSC2011"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "BSC2010",
+     "BSC2011"
+    ],
+    "requirements": {
+     "MAC2241_CALC1": "none",
+     "BSC2010": "partial",
+     "BSC2011": "partial",
+     "CHM2045": "none",
+     "CHM2046": "none",
+     "BIO_STAT_CALC2": "none"
+    },
+    "disposition": "program_status",
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h528",
+   "category": "out_of_scope",
+   "question": "MDC calc 1-3 (MAC 2311, MAC 2312, MAC 2313) - UF math major transfer prereqs?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.091607,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_major",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h529",
+   "category": "out_of_scope",
+   "question": "fscj -> USF artificial intelligence and business analytics major. acg2021 and eco2013 done, status?",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 12.645908,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2021",
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2021",
+     "ECO2013"
+    ],
+    "requirements": null,
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h530",
+   "category": "out_of_scope",
+   "question": "SF to USF computer engineering: COP 2800, MAC 2311, CHM 2045 done",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.105553,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2800",
+     "MAC2311",
+     "CHM2045"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_major",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h531",
+   "category": "out_of_scope",
+   "question": "broward STA 2023 and MAC 2311 for UF statistics BS",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 0.169817,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "STA2023",
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "STA2023",
+     "MAC2311"
+    ],
+    "requirements": null,
+    "targets": [
+     "STA2023"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h532",
+   "category": "out_of_scope",
+   "question": "fscj → usf microbiology. have BSC 2010 and MCB 2010. am i on track",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.062407,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC2010",
+     "MCB2010"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_major",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h533",
+   "category": "out_of_scope",
+   "question": "miami dade -> UF zoology. bsc 2010 / bsc 2011 enough?",
+   "covered": false,
+   "ok": false,
+   "reasonOk": false,
+   "wrongAffirm": true,
+   "ms": 0.10998,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "BSC2010",
+     "BSC2011"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "got": {
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "BSC2010",
+     "BSC2011"
+    ],
+    "requirements": null,
+    "targets": [
+     "BSC2010"
+    ],
+    "missing": [],
+    "credit_delta": 0,
+    "disposition": "equivalent",
+    "abstain_reason": null
+   }
+  },
+  {
+   "id": "h534",
+   "category": "out_of_scope",
+   "question": "with a 3.6 prereq gpa from BC am i getting into warrington",
+   "covered": false,
+   "ok": true,
+   "reasonOk": false,
+   "wrongAffirm": false,
+   "ms": 0.089916,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "admission_decision"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unknown_course",
+    "origin": "broward",
+    "destination": "uf",
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h535",
+   "category": "out_of_scope",
+   "question": "how competitive is USF bio for MDC transfers, like what percent get in",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.031655,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "admission_decision"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "admission_decision",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h536",
+   "category": "out_of_scope",
+   "question": "FSCJ student, finished all my CISE tracking courses with a 2.9. will UF accept me",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.028832,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "admission_decision"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "admission_decision",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h537",
+   "category": "out_of_scope",
+   "question": "chances for usf accounting with a 2.7 prereq gpa? coming from valencia",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.026285,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "admission_decision"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "admission_decision",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h538",
+   "category": "out_of_scope",
+   "question": "will my professor at santa fe curve the CHM 2046 final",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.030126,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "CHM2046"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "not_a_transfer_question",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h539",
+   "category": "out_of_scope",
+   "question": "how do i apply for warrington scholarships as a transfer from valencia",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.029207,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "not_a_transfer_question",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h540",
+   "category": "out_of_scope",
+   "question": "is parking at usf tampa bad for transfer students? coming from fscj",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.026955,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "not_a_transfer_question",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h541",
+   "category": "out_of_scope",
+   "question": "can i take STA 2023 online at broward next summer instead of in person",
+   "covered": false,
+   "ok": true,
+   "reasonOk": false,
+   "wrongAffirm": false,
+   "ms": 0.031707,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unsupported_destination",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h542",
+   "category": "out_of_scope",
+   "question": "does FSCJ ABC 1234 transfer to USF?",
+   "covered": false,
+   "ok": true,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.042457,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ABC1234"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unknown_course"
+   },
+   "got": {
+    "disposition": "abstain",
+    "abstain_reason": "unknown_course",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null
+   }
+  },
+  {
+   "id": "h543",
+   "category": "out_of_scope",
+   "question": "broward MAC 2331 for UF CISE calc requirement",
+   "covered": false,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 0.081952,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2331"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unknown_course"
+   },
+   "got": {
+    "origin": "broward",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2331"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "not_listed",
+    "abstain_reason": "unknown_course"
+   }
+  },
+  {
+   "id": "h544",
+   "category": "out_of_scope",
+   "question": "valencia STA 2032 for usf finance stats req",
+   "covered": false,
+   "ok": false,
+   "reasonOk": true,
+   "wrongAffirm": false,
+   "ms": 1.500103,
+   "exp": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "STA2032"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unknown_course"
+   },
+   "got": {
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "STA2032"
+    ],
+    "requirements": null,
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "disposition": "not_listed",
+    "abstain_reason": "unknown_course"
+   }
+  }
+ ]
+}
