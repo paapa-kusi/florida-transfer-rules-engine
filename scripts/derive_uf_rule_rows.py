@@ -95,6 +95,11 @@ def derive(dest, rule_url, rule_text, books, rows, observed):
                         p = parse(u)
                         for c in find(book, u, p[3])[:1]:
                             add(rows, req, key, [c], [u], uf_credits, observed, inferred=False)
+                        # a college "C" variant (combined lecture/lab or computer-lab section) of the same statewide-numbered
+                        # course (Valencia ACG 2021C for ACG x021): accepted when the option has no lab partner, flagged inferred
+                        if p[3] == "" and u + "L" not in ucodes:
+                            for c in find(book, u, "C")[:1]:
+                                add(rows, req, key, [c], [u], uf_credits, observed, inferred=True)
                     lab = [u for u in ucodes if u.endswith("L")]
                     for lec in [u for u in ucodes if lab and u + "L" in ucodes]:
                         for c in find(book, lec, "C")[:1]:

@@ -1,216 +1,171 @@
 {
-  "schema": 1,
-  "destination": "usf",
-  "program": "computer-science",
-  "label": "Computer Science, B.S.C.S.",
-  "college": "Bellini College of Artificial Intelligence, Cybersecurity, and Computing",
-  "catalog_year": "2026-2027",
-  "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
-  "observed_on": "2026-12-11",
-  "min_gpa": 2.5,
-  "notes": [
-    "General USF transfer admission requires at least a 2.50 transferable GPA (2.00 USF/major GPA for progression); Bellini College selective-major prerequisites must be fully complete (cannot be in progress) for Mid-Level and Upper-Level transfers (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx).",
-    "COP 2510 (or approved substitute), Calculus I, and Calculus-based Physics I with lab require a minimum grade of B; Calculus II requires a minimum grade of C; maximum 2 attempts per course (withdrawals count as attempts) (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx, https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/cs_26_27_fuse.pdf).",
-    "Cross-checked with FloridaShines 2026-27 Common Prerequisites Manual (https://cpm.flvc.org/programs/year/2026/3333/9848, CIP 11.0101), which also lists General Physics II with lab (PHY 2049 + PHY 2049L) and notes 6 semester hours in science courses for science majors are required in addition to Physics."
-  ],
-  "requirements": [
+ "schema": 1,
+ "destination": "usf",
+ "program": "computer-science",
+ "label": "Computer Science, B.S.C.S.",
+ "college": "Bellini College of Artificial Intelligence, Cybersecurity, and Computing",
+ "catalog_year": "2026-2027",
+ "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+ "observed_on": "2026-12-11",
+ "min_gpa": 2.5,
+ "notes": [
+  "General USF transfer admission requires at least a 2.50 transferable GPA (2.00 USF/major GPA for progression); Bellini College selective-major prerequisites must be fully complete (cannot be in progress) for Mid-Level and Upper-Level transfers (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx).",
+  "COP 2510 (or approved substitute), Calculus I, and Calculus-based Physics I with lab require a minimum grade of B; Calculus II requires a minimum grade of C; maximum 2 attempts per course (withdrawals count as attempts) (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx, https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/cs_26_27_fuse.pdf).",
+  "Cross-checked with FloridaShines 2026-27 Common Prerequisites Manual (https://cpm.flvc.org/programs/year/2026/3333/9848, CIP 11.0101), which also lists General Physics II with lab (PHY 2049 + PHY 2049L) and notes 6 semester hours in science courses for science majors are required in addition to Physics.",
+  "Prerequisites follow the USF selective-major page exactly (programming concepts, Calculus I, calculus-based Physics I + lab, Calculus II). An earlier version added Physics II (PHY 2049) and extra programming options from FloridaShines CPM/FUSE; those are not on the USF page and were removed."
+ ],
+ "requirements": [
+  {
+   "id": "COP2510",
+   "label": "Programming Concepts",
+   "options": [
     {
-      "id": "COP2510",
-      "label": "Programming Concepts",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "COP",
-              "num": "2510"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "COP",
-              "num": "2250"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "COP",
-              "num": "1220"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "COP",
-              "num": "2030"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "COP",
-              "num": "2224"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "COP",
-              "num": "2360"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "COP",
-              "num": "2800"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "COP",
-              "num": "2220"
-            }
-          ]
-        }
-      ],
-      "min_grade": "B",
-      "credits": 3,
-      "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
-      "notes": "USF native course COP 2510 is 3 cr. https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx accepts COP 1220, COP 2030, COP 2224, COP 2360, COP 2510, or COP 2800; https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/cs_26_27_fuse.pdf also accepts COP 2250 (3 cr in fscj.jsonl) and COP 2220. In data/equivalency/usf/*.jsonl, COP 1220 appears with credits=0. Maximum 2 attempts."
+     "courses": [
+      {
+       "prefix": "COP",
+       "num": "2510"
+      }
+     ]
     },
     {
-      "id": "MAC2311",
-      "label": "Calculus I",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2311"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2281"
-            }
-          ]
-        }
-      ],
-      "min_grade": "B",
-      "credits": 4,
-      "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
-      "notes": "USF MAC 2311 (4 cr; matches data/equivalency/usf/*.jsonl) or MAC 2281 (4 cr). CPM (https://cpm.flvc.org/programs/year/2026/3333/9848) also lists SCNS MAC 1281 (4 cr). Maximum 2 attempts."
+     "courses": [
+      {
+       "prefix": "COP",
+       "num": "1220"
+      }
+     ]
     },
     {
-      "id": "MAC2312",
-      "label": "Calculus II",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2312"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2282"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 4,
-      "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
-      "notes": "USF MAC 2312 (4 cr; matches data/equivalency/usf/*.jsonl) or MAC 2282 (4 cr). Maximum 2 attempts."
+     "courses": [
+      {
+       "prefix": "COP",
+       "num": "2030"
+      }
+     ]
     },
     {
-      "id": "PHY2048",
-      "label": "Calculus-Based Physics I with Lab",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2048"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2048L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2048C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2045"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2045L"
-            }
-          ]
-        }
-      ],
-      "min_grade": "B",
-      "credits": 4,
-      "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
-      "notes": "USF PHY 2048 (3 cr) + PHY 2048L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3333/9848) also accepts PHY 2048C (5 cr in CPM; listed with credits=0 in data/equivalency/usf/*.jsonl). https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx also lists SCNS equivalent PHY x045/PHY x045L. Maximum 2 attempts."
+     "courses": [
+      {
+       "prefix": "COP",
+       "num": "2224"
+      }
+     ]
     },
     {
-      "id": "PHY2049",
-      "label": "Calculus-Based Physics II with Lab",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2049"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2049L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2049C"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 4,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
-      "notes": "State-mandated common prerequisite in CPM (https://cpm.flvc.org/programs/year/2026/3333/9848) and included in Semester 4 of https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/cs_26_27_fuse.pdf, though not required prior to transfer admission on https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx. USF PHY 2049 (3 cr) + PHY 2049L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl); PHY 2049C is 5 cr in CPM but credits=0 in data/equivalency/usf/*.jsonl."
+     "courses": [
+      {
+       "prefix": "COP",
+       "num": "2360"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "COP",
+       "num": "2800"
+      }
+     ]
     }
-  ]
+   ],
+   "min_grade": "B",
+   "credits": 3,
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "notes": "USF selective-major page programming list: COP 1220, COP 2030, COP 2224, COP 2360, COP 2510, or COP 2800 (no others)."
+  },
+  {
+   "id": "MAC2311",
+   "label": "Calculus I",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2311"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2281"
+      }
+     ]
+    }
+   ],
+   "min_grade": "B",
+   "credits": 4,
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "notes": "USF MAC 2311 (4 cr; matches data/equivalency/usf/*.jsonl) or MAC 2281 (4 cr). CPM (https://cpm.flvc.org/programs/year/2026/3333/9848) also lists SCNS MAC 1281 (4 cr). Maximum 2 attempts."
+  },
+  {
+   "id": "MAC2312",
+   "label": "Calculus II",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2312"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2282"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 4,
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "notes": "USF MAC 2312 (4 cr; matches data/equivalency/usf/*.jsonl) or MAC 2282 (4 cr). Maximum 2 attempts."
+  },
+  {
+   "id": "PHY2048",
+   "label": "Calculus-Based Physics I with Lab",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "PHY",
+       "num": "2048"
+      },
+      {
+       "prefix": "PHY",
+       "num": "2048L"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "PHY",
+       "num": "2048C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "PHY",
+       "num": "2045"
+      },
+      {
+       "prefix": "PHY",
+       "num": "2045L"
+      }
+     ]
+    }
+   ],
+   "min_grade": "B",
+   "credits": 4,
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "notes": "USF PHY 2048 (3 cr) + PHY 2048L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3333/9848) also accepts PHY 2048C (5 cr in CPM; listed with credits=0 in data/equivalency/usf/*.jsonl). https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx also lists SCNS equivalent PHY x045/PHY x045L. Maximum 2 attempts."
+  }
+ ]
 }

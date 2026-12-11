@@ -1,436 +1,330 @@
 {
-  "schema": 1,
-  "destination": "usf",
-  "program": "biology",
-  "label": "Biology, B.S.",
-  "college": "College of Arts and Sciences",
-  "catalog_year": "2026-2027",
-  "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
-  "observed_on": "2026-12-11",
-  "min_gpa": 2.0,
-  "notes": [
-    "Selective transfer admission (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx): Lower-Level transfers must complete 3 of 6, Mid-Level 5 of 6, and Upper-Level (60+ cr) all 6 admission prerequisites with a grade of C or better. General FCS A.A. transfer admission requires a minimum 2.00 GPA (2.30-2.50 without A.A.).",
-    "Cross-checked with FloridaShines 2026-27 Common Prerequisites Manual (https://cpm.flvc.org/programs/year/2026/3459/10247, CIP 26.0101, Biology, General, 32 common prerequisite credits total) and USF 2026-2027 FUSE Graduation Path (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/biology_26_27_fuse.pdf).",
-    "Note on the 6th admission prerequisite vs full 32-credit common prerequisites: https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx accepts Organic Chemistry I (CHM 2210), Physics I (PHY 2053 or PHY 2048), Calculus II (MAC 2242, MAC 2312, or MAC 2282), or Statistics (STA 2023) as the 6th admission prerequisite; CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) requires both a 2nd Math/Statistics course AND a 2-semester Organic Chemistry or Physics sequence with labs before graduation (catalog allows C- for non-admission progression)."
-  ],
-  "requirements": [
+ "schema": 1,
+ "destination": "usf",
+ "program": "biology",
+ "label": "Biology, B.S.",
+ "college": "College of Arts and Sciences",
+ "catalog_year": "2026-2027",
+ "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+ "observed_on": "2026-12-11",
+ "min_gpa": 2.0,
+ "notes": [
+  "Selective transfer admission (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx): Lower-Level transfers must complete 3 of 6, Mid-Level 5 of 6, and Upper-Level (60+ cr) all 6 admission prerequisites with a grade of C or better. General FCS A.A. transfer admission requires a minimum 2.00 GPA (2.30-2.50 without A.A.).",
+  "Cross-checked with FloridaShines 2026-27 Common Prerequisites Manual (https://cpm.flvc.org/programs/year/2026/3459/10247, CIP 26.0101, Biology, General, 32 common prerequisite credits total) and USF 2026-2027 FUSE Graduation Path (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/biology_26_27_fuse.pdf).",
+  "Note on the 6th admission prerequisite vs full 32-credit common prerequisites: https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx accepts Organic Chemistry I (CHM 2210), Physics I (PHY 2053 or PHY 2048), Calculus II (MAC 2242, MAC 2312, or MAC 2282), or Statistics (STA 2023) as the 6th admission prerequisite; CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) requires both a 2nd Math/Statistics course AND a 2-semester Organic Chemistry or Physics sequence with labs before graduation (catalog allows C- for non-admission progression)."
+ ],
+ "requirements": [
+  {
+   "id": "MAC2241_CALC1",
+   "label": "Calculus I",
+   "options": [
     {
-      "id": "MAC2241_CALC1",
-      "label": "Calculus I",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2241"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2311"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2281"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
-      "notes": "USF MAC 2241 (Life Sciences Calculus I) is 3 cr; MAC 2311 and MAC 2281 are 4 cr (MAC 2241 and MAC 2311 match data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists MAC 2233 (3 cr), MAC 2253 (3 cr), and MAC 1281 (4 cr), while https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx specifies MAC x241, MAC x311, or MAC x281."
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2241"
+      }
+     ]
     },
     {
-      "id": "BSC2010",
-      "label": "Biology I with Lab",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "BSC",
-              "num": "2010"
-            },
-            {
-              "prefix": "BSC",
-              "num": "2010L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "BSC",
-              "num": "2010C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "BSC",
-              "num": "1010C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "BSC",
-              "num": "1010"
-            },
-            {
-              "prefix": "BSC",
-              "num": "1010L"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 4,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
-      "notes": "USF native courses BSC 2010 (3 cr) + BSC 2010L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists BSC 1010C (4 cr), whereas data/equivalency/usf/*.jsonl lists BSC 1010C, BSC 2010C, BSC 1010, and BSC 1010L with credits=0."
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2311"
+      }
+     ]
     },
     {
-      "id": "BSC2011",
-      "label": "Biology II with Lab",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "BSC",
-              "num": "2011"
-            },
-            {
-              "prefix": "BSC",
-              "num": "2011L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "BSC",
-              "num": "2011C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "BSC",
-              "num": "1011C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "BSC",
-              "num": "1011"
-            },
-            {
-              "prefix": "BSC",
-              "num": "1011L"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 4,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
-      "notes": "USF native courses BSC 2011 (3 cr) + BSC 2011L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists BSC 1011C (4 cr), whereas data/equivalency/usf/*.jsonl lists BSC 1011C, BSC 2011C, BSC 1011, and BSC 1011L with credits=0."
-    },
-    {
-      "id": "CHM2045",
-      "label": "General Chemistry I with Lab",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "2045"
-            },
-            {
-              "prefix": "CHM",
-              "num": "2045L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "2045C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "1045C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "1045"
-            },
-            {
-              "prefix": "CHM",
-              "num": "1045L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "1040"
-            },
-            {
-              "prefix": "CHM",
-              "num": "1041"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 4,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
-      "notes": "USF native courses CHM 2045 (3 cr) + CHM 2045L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists CHM 2045C (4 cr) and CHM 1040 + CHM 1041 (4 + 4 cr), whereas data/equivalency/usf/*.jsonl lists CHM 2045C, CHM 1045C, and CHM 1045 with credits=0."
-    },
-    {
-      "id": "CHM2046",
-      "label": "General Chemistry II with Lab",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "2046"
-            },
-            {
-              "prefix": "CHM",
-              "num": "2046L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "2046C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "1046C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "1046"
-            },
-            {
-              "prefix": "CHM",
-              "num": "1046L"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 4,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
-      "notes": "USF native courses CHM 2046 (3 cr) + CHM 2046L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists CHM 2046C (4 cr), whereas data/equivalency/usf/*.jsonl lists CHM 2046C, CHM 1046C, CHM 1046, and CHM 1046L with credits=0."
-    },
-    {
-      "id": "BIO_STAT_CALC2",
-      "label": "Statistics or Calculus II (State Common Prerequisite)",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "STA",
-              "num": "2023"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2242"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2312"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2282"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "STA",
-              "num": "3024"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "STA",
-              "num": "4321"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2234"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
-      "notes": "CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) lists STA 2023 (3 cr), STA 3024 (3 cr), STA 4321 (3 cr), MAC 2234 (3 cr), MAC 2312 (4 cr), or MAC 2282 (4 cr); https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx also lists MAC 2242 (3 cr). For transfer admission only (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx), Organic Chemistry I (CHM 2210) or Physics I (PHY 2053 or PHY 2048) may serve as the 6th admission prerequisite instead of Statistics/Calculus II."
-    },
-    {
-      "id": "BIO_ORG_OR_PHY_SEQ",
-      "label": "Organic Chemistry I & II with Labs or Physics I & II with Labs",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "2210"
-            },
-            {
-              "prefix": "CHM",
-              "num": "2210L"
-            },
-            {
-              "prefix": "CHM",
-              "num": "2211"
-            },
-            {
-              "prefix": "CHM",
-              "num": "2211L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CHM",
-              "num": "2210C"
-            },
-            {
-              "prefix": "CHM",
-              "num": "2211C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2053"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2053L"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2054"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2054L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2053C"
-            },
-            {
-              "prefix": "PHY",
-              "num": "1054C"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2048"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2048L"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2049"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2049L"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "PHY",
-              "num": "2048C"
-            },
-            {
-              "prefix": "PHY",
-              "num": "2049C"
-            }
-          ]
-        }
-      ],
-      "min_grade": null,
-      "credits": 8,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
-      "notes": "State-mandated common prerequisite sequence in CPM (https://cpm.flvc.org/programs/year/2026/3459/10247): 8 cr for Physics sequences (PHY 2053/L + 2054/L or PHY 2048/L + 2049/L; 3+1+3+1) or 10 cr for Organic Chemistry sequence (CHM 2210/L + 2211/L; 3+2+3+2). https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/biology_26_27_fuse.pdf recommends CHM x210/L + CHM x211/L before transfer and PHY 2053/L + PHY 2054/L at USF. CHM 2210C, CHM 2211C, PHY 2053C, PHY 2048C, and PHY 2049C appear in data/equivalency/usf/*.jsonl with credits=0. For transfer admission (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx), only one course (CHM 2210, PHY 2053, or PHY 2048) with grade C is needed if Statistics/Calculus II is not used as the 6th admission prerequisite; catalog allows C- for non-admission progression."
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2281"
+      }
+     ]
     }
-  ]
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "notes": "USF MAC 2241 (Life Sciences Calculus I) is 3 cr; MAC 2311 and MAC 2281 are 4 cr (MAC 2241 and MAC 2311 match data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists MAC 2233 (3 cr), MAC 2253 (3 cr), and MAC 1281 (4 cr), while https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx specifies MAC x241, MAC x311, or MAC x281."
+  },
+  {
+   "id": "BSC2010",
+   "label": "Biology I with Lab",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "BSC",
+       "num": "2010"
+      },
+      {
+       "prefix": "BSC",
+       "num": "2010L"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "BSC",
+       "num": "2010C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "BSC",
+       "num": "1010C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "BSC",
+       "num": "1010"
+      },
+      {
+       "prefix": "BSC",
+       "num": "1010L"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 4,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+   "notes": "USF native courses BSC 2010 (3 cr) + BSC 2010L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists BSC 1010C (4 cr), whereas data/equivalency/usf/*.jsonl lists BSC 1010C, BSC 2010C, BSC 1010, and BSC 1010L with credits=0."
+  },
+  {
+   "id": "BSC2011",
+   "label": "Biology II with Lab",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "BSC",
+       "num": "2011"
+      },
+      {
+       "prefix": "BSC",
+       "num": "2011L"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "BSC",
+       "num": "2011C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "BSC",
+       "num": "1011C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "BSC",
+       "num": "1011"
+      },
+      {
+       "prefix": "BSC",
+       "num": "1011L"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 4,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+   "notes": "USF native courses BSC 2011 (3 cr) + BSC 2011L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists BSC 1011C (4 cr), whereas data/equivalency/usf/*.jsonl lists BSC 1011C, BSC 2011C, BSC 1011, and BSC 1011L with credits=0."
+  },
+  {
+   "id": "CHM2045",
+   "label": "General Chemistry I with Lab",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "2045"
+      },
+      {
+       "prefix": "CHM",
+       "num": "2045L"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "2045C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "1045C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "1045"
+      },
+      {
+       "prefix": "CHM",
+       "num": "1045L"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "1040"
+      },
+      {
+       "prefix": "CHM",
+       "num": "1041"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 4,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+   "notes": "USF native courses CHM 2045 (3 cr) + CHM 2045L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists CHM 2045C (4 cr) and CHM 1040 + CHM 1041 (4 + 4 cr), whereas data/equivalency/usf/*.jsonl lists CHM 2045C, CHM 1045C, and CHM 1045 with credits=0."
+  },
+  {
+   "id": "CHM2046",
+   "label": "General Chemistry II with Lab",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "2046"
+      },
+      {
+       "prefix": "CHM",
+       "num": "2046L"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "2046C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "1046C"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "1046"
+      },
+      {
+       "prefix": "CHM",
+       "num": "1046L"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 4,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+   "notes": "USF native courses CHM 2046 (3 cr) + CHM 2046L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) also lists CHM 2046C (4 cr), whereas data/equivalency/usf/*.jsonl lists CHM 2046C, CHM 1046C, CHM 1046, and CHM 1046L with credits=0."
+  },
+  {
+   "id": "BIO_STAT_CALC2",
+   "label": "Organic Chemistry I, Physics I, Calculus II, or Statistics",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "CHM",
+       "num": "2210"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "PHY",
+       "num": "2053"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "PHY",
+       "num": "2048"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2242"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2312"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2282"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "STA",
+       "num": "2023"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+   "notes": "USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) lists ONE sixth prerequisite: 'Organic Chemistry I, Physics I, Calculus II, or Statistics (CHM x210, PHY x053, PHY x048, MAC x242, MAC x312, MAC x282, or STA x023)'. An earlier version also required a separate organic/physics sequence taken from the FloridaShines CPM; the USF page does not, so it was removed."
+  }
+ ]
 }

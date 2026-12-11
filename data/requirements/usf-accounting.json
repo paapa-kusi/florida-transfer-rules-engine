@@ -1,293 +1,277 @@
 {
-  "schema": 1,
-  "destination": "usf",
-  "program": "accounting",
-  "label": "Accountancy and Analytics, B.S.",
-  "college": "Muma College of Business",
-  "catalog_year": "2026-2027",
-  "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
-  "observed_on": "2026-12-11",
-  "min_gpa": 2.65,
-  "notes": [
-    "Upper-Level (60+ credits) transfer only as of Fall 2026; Muma College of Business does not accept lower- or mid-level transfer students (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx).",
-    "Minimum 2.65 GPA across all 7 required prerequisites, minimum C grade in each prerequisite (C- is not sufficient), and minimum 2.00 cumulative GPA.",
-    "Cross-checked with FloridaShines 2026-27 Common Prerequisites Manual (https://cpm.flvc.org/programs/year/2026/3631/10779, CIP 52.0301, Accounting B.S.) and USF 2026-2027 FUSE Graduation Path (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/accounting_26_27_fuse.pdf).",
-    "USF 2026-2027 Undergraduate Catalog index (https://catalog.usf.edu/index.php?catoid=25) lists the program as Accountancy and Analytics, B.S.; individual catalog content pages are behind AWS WAF challenge for automated clients, so catalog details were cross-checked via public search index and USF's open FUSE/transfer pages."
-  ],
-  "requirements": [
+ "schema": 1,
+ "destination": "usf",
+ "program": "accounting",
+ "label": "Accountancy and Analytics, B.S.",
+ "college": "Muma College of Business",
+ "catalog_year": "2026-2027",
+ "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+ "observed_on": "2026-12-11",
+ "min_gpa": 2.65,
+ "notes": [
+  "Upper-Level (60+ credits) transfer only as of Fall 2026; Muma College of Business does not accept lower- or mid-level transfer students (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx).",
+  "Minimum 2.65 GPA across all 7 required prerequisites, minimum C grade in each prerequisite (C- is not sufficient), and minimum 2.00 cumulative GPA.",
+  "Cross-checked with FloridaShines 2026-27 Common Prerequisites Manual (https://cpm.flvc.org/programs/year/2026/3631/10779, CIP 52.0301, Accounting B.S.) and USF 2026-2027 FUSE Graduation Path (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/accounting_26_27_fuse.pdf).",
+  "USF 2026-2027 Undergraduate Catalog index (https://catalog.usf.edu/index.php?catoid=25) lists the program as Accountancy and Analytics, B.S.; individual catalog content pages are behind AWS WAF challenge for automated clients, so catalog details were cross-checked via public search index and USF's open FUSE/transfer pages."
+ ],
+ "requirements": [
+  {
+   "id": "ACG2021",
+   "label": "Financial Accounting",
+   "options": [
     {
-      "id": "ACG2021",
-      "label": "Financial Accounting",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "ACG",
-              "num": "2021"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "ACG",
-              "num": "2022"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "ACG",
-              "num": "2001"
-            },
-            {
-              "prefix": "ACG",
-              "num": "2011"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
-      "notes": "USF native course is ACG 2021 (3 cr; matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also accepts SCNS equivalents ACG x022 or ACG x001 + ACG x011; data/equivalency/usf/*.jsonl lists ACG 2011 with credits=0 (transfer placeholder)."
+     "courses": [
+      {
+       "prefix": "ACG",
+       "num": "2021"
+      }
+     ]
     },
     {
-      "id": "ACG2071",
-      "label": "Managerial Accounting",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "ACG",
-              "num": "2071"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "ACG",
-              "num": "2301"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
-      "notes": "USF native course is ACG 2071 (3 cr; matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also lists SCNS alternative ACG x301."
+     "courses": [
+      {
+       "prefix": "ACG",
+       "num": "2022"
+      }
+     ]
     },
     {
-      "id": "CGS2100",
-      "label": "Computers in Business",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "2100"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "1100"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "2060"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "ISM",
-              "num": "2411"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "1000"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "1570"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "2530"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "2570"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "2531"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "CGS",
-              "num": "2000"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAN",
-              "num": "2812"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
-      "notes": "USF native course is CGS 2100 (3 cr; matches data/equivalency/usf/*.jsonl); USF catalog also lists ISM 2411 (3 cr) and CGS 2060 (3 cr). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also accepts SCNS equivalents CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812. In data/equivalency/usf/*.jsonl, CGS 1000, CGS 1100, and CGS 1570 appear with credits=0."
-    },
-    {
-      "id": "MAC2233",
-      "label": "Calculus for Business",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2233"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2230"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2281"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "MAC",
-              "num": "2311"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
-      "notes": "USF native course MAC 2233 is 3 cr (matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also accepts MAC 2230, MAC x281 (4 cr), or MAC x311 (4 cr)."
-    },
-    {
-      "id": "ECO2023",
-      "label": "Principles of Microeconomics",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "ECO",
-              "num": "2023"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
-      "notes": "USF native course ECO 2023 is 3 cr (matches data/equivalency/usf/*.jsonl)."
-    },
-    {
-      "id": "ECO2013",
-      "label": "Principles of Macroeconomics",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "ECO",
-              "num": "2013"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
-      "notes": "USF native course ECO 2013 is 3 cr (matches data/equivalency/usf/*.jsonl)."
-    },
-    {
-      "id": "STA2023",
-      "label": "Introductory Statistics",
-      "options": [
-        {
-          "courses": [
-            {
-              "prefix": "STA",
-              "num": "2023"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "QMB",
-              "num": "2100"
-            }
-          ]
-        },
-        {
-          "courses": [
-            {
-              "prefix": "STA",
-              "num": "2122"
-            }
-          ]
-        }
-      ],
-      "min_grade": "C",
-      "credits": 3,
-      "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
-      "notes": "USF native courses STA 2023, QMB 2100, and STA 2122 are 3 cr each (all match data/equivalency/usf/*.jsonl). All three are accepted on https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx; FUSE plan (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/accounting_26_27_fuse.pdf) recommends STA 2023."
+     "courses": [
+      {
+       "prefix": "ACG",
+       "num": "2001"
+      },
+      {
+       "prefix": "ACG",
+       "num": "2011"
+      }
+     ]
     }
-  ]
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+   "notes": "USF native course is ACG 2021 (3 cr; matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also accepts SCNS equivalents ACG x022 or ACG x001 + ACG x011; data/equivalency/usf/*.jsonl lists ACG 2011 with credits=0 (transfer placeholder)."
+  },
+  {
+   "id": "ACG2071",
+   "label": "Managerial Accounting",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "ACG",
+       "num": "2071"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "ACG",
+       "num": "2301"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+   "notes": "USF native course is ACG 2071 (3 cr; matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also lists SCNS alternative ACG x301."
+  },
+  {
+   "id": "CGS2100",
+   "label": "Computers in Business",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "CGS",
+       "num": "2100"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CGS",
+       "num": "1100"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CGS",
+       "num": "1000"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CGS",
+       "num": "1570"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CGS",
+       "num": "2530"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CGS",
+       "num": "2570"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CGS",
+       "num": "2531"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "CGS",
+       "num": "2000"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAN",
+       "num": "2812"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+   "notes": "USF selective-major page 'Computers in Business': CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812. CGS 2060 and ISM 2411 (from the FloridaShines CPM) are not on the USF page and were removed."
+  },
+  {
+   "id": "MAC2233",
+   "label": "Calculus for Business",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2233"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2230"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2281"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "MAC",
+       "num": "2311"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+   "notes": "USF native course MAC 2233 is 3 cr (matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also accepts MAC 2230, MAC x281 (4 cr), or MAC x311 (4 cr)."
+  },
+  {
+   "id": "ECO2023",
+   "label": "Principles of Microeconomics",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "ECO",
+       "num": "2023"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+   "notes": "USF native course ECO 2023 is 3 cr (matches data/equivalency/usf/*.jsonl)."
+  },
+  {
+   "id": "ECO2013",
+   "label": "Principles of Macroeconomics",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "ECO",
+       "num": "2013"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+   "notes": "USF native course ECO 2013 is 3 cr (matches data/equivalency/usf/*.jsonl)."
+  },
+  {
+   "id": "STA2023",
+   "label": "Introductory Statistics",
+   "options": [
+    {
+     "courses": [
+      {
+       "prefix": "STA",
+       "num": "2023"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "QMB",
+       "num": "2100"
+      }
+     ]
+    },
+    {
+     "courses": [
+      {
+       "prefix": "STA",
+       "num": "2122"
+      }
+     ]
+    }
+   ],
+   "min_grade": "C",
+   "credits": 3,
+   "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+   "notes": "USF native courses STA 2023, QMB 2100, and STA 2122 are 3 cr each (all match data/equivalency/usf/*.jsonl). All three are accepted on https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx; FUSE plan (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/accounting_26_27_fuse.pdf) recommends STA 2023."
+  }
+ ]
 }

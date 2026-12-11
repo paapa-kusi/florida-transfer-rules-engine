@@ -23,6 +23,11 @@ const data = { manifest: ctx.TPA_MANIFEST, pairs: ctx.TPA.pairs, reqs: ctx.TPA.r
 const AFFIRM = new Set(['equivalent', 'elective_only', 'bundle_complete', 'credit_gap', 'in_progress', 'program_status', 'bundle_partial']);
 const same = (a, b) => JSON.stringify([...(a || [])].sort()) === JSON.stringify([...(b || [])].sort());
 
+// Requirement keys that the first-generation gold (questions.json, holdout-questions.json) scored but that were later REMOVED because
+// the official USF selective-major page does not list them (CPM/FUSE extras: Physics II for CS, a second organic/physics sequence for
+// Biology). Those gold entries are skipped, not rewritten; holdout2 gold follows the official page.
+const RETIRED = new Set(['usf/computer-science/PHY2049', 'usf/biology/BIO_ORG_OR_PHY_SEQ']);
+
 function exact(exp, got) {
   if (exp.disposition === 'abstain') return got.disposition === 'abstain';
   if (got.disposition !== exp.disposition) return false;
@@ -31,7 +36,7 @@ function exact(exp, got) {
   if (exp.disposition === 'credit_gap' && exp.credit_delta != null && exp.credit_delta !== got.credit_delta) return false;
   if (exp.disposition === 'program_status') {
     const want = exp.requirements || {};
-    return Object.entries(want).every(([k, v]) => (got.requirements || {})[k] === v);
+    return Object.entries(want).every(([k, v]) => RETIRED.has(`${got.destination}/${got.program}/${k}`) || (got.requirements || {})[k] === v);
   }
   return true;
 }
