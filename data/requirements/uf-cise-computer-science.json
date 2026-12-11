@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "destination": "uf",
+  "program": "cise-computer-science",
+  "label": "Computer Science (BS, CISE - Herbert Wertheim College of Engineering)",
+  "college": "Herbert Wertheim College of Engineering",
+  "catalog_year": "2026-2027",
+  "source_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+  "observed_on": "2026-12-11",
+  "min_gpa": 2.5,
+  "notes": [
+    "min_gpa is the published 'Combined Critical Tracking GPA of 2.5 throughout the completion of all six tracking courses'; labs are required but not computed in the critical-tracking GPA.",
+    "At application: 3 of the 6 critical-tracking courses with C or better, and PHY 2048 & PHY 2048L must be one of them. By matriculation: 5 of the 6 with C or better; PHY 2048, PHY 2048L, PHY 2049 and PHY 2049L must be completed prior to matriculation.",
+    "No more than two tracking courses can be repeated, no more than two attempts; a first attempt below C is excluded from the tracking GPA if C or better is earned on the second attempt; a W counts as an unsuccessful attempt.",
+    "COP 3502C is typically taken after matriculating at UF; per CISE, 'State College CS coursework will not meet requirements.'",
+    "Remaining critical-tracking courses must be completed in the first term at UF; finishing all six before enrolling is 'HIGHLY recommended'. Also must meet UF transfer minimums (https://admissions.ufl.edu/apply/transfer/eligibility). Quarter-system credit shortfalls must be made up (e.g. Calculus I must be 4.0 credits).",
+    "Equivalents: CISE lists each course 'or equiv.' but publishes no per-college table. UF catalog: 'Equivalent critical-tracking courses as determined by the State of Florida Common Course Prerequisites may be used for transfer students' (https://catalog.ufl.edu/UGRD/colleges-schools/UGENG/CPS_BSCS/#criticaltrackingtextcontainer), and courses from Florida public colleges with the same prefix and last three digits are considered equivalent (https://catalog.ufl.edu/UGRD/admission/). No per-college rows written (see report)."
+  ],
+  "requirements": [
+    {
+      "id": "MAC2311",
+      "label": "Calculus and Analytical Geometry I",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2311"
+            }
+          ]
+        }
+      ],
+      "min_grade": "C",
+      "source_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+      "notes": "4 credits per CISE page."
+    },
+    {
+      "id": "MAC2312",
+      "label": "Calculus and Analytical Geometry II",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2312"
+            }
+          ]
+        }
+      ],
+      "min_grade": "C",
+      "source_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+      "notes": "4 credits per CISE page."
+    },
+    {
+      "id": "MAC2313",
+      "label": "Calculus and Analytical Geometry III",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2313"
+            }
+          ]
+        }
+      ],
+      "min_grade": "C",
+      "source_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+      "notes": "4 credits per CISE page."
+    },
+    {
+      "id": "PHY2048",
+      "label": "Physics with Calculus I + lab",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "PHY",
+              "num": "2048"
+            },
+            {
+              "prefix": "PHY",
+              "num": "2048L"
+            }
+          ]
+        }
+      ],
+      "min_grade": "C",
+      "source_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+      "notes": "Lecture 3 credits + lab 1 credit. Must be among the 3 courses completed at application; must be completed before matriculation. Lab not counted in tracking GPA.",
+      "credits": 4
+    },
+    {
+      "id": "PHY2049",
+      "label": "Physics with Calculus II + lab",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "PHY",
+              "num": "2049"
+            },
+            {
+              "prefix": "PHY",
+              "num": "2049L"
+            }
+          ]
+        }
+      ],
+      "min_grade": "C",
+      "source_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+      "notes": "Lecture 3 credits + lab 1 credit. Must be completed before matriculation. Lab not counted in tracking GPA.",
+      "credits": 4
+    },
+    {
+      "id": "COP3502C",
+      "label": "Programming Fundamentals 1",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "COP",
+              "num": "3502C"
+            }
+          ]
+        }
+      ],
+      "min_grade": "C",
+      "source_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+      "notes": "CISE: typically taken after matriculating at UF; State College CS coursework will not meet requirements. The 5-of-6 by matriculation rule lets this be the one outstanding course."
+    }
+  ]
+}

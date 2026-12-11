@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "destination": "uf",
+  "program": "clas-computer-science",
+  "label": "Computer Science (BS, College of Liberal Arts and Sciences)",
+  "college": "College of Liberal Arts and Sciences",
+  "catalog_year": "2026-2027",
+  "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+  "observed_on": "2026-12-11",
+  "min_gpa": 3.0,
+  "notes": [
+    "Criteria are UF CLAS 'minimum competitive criteria' (select the major on the page); meeting them does not guarantee admission (holistic, space-available review).",
+    "min_gpa: 'Must typically have a minimum 3.0 GPA on all attempts of these courses to be competitive.' Also typically a minimum 3.0 overall GPA. Most competitive applicants have B's or better on first attempts.",
+    "PHY 2054 w/ lab (or PHY 2049 w/ lab) is newly required pre-transfer from the Fall 2026 class; Fall 2026 is a flexible transition term; from the Spring 2027 application term it must be completed before transfer.",
+    "Per-course minimum grade not published on the CLAS criteria page (min_grade null).",
+    "UF catalog critical tracking (https://catalog.ufl.edu/UGRD/colleges-schools/UGLAS/CSC_BS/#criticaltrackingtextcontainer) later requires COP 3502C or COP 3504C, COP 3503C, COT 3100, COP 3530 at UF and a 2.5 critical-tracking GPA; 'Equivalent critical-tracking courses as determined by the State of Florida Common Course Prerequisites may be used for transfer students.'",
+    "No UF-published per-college equivalency table for this major; no per-college rows written."
+  ],
+  "requirements": [
+    {
+      "id": "MAC2311",
+      "label": "Analytic Geometry and Calculus 1",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2311"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": null
+    },
+    {
+      "id": "MAC2312",
+      "label": "Analytic Geometry and Calculus 2",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2312"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": null
+    },
+    {
+      "id": "MAC2313",
+      "label": "Analytic Geometry and Calculus 3",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2313"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": null
+    },
+    {
+      "id": "PHY2053",
+      "label": "Physics 1 with lab (or Physics with Calculus 1 with lab)",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "PHY",
+              "num": "2053"
+            },
+            {
+              "prefix": "PHY",
+              "num": "2053L"
+            }
+          ]
+        },
+        {
+          "courses": [
+            {
+              "prefix": "PHY",
+              "num": "2048"
+            },
+            {
+              "prefix": "PHY",
+              "num": "2048L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "Published as 'PHY 2053 w/ lab (or 2048 w/ lab)'. UF credits: PHY 2053 4 + PHY 2053L 1; PHY 2048 3 + PHY 2048L 1 (credits differ by option, so not set)."
+    },
+    {
+      "id": "PHY2054",
+      "label": "Physics 2 with lab (or Physics with Calculus 2 with lab)",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "PHY",
+              "num": "2054"
+            },
+            {
+              "prefix": "PHY",
+              "num": "2054L"
+            }
+          ]
+        },
+        {
+          "courses": [
+            {
+              "prefix": "PHY",
+              "num": "2049"
+            },
+            {
+              "prefix": "PHY",
+              "num": "2049L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "Published as 'PHY2054 w/ lab (or 2049 w/ lab)'. Required pre-transfer starting Spring 2027 application term (Fall 2026 transition). UF credits: PHY 2054 4 + L 1; PHY 2049 3 + L 1."
+    }
+  ]
+}

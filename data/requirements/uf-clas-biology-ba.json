@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "destination": "uf",
+  "program": "clas-biology-ba",
+  "label": "Biology (BA, College of Liberal Arts and Sciences)",
+  "college": "College of Liberal Arts and Sciences",
+  "catalog_year": "2026-2027",
+  "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+  "observed_on": "2026-12-11",
+  "min_gpa": 2.5,
+  "notes": [
+    "Criteria are UF CLAS 'minimum competitive criteria' (select the major on the page); meeting them does not guarantee admission (holistic, space-available review).",
+    "min_gpa: 'Must typically have a minimum 2.5 average on all attempts of these courses.' Also typically a minimum 2.5 overall GPA.",
+    "CLAS: the BA 'is not meant for biology majors seeking admission into professional medical schools.'",
+    "Per-course minimum grade not published on the CLAS criteria page (min_grade null).",
+    "UF catalog critical tracking: https://catalog.ufl.edu/UGRD/colleges-schools/UGLAS/BIO_BA_BS/BIO_BA/#criticaltrackingtextcontainer (2.5 critical-tracking GPA by semester 4).",
+    "No UF-published per-college equivalency table for this major; no per-college rows written."
+  ],
+  "requirements": [
+    {
+      "id": "MAC1147",
+      "label": "Algebra and Trigonometry (or MAC 1140 + MAC 1114, or higher MAC course)",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "1147"
+            }
+          ]
+        },
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "1140"
+            },
+            {
+              "prefix": "MAC",
+              "num": "1114"
+            }
+          ]
+        },
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2311"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "Published as 'MAC 1147 (or MAC 1140 and MAC 1114) or higher MAC course'. The MAC 2311 option is NOT listed by name; it is included as one example of a 'higher MAC course'. Other higher MAC courses also qualify but are not enumerated by UF and are not encoded."
+    },
+    {
+      "id": "CHM-SEQ",
+      "label": "Chemistry sequence: CHM 1030 + CHM 1031, or CHM 2045/2045L + CHM 2046/2046L",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "CHM",
+              "num": "1030"
+            },
+            {
+              "prefix": "CHM",
+              "num": "1031"
+            }
+          ]
+        },
+        {
+          "courses": [
+            {
+              "prefix": "CHM",
+              "num": "2045"
+            },
+            {
+              "prefix": "CHM",
+              "num": "2045L"
+            },
+            {
+              "prefix": "CHM",
+              "num": "2046"
+            },
+            {
+              "prefix": "CHM",
+              "num": "2046L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "UF credits: CHM 1030 3 + CHM 1031 3 = 6; CHM 2045 3 + 2045L 1 + CHM 2046 3 + 2046L 1 = 8 (credits differ by option, so not set)."
+    },
+    {
+      "id": "BSC2010",
+      "label": "Integrated Principles of Biology 1 with lab",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "BSC",
+              "num": "2010"
+            },
+            {
+              "prefix": "BSC",
+              "num": "2010L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "UF: BSC 2010 3 credits + BSC 2010L 1 credit.",
+      "credits": 4
+    },
+    {
+      "id": "BSC2011",
+      "label": "Integrated Principles of Biology 2 with lab",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "BSC",
+              "num": "2011"
+            },
+            {
+              "prefix": "BSC",
+              "num": "2011L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "UF: BSC 2011 3 credits + BSC 2011L 1 credit.",
+      "credits": 4
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Florida Transfer Pathway Auditor</title>
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/manifest.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to your audit</a>
+  <header class="bar wrap">
+    <strong class="wordmark"><img src="brand/logo.svg" width="32" height="32" alt=""><span>Florida Transfer <b>Pathway</b></span></strong>
+    <span class="scope-note">Planning aid. Each university decides your credit and admission.</span>
+  </header>
+  <main class="wrap" id="main">
+    <h1>Will your courses count? <em>Check in seconds.</em></h1>
+    <noscript><p class="panel">This audit runs in your browser and needs JavaScript.</p></noscript>
+    <section class="panel" aria-labelledby="plan-h">
+      <h2 id="plan-h">Your transfer plan</h2>
+      <p class="presets-row"><span id="presets-label">Real examples:</span> <span id="presets" role="group" aria-labelledby="presets-label"></span></p>
+      <div class="fields">
+        <label>Transferring from <select id="origin"></select></label>
+        <label>Transferring to <select id="destination"></select></label>
+        <label>Major <select id="program"></select></label>
+      </div>
+      <div class="add">
+        <label for="course-input">Add a course you took or are taking (1&ndash;8)</label>
+        <div class="add-row">
+          <input id="course-input" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" placeholder="e.g. ACG 2021" maxlength="12">
+          <button type="button" id="add-btn">Add</button>
+        </div>
+        <ul id="suggest" role="listbox" aria-label="Matching courses" hidden></ul>
+        <p id="add-msg" class="note" role="status"></p>
+      </div>
+      <ul id="chips" class="chips" aria-label="Your courses"></ul>
+    </section>
+    <section id="results" tabindex="-1" aria-live="polite" aria-label="Your audit"></section>
+    <footer class="foot"><p id="foot"></p></footer>
+  </main>
+</body>
+</html>

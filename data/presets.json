@@ -1,0 +1,59 @@
+[
+ {
+  "label": "FSCJ → UF Finance",
+  "origin": "fscj",
+  "destination": "uf",
+  "program": "warrington-business",
+  "courses": [
+   "ACG2021",
+   "ECO2013",
+   "STA2023"
+  ]
+ },
+ {
+  "label": "Santa Fe → UF CS",
+  "origin": "santa-fe",
+  "destination": "uf",
+  "program": "cise-computer-science",
+  "courses": [
+   "MAC2311",
+   "MAC2312",
+   "PHY2048",
+   "PHY2048L"
+  ]
+ },
+ {
+  "label": "Broward → UF Accounting",
+  "origin": "broward",
+  "destination": "uf",
+  "program": "warrington-business",
+  "courses": [
+   "ACG2001",
+   "ECO2013"
+  ]
+ },
+ {
+  "label": "Valencia → USF Accounting",
+  "origin": "valencia",
+  "destination": "usf",
+  "program": "accounting",
+  "courses": [
+   "ACG2021",
+   "ACG2071",
+   "ECO2013",
+   "ECO2023"
+  ]
+ },
+ {
+  "label": "Miami Dade → USF CS",
+  "origin": "miami-dade",
+  "destination": "usf",
+  "program": "computer-science",
+  "courses": [
+   "MAC2311",
+   "MAC2312",
+   "PHY2048",
+   "PHY2048L"
+  ]
+ }
+]

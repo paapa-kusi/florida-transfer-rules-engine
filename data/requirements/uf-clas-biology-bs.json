@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "destination": "uf",
+  "program": "clas-biology-bs",
+  "label": "Biology (BS, College of Liberal Arts and Sciences)",
+  "college": "College of Liberal Arts and Sciences",
+  "catalog_year": "2026-2027",
+  "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+  "observed_on": "2026-12-11",
+  "min_gpa": 3.3,
+  "notes": [
+    "Criteria are UF CLAS 'minimum competitive criteria' (select the major on the page); meeting them does not guarantee admission (holistic, space-available review).",
+    "min_gpa: 'Must typically have a minimum 3.3 average on all attempts of these courses.' Also typically a minimum 3.0 overall GPA; most competitive applicants have B's or better on first attempts.",
+    "MAC 2311 is newly required pre-transfer from the Fall 2026 class (previously MAC 2233 before transfer then MAC 2311 at UF); Fall 2026 is a flexible transition term; from the Spring 2027 application term MAC 2311 must be completed before transfer.",
+    "Per-course minimum grade not published on the CLAS criteria page (min_grade null).",
+    "UF catalog BS specializations (Integrative: https://catalog.ufl.edu/UGRD/colleges-schools/UGLAS/BIO_BA_BS/BIO_BS03/#criticaltrackingtextcontainer ; Preprofessional: https://catalog.ufl.edu/UGRD/colleges-schools/UGLAS/BIO_BA_BS/BIO_BS04/#criticaltrackingtextcontainer) also require CHM 2210 by semester 5 and a 2.5 (Integrative) or 2.8 (Preprofessional) critical-tracking GPA; equivalent courses per the State of Florida Common Course Prerequisites may be used by transfer students.",
+    "No UF-published per-college equivalency table for this major; no per-college rows written."
+  ],
+  "requirements": [
+    {
+      "id": "MAC2311",
+      "label": "Analytic Geometry and Calculus 1",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2311"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": null
+    },
+    {
+      "id": "CHM2045",
+      "label": "General Chemistry 1 with lab",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "CHM",
+              "num": "2045"
+            },
+            {
+              "prefix": "CHM",
+              "num": "2045L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "UF: CHM 2045 3 credits + CHM 2045L 1 credit.",
+      "credits": 4
+    },
+    {
+      "id": "CHM2046",
+      "label": "General Chemistry 2 with lab",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "CHM",
+              "num": "2046"
+            },
+            {
+              "prefix": "CHM",
+              "num": "2046L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "UF: CHM 2046 3 credits + CHM 2046L 1 credit.",
+      "credits": 4
+    },
+    {
+      "id": "BSC2010",
+      "label": "Integrated Principles of Biology 1 with lab",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "BSC",
+              "num": "2010"
+            },
+            {
+              "prefix": "BSC",
+              "num": "2010L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "UF: BSC 2010 3 credits + BSC 2010L 1 credit.",
+      "credits": 4
+    },
+    {
+      "id": "BSC2011",
+      "label": "Integrated Principles of Biology 2 with lab",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "BSC",
+              "num": "2011"
+            },
+            {
+              "prefix": "BSC",
+              "num": "2011L"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+      "notes": "UF: BSC 2011 3 credits + BSC 2011L 1 credit.",
+      "credits": 4
+    }
+  ]
+}

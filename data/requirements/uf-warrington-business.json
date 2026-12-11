@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "destination": "uf",
+  "program": "warrington-business",
+  "label": "Business Administration (BSBA Finance / Information Systems / Management / Marketing; BABA General Studies)",
+  "college": "Warrington College of Business",
+  "catalog_year": "2026-2027",
+  "source_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/#h-3-complete-your-prerequisite-courses-baba-and-bsba",
+  "observed_on": "2026-12-11",
+  "min_gpa": 3.5,
+  "notes": [
+    "min_gpa is the published prerequisite GPA: 'Completion of all prerequisite courses with a minimum 3.5 GPA, including all course attempts' (prerequisite GPA averages all seven prerequisites, all attempts; test credit counts as passing but is not in the GPA).",
+    "Also published: minimum 3.0 GPA from each previously attended college-level institution; not more than one junior/senior-level business course completed; fewer than 90 transferable credit hours (excluding dual enrollment and AP/IB/AICE); meet all UF transfer requirements.",
+    "Florida state college students must earn the AA before attending UF (AA holders get articulation priority; admission still competitive).",
+    "BSBA (Finance, Information Systems, Management, Marketing): all seven prerequisites complete by end of spring (fall admission) / summer (spring admission). BABA General Studies: five of seven complete at application, including Financial Accounting and Calculus, remaining two in progress.",
+    "Finance: 'must earn a 3.0 or higher in all ACG courses'. MAC 2234 is NOT an admission prerequisite: recommended for competitive Finance applicants; Finance admits without it must take it in the first or second UF semester; non-Finance majors not required.",
+    "Accounting (BSAc) transfers follow separate junior transfer standards (https://warrington.ufl.edu/current-students/accounting/junior-transfer-standards/) - not encoded here.",
+    "Per-course minimum grades are not published on the admissions page (min_grade null). The UF catalog critical-tracking text for these majors says a course cannot be repeated once a C or better is earned (e.g. https://catalog.ufl.edu/UGRD/colleges-schools/UGBUS/MGT_BSBA/#criticaltrackingtextcontainer).",
+    "Florida public college/university equivalents: Warrington matrix in data/equivalency/uf/warrington.jsonl (https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/#equivalent-universal-tracking-courses). That matrix has 8 columns (incl. MAC 2234); only 7 are admission prerequisites."
+  ],
+  "requirements": [
+    {
+      "id": "ECO2013",
+      "label": "Principles of Macroeconomics",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "ECO",
+              "num": "2013"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/#h-3-complete-your-prerequisite-courses-baba-and-bsba",
+      "notes": null
+    },
+    {
+      "id": "ECO2023",
+      "label": "Principles of Microeconomics",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "ECO",
+              "num": "2023"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/#h-3-complete-your-prerequisite-courses-baba-and-bsba",
+      "notes": null
+    },
+    {
+      "id": "CGS2531",
+      "label": "Problem Solving Using Computers",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "CGS",
+              "num": "2531"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/#h-3-complete-your-prerequisite-courses-baba-and-bsba",
+      "notes": "Warrington: 'we do not accept test credit for the CGS2531 prerequisite.' (UF catalog critical tracking also lists ISM 3013 as an alternative for enrolled UF students; the transfer prerequisite table lists CGS 2531 only.)"
+    },
+    {
+      "id": "STA2023",
+      "label": "Introduction to Statistics",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "STA",
+              "num": "2023"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/#h-3-complete-your-prerequisite-courses-baba-and-bsba",
+      "notes": null
+    },
+    {
+      "id": "MAC2233",
+      "label": "Survey of Calculus 1 (or Analytic Geometry and Calculus 1)",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2233"
+            }
+          ]
+        },
+        {
+          "courses": [
+            {
+              "prefix": "MAC",
+              "num": "2311"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/#h-3-complete-your-prerequisite-courses-baba-and-bsba",
+      "notes": "Published as 'MAC 2233 OR MAC 2311'. BABA applicants must have Calculus completed at application."
+    },
+    {
+      "id": "ACG2021",
+      "label": "Introduction to Financial Accounting",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "ACG",
+              "num": "2021"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/#h-3-complete-your-prerequisite-courses-baba-and-bsba",
+      "notes": "Finance applicants: 3.0 or higher in all ACG courses. BABA applicants must have it completed at application."
+    },
+    {
+      "id": "ACG2071",
+      "label": "Introduction to Managerial Accounting",
+      "options": [
+        {
+          "courses": [
+            {
+              "prefix": "ACG",
+              "num": "2071"
+            }
+          ]
+        }
+      ],
+      "min_grade": null,
+      "source_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/#h-3-complete-your-prerequisite-courses-baba-and-bsba",
+      "notes": "Finance applicants: 3.0 or higher in all ACG courses."
+    }
+  ]
+}

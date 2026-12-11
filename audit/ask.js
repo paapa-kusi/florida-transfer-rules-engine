@@ -1,0 +1,222 @@
+/* Question router: free-text student question -> structured query -> deterministic engine -> locked disposition.
+ * No model call. Anything the data cannot answer (other colleges/universities/majors, admission odds, other catalog years,
+ * unknown courses) is an explicit abstention with a reason, never a guess.
+ *   data = { manifest, pairs, reqs }  (the shipped bundle)
+ */
+(function (root) {
+  'use strict';
+  const E = root.TPAEngine || (typeof require !== 'undefined' ? require('./engine.js') : null);
+
+  const SENDERS = {
+    'santa-fe': /\bsanta\s*fe\b|\bsfc\b/i,
+    fscj: /florida\s+state\s+college\s+(at\s+)?jacksonville|\bfscj\b/i,
+    broward: /\bbroward\b/i,
+    valencia: /\bvalencia\b/i,
+    'miami-dade': /\bmiami[\s-]*dade\b|\bmdc\b/i,
+  };
+  const DESTS = {
+    uf: /\bunivers[a-z]*\s+of\s+florida\b|\buf\b|\bgators?\b/i,
+    usf: /\bunivers[a-z]*\s+of\s+south\s+florida\b|\busf\b|\bbulls\b/i,
+  };
+  const OTHER = [
+    /\bucf\b|\buniversity\s+of\s+central\s+florida\b/i, /\bfsu\b|\bflorida\s+state\s+univ[a-z]*/i, /\bfiu\b|\bflorida\s+international\b/i,
+    /\bfau\b|\bflorida\s+atlantic\b/i, /\buwf\b|\bwest\s+florida\b/i, /\bunf\b|\bnorth\s+florida\b/i, /\bfgcu\b|\bgulf\s+coast\b/i,
+    /\bfamu\b/i, /\bnew\s+college\b/i, /\bpalm\s+beach\b/i, /\bhillsborough\b|\bhcc\b/i, /\bdaytona\b/i, /\bpasco\b/i, /\bpolk\b/i,
+    /\bseminole\s+state\b/i, /\beastern\s+florida\b/i, /\bcollege\s+of\s+central\s+florida\b/i, /\bsouth\s+florida\s+state\b/i,
+    /\bst\.?\s*petersburg\b/i, /\bindian\s+river\b/i, /\bpensacola\b/i, /\btallahassee\b/i, /\bnorthwest\s+florida\b/i,
+    /\bstate\s+college\s+of\s+florida\b/i, /\blake[\s-]*sumter\b/i, /\bchipola\b/i, /\bflorida\s+gateway\b/i,
+    /\bsouthwestern\b/i, /\bflorida\s+keys\b/i, /\bgeorgia\b|\btexas\b|\bohio\b|\bcalifornia\b|\bharvard\b|\bnew\s+york\b|\bpenn\b/i,
+    /\bmiami\b(?![\s-]*dade)|\buniversity\s+of\s+(?!florida|south florida)[a-z]+/i,
+  ];
+  const ADMISSION = /\badmi(t|ssion|ssions|tted)\b|\bget\s+in(to)?\b|\bacceptance|\baccept(ed)?\s+(me|into)|\bchances?\b|\bscholarship|\bfinancial\s+aid|\bgpa\s+(do|to)|\bwhat\s+gpa|\bguarantee|\btuition|\bapplication\s+deadline|\bdeadline/i;
+  const CATALOG_YEAR = /\b(20\d\d)\s*[-–\/]\s*(20)?(\d\d)\b|\b(20\d\d)\s+catalog|\bcatalog\s+year\s+(20\d\d)|\bcatalog\s+from\s+(20\d\d)/i;
+  const CURRENT_YEARS = new Set(['2026-27', '2026-2027', '2026/27']);
+  const INPROG = /\b(currently|in progress|in-progress|enrolled|taking|am taking|this (semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish)\b/i;
+  const CREDIT = /\bcredit[\s-]*hours?|\bhow many credits|\bcredits?\b.*\b(short|fewer|less|lose|lost|gap|full|count|four|4|three|3)\b|\bfull\s+credit|\bshort\b|\bshortfall|\bcredit\s+gap|\bfewer\s+credits|\bunits?\b/i;
+  const PROGRAMS = [
+    ['uf', 'cise-computer-science', /\bcise\b|computer\s+(and|&)\s+information|\bcomputer\s+science\b(?!.*\bclas\b)|\bcs\s+(major|degree)|\bcs\b(?!\w)/i],
+    ['uf', 'clas-computer-science', /\bclas\b.*\b(computer|cs)|\b(computer|cs)\b.*\bclas\b|liberal\s+arts.*computer/i],
+    ['uf', 'clas-biology-bs', /\bbiology\b.*\bb\.?s\b|\bb\.?s\b.*\bbiology\b/i],
+    ['uf', 'clas-biology-ba', /\bbiology\b.*\bb\.?a\b|\bb\.?a\b.*\bbiology\b/i],
+    ['uf', 'clas-biology-bs', /\bbiology\b/i],
+    ['uf', 'warrington-business', /\bwarrington\b|\bbusiness\b|\bbsba\b|\bbaba\b|\baccounting\b|\bfinance\b|\bmarketing\b|\bmanagement\b|\binformation\s+systems\b/i],
+  ];
+  const USF_PROGRAMS = [
+    ['accounting', /\baccount(ing|ancy)\b/i], ['finance', /\bfinance\b/i],
+    ['computer-science', /\bcomputer\s+science\b|\bcs\b/i], ['biology', /\bbiology\b/i],
+  ];
+  const UNSUPPORTED_MAJOR = /\b(nursing|engineering|mechanical|electrical|civil|psychology|pre[\s-]*med|medicine|law|education|teaching|criminology|criminal justice|architecture|music|art|nutrition|chemistry major|physics major|math(ematics)? major|marketing major|data science|cybersecurity|information technology|health|pharmacy|public health|journalism|communications?|political science|sociology|history major|english major)\b/i;
+  const CODE = /\b([A-Za-z]{3})[\s-]?(\d{4}[A-Za-z]?)\b/g;
+
+  const norm = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+  function extractCourses(text) {
+    const found = [];
+    let m;
+    const re = new RegExp(CODE.source, 'g');
+    while ((m = re.exec(text))) {
+      found.push({ code: m[1].toUpperCase() + m[2].toUpperCase(), index: m.index, end: re.lastIndex });
+      // "ACG 2001 and 2011" / "ACG 2001 & 2011" / "ACG 2001, 2011": bare numbers inherit the prefix
+      const tail = /^\s*(?:,|&|\+|and)\s*(\d{4}[A-Za-z]?)\b/i;
+      let rest = text.slice(re.lastIndex);
+      let t = tail.exec(rest);
+      let offset = re.lastIndex;
+      while (t) {
+        found.push({ code: m[1].toUpperCase() + t[1].toUpperCase(), index: offset + t.index, end: offset + t[0].length, inherited: true });
+        offset += t[0].length;
+        rest = text.slice(offset);
+        t = tail.exec(rest);
+      }
+      re.lastIndex = offset;
+    }
+    return found;
+  }
+
+  function mentions(text) {
+    const out = { senders: [], dests: [], other: [] };
+    for (const [k, re] of Object.entries(SENDERS)) if (re.test(text)) out.senders.push(k);
+    for (const [k, re] of Object.entries(DESTS)) if (re.test(text)) out.dests.push(k);
+    for (const re of OTHER) {
+      const m = re.exec(text);
+      if (m) out.other.push({ text: m[0], index: m.index, role: roleOf(text, m.index) });
+    }
+    return out;
+  }
+  function roleOf(text, index) {
+    const before = text.slice(Math.max(0, index - 28), index).toLowerCase();
+    if (/\b(to|into|toward|towards|for)\s+(the\s+)?$/.test(before) || /\bapply\s+to\s+$/.test(before)) return 'dest';
+    return 'sender';
+  }
+
+  function inferStatuses(text, courses) {
+    return courses.map((c) => {
+      const near = text.slice(Math.max(0, c.index - 45), c.end + 25);
+      const done = /\b(finished|completed|passed|took|done with|have taken|got an? [a-c]|earned)\b/i.test(near);
+      return { code: c.code, status: INPROG.test(near) && !done ? 'in_progress' : 'completed' };
+    });
+  }
+
+  function pickProgram(text, dest) {
+    if (UNSUPPORTED_MAJOR.test(text) && !/computer\s+science|\bcs\b|biology|business|accounting|finance/i.test(text)) return { unsupported: true };
+    if (dest === 'usf') {
+      const hit = USF_PROGRAMS.find(([, re]) => re.test(text));
+      return hit ? { program: hit[0] } : { program: null };
+    }
+    const hit = PROGRAMS.find(([d, , re]) => d === dest && re.test(text));
+    if (hit) return { program: hit[1] };
+    return UNSUPPORTED_MAJOR.test(text) ? { unsupported: true } : { program: null };
+  }
+
+  function abstain(reason, extra) {
+    return Object.assign({ disposition: 'abstain', abstain_reason: reason, origin: null, destination: null, program: null, courses: [], targets: [], missing: [], credit_delta: null, requirements: null }, extra || {});
+  }
+
+  function parse(text) {
+    const m = mentions(text);
+    const courses = extractCourses(text);
+    const sender = m.senders[0] || null;
+    const dest = m.dests.length === 1 ? m.dests[0] : null;
+    const bad = m.other;
+    const year = CATALOG_YEAR.exec(text);
+    let yearBad = false;
+    if (year) {
+      const y1 = year[1] || year[4] || year[5] || year[6];
+      const label = year[1] ? `${year[1]}-${year[3] ? year[3] : ''}` : null;
+      yearBad = !(CURRENT_YEARS.has(label) || (!label && y1 === '2026') || (year[1] === '2026' && /^(27|2027)$/.test(year[3] || '')));
+    }
+    return { m, courses, sender, dest, bad, yearBad };
+  }
+
+  function lookupRows(pair, code) {
+    return pair.rows.filter((r) => r.src.includes(code));
+  }
+
+  function decideCourse(pair, program, statuses, credit, asOf, reqs) {
+    const have = new Map(statuses.map((s) => [s.code, s.status]));
+    const codes = [...have.keys()];
+    const per = [];
+    for (const code of codes) {
+      const rows = lookupRows(pair, code).filter((r) => (!program || !r.prog || r.prog === program) && E.active(r, asOf));
+      per.push({ code, rows });
+    }
+    const hit = per.find((p) => p.rows.some((r) => r.st === 'equivalent' && r.kind !== 'elective'));
+    // bundle rows first
+    for (const p of per) {
+      const bundle = p.rows.find((r) => r.st === 'equivalent' && r.src.length > 1);
+      if (bundle) {
+        const missing = bundle.src.filter((c) => !have.has(c));
+        const pending = bundle.src.some((c) => have.get(c) === 'in_progress');
+        return { disposition: missing.length ? 'bundle_partial' : (pending ? 'in_progress' : 'bundle_complete'), targets: bundle.tgt, missing, row: bundle };
+      }
+    }
+    const primary = per[0];
+    if (!primary) return { disposition: 'not_listed', targets: [], missing: [] };
+    const eq = hit ? hit.rows.find((r) => r.st === 'equivalent' && r.kind !== 'elective') : null;
+    if (eq) return withCredit(pair, eq, hit.code, have, credit, reqs);
+    const el = per.map((p) => p.rows.find((r) => r.kind === 'elective')).find(Boolean);
+    if (el) return { disposition: 'elective_only', targets: el.tgt, missing: [], row: el };
+    const no = per.map((p) => p.rows.find((r) => r.st === 'no_equivalent')).find(Boolean);
+    if (no) return { disposition: 'no_equivalent', targets: [], missing: [], row: no };
+    return { disposition: 'not_listed', targets: [], missing: [] };
+  }
+
+  function destCredits(reqs, dest, targets) {
+    for (const [k, req] of Object.entries(reqs)) {
+      if (!k.startsWith(dest + '__')) continue;
+      for (const r of req.requirements) {
+        const o = r.options.find((opt) => opt.courses.length === targets.length && opt.courses.every((c) => targets.includes(c)));
+        if (o && r.credits != null) return r.credits;
+      }
+    }
+    return null;
+  }
+
+  function withCredit(pair, row, code, have, credit, reqs) {
+    const out = { targets: row.tgt, missing: [], row };
+    const sc = (pair.courses[code] || {}).c;
+    const tc = row.tc != null ? row.tc : destCredits(reqs, pair.destination, row.tgt);
+    out.credit_delta = sc != null && tc != null ? tc - sc : null;
+    if (have.get(code) === 'in_progress') out.disposition = 'in_progress';
+    else out.disposition = credit && out.credit_delta > 0 ? 'credit_gap' : 'equivalent';
+    return out;
+  }
+
+  /** Answer a question against the shipped bundle. */
+  function ask(data, text, opts = {}) {
+    const asOf = opts.asOf || new Date().toISOString().slice(0, 10);
+    const p = parse(text);
+    if (p.yearBad) return abstain('catalog_year');
+    if (p.bad.some((b) => b.role === 'sender') && !p.sender) return abstain('unsupported_college');
+    if (p.bad.some((b) => b.role === 'dest') && !p.dest) return abstain('unsupported_destination');
+    if (p.bad.length && p.sender && !p.dest) return abstain('unsupported_destination');
+    if (p.bad.length && p.dest && !p.sender) return abstain('unsupported_college');
+    if (!p.sender && !p.dest && !p.courses.length) return abstain('not_a_transfer_question');
+    if (ADMISSION.test(text)) return abstain('admission_decision');
+    if (!p.sender) return abstain(p.dest ? 'unsupported_college' : 'unsupported_college');
+    if (!p.dest) return abstain('unsupported_destination');
+    const pickedProgram = pickProgram(text, p.dest);
+    if (pickedProgram.unsupported && !p.courses.length) return abstain('unsupported_major');
+    if (pickedProgram.unsupported) return abstain('unsupported_major');
+    const pair = data.pairs[`${p.sender}__${p.dest}`];
+    if (!pair) return abstain('unsupported_college');
+    const statuses = inferStatuses(text, p.courses);
+    const uniq = [...new Map(statuses.map((s) => [s.code, s])).values()];
+    if (!uniq.length) return abstain('unknown_course', { origin: p.sender, destination: p.dest });
+    const program = pickedProgram.program;
+    const wantsStatus = program && (uniq.length > 1 || /\b(requirement|prereq|cover|satisf|tracking|still need|what'?s left|remaining|how many|progress|track)\b/i.test(text));
+    const base = { origin: p.sender, destination: p.dest, program: program || null, courses: uniq.map((s) => s.code), requirements: null };
+    const req = program ? data.reqs[`${p.dest}__${program}`] : null;
+    const bundleHit = uniq.length >= 1 && uniq.some((s) => pair.rows.some((r) => r.src.length > 1 && r.src.includes(s.code) && (!program || !r.prog || r.prog === program)));
+    if (wantsStatus && req && !bundleHit) {
+      const res = E.audit(pair, req, { courses: uniq, asOf });
+      base.requirements = Object.fromEntries(res.requirements.map((r) => [r.id, r.state]));
+      return Object.assign(base, { disposition: 'program_status', targets: [], missing: [], credit_delta: null, abstain_reason: null });
+    }
+    const d = decideCourse(pair, program, uniq, CREDIT.test(text), asOf, data.reqs);
+    return Object.assign(base, { targets: d.targets, missing: d.missing, credit_delta: d.credit_delta == null ? null : d.credit_delta, disposition: d.disposition, abstain_reason: d.disposition === 'not_listed' ? 'unknown_course' : null, row: d.row });
+  }
+
+  const api = { ask, parse, extractCourses, norm };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.TPAAsk = api;
+})(typeof window !== 'undefined' ? window : globalThis);

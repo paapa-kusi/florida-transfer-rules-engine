@@ -1,0 +1,235 @@
+/* Front door: loads straight into a real audit, no clicks. All facts come from TPAEngine over cited data bundles. */
+(() => {
+  'use strict';
+  const M = window.TPA_MANIFEST;
+  const E = window.TPAEngine;
+  const $ = (id) => document.getElementById(id);
+  const MAX = 8;
+  const state = { origin: null, destination: null, program: null, courses: [] };
+  const loaded = new Map();
+
+  const el = (tag, attrs, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'text') n.textContent = v; else if (v !== null && v !== undefined) n.setAttribute(k, v);
+    }
+    n.append(...kids.filter((k) => k != null));
+    return n;
+  };
+  const pretty = (code) => code.replace(/^([A-Z]+)(\d.*)$/, '$1 $2');
+  const school = (key) => M.colleges[key] || M.destinations[key] || key;
+
+  function loadScript(src) {
+    if (!loaded.has(src)) {
+      loaded.set(src, new Promise((resolve, reject) => {
+        const s = el('script', { src });
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Could not load ' + src));
+        document.head.append(s);
+      }));
+    }
+    return loaded.get(src);
+  }
+
+  const pairKey = () => `${state.origin}__${state.destination}`;
+  const progKey = () => `${state.destination}__${state.program}`;
+  const pairData = () => (window.TPA.pairs || {})[pairKey()];
+  const reqData = () => (window.TPA.reqs || {})[progKey()];
+
+  async function ensureData() {
+    window.TPA = window.TPA || { pairs: {}, reqs: {} };
+    await Promise.all([loadScript(`data/pair-${pairKey()}.js`), loadScript(`data/req-${progKey()}.js`)]);
+  }
+
+  /* ---- selectors: only combinations with real data behind them ---- */
+  function supportedPrograms(origin, destination) {
+    const hasPair = M.pairs[`${origin}__${destination}`];
+    return Object.values(M.programs).filter((p) => hasPair && p.destination === destination
+      && (!p.origins || p.origins.includes(origin)));
+  }
+  function fillSelect(sel, items, current) {
+    sel.replaceChildren(...items.map(([v, t]) => el('option', { value: v, text: t })));
+    sel.value = items.some(([v]) => v === current) ? current : (items[0] || [''])[0];
+  }
+  function syncSelectors() {
+    const origins = Object.keys(M.colleges).filter((o) => Object.keys(M.pairs).some((k) => k.startsWith(o + '__')));
+    fillSelect($('origin'), origins.map((o) => [o, M.colleges[o]]), state.origin);
+    state.origin = $('origin').value;
+    const dests = Object.keys(M.destinations).filter((d) => M.pairs[`${state.origin}__${d}`]
+      && supportedPrograms(state.origin, d).length);
+    fillSelect($('destination'), dests.map((d) => [d, M.destinations[d]]), state.destination);
+    state.destination = $('destination').value;
+    const progs = supportedPrograms(state.origin, state.destination);
+    fillSelect($('program'), progs.map((p) => [p.program, p.label]), state.program);
+    state.program = $('program').value;
+  }
+
+  /* ---- courses ---- */
+  function courseOptions() {
+    const d = pairData();
+    if (!d) return [];
+    const seen = new Map();
+    for (const r of d.rows) {
+      if (r.kind === 'tracking' && r.prog && r.prog !== state.program) continue;
+      for (const c of r.src) if (!seen.has(c)) seen.set(c, (d.courses[c] || {}).n || '');
+    }
+    for (const [code, c] of Object.entries(d.courses)) if (!seen.has(code)) seen.set(code, c.n);
+    return [...seen].map(([code, name]) => ({ code, name }));
+  }
+  function suggest(query) {
+    const q = E.norm(query);
+    if (!q) return [];
+    return courseOptions().filter((o) => o.code.startsWith(q)).slice(0, 8);
+  }
+  function renderSuggest(items) {
+    const box = $('suggest');
+    box.replaceChildren(...items.map((o, i) => el('li', { role: 'option', id: 'sg' + i, 'data-code': o.code, text: `${pretty(o.code)} ${o.name}`.trim() })));
+    box.hidden = !items.length;
+    $('course-input').setAttribute('aria-expanded', String(!!items.length));
+  }
+  function addCourse(raw) {
+    const code = E.norm(raw);
+    const msg = $('add-msg');
+    msg.textContent = '';
+    if (!code) return;
+    if (state.courses.length >= MAX) { msg.textContent = `You can add up to ${MAX} courses.`; return; }
+    if (state.courses.some((c) => c.code === code)) { msg.textContent = `${pretty(code)} is already listed.`; return; }
+    if (!courseOptions().some((o) => o.code === code)) {
+      msg.textContent = `${pretty(code)} is not in ${school(state.origin)}'s published ${school(state.destination)} lookup. Pick a suggestion, or ask ${school(state.destination)} advising.`;
+      return;
+    }
+    state.courses.push({ code, status: 'completed' });
+    $('course-input').value = '';
+    renderSuggest([]);
+    refresh();
+  }
+  function renderChips() {
+    const d = pairData();
+    $('chips').replaceChildren(...state.courses.map((c) => {
+      const name = d && d.courses[c.code] ? d.courses[c.code].n : '';
+      const toggle = el('button', { type: 'button', class: 'chip-status', 'aria-pressed': String(c.status === 'in_progress'), text: c.status === 'in_progress' ? 'In progress' : 'Completed' });
+      toggle.addEventListener('click', () => { c.status = c.status === 'completed' ? 'in_progress' : 'completed'; refresh(); });
+      const rm = el('button', { type: 'button', class: 'chip-x', 'aria-label': `Remove ${pretty(c.code)}`, text: '×' });
+      rm.addEventListener('click', () => { state.courses = state.courses.filter((x) => x !== c); refresh(); });
+      return el('li', { class: 'chip' }, el('span', { class: 'chip-code', text: pretty(c.code) }), el('span', { class: 'chip-name', text: name }), toggle, rm);
+    }));
+  }
+
+  /* ---- results ---- */
+  const LABEL = { met: 'Met', in_progress: 'In progress', partial: 'Partly met', none: 'Still needed', unmapped: 'No published match' };
+  const link = (url, text) => (url ? el('a', { href: url, rel: 'noopener noreferrer', target: '_blank', text }) : null);
+  const codes = (list) => list.map(pretty).join(' + ');
+
+  function creditBlock(r) {
+    if (!r.credit) return null;
+    const c = r.credit;
+    const dest = school(state.destination);
+    if (c.delta > 0) {
+      return el('p', { class: 'credit gap', text: `Credit-hour difference: your course${c.courses.length > 1 ? 's carry' : ' carries'} ${c.source} credit hours; the ${dest} requirement is ${c.target}. That is ${c.delta} credit hour${c.delta === 1 ? '' : 's'} short. The prerequisite is still listed as met; ask advising whether the difference affects your degree-hour total. (Your credit hours are as published in the equivalency record.)` });
+    }
+    return el('p', { class: 'credit', text: `Credit hours: ${c.source} (yours) vs ${c.target} (${dest}). No shortfall.` });
+  }
+  function bundleBlock(r) {
+    if (!r.bundle) return null;
+    const need = r.missing.length ? ` Still need ${codes(r.missing)}.` : '';
+    return el('p', { class: 'bundle', text: `Bundle: ${codes(r.via.src)} count together. ${r.bundle.done} of ${r.bundle.size} complete.${need}` });
+  }
+  function partsBlock(r) {
+    if (r.parts.length < 2) return null;
+    const PART = { met: 'met', in_progress: 'in progress', partial: 'partly', none: 'still needed' };
+    const items = r.parts.map((p) => {
+      const how = p.row && p.state !== 'none' ? ` via ${codes(p.row.src)}` : p.row ? ` (${school(state.origin)}: ${codes(p.row.src)})` : ' (no published match)';
+      return el('li', { text: `${pretty(p.code)}: ${PART[p.state]}${how}` });
+    });
+    return el('ul', { class: 'parts' }, ...items);
+  }
+  function inferredBlock(r) {
+    const rows = r.parts.map((p) => p.row).filter(Boolean);
+    if (r.state === 'none' || !rows.some((row) => row.inf)) return null;
+    return el('p', { class: 'note', text: 'A combined lecture-and-lab course is matched to UF\u2019s separate lecture and lab by the statewide numbering rule. Confirm this with advising.' });
+  }
+  function needBlock(r) {
+    if (r.state === 'met' || r.state === 'in_progress') return null;
+    if (r.state === 'unmapped') {
+      return el('p', { class: 'need', text: `${school(state.origin)} has no published equivalent for this course in the ${school(state.destination)} source we checked. Ask ${school(state.destination)} advising before you register.` });
+    }
+    const options = (r.candidates || []).slice(0, 4).map((row) => codes(row.src));
+    return el('p', { class: 'need', text: `${school(state.origin)} course${options.length > 1 ? 's' : ''} listed as the match: ${options.join(' or ')}.` });
+  }
+  function requirementCard(r) {
+    const title = r.destination_courses.map(pretty).join(' + ');
+    const head = el('h3', {}, el('span', { class: 'badge', 'data-state': r.state, text: LABEL[r.state] }), ' ', r.label ? `${title} \u00b7 ${r.label}` : title);
+    const via = r.via && (r.state === 'met' || r.state === 'in_progress')
+      ? el('p', { text: `Matched by your ${codes(r.parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src : [])).filter((c, i, a) => a.indexOf(c) === i))} (${school(state.destination)} ${title}).` }) : null;
+    const grade = r.min_grade ? el('p', { class: 'note', text: `Minimum grade listed: ${r.min_grade}.` }) : null;
+    const notes = r.notes ? el('p', { class: 'note', text: r.notes }) : null;
+    const src = r.via || (r.candidates || [])[0];
+    const cite = src ? el('p', { class: 'cite' }, link(src.url, 'Official equivalency source'), ` \u00b7 checked ${src.obs}`, r.url ? ' \u00b7 ' : null, r.url ? link(r.url, 'official requirement') : null)
+      : (r.url ? el('p', { class: 'cite' }, link(r.url, 'Official requirement')) : null);
+    return el('li', { class: 'req', 'data-state': r.state }, head, via, partsBlock(r), bundleBlock(r), creditBlock(r), inferredBlock(r), needBlock(r), grade, notes, cite);
+  }
+  function renderResults(result, req) {
+    const s = result.summary;
+    const box = $('results');
+    const top = el('h2', { text: `${s.met} of ${s.total} ${school(state.destination)} requirements met` + (s.in_progress ? `, ${s.in_progress} in progress` : '') });
+    const meta = el('p', { class: 'note', text: `${req.label} · ${school(state.origin)} → ${school(state.destination)} · computed in ${result.ms.toFixed(1)} ms from cited records · ` },
+      link(req.source_url, 'official requirements'));
+    const next = result.next ? nextStepBox(result) : el('p', { class: 'next ok', text: 'All listed requirements are met or in progress. Confirm with advising before you apply.' });
+    const list = el('ol', { class: 'reqs' }, ...result.requirements.map(requirementCard));
+    box.replaceChildren(top, meta, next, list, courseTable(result));
+  }
+  function nextStepBox(result) {
+    const n = result.next;
+    const r = result.requirements.find((x) => x.id === n.requirement);
+    const what = n.state === 'partial' ? `Next: finish ${codes(n.missing)} to complete ${r.destination_courses.map(pretty).join(' + ')}.`
+      : n.state === 'none' ? `Next: ${r.destination_courses.map(pretty).join(' + ')} — ${r.label || 'requirement'} is still needed.`
+        : `Next: ${r.destination_courses.map(pretty).join(' + ')} has no published match from ${school(state.origin)}; ask advising.`;
+    return el('p', { class: 'next', text: what });
+  }
+  function courseTable(result) {
+    if (!result.courses.length) return el('p', { class: 'note', text: 'Add a course above to see how it transfers.' });
+    const OUT = { equivalent: 'Direct equivalent', elective: 'Elective credit only', no_equivalent: 'No equivalent published', not_listed: `Not in ${school(state.destination)}'s published list for this audit` };
+    const rows = result.courses.map((c) => {
+      const row = c.rows[0];
+      const to = row && c.outcome === 'equivalent' ? row.tgt.map(pretty).join(' + ') : row && c.outcome === 'elective' ? row.tgt.map(pretty).join(' + ') + ' (generic credit)' : '';
+      return el('tr', {}, el('td', { text: pretty(c.code) }), el('td', { text: c.status === 'in_progress' ? 'In progress' : 'Completed' }),
+        el('td', { text: OUT[c.outcome] }), el('td', { text: to }), el('td', {}, row ? link(row.url, 'source') : null));
+    });
+    return el('details', { open: 'open', class: 'courses' }, el('summary', { text: `How each of your ${result.courses.length} course${result.courses.length === 1 ? '' : 's'} transfers` }),
+      el('table', {}, el('thead', {}, el('tr', {}, ...['Course', 'Status', 'Disposition', 'Counts as', 'Cite'].map((t) => el('th', { text: t })))), el('tbody', {}, ...rows)));
+  }
+
+  async function refresh() {
+    await ensureData();
+    renderChips();
+    const pair = pairData();
+    const req = reqData();
+    renderResults(E.audit(pair, req, { courses: state.courses }), req);
+    $('foot').textContent = `${M.counts.rows.toLocaleString()} published equivalency records ingested across ${Object.keys(M.pairs).length} college→university routes (${M.counts.course} direct course matches, ${M.counts.elective} elective-credit, ${M.counts.no_equivalent} explicit no-equivalent, ${M.counts.tracking} UF tracking-course matches). Data built ${M.built_on}.`;
+  }
+
+  async function applyPreset(p) {
+    Object.assign(state, { origin: p.origin, destination: p.destination, program: p.program, courses: p.courses.map((code) => ({ code, status: 'completed' })) });
+    syncSelectors();
+    await refresh();
+  }
+
+  function wire() {
+    $('presets').replaceChildren(...M.presets.map((p) => {
+      const b = el('button', { type: 'button', class: 'preset', text: p.label });
+      b.addEventListener('click', () => applyPreset(p));
+      return b;
+    }));
+    for (const id of ['origin', 'destination', 'program']) {
+      $(id).addEventListener('change', () => { state.origin = $('origin').value; if (id !== 'program') state.courses = []; if (id === 'origin') state.destination = null; if (id !== 'program') state.program = null; syncSelectors(); refresh(); });
+    }
+    const input = $('course-input');
+    input.addEventListener('input', () => renderSuggest(suggest(input.value)));
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const first = $('suggest').querySelector('li'); addCourse(first && E.norm(input.value) !== first.dataset.code && !courseOptions().some((o) => o.code === E.norm(input.value)) ? first.dataset.code : input.value); } });
+    $('suggest').addEventListener('mousedown', (e) => { const li = e.target.closest('li'); if (li) { e.preventDefault(); addCourse(li.dataset.code); } });
+    $('add-btn').addEventListener('click', () => addCourse(input.value));
+  }
+
+  wire();
+  applyPreset(M.presets[0]);
+})();
