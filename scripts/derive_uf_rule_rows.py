@@ -55,11 +55,15 @@ def main():
     rows = {}
     for path in sorted((ROOT / "data/requirements").glob("uf-*.json")):
         req = json.loads(path.read_text())
+        # Warrington publishes its own per-college table (data/equivalency/uf/warrington.jsonl); the numbering rule
+        # fills in only requirement options that the table has no column for (e.g. MAC 2311 as the calculus option).
+        table = set()
         if req["program"] == "warrington-business":
-            continue
+            for line in (ROOT / "data/equivalency/uf/warrington.jsonl").read_text().splitlines():
+                table.update(c["prefix"] + c["num"] for c in json.loads(line)["target_courses"])
         for r in req["requirements"]:
             for opt in r["options"]:
-                ucodes = [c["prefix"] + c["num"] for c in opt["courses"]]
+                ucodes = [c["prefix"] + c["num"] for c in opt["courses"] if c["prefix"] + c["num"] not in table]
                 for key, book in books.items():
                     for u in ucodes:
                         if u in SKIP:

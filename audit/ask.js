@@ -48,7 +48,8 @@
     ['computer-science', /\bcomputer\s+science\b|\bcs\b/i], ['biology', /\bbiology\b/i],
   ];
   const UNSUPPORTED_MAJOR = /\b(nursing|engineering|mechanical|electrical|civil|psychology|pre[\s-]*med|medicine|law|education|teaching|criminology|criminal justice|architecture|music|art|nutrition|chemistry major|physics major|math(ematics)? major|marketing major|data science|cybersecurity|information technology|health|pharmacy|public health|journalism|communications?|political science|sociology|history major|english major)\b/i;
-  const CODE = /\b([A-Za-z]{3})[\s-]?(\d{4}[A-Za-z]?)\b/g;
+  const CODE = /\b([A-Za-z]{3})[\s-]?(\d{3,4}[A-Za-z]?)\b/g;
+  const NOT_PREFIX = new Set(['UCF', 'USF', 'FSU', 'FIU', 'FAU', 'UWF', 'UNF', 'FAMU', 'GPA', 'SAT', 'ACT', 'CLEP', 'AICE', 'FAFSA']);
 
   const norm = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
 
@@ -57,6 +58,7 @@
     let m;
     const re = new RegExp(CODE.source, 'g');
     while ((m = re.exec(text))) {
+      if (NOT_PREFIX.has(m[1].toUpperCase())) continue;
       found.push({ code: m[1].toUpperCase() + m[2].toUpperCase(), index: m.index, end: re.lastIndex });
       // "ACG 2001 and 2011" / "ACG 2001 & 2011" / "ACG 2001, 2011": bare numbers inherit the prefix
       const tail = /^\s*(?:,|&|\+|and)\s*(\d{4}[A-Za-z]?)\b/i;
@@ -133,13 +135,16 @@
     const dest = m.dests.length === 1 ? m.dests[0] : null;
     const bad = m.other;
     const year = CATALOG_YEAR.exec(text);
+    // any explicit year/date other than the shipped 2026-2027 data (course codes like "ACG 2021" are removed first)
+    const bareYears = (text.replace(/\b(?!UCF|USF|FSU|FIU|FAU|UWF|UNF)[A-Za-z]{3}[\s-]?\d{3,4}[A-Za-z]?\b/g, ' ').match(/\b(19\d\d|20\d\d)\b/g) || []).map(Number);
+    const otherYear = bareYears.some((y) => y < 2026 || y > 2027);
     let yearBad = false;
     if (year) {
       const y1 = year[1] || year[4] || year[5] || year[6];
       const label = year[1] ? `${year[1]}-${year[3] ? year[3] : ''}` : null;
       yearBad = !(CURRENT_YEARS.has(label) || (!label && y1 === '2026') || (year[1] === '2026' && /^(27|2027)$/.test(year[3] || '')));
     }
-    return { m, courses, sender, dest, bad, yearBad };
+    return { m, courses, sender, dest, bad, yearBad: yearBad || otherYear };
   }
 
   function lookupRows(pair, code) {
