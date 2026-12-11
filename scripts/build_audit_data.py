@@ -46,7 +46,7 @@ def compact(rec):
     if not src:
         return None
     row = {"id": rec["id"], "src": src, "tgt": tgt, "st": rec["status"], "kind": row_kind(rec),
-           "sc": rec.get("source_credits"), "tc": rec.get("target_credits"), "prog": rec.get("program"), "inf": True if rec.get("inferred") else None,
+           "tc": rec.get("target_credits"), "prog": rec.get("program"), "inf": True if rec.get("inferred") else None,
            "from": rec.get("effective_from"), "to": rec.get("effective_to"),
            "url": rec["source_url"], "obs": rec["observed_on"]}
     note = rec.get("raw_cell") or (None if rec.get("notes", "").startswith(("Transfer from", "Reviewed by")) else rec.get("notes"))
@@ -57,12 +57,23 @@ def compact(rec):
     return {k: v for k, v in row.items() if v is not None}
 
 
-def course_book(rows_raw):
-    book = {}
+def verified_credits():
+    """Sending-course credit hours verified against the college's own catalog. USF's lookup record carries
+    unreliable sending credits (it listed 3 for many 4- and 5-credit courses), so those are never shown."""
+    path = DATA / "courses" / "college-credit-checks.json"
+    if not path.exists():
+        return {}
+    return {(r["origin"], r["code"]): r["catalog_credits"] for r in json.loads(path.read_text())
+            if r["status"] == "verified" and r["catalog_credits"] is not None}
+
+
+def course_book(rows_raw, origin):
+    book, ok = {}, verified_credits()
     for rec in rows_raw:
         for c in rec["source_courses"]:
             if "name" in c:
-                book.setdefault(code(c), {"n": c["name"], "c": c.get("credits")})
+                k = code(c)
+                book.setdefault(k, {"n": c["name"], **({"c": ok[(origin, k)]} if (origin, k) in ok else {})})
     return book
 
 
@@ -92,7 +103,7 @@ def main():
         raw[(rec["origin"], rec["destination"])].append(rec)
     college_credits = collections.defaultdict(dict)  # origin -> course book from any destination's lookup
     for (origin, _), recs in raw.items():
-        for k, v in course_book(recs).items():
+        for k, v in course_book(recs, origin).items():
             college_credits[origin].setdefault(k, v)
 
     manifest = {"built_on": datetime.date.today().isoformat(), "colleges": COLLEGES, "destinations": DESTINATIONS,

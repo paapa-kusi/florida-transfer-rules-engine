@@ -57,3 +57,12 @@ test('audit takes under 200 ms on the largest shipped route', () => {
   const r = E.audit(pairs[key], reqs[prog], done(...sample));
   assert.ok(r.ms < 200, `${origin}->${destination} took ${r.ms} ms`);
 });
+
+test('credit-hour comparison needs catalog-verified sending credits; otherwise none is shown', () => {
+  const pair = JSON.parse(JSON.stringify(pairs['fscj__uf']));
+  for (const c of Object.values(pair.courses)) delete c.c;
+  const r = byId(E.audit(pair, warr, done('ACG 2021')), 'ACG2021');
+  assert.equal(r.state, 'met');
+  assert.equal(r.credit.verified, false);
+  assert.equal(r.credit.delta, null);
+});

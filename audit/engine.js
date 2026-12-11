@@ -63,11 +63,13 @@
 
   function creditNote(rows, requiredCredits, courses) {
     const srcCodes = [...new Set(rows.flatMap((r) => r.src))];
-    const known = srcCodes.map((c) => (courses[c] ? courses[c].c : null));
-    const source = known.every((c) => c != null) ? sum(known) : (rows.every((r) => r.sc != null) ? sum(rows.map((r) => r.sc)) : null);
+    const known = srcCodes.map((c) => (courses[c] && courses[c].c != null ? courses[c].c : null));
     const target = requiredCredits != null ? requiredCredits : (rows.every((r) => r.tc != null) ? sum(rows.map((r) => r.tc)) : null);
-    if (source == null || target == null) return null;
-    return { source, target, delta: target - source, courses: srcCodes };
+    if (target == null) return null;
+    // Sending credit hours count only when verified against the college catalog (see build_audit_data.py).
+    if (known.some((c) => c == null)) return { source: null, target, delta: null, courses: srcCodes, verified: false };
+    const source = sum(known);
+    return { source, target, delta: target - source, courses: srcCodes, verified: true };
   }
 
   function evaluateRequirement(req, byTarget, have, pair) {

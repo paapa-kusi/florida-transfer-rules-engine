@@ -124,8 +124,11 @@
     if (!r.credit) return null;
     const c = r.credit;
     const dest = school(state.destination);
+    if (!c.verified) {
+      return el('p', { class: 'credit', text: `${dest} lists ${c.target} credit hours for this requirement. Your college\u2019s credit hours for ${c.courses.length > 1 ? 'these courses are' : 'this course is'} not verified against its catalog, so no credit-hour comparison is shown. Check your transcript.` });
+    }
     if (c.delta > 0) {
-      return el('p', { class: 'credit gap', text: `Credit-hour difference: your course${c.courses.length > 1 ? 's carry' : ' carries'} ${c.source} credit hours; the ${dest} requirement is ${c.target}. That is ${c.delta} credit hour${c.delta === 1 ? '' : 's'} short. The prerequisite is still listed as met; ask advising whether the difference affects your degree-hour total. (Your credit hours are as published in the equivalency record.)` });
+      return el('p', { class: 'credit gap', text: `Credit-hour difference: your course${c.courses.length > 1 ? 's carry' : ' carries'} ${c.source} credit hours; the ${dest} requirement is ${c.target}. That is ${c.delta} credit hour${c.delta === 1 ? '' : 's'} short. The prerequisite is still listed as met; ask advising whether the difference affects your degree-hour total. (Your credit hours come from the college\u2019s own catalog.)` });
     }
     return el('p', { class: 'credit', text: `Credit hours: ${c.source} (yours) vs ${c.target} (${dest}). No shortfall.` });
   }
