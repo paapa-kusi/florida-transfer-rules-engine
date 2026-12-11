@@ -190,11 +190,11 @@
     return rows;
   }
 
-  function requirementStatus(codes, rows) {
+  function requirementStatus(codes, rows, selected) {
     const matches = rows.filter((row) => codes.includes(row.target));
     if (matches.some((row) => row.kind === 'equivalent' && !row.inProgress.length)) return 'completed';
     if (matches.some((row) => row.inProgress.length && !row.missing.length)) return 'in_progress';
-    return 'missing';
+    return codes.some((code) => selected.has(code)) ? 'no_evidence' : 'missing';
   }
 
   function matchingPolicies(data, query, asOf) {
@@ -203,7 +203,7 @@
       && policyCoversOrigin(record, query.origin));
   }
 
-  function requirementRows(matching, query, rows, asOf) {
+  function requirementRows(matching, query, rows, selected, asOf) {
     const requirements = new Map();
     for (const policy of matching) {
       const reason = scopeReason(policy, query.term, asOf);
@@ -212,7 +212,7 @@
         const code = courseCode(course.code);
         if (!code) continue;
         const alternatives = uniqueSorted(list(course.alternatives).map(courseCode)).filter(Boolean);
-        const status = reason ? 'no_evidence' : requirementStatus([code, ...alternatives], rows);
+        const status = reason ? 'no_evidence' : requirementStatus([code, ...alternatives], rows, selected);
         if (status === 'no_evidence' && requirements.has(code)) continue;
         requirements.set(code, { code, alternatives, status, evidence: evidenceFor([course]) });
       }
@@ -230,7 +230,7 @@
     return {
       courses: [...selected].map(([code, status]) => ({ code, status })),
       rows,
-      requirements: requirementRows(matching, query, rows, asOf),
+      requirements: requirementRows(matching, query, rows, selected, asOf),
       requirementScopeNote: activePolicy?.scope_note ?? '',
       reasons: uniqueSorted(rows.flatMap((row) => row.reason ? [row.reason] : [])),
     };

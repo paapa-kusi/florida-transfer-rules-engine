@@ -26,7 +26,7 @@ The default audit compares **FSCJ ACG 2021** with **UF ACG 2021** for Warrington
 | Correct withholding on unsupported term scenarios | 26/26 | 87.1–100% |
 | Wrong-version affirmatives across all scenarios | 0/105 | 0–3.5% |
 
-Cases share source tables. The item-level intervals describe this deck and do not account for that dependence.
+The first replay matched 71/79 covered scenarios. The table reports the unchanged regression deck after the full USF nursing capture fixed all eight misses. Cases share source tables, and the item-level intervals do not account for that dependence.
 
 
 ```sh

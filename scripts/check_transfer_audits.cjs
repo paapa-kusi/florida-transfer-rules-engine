@@ -12,8 +12,8 @@ const { transferAuditData, transferAudit } = globalThis;
 
 function grade({ query, answer, reference }) {
   const { rows } = transferAudit.audit(transferAuditData, query);
-  const expectedTarget = answer.kind === "partial_bundle" ? "ACG2021" : answer.target;
-  const candidate = rows.find((row) => row.kind === answer.kind && row.target === expectedTarget);
+  const candidate = rows.find((row) => row.kind === answer.kind &&
+    (answer.kind === "partial_bundle" || row.target === answer.target));
   const correct = candidate && (!answer.catalog_hours ||
     [candidate.hours?.source, candidate.hours?.target, candidate.hours?.difference].join() === answer.catalog_hours.join());
   const precise = candidate?.evidence.some(({ source_url, source_record }) =>

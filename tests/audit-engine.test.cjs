@@ -184,3 +184,15 @@ test('retains the existing official UF Physics II application-term and lab rule'
     citation.source_url === 'https://www.advising.ufl.edu/clas-transfer-center/prospective-students/'
   )));
 });
+
+test('shows uncertainty when a listed Broward calculus alternative has no verified mapping', () => {
+  const result = audit(realData(), {
+    ...ufBusiness,
+    origin: 'Broward College',
+    courses: [completed('MAC 2311')],
+  });
+  assert.equal(result.rows[0].kind, 'no_evidence');
+  const calculus = result.requirements.find(({ code }) => code === 'MAC2233');
+  assert.deepEqual(calculus.alternatives, ['MAC2311']);
+  assert.equal(calculus.status, 'no_evidence');
+});

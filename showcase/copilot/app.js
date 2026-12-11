@@ -104,18 +104,34 @@
       .map(code => new Option(formatCode(code), formatCode(code))));
   }
 
+  const publisherLabels = new Map([
+    ["catalog.ufl.edu", "UF course catalog"],
+    ["catalog.fscj.edu", "FSCJ course catalog"],
+    ["cloud.usf.edu", "USF course catalog"],
+    ["registrar.ufl.edu", "UF Registrar statewide numbering rule"],
+    ["cise.ufl.edu", "UF CISE transfer requirements"],
+    ["epublic.sfcollege.edu", "Santa Fe course catalog"],
+    ["csprod-ss.net.ucf.edu", "UCF transfer equivalency lookup"],
+    ["main.d15lv3xo04q0ui.amplifyapp.com", "USF transfer equivalency lookup"],
+  ]);
+
   function sourceLabel(url, context) {
-    if (url.hostname === "warrington.ufl.edu" && url.pathname.includes("equivalencies")) return "UF Warrington mapping table";
-    if (url.hostname === "warrington.ufl.edu" && context === "requirements") return "UF business prerequisite checklist";
-    if (url.hostname === "catalog.ufl.edu") return "UF course catalog";
-    if (url.hostname === "catalog.fscj.edu") return "FSCJ course catalog";
-    if (url.hostname === "cloud.usf.edu") return "USF course catalog";
-    if (url.hostname === "registrar.ufl.edu") return "UF Registrar statewide numbering rule";
-    if (url.hostname === "cise.ufl.edu") return "UF CISE transfer requirements";
-    if (url.hostname === "epublic.sfcollege.edu") return "Santa Fe course catalog";
-    if (url.hostname === "main.d15lv3xo04q0ui.amplifyapp.com") return "USF transfer equivalency lookup";
-    const source = context === "requirements" ? "Program prerequisites" : "Published source";
-    return `${source} (${url.hostname.replace(/^www\./u, "")})`;
+    if (url.hostname === "warrington.ufl.edu") {
+      if (url.pathname.includes("equivalencies")) return "UF Warrington mapping table";
+      if (context === "requirements") return "UF business prerequisite checklist";
+    }
+    const fallback = context === "requirements" ? "Program prerequisites" : "Published source";
+    return publisherLabels.get(url.hostname) ?? fallback + " (" + url.hostname.replace(/^www\./u, "") + ")";
+  }
+
+  function appendObservation(item, record) {
+    if (/^\d+$/u.test(String(record.source_record))) item.append(" · record " + record.source_record);
+    if (!record.observed_on) return;
+    const date = new Date(record.observed_on);
+    if (!Number.isFinite(date.valueOf())) return;
+    const observed = element("time", formatDate.format(date));
+    observed.dateTime = record.observed_on;
+    item.append(" · observed ", observed);
   }
 
   function citations(evidence, context) {
@@ -131,15 +147,7 @@
       const link = element("a", sourceLabel(url, context));
       link.href = url.href;
       item.append(link);
-      if (/^\d+$/u.test(String(record.source_record))) item.append(` · record ${record.source_record}`);
-      if (record.observed_on) {
-        const date = new Date(record.observed_on);
-        if (Number.isFinite(date.valueOf())) {
-          const observed = element("time", formatDate.format(date));
-          observed.dateTime = record.observed_on;
-          item.append(" · observed ", observed);
-        }
-      }
+      appendObservation(item, record);
       links.append(item);
     }
     return links.childElementCount ? links : null;

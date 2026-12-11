@@ -75,6 +75,16 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
       await expect(results).not.toContainText("Partial bundle");
     });
 
+    test("offers advising when the student's listed calculus alternative has no mapping", async ({ page }) => {
+      await page.goto(url);
+      await page.getByRole("button", { name: "Broward two-course example" }).click();
+      await page.getByLabel("Course code").fill("MAC 2311");
+      await page.getByRole("button", { name: "Add course" }).click();
+      await expect(page.getByRole("listitem").filter({ hasText: "MAC 2233 or MAC 2311" }))
+        .toContainText("Check with advising");
+      await expect(page.getByRole("heading", { name: "MAC 2311", exact: true })).toBeVisible();
+    });
+
     test("distinguishes a published negative from an unknown course and an unsupported term", async ({ page }) => {
       await page.goto(url);
       await page.getByRole("button", { name: "Miami Dade to USF example" }).click();
