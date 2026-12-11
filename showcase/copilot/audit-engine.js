@@ -90,8 +90,10 @@
 
   function suggestCourses(data, query = {}) {
     const prefix = key(query.prefix).replace(/\s+/g, '').toUpperCase();
-    const candidates = mappings(data).filter((record) => inScope(record, query)).map(mapping);
-    return uniqueSorted(candidates.flatMap((record) => record?.codes || [])).filter((code) => code.startsWith(prefix));
+    const options = mappings(data).filter((record) => inScope(record, query)
+      && list(record.courses).some((code) => courseCode(code).startsWith(prefix)));
+    return uniqueSorted(options.map(mapping).flatMap((record) => record?.codes || []))
+      .filter((code) => code.startsWith(prefix));
   }
 
   function selectedCourses(entries) {

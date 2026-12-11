@@ -98,10 +98,16 @@
   }
 
   function setSuggestions() {
-    const suggestions = engine.suggestCourses(data, { ...query(), prefix: codeInput.value });
-    find("audit-suggestions").replaceChildren(...suggestions
+    const list = find("audit-suggestions");
+    const prefix = codeInput.value.trim();
+    if (!prefix) {
+      list.replaceChildren();
+      return;
+    }
+    const suggestions = engine.suggestCourses(data, { ...query(), prefix })
       .filter(code => !courses.some(course => course.code === code))
-      .map(code => new Option(formatCode(code), formatCode(code))));
+      .slice(0, 20);
+    list.replaceChildren(...suggestions.map(code => new Option(formatCode(code), formatCode(code))));
   }
 
   const publisherLabels = new Map([
