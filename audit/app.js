@@ -214,7 +214,52 @@
     await refresh();
   }
 
+  const REASON = {
+    catalog_year: 'This tool only has 2026\u20132027 published data, so it cannot answer for another catalog year. Ask the university advising office for that catalog.',
+    unsupported_college: 'That sending college is not covered yet. Supported: Santa Fe, FSCJ, Broward, Valencia, Miami Dade.',
+    unsupported_destination: 'That destination is not covered yet. Supported: UF and USF.',
+    unsupported_major: 'That major has no verified requirement list here. Supported majors are listed in the Major menu.',
+    admission_decision: 'Admission, scholarships and deadlines are decided by the university; this tool only checks course transfer.',
+    unknown_course: 'That course is not in the published table, so I cannot say how it transfers. Ask advising.',
+    not_a_transfer_question: 'I can only answer Florida college-to-university course transfer questions.',
+  };
+  const SAY = {
+    equivalent: (r) => `Published as a direct equivalent: ${r.courses.map(pretty).join(' + ')} \u2192 ${r.targets.map(pretty).join(' + ')}.`,
+    elective_only: (r) => `${r.courses.map(pretty).join(' + ')} transfers only as generic elective credit (${r.targets.map(pretty).join(' + ')}), not as a specific course.`,
+    no_equivalent: (r) => `${r.courses.map(pretty).join(' + ')} is published as having no equivalent.`,
+    bundle_partial: (r) => `This is a bundle. You still need ${r.missing.map(pretty).join(' + ')}.`,
+    bundle_complete: (r) => `Your courses together count as ${r.targets.map(pretty).join(' + ')}.`,
+    credit_gap: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')}, with a ${r.credit_delta}-credit-hour shortfall.`,
+    in_progress: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')} once you complete it.`,
+    program_status: () => 'Your audit for this plan is shown below.',
+    not_listed: () => REASON.unknown_course,
+  };
+  async function askQuestion(text) {
+    const r = window.TPAAsk.ask({ manifest: M, pairs: window.TPA.pairs, reqs: window.TPA.reqs }, text, {});
+    const line = $('ask-answer');
+    if (r.disposition === 'abstain') { line.textContent = REASON[r.abstain_reason] || 'I cannot answer that from published data.'; return; }
+    await applyAsk(r, text);
+    line.textContent = (SAY[r.disposition] || (() => ''))(r);
+  }
+  async function applyAsk(r) {
+    const prog = r.program || Object.values(M.programs).find((p) => p.destination === r.destination).program;
+    const pair = `${r.origin}__${r.destination}`;
+    if (!M.pairs[pair]) return;
+    Object.assign(state, { origin: r.origin, destination: r.destination, program: prog, courses: r.courses.slice(0, MAX).map((code) => ({ code, status: 'completed' })) });
+    syncSelectors();
+    await refresh();
+  }
+  async function preloadAll() {
+    window.TPA = window.TPA || { pairs: {}, reqs: {} };
+    await Promise.all([
+      ...Object.keys(M.pairs).map((k) => loadScript(`data/pair-${k}.js`)),
+      ...Object.keys(M.programs).map((k) => loadScript(`data/req-${k}.js`)),
+    ]);
+  }
+
   function wire() {
+    $('ask-btn').addEventListener('click', async () => { await preloadAll(); askQuestion($('ask-input').value); });
+    $('ask-input').addEventListener('keydown', async (e) => { if (e.key === 'Enter') { await preloadAll(); askQuestion($('ask-input').value); } });
     $('presets').replaceChildren(...M.presets.map((p) => {
       const b = el('button', { type: 'button', class: 'preset', text: p.label });
       b.addEventListener('click', () => applyPreset(p));

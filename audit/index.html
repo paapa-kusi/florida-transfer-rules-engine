@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="data/manifest.js"></script>
   <script defer src="engine.js"></script>
+  <script defer src="ask.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -41,6 +42,14 @@
       <ul id="chips" class="chips" aria-label="Your courses"></ul>
     </section>
     <section id="results" tabindex="-1" aria-live="polite" aria-label="Your audit"></section>
+    <section class="panel ask" aria-labelledby="ask-h">
+      <h2 id="ask-h">Or just ask</h2>
+      <div class="add-row">
+        <input id="ask-input" type="text" autocomplete="off" aria-label="Ask a transfer question in plain English" placeholder="e.g. I'm at Broward and finished ACG 2001. Does that cover UF accounting?" maxlength="400">
+        <button type="button" id="ask-btn">Ask</button>
+      </div>
+      <p id="ask-answer" class="note" role="status"></p>
+    </section>
     <footer class="foot"><p id="foot"></p></footer>
   </main>
 </body>

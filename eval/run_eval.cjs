@@ -71,5 +71,17 @@ if (process.argv.includes('--show-fail')) {
     console.log(`\n[${r.id}] ${r.category}${r.wrongAffirm ? ' WRONG-AFFIRM' : ''}\n  Q: ${r.question}\n  want: ${JSON.stringify(r.exp)}\n  got : ${JSON.stringify({ ...r.got, row: undefined })}`);
   }
 }
+const gate = [
+  [covered.length > 0 && covered.filter((r) => r.ok).length / covered.length >= 0.9, 'exact disposition accuracy on covered questions >= 90%'],
+  [abst.length > 0 && abst.filter((r) => r.ok).length / abst.length >= 0.95, 'correct abstention on out-of-scope questions >= 95%'],
+  [results.filter((r) => r.wrongAffirm).length === 0, 'zero wrong affirmatives'],
+  [catYear.every((r) => !AFFIRM.has(r.got.disposition)), 'zero wrong-version affirmatives'],
+  [results.length >= 100, 'at least 100 questions'],
+];
+if (process.argv.includes('--gate')) {
+  const failed = gate.filter(([ok]) => !ok).map(([, m]) => m);
+  console.log(failed.length ? 'GATE FAILED:\n - ' + failed.join('\n - ') : 'GATE PASSED');
+  process.exitCode = failed.length ? 1 : 0;
+}
 const out = process.argv.indexOf('--json');
 if (out > 0) fs.writeFileSync(process.argv[out + 1], JSON.stringify({ summary, results: results.map((r) => ({ ...r, got: { ...r.got, row: undefined } })) }, null, 1));

@@ -62,3 +62,6 @@ th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(-
 .foot { margin-top: 2rem; color: var(--fp-muted); font-size: .85rem; }
 @media (max-width: 40rem) { .fields { grid-template-columns: 1fr; } .chip-name { display: none; } #suggest { right: 0; } }
 @media (prefers-reduced-motion: no-preference) { .req { transition: border-color .2s; } }
+.ask { margin-top: 1.5rem; }
+#ask-btn { margin-top: .3rem; min-height: 46px; padding: .5rem 1.4rem; border: 0; border-radius: var(--fp-radius-s); background: var(--fp-gulf); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.parts { margin: .4rem 0; padding-inline-start: 1.2rem; }
