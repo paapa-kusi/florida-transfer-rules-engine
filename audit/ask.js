@@ -8,15 +8,15 @@
   const E = root.TPAEngine || (typeof require !== 'undefined' ? require('./engine.js') : null);
 
   const SENDERS = {
-    'santa-fe': /\bsanta\s*fe\b|\bsfc\b/i,
+    'santa-fe': /\bsanta\s*fe\b|\bsfc\b|\bsf\b(?!\s+state)/i,
     fscj: /florida\s+state\s+college\s+(at\s+)?jacksonville|\bfscj\b/i,
     broward: /\bbroward\b|\bbc\b/i,
     valencia: /\bvalencia\b/i,
     'miami-dade': /\bmiami[\s-]*dade\b|\bmdc\b/i,
   };
   const DESTS = {
-    uf: /\bunivers[a-z]*\s+of\s+florida\b|\buf\b|\bgators?\b/i,
-    usf: /\bunivers[a-z]*\s+of\s+south\s+florida\b|\busf\b|\bbulls\b/i,
+    uf: /\bunivers[a-z]*\s+of\s+florida\b|\buf\b|\bgators?\b|\bwarrington\b|\bbsba\b|\bbaba\b|\bfisher\b|\bcise\b|\bclas\b/i,
+    usf: /\bunivers[a-z]*\s+of\s+south\s+florida\b|\busf\b|\bbulls\b|\bsouth\s+florida\b(?!\s+state)/i,
   };
   const OTHER = [
     /\bucf\b|\buniversity\s+of\s+central\s+florida\b/i, /\bfsu\b|\bflorida\s+state\s+univ[a-z]*/i, /\bfiu\b|\bflorida\s+international\b/i,
@@ -36,18 +36,18 @@
   const INPROG = /\b(currently|in progress|in-progress|enrolled|taking|am taking|this (semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish)\b/i;
   const CREDIT_OLD = /\bcredit[\s-]*hours?|\bhow many credits|\bcredits?\b.*\b(short|fewer|less|lose|lost|gap|full|count|four|4|three|3)\b|\bfull\s+credit|\bshort\b|\bshortfall|\bcredit\s+gap|\bfewer\s+credits|\bunits?\b/i;
   const PROGRAMS = [
-    ['uf', 'clas-computer-science', /\bclas\b.*\b(computer|cs)|\b(computer|cs)\b.*\bclas\b|liberal\s+arts.*computer/i],
-    ['uf', 'cise-computer-science', /\bcise\b|computer\s+(and|&)\s+information|\bcomputer\s+science\b(?!.*\bclas\b)|\bcs\s+(major|degree)|\bcs\b(?!\w)/i],
+    ['uf', 'clas-computer-science', /\bclas\b.*\b(comp(uter)?\.?\s*sci|computer|cs)|\b(computer|comp\s*sci|cs)\b.*\bclas\b|liberal\s+arts.*computer/i],
+    ['uf', 'cise-computer-science', /\bcise\b|computer\s+(and|&)\s+information|\bcomputer\s+science\b(?!.*\bclas\b)|\bcs\s+(major|degree)|\bcs\b(?!\w)|\bcomp(uter)?\.?\s*sci(ence)?\b(?!.*\bclas\b)/i],
     ['uf', 'clas-biology-bs', /\bbiology\b.*\bb\.?s\b|\bb\.?s\b.*\bbiology\b/i],
     ['uf', 'clas-biology-ba', /\bbiology\b.*\bb\.?a\b|\bb\.?a\b.*\bbiology\b/i],
     ['uf', 'clas-biology-bs', /\bbiology\b/i],
-    ['uf', 'warrington-business', /\bwarrington\b|\bbusiness\b|\bbsba\b|\bbaba\b|\baccounting\b|\bfinance\b|\bmarketing\b|\bmanagement\b|\binformation\s+systems\b/i],
+    ['uf', 'warrington-business', /\bwarrington\b|\bbusiness\b|\bbsba\b|\bbaba\b|(?<!principles of |intro to |introduction to |financial |managerial |cost )\baccounting\b|\bfinance\b|\bmarketing\b|\bmanagement\b|\binformation\s+systems\b/i],
   ];
   const USF_PROGRAMS = [
-    ['accounting', /\baccount(ing|ancy)\b/i], ['finance', /\bfinance\b/i],
-    ['computer-science', /\bcomputer\s+science\b|\bcs\b/i], ['biology', /\bbiology\b/i],
+    ['accounting', /(?<!principles of |intro to |introduction to |financial |managerial |cost )\baccount(ing|ancy)\b/i], ['finance', /\bfinance\b/i],
+    ['computer-science', /\bcomp(uter)?\.?\s*sci(ence)?\b|\bcs\b/i], ['biology', /\bbiology\b/i],
   ];
-  const UNSUPPORTED_MAJOR = /\b(nursing|engineering|mechanical|electrical|civil|psychology|pre[\s-]*med|medicine|law|education|teaching|criminology|criminal justice|architecture|music|art|nutrition|chemistry major|physics major|math(ematics)? major|marketing major|data science|cybersecurity|information technology|health|pharmacy|public health|journalism|communications?|political science|sociology|history major|english major)\b/i;
+  const UNSUPPORTED_MAJOR = /\b(nursing|fisher|engineering|mechanical|electrical|civil|psychology|pre[\s-]*med|medicine|law|education|teaching|criminology|criminal justice|architecture|music|art|nutrition|chemistry major|physics major|math(ematics)? major|marketing major|data science|cybersecurity|information technology|health|pharmacy|public health|journalism|communications?|political science|sociology|history major|english major)\b/i;
   const CODE = /\b([A-Za-z]{3})[\s-]?(\d{3,4}[A-Za-z]?)\b/g;
   const NOT_PREFIX = new Set(['UCF', 'USF', 'FSU', 'FIU', 'FAU', 'UWF', 'UNF', 'FAMU', 'GPA', 'SAT', 'ACT', 'CLEP', 'AICE', 'FAFSA']);
 
@@ -61,7 +61,7 @@
       if (NOT_PREFIX.has(m[1].toUpperCase())) continue;
       found.push({ code: m[1].toUpperCase() + m[2].toUpperCase(), index: m.index, end: re.lastIndex });
       // "ACG 2001 and 2011" / "ACG 2001 & 2011" / "ACG 2001, 2011": bare numbers inherit the prefix
-      const tail = /^\s*(?:,|&|\+|and)\s*(\d{4}[A-Za-z]?)\b/i;
+      const tail = /^\s*(?:,|&|\+|\/|and)\s*(\d{4}[A-Za-z]?)\b/i;
       let rest = text.slice(re.lastIndex);
       let t = tail.exec(rest);
       let offset = re.lastIndex;
@@ -72,6 +72,10 @@
         t = tail.exec(rest);
       }
       re.lastIndex = offset;
+      // "PHY 2048 w/ lab", "BSC 2010 with lab": the lab section of the same course (not "no lab", "without lab", "not the lab")
+      const lab = /^\s*[(,]?\s*(?:with|w\/|\+|and|plus)\s+(?:the\s+|its\s+)?lab\b/i.exec(text.slice(offset));
+      const base = found[found.length - 1];
+      if (lab && /^[A-Z]{3}\d{4}$/.test(base.code)) found.push({ code: base.code + 'L', index: offset, end: offset + lab[0].length, inherited: true });
     }
     return found;
   }
@@ -92,8 +96,8 @@
     return 'sender';
   }
 
-  const DONE_CUE = /\b(finished|completed|passed|took|taken|done with|earned|got an? [a-c]|have)\b/gi;
-  const PEND_CUE = /\b(currently|in progress|in-progress|enrolled|taking|am taking|this (?:semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish|haven't finished)\b/gi;
+  const DONE_CUE = /\b(finished|completed|passed|took|taken|done|earned|got an? [a-c]|i've got|have)\b/gi;
+  const PEND_CUE = /\b(doing|mid[\s-]*(semester|term)|finals?\b|currently|in progress|in-progress|enrolled|taking|am taking|this (?:semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish|haven't finished)\b/gi;
 
   /** Status of each course = the nearest cue before it in the same sentence (or just after it if none before). */
   function inferStatuses(text, courses) {
@@ -105,10 +109,13 @@
     }
     cues.sort((a, b) => a.at - b.at);
     return courses.map((c) => {
-      const sentStart = Math.max(text.lastIndexOf('.', c.index), text.lastIndexOf('?', c.index), text.lastIndexOf('!', c.index)) + 1;
+      const sentStart = Math.max(text.lastIndexOf('.', c.index), text.lastIndexOf('?', c.index), text.lastIndexOf('!', c.index), text.lastIndexOf(';', c.index)) + 1;
       const before = cues.filter((q) => q.end <= c.index && q.at >= sentStart).pop();
-      const after = cues.find((q) => q.at >= c.end && q.at - c.end <= 22);
-      const hit = before || after;
+      // a cue glued to the course ("ECO 2023 in progress", "CHM 2045 (done)") belongs to it; otherwise the nearest cue before it
+      // in the clause does; a cue further after it is only a fallback
+      const attached = cues.find((q) => q.at >= c.end && /^\s*\(?\s*(?:is|are|was|were)?\s*$/i.test(text.slice(c.end, q.at)));
+      const later = cues.find((q) => q.at >= c.end && q.at - c.end <= 22 && !courses.some((o) => o !== c && o.index >= c.end && o.index < q.at) && !/[.;?!]/.test(text.slice(c.end, q.at)));
+      const hit = attached || before || later;
       return { code: c.code, status: hit && hit.status === 'in_progress' ? 'in_progress' : 'completed' };
     });
   }
@@ -156,7 +163,9 @@
     const codes = [...have.keys()];
     const per = [];
     for (const code of codes) {
-      const rows = lookupRows(pair, code).filter((r) => (!program || !r.prog || r.prog === program) && E.active(r, asOf));
+      // USF "rule" rows (statewide numbering applied to a program's prerequisite list) answer program questions only;
+      // without a program the lookup's own row decides how the course posts.
+      const rows = lookupRows(pair, code).filter((r) => (!program || !r.prog || r.prog === program) && E.active(r, asOf) && !(pair.destination === 'usf' && !program && r.kind === 'rule'));
       per.push({ code, rows });
     }
     const hit = per.find((p) => p.rows.some((r) => r.st === 'equivalent' && r.kind !== 'elective'));
@@ -173,6 +182,10 @@
     if (!primary) return { disposition: 'not_listed', targets: [], missing: [] };
     const eq = hit ? hit.rows.find((r) => r.st === 'equivalent' && r.kind !== 'elective') : null;
     const denied = per.some((p) => p.rows.some((r) => r.st === 'no_equivalent'));
+    // contradictory active records for one course (e.g. "no equivalent" next to a course match, or two different targets)
+    const sigs = new Set();
+    for (const p of per) for (const r of p.rows) if (r.src.length === 1 && r.kind !== 'rule') sigs.add(r.st === 'no_equivalent' ? 'NOEQ' : r.kind === 'elective' ? 'ELEC' : 'CRS:' + r.tgt.join('+'));
+    if (sigs.size > 1 && per.some((p) => new Set(p.rows.filter((r) => r.src.length === 1 && r.kind !== 'rule').map((r) => (r.st === 'no_equivalent' ? 'NOEQ' : r.kind === 'elective' ? 'ELEC' : 'CRS:' + r.tgt.join('+')))).size > 1)) return { disposition: 'conflicting_records', targets: [], missing: [] };
     if (eq && denied) return { disposition: 'conflicting_records', targets: [], missing: [] };
     if (eq) return withCredit(pair, eq, hit.code, have, credit, reqs);
     const el = per.map((p) => p.rows.find((r) => r.kind === 'elective')).find(Boolean);
@@ -199,7 +212,7 @@
     const tc = row.tc != null ? row.tc : destCredits(reqs, pair.destination, row.tgt);
     out.credit_delta = sc != null && tc != null ? tc - sc : null;
     if (have.get(code) === 'in_progress') out.disposition = 'in_progress';
-    else out.disposition = credit && out.credit_delta > 0 ? 'credit_gap' : 'equivalent';
+    else out.disposition = out.credit_delta > 0 ? 'credit_gap' : 'equivalent'; // a verified shortfall is always part of the answer
     return out;
   }
 
@@ -213,17 +226,24 @@
     if (p.bad.length && p.sender && !p.dest) return abstain('unsupported_destination');
     if (p.bad.length && p.dest && !p.sender) return abstain('unsupported_college');
     if (!p.sender && !p.dest && !p.courses.length) return abstain('not_a_transfer_question');
+    if (/\b(professor|instructor|syllabus|knowledge)\b/i.test(text)) return abstain('not_a_transfer_question');
     if (NONTRANSFER.test(text) && !p.courses.length) return abstain('not_a_transfer_question');
     if (ADMISSION.test(text)) return abstain('admission_decision');
     if (!p.sender) return abstain(p.dest ? 'unsupported_college' : 'unsupported_college');
     if (!p.dest) return abstain('unsupported_destination');
+    if (/\bfisher\b/i.test(text)) return abstain('unsupported_major', { origin: p.sender, destination: p.dest });
     const pickedProgram = pickProgram(text, p.dest);
     if (pickedProgram.unsupported && !p.courses.length) return abstain('unsupported_major');
     if (pickedProgram.unsupported) return abstain('unsupported_major');
     const pair = data.pairs[`${p.sender}__${p.dest}`];
     if (!pair) return abstain('unsupported_college');
     const statuses = inferStatuses(text, p.courses);
-    const uniq = [...new Map(statuses.map((s) => [s.code, s])).values()];
+    let uniq = [...new Map(statuses.map((s) => [s.code, s])).values()];
+    // a destination course named as the thing being asked about ("does that count as CGS 2531?", "...for ACG 2021") is the
+    // target, not a course the student took: drop codes that are the published target of another listed course
+    const isTarget = (c) => pair.rows.some((r) => r.tgt.includes(c.code) && r.src.every((x) => x !== c.code && uniq.some((u) => u.code === x)));
+    const kept = uniq.filter((c) => !isTarget(c));
+    if (kept.length && kept.length < uniq.length) uniq = kept;
     if (!uniq.length) return abstain('unknown_course', { origin: p.sender, destination: p.dest });
     const program = pickedProgram.program;
     const oneBundle = pair.rows.some((r) => r.src.length > 1 && (!program || !r.prog || r.prog === program) && uniq.every((s) => r.src.includes(s.code)));
@@ -238,6 +258,7 @@
       return Object.assign(base, { disposition: 'program_status', targets: [], missing: [], credit_delta: null, abstain_reason: null });
     }
     const d = decideCourse(pair, program, uniq, CREDIT.test(text), asOf, data.reqs);
+    if (d.disposition === 'conflicting_records') return abstain('conflicting_records', { origin: p.sender, destination: p.dest, program: program || null, courses: uniq.map((x) => x.code) });
     return Object.assign(base, { targets: d.targets, missing: d.missing, credit_delta: d.credit_delta == null ? null : d.credit_delta, disposition: d.disposition, abstain_reason: d.disposition === 'not_listed' ? 'unknown_course' : d.disposition === 'conflicting_records' ? 'conflicting_records' : null, row: d.row });
   }
 

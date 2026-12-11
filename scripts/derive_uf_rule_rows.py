@@ -6,6 +6,10 @@ UF Undergraduate Catalog, Admission (https://catalog.ufl.edu/UGRD/admission/): c
 of the course number are the same, then the course is considered equivalent."
 We apply that rule ONLY to (a) UF requirement courses in data/requirements/uf-*.json (not Warrington, which publishes its
 own per-college table) and (b) college courses that really exist in that college's published lookup (data/equivalency/usf).
+The same statewide numbering applies to USF: its selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx)
+lists prerequisites in SCNS "x" notation (e.g. "ACG x021, ACG x022, ACG x001 AND ACG x011"), so a college course with the same
+prefix and last three digits satisfies that program requirement. These rows are program-scoped: they answer "does this meet the
+program prerequisite", never "how does USF's equivalency lookup post this course" (that stays the lookup's own row).
 A college "C" course (combined lecture+lab) mapping to a UF lecture+lab pair is flagged inferred.
 COP 3502C is skipped: CISE states State College CS coursework will not meet it.
 """
@@ -51,9 +55,20 @@ def find(book, uf_code, suffix_want):
 def main():
     observed = datetime.date.today().isoformat()
     books = college_books()
-    uf_credits = json.loads((ROOT / "data/courses/uf-credits.json").read_text())
     rows = {}
-    for path in sorted((ROOT / "data/requirements").glob("uf-*.json")):
+    for dest, url, text, out_path in DESTS:
+        derive(dest, url, text, books, rows, observed)
+        out = ROOT / out_path
+        mine = {k: v for k, v in rows.items() if v["destination"] == dest}
+        out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in mine.values()))
+        print(dest, len(mine), "rule-derived rows")
+
+
+def derive(dest, rule_url, rule_text, books, rows, observed):
+    global RULE_URL, RULE_TEXT
+    RULE_URL, RULE_TEXT = rule_url, rule_text
+    uf_credits = json.loads((ROOT / f"data/courses/{dest}-credits.json").read_text())
+    for path in sorted((ROOT / "data/requirements").glob(f"{dest}-*.json")):
         req = json.loads(path.read_text())
         # Warrington publishes its own per-college table (data/equivalency/uf/warrington.jsonl); the numbering rule
         # fills in only requirement options that the table has no column for (e.g. MAC 2311 as the calculus option).
@@ -64,7 +79,16 @@ def main():
         for r in req["requirements"]:
             for opt in r["options"]:
                 ucodes = [c["prefix"] + c["num"] for c in opt["courses"] if c["prefix"] + c["num"] not in table]
+                bundle = len(ucodes) > 1 and not any(u.endswith("L") for u in ucodes)
+                canon = [c["prefix"] + c["num"] for c in r["options"][0]["courses"]]
                 for key, book in books.items():
+                    if bundle:
+                        # one option made of several lecture courses (ACG x001 AND ACG x011): a single bundle row onto the
+                        # requirement's canonical course; the parts alone never satisfy it (same model as Warrington's "&" cells)
+                        parts = [find(book, u, parse(u)[3])[:1] for u in ucodes]
+                        if all(parts) and not any(u in SKIP for u in ucodes):
+                            add(rows, req, key, [x[0] for x in parts], canon if len(canon) == 1 else ucodes, uf_credits, observed, inferred=False)
+                        continue
                     for u in ucodes:
                         if u in SKIP:
                             continue
@@ -75,18 +99,24 @@ def main():
                     for lec in [u for u in ucodes if lab and u + "L" in ucodes]:
                         for c in find(book, lec, "C")[:1]:
                             add(rows, req, key, [c], [lec, lec + "L"], uf_credits, observed, inferred=True)
-    out = ROOT / "data/equivalency/uf/statewide-rule.jsonl"
-    out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows.values()))
-    print(len(rows), "rule-derived rows")
+
+
+DESTS = [
+    ("uf", RULE_URL, RULE_TEXT, "data/equivalency/uf/statewide-rule.jsonl"),
+    ("usf", "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+     "USF selective-major page: prerequisites are listed in Statewide Course Numbering System notation (ACG x021 etc.); "
+     "a Florida public college course with the same prefix and last three digits satisfies the requirement.",
+     "data/equivalency/usf/statewide-rule.jsonl"),
+]
 
 
 def add(rows, req, key, src, tgt, uf_credits, observed, inferred):
     ts = [{"prefix": t[:3], "num": t[3:]} for t in tgt]
     ss = [{"prefix": c["prefix"], "num": c["num"]} for c in src]
-    rid = f"uf-rule-{req['program']}-{key}-{'+'.join(c['prefix']+c['num'] for c in src)}->{'+'.join(tgt)}"
+    rid = f"{req['destination']}-rule-{req['program']}-{key}-{'+'.join(c['prefix']+c['num'] for c in src)}->{'+'.join(tgt)}"
     tc = [uf_credits.get(t, {}).get("credits") for t in tgt]
     rows[rid] = {
-        "id": rid, "origin": key, "origin_name": COLLEGES[key], "destination": "uf", "program": req["program"],
+        "id": rid, "origin": key, "origin_name": COLLEGES[key], "destination": req["destination"], "program": req["program"],
         "source_courses": ss, "target_courses": ts, "status": "equivalent", "kind": "statewide-rule",
         "inferred": inferred,
         "source_credits": sum(c["credits"] or 0 for c in src) if all(c["credits"] is not None for c in src) else None,
