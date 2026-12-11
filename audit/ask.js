@@ -10,7 +10,7 @@
   const SENDERS = {
     'santa-fe': /\bsanta\s*fe\b|\bsfc\b/i,
     fscj: /florida\s+state\s+college\s+(at\s+)?jacksonville|\bfscj\b/i,
-    broward: /\bbroward\b/i,
+    broward: /\bbroward\b|\bbc\b/i,
     valencia: /\bvalencia\b/i,
     'miami-dade': /\bmiami[\s-]*dade\b|\bmdc\b/i,
   };
@@ -31,11 +31,13 @@
   const ADMISSION = /\badmi(t|ssion|ssions|tted)\b|\bget\s+in(to)?\b|\bacceptance|\baccept(ed)?\s+(me|into)|\bchances?\b|\bscholarship|\bfinancial\s+aid|\bgpa\s+(do|to)|\bwhat\s+gpa|\bguarantee|\btuition|\bapplication\s+deadline|\bdeadline/i;
   const CATALOG_YEAR = /\b(20\d\d)\s*[-–\/]\s*(20)?(\d\d)\b|\b(20\d\d)\s+catalog|\bcatalog\s+year\s+(20\d\d)|\bcatalog\s+from\s+(20\d\d)/i;
   const CURRENT_YEARS = new Set(['2026-27', '2026-2027', '2026/27']);
+  const CREDIT = /\bcredits?\b|credit[\s-]*hours?|\bunits?\b|\bshortfall\b|\bcredits-wise\b/i;
+  const NONTRANSFER = /\b(fafsa|bright\s+futures|housing|dorm|meal\s+plan|parking|scholarships?|financial\s+aid|tuition|merit|stipend|weather|football|tickets?)\b/i;
   const INPROG = /\b(currently|in progress|in-progress|enrolled|taking|am taking|this (semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish)\b/i;
-  const CREDIT = /\bcredit[\s-]*hours?|\bhow many credits|\bcredits?\b.*\b(short|fewer|less|lose|lost|gap|full|count|four|4|three|3)\b|\bfull\s+credit|\bshort\b|\bshortfall|\bcredit\s+gap|\bfewer\s+credits|\bunits?\b/i;
+  const CREDIT_OLD = /\bcredit[\s-]*hours?|\bhow many credits|\bcredits?\b.*\b(short|fewer|less|lose|lost|gap|full|count|four|4|three|3)\b|\bfull\s+credit|\bshort\b|\bshortfall|\bcredit\s+gap|\bfewer\s+credits|\bunits?\b/i;
   const PROGRAMS = [
-    ['uf', 'cise-computer-science', /\bcise\b|computer\s+(and|&)\s+information|\bcomputer\s+science\b(?!.*\bclas\b)|\bcs\s+(major|degree)|\bcs\b(?!\w)/i],
     ['uf', 'clas-computer-science', /\bclas\b.*\b(computer|cs)|\b(computer|cs)\b.*\bclas\b|liberal\s+arts.*computer/i],
+    ['uf', 'cise-computer-science', /\bcise\b|computer\s+(and|&)\s+information|\bcomputer\s+science\b(?!.*\bclas\b)|\bcs\s+(major|degree)|\bcs\b(?!\w)/i],
     ['uf', 'clas-biology-bs', /\bbiology\b.*\bb\.?s\b|\bb\.?s\b.*\bbiology\b/i],
     ['uf', 'clas-biology-ba', /\bbiology\b.*\bb\.?a\b|\bb\.?a\b.*\bbiology\b/i],
     ['uf', 'clas-biology-bs', /\bbiology\b/i],
@@ -88,11 +90,24 @@
     return 'sender';
   }
 
+  const DONE_CUE = /\b(finished|completed|passed|took|taken|done with|earned|got an? [a-c]|have)\b/gi;
+  const PEND_CUE = /\b(currently|in progress|in-progress|enrolled|taking|am taking|this (?:semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish|haven't finished)\b/gi;
+
+  /** Status of each course = the nearest cue before it in the same sentence (or just after it if none before). */
   function inferStatuses(text, courses) {
+    const cues = [];
+    for (const [re, status] of [[DONE_CUE, 'completed'], [PEND_CUE, 'in_progress']]) {
+      let m;
+      const r = new RegExp(re.source, 'gi');
+      while ((m = r.exec(text))) cues.push({ at: m.index, end: r.lastIndex, status });
+    }
+    cues.sort((a, b) => a.at - b.at);
     return courses.map((c) => {
-      const near = text.slice(Math.max(0, c.index - 45), c.end + 25);
-      const done = /\b(finished|completed|passed|took|done with|have taken|got an? [a-c]|earned)\b/i.test(near);
-      return { code: c.code, status: INPROG.test(near) && !done ? 'in_progress' : 'completed' };
+      const sentStart = Math.max(text.lastIndexOf('.', c.index), text.lastIndexOf('?', c.index), text.lastIndexOf('!', c.index)) + 1;
+      const before = cues.filter((q) => q.end <= c.index && q.at >= sentStart).pop();
+      const after = cues.find((q) => q.at >= c.end && q.at - c.end <= 22);
+      const hit = before || after;
+      return { code: c.code, status: hit && hit.status === 'in_progress' ? 'in_progress' : 'completed' };
     });
   }
 
@@ -152,6 +167,8 @@
     const primary = per[0];
     if (!primary) return { disposition: 'not_listed', targets: [], missing: [] };
     const eq = hit ? hit.rows.find((r) => r.st === 'equivalent' && r.kind !== 'elective') : null;
+    const denied = per.some((p) => p.rows.some((r) => r.st === 'no_equivalent'));
+    if (eq && denied) return { disposition: 'conflicting_records', targets: [], missing: [] };
     if (eq) return withCredit(pair, eq, hit.code, have, credit, reqs);
     const el = per.map((p) => p.rows.find((r) => r.kind === 'elective')).find(Boolean);
     if (el) return { disposition: 'elective_only', targets: el.tgt, missing: [], row: el };
@@ -191,6 +208,7 @@
     if (p.bad.length && p.sender && !p.dest) return abstain('unsupported_destination');
     if (p.bad.length && p.dest && !p.sender) return abstain('unsupported_college');
     if (!p.sender && !p.dest && !p.courses.length) return abstain('not_a_transfer_question');
+    if (NONTRANSFER.test(text) && !p.courses.length) return abstain('not_a_transfer_question');
     if (ADMISSION.test(text)) return abstain('admission_decision');
     if (!p.sender) return abstain(p.dest ? 'unsupported_college' : 'unsupported_college');
     if (!p.dest) return abstain('unsupported_destination');
@@ -203,17 +221,19 @@
     const uniq = [...new Map(statuses.map((s) => [s.code, s])).values()];
     if (!uniq.length) return abstain('unknown_course', { origin: p.sender, destination: p.dest });
     const program = pickedProgram.program;
-    const wantsStatus = program && (uniq.length > 1 || /\b(requirement|prereq|cover|satisf|tracking|still need|what'?s left|remaining|how many|progress|track)\b/i.test(text));
+    const oneBundle = pair.rows.some((r) => r.src.length > 1 && (!program || !r.prog || r.prog === program) && uniq.every((s) => r.src.includes(s.code)));
+    const statusAsk = /\b(where do i stand|status|prerequisites?\b.*\b(met|left|needed)|still need|what'?s left|remaining|how many|progress|my plan|stand on each|met or)\b/i.test(text);
+    const wantsStatus = program && !oneBundle && (uniq.length > 1 || statusAsk);
     const base = { origin: p.sender, destination: p.dest, program: program || null, courses: uniq.map((s) => s.code), requirements: null };
     const req = program ? data.reqs[`${p.dest}__${program}`] : null;
     const bundleHit = uniq.length >= 1 && uniq.some((s) => pair.rows.some((r) => r.src.length > 1 && r.src.includes(s.code) && (!program || !r.prog || r.prog === program)));
-    if (wantsStatus && req && !bundleHit) {
+    if (wantsStatus && req) {
       const res = E.audit(pair, req, { courses: uniq, asOf });
       base.requirements = Object.fromEntries(res.requirements.map((r) => [r.id, r.state]));
       return Object.assign(base, { disposition: 'program_status', targets: [], missing: [], credit_delta: null, abstain_reason: null });
     }
     const d = decideCourse(pair, program, uniq, CREDIT.test(text), asOf, data.reqs);
-    return Object.assign(base, { targets: d.targets, missing: d.missing, credit_delta: d.credit_delta == null ? null : d.credit_delta, disposition: d.disposition, abstain_reason: d.disposition === 'not_listed' ? 'unknown_course' : null, row: d.row });
+    return Object.assign(base, { targets: d.targets, missing: d.missing, credit_delta: d.credit_delta == null ? null : d.credit_delta, disposition: d.disposition, abstain_reason: d.disposition === 'not_listed' ? 'unknown_course' : d.disposition === 'conflicting_records' ? 'conflicting_records' : null, row: d.row });
   }
 
   const api = { ask, parse, extractCourses, norm };
