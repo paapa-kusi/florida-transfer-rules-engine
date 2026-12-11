@@ -1,6 +1,401 @@
 (() => {
   "use strict";
 
+  const find = id => document.getElementById(id);
+  const navigation = Array.from(document.querySelectorAll(".bar nav a"));
+  function markView() {
+    const view = ["#student-check", "#proof"].includes(location.hash) ? location.hash : "#audit";
+    for (const link of navigation) {
+      if (link.hash === view) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  window.addEventListener("hashchange", markView);
+  markView();
+
+  const engine = globalThis.transferAudit;
+  const data = globalThis.transferAuditData;
+  if (!engine || !data) return;
+  const routes = engine.supportedRoutes(data);
+  if (!routes.length) return;
+
+  const origin = find("audit-origin");
+  const destination = find("audit-destination");
+  const program = find("audit-program");
+  const term = find("audit-term");
+  const coursesList = find("audit-courses");
+  const codeInput = find("audit-code");
+  const statusInput = find("audit-course-status");
+  const add = find("audit-add");
+  const maxCourses = 8;
+  const formatDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+  const names = {
+    "University of Florida": "UF",
+    "University of South Florida": "USF",
+    "University of Central Florida": "UCF",
+    "Florida State College at Jacksonville": "FSCJ",
+  };
+  const statusNames = { completed: "Completed", in_progress: "In progress" };
+  const rowNames = {
+    equivalent: "Published match",
+    no_equivalent: "Published no equivalent",
+    no_evidence: "No published evidence found",
+    partial_bundle: "Partial bundle",
+    conflicting_evidence: "Conflicting sources",
+  };
+  const requirementNames = {
+    completed: "Matched coursework",
+    in_progress: "In progress",
+    missing: "Missing from your list",
+    no_evidence: "Check with advising",
+  };
+  const presetCandidates = [
+    { label: "FSCJ accounting example", origin: "Florida State College at Jacksonville",
+      destination: "University of Florida", program: "Business prerequisites", course: "ACG2021", kind: "equivalent" },
+    { label: "Broward two-course example", origin: "Broward College", destination: "University of Florida",
+      program: "Business prerequisites", course: "ACG2001", kind: "partial_bundle" },
+    { label: "Miami Dade to USF example", origin: "Miami Dade College", destination: "University of South Florida",
+      program: "", course: "ACG1003", kind: "no_equivalent" },
+    { label: "Santa Fe physics example", origin: "Santa Fe College", destination: "University of Florida",
+      program: "Computer Science (CISE)", course: "PHY2048", kind: "equivalent" },
+  ];
+  let courses = [];
+  let isExample = false;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function formatCode(code) {
+    return code.replace(/^([A-Z]{2,5})(?=\d)/u, "$1 ");
+  }
+
+  function formatCodes(codes) {
+    return codes.map(formatCode).join(" + ");
+  }
+
+  function setOptions(select, values, preferred, labels = {}) {
+    select.replaceChildren(...values.map(value => new Option(labels[value] ?? value, value)));
+    if (values.includes(preferred)) select.value = preferred;
+  }
+
+  function setRoute(preferredDestination = destination.value, preferredProgram = program.value) {
+    const outgoing = routes.filter(route => route.origin === origin.value);
+    setOptions(destination, outgoing.map(route => route.destination), preferredDestination);
+    const selected = outgoing.find(route => route.destination === destination.value);
+    const scopes = selected.programs?.length ? selected.programs : [""];
+    setOptions(program, scopes, preferredProgram, {
+      "": "Equivalencies", "Business prerequisites": "Business prereqs", "Computer Science (CISE)": "UF CS (CISE)",
+    });
+  }
+
+  function query() {
+    return { origin: origin.value, destination: destination.value, program: program.value,
+      term: term.value || undefined, courses };
+  }
+
+  function setSuggestions() {
+    const suggestions = engine.suggestCourses(data, { ...query(), prefix: codeInput.value });
+    find("audit-suggestions").replaceChildren(...suggestions
+      .filter(code => !courses.some(course => course.code === code))
+      .map(code => new Option(formatCode(code), formatCode(code))));
+  }
+
+  function sourceLabel(url, context) {
+    if (url.hostname === "warrington.ufl.edu" && url.pathname.includes("equivalencies")) return "UF Warrington mapping table";
+    if (url.hostname === "warrington.ufl.edu" && context === "requirements") return "UF business prerequisite checklist";
+    if (url.hostname === "catalog.ufl.edu") return "UF course catalog";
+    if (url.hostname === "catalog.fscj.edu") return "FSCJ course catalog";
+    if (url.hostname === "cloud.usf.edu") return "USF course catalog";
+    if (url.hostname === "registrar.ufl.edu") return "UF Registrar statewide numbering rule";
+    if (url.hostname === "cise.ufl.edu") return "UF CISE transfer requirements";
+    if (url.hostname === "epublic.sfcollege.edu") return "Santa Fe course catalog";
+    if (url.hostname === "main.d15lv3xo04q0ui.amplifyapp.com") return "USF transfer equivalency lookup";
+    const source = context === "requirements" ? "Program prerequisites" : "Published source";
+    return `${source} (${url.hostname.replace(/^www\./u, "")})`;
+  }
+
+  function citations(evidence, context) {
+    const links = element("ul", "", "audit-citations");
+    const shown = new Set();
+    for (const record of evidence ?? []) {
+      if (!URL.canParse(record.source_url)) continue;
+      const url = new URL(record.source_url);
+      const key = JSON.stringify([url.href, record.observed_on, record.source_record]);
+      if (url.protocol !== "https:" || url.username || url.password || shown.has(key)) continue;
+      shown.add(key);
+      const item = element("li");
+      const link = element("a", sourceLabel(url, context));
+      link.href = url.href;
+      item.append(link);
+      if (/^\d+$/u.test(String(record.source_record))) item.append(` · record ${record.source_record}`);
+      if (record.observed_on) {
+        const date = new Date(record.observed_on);
+        if (Number.isFinite(date.valueOf())) {
+          const observed = element("time", formatDate.format(date));
+          observed.dateTime = record.observed_on;
+          item.append(" · observed ", observed);
+        }
+      }
+      links.append(item);
+    }
+    return links.childElementCount ? links : null;
+  }
+
+  function usesStatewideRule(row) {
+    return row.kind === "equivalent" && row.evidence.some(record => record.evidence_kind === "scns");
+  }
+
+  function rowName(row) {
+    return usesStatewideRule(row) ? "Statewide course match" : rowNames[row.kind];
+  }
+
+  function renderRow(row) {
+    const card = element("article", "", "audit-result-row");
+    card.dataset.kind = row.kind;
+    const identity = element("div", "", "audit-result-identity");
+    const path = element("h3");
+    path.append(formatCodes(row.codes));
+    if (row.target) {
+      path.append(" ", element("span", "→", "audit-arrow"), " ", `${names[destination.value] ?? destination.value} ${formatCode(row.target)}`);
+    }
+    identity.append(element("span", rowName(row), "audit-state"), path);
+    card.append(identity);
+    if (row.kind === "partial_bundle") {
+      if (row.missing.length) card.append(element("p", `Add ${formatCodes(row.missing)} to check the full published bundle.`));
+      if (row.inProgress.length) {
+        const verb = row.inProgress.length === 1 ? "is" : "are";
+        card.append(element("p", `${formatCodes(row.inProgress)} ${verb} in progress. Finish every course in the published bundle.`));
+      }
+    } else if (row.kind === "equivalent" && row.inProgress.length) {
+      card.append(element("p", "Your course is in progress."));
+    } else if (row.kind === "no_evidence") {
+      const message = term.value
+        ? `The available sources don’t establish a match for ${term.value}. Check the published snapshot or ask the receiving university.`
+        : "Ask transfer advising to review your course code and syllabus.";
+      card.append(element("p", message));
+    } else if (row.kind === "no_equivalent") {
+      card.append(element("p", "The receiving university’s lookup explicitly lists no equivalent."));
+    } else if (row.kind === "conflicting_evidence") {
+      card.append(element("p", "Ask transfer advising which source applies to your course and term."));
+    }
+    if (usesStatewideRule(row)) {
+      card.append(element("p", "Both catalogs list the same Florida course number. See the UF Registrar’s statewide numbering rule."));
+    }
+    if (row.timeScope === "observed") {
+      const dated = row.evidence.some(record => record.effective_from || record.effective_to);
+      const note = dated ? "Published snapshot. Check the source for its effective dates."
+        : "Effective term unstated. This is what the university published when observed.";
+      card.append(element("p", note, "audit-time"));
+    } else if (row.timeScope === "term") {
+      card.append(element("p", `Published evidence covers ${term.value}.`, "audit-time"));
+    }
+    const links = citations(row.evidence, "mapping");
+    if (links) card.append(links);
+    if (row.hours && (row.hours.difference || usesStatewideRule(row))) {
+      const note = element("div", "", "audit-hours");
+      const from = names[origin.value] ?? origin.value;
+      const to = names[destination.value] ?? destination.value;
+      const gap = Math.abs(row.hours.difference);
+      const source = row.hours.source;
+      const target = row.hours.target;
+      const label = gap ? `Catalog credit gap · ${gap} ${gap === 1 ? "credit" : "credits"}` : "Catalog credit hours";
+      const creditText = `${from} lists ${source} ${source === 1 ? "credit" : "credits"}, and ${to} lists ${target} ${target === 1 ? "credit" : "credits"}.`;
+      const guidance = gap ? " Ask how the receiving university records the credit." : "";
+      note.append(element("strong", label), element("p", creditText + guidance));
+      const hourSources = citations(row.hours.evidence, "hours");
+      if (hourSources) note.append(hourSources);
+      card.append(note);
+    }
+    return card;
+  }
+
+  function renderRequirements(requirements, scopeNote) {
+    const section = element("section", "", "audit-requirements");
+    section.append(element("h3", "Program prerequisites"));
+    if (!requirements.length) {
+      const message = term.value ? `This audit has no verified program checklist for ${term.value}.`
+        : "This route has course mapping evidence. Ask the receiving university for its program checklist.";
+      section.append(element("p", message, "audit-hint"));
+      return section;
+    }
+    const list = element("ul", "", "audit-requirement-list");
+    const evidence = [];
+    for (const requirement of requirements) {
+      const item = element("li");
+      item.dataset.status = requirement.status;
+      const choices = [requirement.code, ...(requirement.alternatives ?? [])].map(formatCode).join(" or ");
+      item.append(element("strong", choices), element("span", requirementNames[requirement.status]));
+      list.append(item);
+      evidence.push(...(requirement.evidence ?? []));
+    }
+    section.append(list);
+    if (scopeNote) section.append(element("p", scopeNote, "audit-hint"));
+    if (term.value && requirements.every(requirement => requirement.status === "no_evidence")) {
+      section.append(element("p", `The published checklist doesn’t establish requirements for ${term.value}.`, "audit-hint"));
+    }
+    const links = citations(evidence, "requirements");
+    if (links) section.append(links);
+    return section;
+  }
+
+  function updateResults(announce = true) {
+    const report = find("audit-results");
+    const route = `${origin.value} → ${destination.value}${program.value ? ` · ${program.value}` : ""}`;
+    find("audit-context").textContent = `${isExample ? "Example plan · " : ""}${route}`;
+    if (!courses.length) {
+      report.replaceChildren(element("p", "Add a course to compare it with published matches and program prerequisites.", "audit-empty"));
+      if (announce) find("audit-announcement").textContent = "No courses to audit.";
+      return;
+    }
+    const result = engine.audit(data, query());
+    const count = result.rows.filter(row => row.kind === "equivalent").length;
+    report.replaceChildren(...result.rows.map(renderRow), renderRequirements(result.requirements, result.requirementScopeNote));
+    if (announce) {
+      const status = `${courses.length} ${courses.length === 1 ? "course" : "courses"}. ${count} published ${count === 1 ? "match" : "matches"}.`;
+      const changes = [...new Set(result.rows.map(rowName))].join(", ");
+      find("audit-announcement").textContent = `${status} ${changes}`;
+    }
+  }
+
+  function renderCourses() {
+    const rows = courses.map((course, index) => {
+      const name = formatCode(course.code);
+      const item = element("li");
+      const title = element("strong", name);
+      const status = element("select");
+      status.setAttribute("aria-label", `Status for ${name}`);
+      setOptions(status, Object.keys(statusNames), course.status, statusNames);
+      status.addEventListener("change", () => {
+        isExample = false;
+        course.status = status.value;
+        updateResults();
+      });
+      const remove = element("button", "×", "audit-remove");
+      remove.type = "button";
+      remove.setAttribute("aria-label", `Remove ${name}`);
+      remove.addEventListener("click", () => {
+        isExample = false;
+        courses.splice(index, 1);
+        updateEditor();
+        const next = coursesList.children[Math.min(index, courses.length - 1)]?.querySelector("button");
+        (next ?? codeInput).focus();
+      });
+      item.append(title, status, remove);
+      return item;
+    });
+    coursesList.replaceChildren(...rows);
+  }
+
+  function updateEditor(announce = true) {
+    renderCourses();
+    const atLimit = courses.length === maxCourses;
+    find("audit-total").textContent = `${courses.length} of ${maxCourses}`;
+    find("audit-form-message").textContent = atLimit ? "Remove a course to add another." : "";
+    for (const field of add.elements) field.disabled = atLimit;
+    setSuggestions();
+    updateResults(announce);
+  }
+
+  const presets = presetCandidates.filter(item => {
+    const route = routes.find(route => route.origin === item.origin && route.destination === item.destination);
+    if (!route || (item.program ? !route.programs.includes(item.program) : route.programs.length)) return false;
+    const result = engine.audit(data, { ...item, courses: [{ code: item.course, status: "completed" }] });
+    return result.rows.some(row => row.kind === item.kind);
+  });
+
+  function choosePreset(preset, announce = true) {
+    origin.value = preset.origin;
+    setRoute(preset.destination, preset.program);
+    term.value = "";
+    codeInput.value = "";
+    statusInput.value = "completed";
+    isExample = true;
+    courses = [{ code: preset.course, status: "completed" }];
+    updateEditor(announce);
+  }
+
+  setOptions(origin, [...new Set(routes.map(route => route.origin))], "");
+  if (presets.length) {
+    const examples = find("audit-examples");
+    const buttons = find("audit-presets");
+    for (const preset of presets) {
+      const button = element("button", preset.label);
+      button.type = "button";
+      button.addEventListener("click", () => choosePreset(preset));
+      buttons.append(button);
+    }
+    examples.hidden = false;
+    choosePreset(presets[0], false);
+  } else {
+    setRoute();
+    updateEditor(false);
+  }
+
+  origin.addEventListener("change", () => {
+    isExample = false;
+    courses = [];
+    codeInput.value = "";
+    setRoute();
+    updateEditor();
+  });
+  destination.addEventListener("change", () => {
+    isExample = false;
+    setRoute();
+    setSuggestions();
+    updateResults();
+  });
+  program.addEventListener("change", () => {
+    isExample = false;
+    setSuggestions();
+    updateResults();
+  });
+  term.addEventListener("change", () => {
+    term.value = term.value.trim();
+    updateResults();
+  });
+  term.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing) term.blur();
+  });
+  codeInput.addEventListener("input", () => {
+    find("audit-form-message").textContent = "";
+    setSuggestions();
+  });
+  add.addEventListener("submit", event => {
+    event.preventDefault();
+    if (courses.length >= maxCourses) return;
+    const code = codeInput.value.trim().toUpperCase().replace(/\s+/gu, "");
+    const message = find("audit-form-message");
+    if (!/^[A-Z]{2,5}\d{3,5}[A-Z]?$/u.test(code)) {
+      message.textContent = "Enter a course code such as ACG 2021 or PHY 2049L.";
+      codeInput.focus();
+      return;
+    }
+    if (courses.some(course => course.code === code)) {
+      message.textContent = `${formatCode(code)} is already on your course list.`;
+      codeInput.focus();
+      return;
+    }
+    isExample = false;
+    courses.push({ code, status: statusInput.value });
+    codeInput.value = "";
+    updateEditor();
+    if (courses.length === maxCourses) coursesList.lastElementChild.querySelector("select").focus();
+    else codeInput.focus();
+  });
+
+  find("audit-unavailable").hidden = true;
+  find("audit-editor").hidden = false;
+  find("audit-edit-link").hidden = false;
+  performance.mark("student-audit-rendered");
+})();
+
+(() => {
+  "use strict";
+
   const pilot = globalThis.transferPilot;
   const status = document.querySelector("#status");
   const unavailable = document.querySelector("#check-unavailable");

@@ -1,0 +1,2100 @@
+{
+  "sources": {
+    "uf-warrington": {
+      "url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+      "sha256": "f7ec15f3b0d8ae03d79fb6838f28929a0e2fa77615525ce55321de95acc5a86e",
+      "observed_utc": "2026-12-11T19:07:38.030363+00:00"
+    },
+    "uf-business": {
+      "url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/",
+      "sha256": "eb54db1aa57f51691ea23aafb935efee38d2de7a6cd2c25fb513159d2b8fc2bd",
+      "observed_utc": "2026-12-11T19:07:38.051079+00:00"
+    },
+    "fscj-acg2021": {
+      "url": "https://catalog.fscj.edu/courses/1000961",
+      "sha256": "15586f8b5d8c90fe29c3e96fd4c67b986a4276bf91de395a32d012e632c84a14",
+      "observed_utc": "2026-12-11T19:07:39.101559+00:00"
+    },
+    "uf-acg2021": {
+      "url": "https://catalog.ufl.edu/UGRD/courses/accounting/",
+      "sha256": "ddb727add3e6b1ab7918c025e2ab736f90df0c670697413b1e9ae68ffb288017",
+      "observed_utc": "2026-12-11T19:07:38.372245+00:00"
+    },
+    "uf-cise": {
+      "url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+      "sha256": "a011f4549b84bc7c018fa260272293ada50267c80e587d1e334901cef97e1204",
+      "observed_utc": "2026-12-11T19:15:47.662642+00:00"
+    },
+    "uf-transfer-credit": {
+      "url": "https://registrar.ufl.edu/registration/transfer-credits",
+      "sha256": "a10a97be524447118e2bf7ac955835fd2605ba121639f585e8c9a3248118f47d",
+      "observed_utc": "2026-12-11T19:15:47.144878+00:00"
+    },
+    "uf-physics": {
+      "url": "https://catalog.ufl.edu/UGRD/courses/physics/",
+      "sha256": "549de787f09bda5693057869947385d80f910b9168c767897744b5f85528ec1c",
+      "observed_utc": "2026-12-11T19:15:47.542482+00:00"
+    },
+    "santa-fe-physics": {
+      "url": "https://epublic.sfcollege.edu/eSfcc?BEG_ACAD_YR=&ORG_CD=1850&ORG_TITLE_NAM=PHYSICS&hptAppId=SR1097P&hptExec=Y&hptUIRecordPackage=sr1097p.pkg.&hptRecord=SR1097UI1",
+      "sha256": "fae91a3c8debe0ca4e50edd82a2dd92c0099f766cc4f8fe58d429766703842f1",
+      "observed_utc": "2026-12-11T19:15:47.537137+00:00"
+    }
+  },
+  "usf_lookup_pages": {
+    "21-ACG-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "ACG",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:08.788646+00:00",
+      "sha256": "ded09435badd7a7d02aa7ada308c3570914b2a6614a88d120fdd800319f2f84d",
+      "row_count": 26
+    },
+    "21-AMH-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "AMH",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:16.605739+00:00",
+      "sha256": "a775db8791e89944fb2ead5beac1d1f1f6e0e631d4622f1642f7e0e55df9f041",
+      "row_count": 19
+    },
+    "21-ANT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "ANT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:27.404660+00:00",
+      "sha256": "a3cabc24a3db008ab8cc6163c2383ed18dbaedebbb6619e6701bab597640bd2d",
+      "row_count": 11
+    },
+    "21-ART-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:49.971453+00:00",
+      "sha256": "753b3adcfba7a39875e6c957454b107859db9f437c9f6655a15b0499210c9bca",
+      "row_count": 50
+    },
+    "21-ART-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:51.597738+00:00",
+      "sha256": "953987a9eb197607cf29f85ee6f8ccd38509d5623a79dee5d3db25c2fd6949a0",
+      "row_count": 34
+    },
+    "21-BSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:26.600330+00:00",
+      "sha256": "5c5f330dd9db394d795f924834e53f8fb41cd0ccc08f45b28dff586866bbb179",
+      "row_count": 50
+    },
+    "21-BSC-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:28.222987+00:00",
+      "sha256": "91950cc0d4c3a81d4c0974e2e821802689cc4188e24373bf79d9efcc480b1af4",
+      "row_count": 8
+    },
+    "21-CGS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "CGS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:41.572809+00:00",
+      "sha256": "b7b4ae1ac79051edd8a3d77656412c8567cfc41947b67f38463e0568aca10bc6",
+      "row_count": 50
+    },
+    "21-CGS-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "CGS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:43.386836+00:00",
+      "sha256": "4b73ff879baf38064cbc22bef7e16bf6584cd2b7d8f6a670a68480dae90a7150",
+      "row_count": 9
+    },
+    "21-CHM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "CHM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:51.516075+00:00",
+      "sha256": "7a7c9afde7f5ec59d8f46cfd7f0a6950576a6e9259a885ec4cc5271ffdc4c2fe",
+      "row_count": 50
+    },
+    "21-CHM-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "CHM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:53.052516+00:00",
+      "sha256": "cc970724d6484c740b04003582f4b4f79b21631a66c7489a41da6716c45a666c",
+      "row_count": 15
+    },
+    "21-CIS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "CIS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:14.925962+00:00",
+      "sha256": "7a558324871f469199e34142f1fa28f43a0c96dd2a6f790219c2ea0ae78e2ba2",
+      "row_count": 24
+    },
+    "21-COP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "COP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:04.560134+00:00",
+      "sha256": "0f64297f939eca68954df3dd95a8f22d75964ab3d4291d6152adc99baacd7032",
+      "row_count": 42
+    },
+    "21-DEP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "DEP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:45.575656+00:00",
+      "sha256": "8fcd90b009277701aaea668a504b375a5f19685d462e7aba51f4f88773096f51",
+      "row_count": 11
+    },
+    "21-ECO-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "ECO",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:11.899704+00:00",
+      "sha256": "3371cfd96211912ccfcd8976a0e84f92b8bb0cc70f1f95320816fadf333f0a5d",
+      "row_count": 17
+    },
+    "21-EET-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "EET",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:35.925970+00:00",
+      "sha256": "0b0cc9058f6dbc980935c4c7ad0cce3fc88603f4c1428baef53bc2e228643c75",
+      "row_count": 21
+    },
+    "21-EGN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "EGN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:22.556070+00:00",
+      "sha256": "756d6969635ddb5ba51a3685298cbe0ef09e889817d0a617a7fb4e0a0a952217",
+      "row_count": 16
+    },
+    "21-EME-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "EME",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:05.354514+00:00",
+      "sha256": "63b8f8804bee609d03e41301c7106440e5ffb6773529189e9e2d4cec54363ced",
+      "row_count": 3
+    },
+    "21-ENC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "ENC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:21.074502+00:00",
+      "sha256": "9546c8129bb28656fe201a6a15bab9f0b97f201e7bdfba55e3fbedb6799eba30",
+      "row_count": 50
+    },
+    "21-ENC-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "ENC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:22.605176+00:00",
+      "sha256": "98c168990c91292893c657899a0bcb69b52d20b109131ebd12c8380c95fa0b44",
+      "row_count": 14
+    },
+    "21-FIN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "FIN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:33.827275+00:00",
+      "sha256": "6b8230e0afbdd6dab8ba80ee95e246d141234a69b91f2c06307598d52099d652",
+      "row_count": 12
+    },
+    "21-HSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "HSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:56.104688+00:00",
+      "sha256": "a71eb886fdafdbf74b9ab5625c71f2daeb108e02f96fece36ec73ae9a8ebf147",
+      "row_count": 29
+    },
+    "21-HUM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "HUM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:10.614328+00:00",
+      "sha256": "71b7c9f2451668eb9700d3b0894c57741c43914a48789367eecf563f792e366d",
+      "row_count": 13
+    },
+    "21-MAC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "MAC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:32.219139+00:00",
+      "sha256": "6569b3abe4404ea1f7ad5127ec05bb88bcf8e7a2d59de2f3ecdc3232b31a4c88",
+      "row_count": 33
+    },
+    "21-MAR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "MAR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:47.035166+00:00",
+      "sha256": "f77ccbe397b15122e757af5f9d72632db5f10de410a41ed4313d59397c6aef9a",
+      "row_count": 20
+    },
+    "21-MAT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "MAT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:22.468235+00:00",
+      "sha256": "4c106356802bdf91782209cf64d911559c07ca693249cd5e761cb4be9bf9f765",
+      "row_count": 36
+    },
+    "21-MUL-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "MUL",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:31.124566+00:00",
+      "sha256": "2dcc5f7ac2f7c3675f0997af7ed0978f9c3937aed2493d9a505c74cf33c97608",
+      "row_count": 14
+    },
+    "21-MUS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "MUS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:58.301246+00:00",
+      "sha256": "ffd75033d1630bdb7a15565bb5ce8720ed84c74a5ce519904f130e1ae1517bce",
+      "row_count": 19
+    },
+    "21-NUR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:17.054159+00:00",
+      "sha256": "6f10591c944c74b51bf87db2e857de429c92e0646729bafec24edd5c6abdd57e",
+      "row_count": 50
+    },
+    "21-NUR-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:01.816335+00:00",
+      "sha256": "590701f5f515b755773f59e1fbc7d29d19531bc7e829d997ce6b6ce332415d1b",
+      "row_count": 50
+    },
+    "21-NUR-100": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=100&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:03.548927+00:00",
+      "sha256": "c41a6ad9ca5ac77a497c36ee2ffb1bf07a98fde6187db54d66175a988846b059",
+      "row_count": 50
+    },
+    "21-NUR-150": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=150&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:05.054108+00:00",
+      "sha256": "cdf352b965c4dbcca9ad413a574c8eccf1f232e90073301eea2b8b8d34269b00",
+      "row_count": 50
+    },
+    "21-NUR-200": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=200&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:06.770559+00:00",
+      "sha256": "a71535207a670299d0a7188f7c8609a2cfb0fe8b0f6b1f7f3965b78db5125adf",
+      "row_count": 26
+    },
+    "21-PHY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "PHY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:40.045429+00:00",
+      "sha256": "6f83336b6102dae52421164af068eb65761586e1222b77987338eed4c0e899f2",
+      "row_count": 18
+    },
+    "21-POS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "POS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:38.080745+00:00",
+      "sha256": "33b3fc0279f507745f4a591cc2ee45a8a41554b65e6503260c60a6817b6171bd",
+      "row_count": 10
+    },
+    "21-PSY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "PSY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:47.530201+00:00",
+      "sha256": "f1eb48ce88938265c9f3cc9f2d8e0c347f8c33fcf0c64076ce9a2890add53b77",
+      "row_count": 16
+    },
+    "21-SPN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "SPN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:03.089953+00:00",
+      "sha256": "0e055b058062092755fa078049de665482433190bbc0dca4e7c7bee2c37f2569",
+      "row_count": 37
+    },
+    "21-STA-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 21,
+        "target_university_id": 1,
+        "course_prefix": "STA",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:54.808305+00:00",
+      "sha256": "841f9a475342e5d4910bc72dbed289432364b565bad1797647d92e00bc6c60bd",
+      "row_count": 5
+    },
+    "25-ACG-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "ACG",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:05.737652+00:00",
+      "sha256": "6bffd3a0b15f537e7a73fd8f5547b43d4ab0097c23683f6028e1bbed4ffd221a",
+      "row_count": 13
+    },
+    "25-AMH-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "AMH",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:13.546286+00:00",
+      "sha256": "5b21cb18b8c18934a9262864908a5804fd213fd9a93de315631a753d9b1264b9",
+      "row_count": 19
+    },
+    "25-ANT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "ANT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:22.669957+00:00",
+      "sha256": "b425d2e10b56c1d235af3854e09afb1d31290a0f164211bee6f665544e9bd1b2",
+      "row_count": 19
+    },
+    "25-ART-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:43.088858+00:00",
+      "sha256": "ae5ad2c5fb400b335da1969428ae3d76b8abfcd5446465c05ac563d3c02d93d5",
+      "row_count": 50
+    },
+    "25-ART-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:44.730316+00:00",
+      "sha256": "0384560fb4f381c21de25c2e923998816ded771d8a4a14af970c2d13e6f5e192",
+      "row_count": 30
+    },
+    "25-BSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:21.271102+00:00",
+      "sha256": "8bc551c8ae58ca7238df529bf47c6f9daa4e914c39b88c420877d66a3f148202",
+      "row_count": 36
+    },
+    "25-CGS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "CGS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:36.599743+00:00",
+      "sha256": "ab2b5365349dd42c70f2d49c47d96633811b72aca8c0ed1a3fac032eb7f0439f",
+      "row_count": 50
+    },
+    "25-CGS-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "CGS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:38.099389+00:00",
+      "sha256": "97a5e8144d9389f086e1f2f3f6f0a0d5927e1c8e3f087d5d6c9396d07ad5d770",
+      "row_count": 12
+    },
+    "25-CHM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "CHM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:48.249099+00:00",
+      "sha256": "f3e42505c4881f4c2f637365da17c8d82d01a08570ecaf08f54393edf1df35ed",
+      "row_count": 35
+    },
+    "25-CIS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "CIS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:11.370441+00:00",
+      "sha256": "9368480d50c55115830446dc82904bbca820a9f21e1b94b2f999ef8fc019c8bf",
+      "row_count": 20
+    },
+    "25-COP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "COP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:00.756101+00:00",
+      "sha256": "22756cb7b38485d37e4020d27b18ba0cfe6a21706aed94f7f5d29233fe8b1354",
+      "row_count": 40
+    },
+    "25-DEP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "DEP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:42.425568+00:00",
+      "sha256": "0fc6362a54e08198479e9fc455dc0a31ebf0be3335f2566524cc326ab521c474",
+      "row_count": 10
+    },
+    "25-ECO-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "ECO",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:08.933051+00:00",
+      "sha256": "736d51b49e4a20e4d449e98038b64e2445465f589909496ba00c22aa9208d9ae",
+      "row_count": 14
+    },
+    "25-EET-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "EET",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:33.292821+00:00",
+      "sha256": "a6d8b60d31239c0cca5d60f55ce698ff4b8f61f5c23b29259ab003c188c15fdc",
+      "row_count": 19
+    },
+    "25-EGN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "EGN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:19.024497+00:00",
+      "sha256": "bccb2a0aabe9ce378f19e8a2e775e5ce9ef0392c46d10e55c1160a1ea3ec699a",
+      "row_count": 5
+    },
+    "25-EME-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "EME",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:02.597079+00:00",
+      "sha256": "b529945fbc40a682e99c5b5354063b16412201e3104115cf9b78178e8b16a0aa",
+      "row_count": 3
+    },
+    "25-ENC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "ENC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:16.456671+00:00",
+      "sha256": "d794654a87000bfe925186e4b00d3ea4e5e1701a4d02e7ed26d57eb3936c07c3",
+      "row_count": 50
+    },
+    "25-FIN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "FIN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:29.683939+00:00",
+      "sha256": "de9f2f6226c4f7aa65b765f9cc8ac8250e80d2e1f43a2850d6f9ff7e9095eff7",
+      "row_count": 15
+    },
+    "25-GEB-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "GEB",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:10.333748+00:00",
+      "sha256": "6e7586b83c78e2d4f1adf5537ea55ad146d071cfb78ce6f94f4b1ac6f20cb3d7",
+      "row_count": 17
+    },
+    "25-HSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "HSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:50.778144+00:00",
+      "sha256": "ac5eddba469778f3307ecc5d7bce61253c6b6d929b462127297cafc65f9d13fd",
+      "row_count": 40
+    },
+    "25-HUM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "HUM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:07.473201+00:00",
+      "sha256": "fb58cfed3fac4666fecd34f39b421ac79ad93ba7db1a50620dd741b01323c817",
+      "row_count": 3
+    },
+    "25-MAC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "MAC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:29.129314+00:00",
+      "sha256": "c94601f1bcd11a6cac9f6256f44e08b8ea5fd7ec7c6993acc519a1dbf5b40194",
+      "row_count": 30
+    },
+    "25-MAR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "MAR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:42.425840+00:00",
+      "sha256": "7aa586705544793a6e3545e7ccbdbf68947353248a9aa9ab1c4ef12f39be3b9c",
+      "row_count": 18
+    },
+    "25-MAT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "MAT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:18.160975+00:00",
+      "sha256": "474658f41c7da730ee4fa0477d7db03a33bda785bc980771940cfc8e728f0153",
+      "row_count": 50
+    },
+    "25-MUL-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "MUL",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:26.799944+00:00",
+      "sha256": "6b656b6ab1261ea6719ba7ab472f150d1e12d9c7d48556384e07c0b7ed984f8b",
+      "row_count": 5
+    },
+    "25-NUR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:06.755696+00:00",
+      "sha256": "9826f06b5647c42f81d1104517df58919db7c24c34240cac641c21a62439ab5f",
+      "row_count": 50
+    },
+    "25-NUR-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:09.177437+00:00",
+      "sha256": "9d293a8b45b2bc604a0044a606943dafb3ec05a403c5554ea43a4459ebf70fa2",
+      "row_count": 50
+    },
+    "25-NUR-100": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=100&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:11.148012+00:00",
+      "sha256": "884ced28cbdda484a4ec3f33709b379dd479dfe583ebb3adbeea53bd67d44615",
+      "row_count": 47
+    },
+    "25-PHY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "PHY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:36.934000+00:00",
+      "sha256": "4b7346c3734d66384c4f23477450ccd941c74119d062f70fa5db230e1906644e",
+      "row_count": 19
+    },
+    "25-POS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "POS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:35.119686+00:00",
+      "sha256": "43478aa86f8cf782650fcbe15d7d039a2973bd2c9449bcae10f3c3b3ccaeda65",
+      "row_count": 14
+    },
+    "25-PSY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "PSY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:44.524183+00:00",
+      "sha256": "6c4c5244e23b24d645ee1ae698c81ce0dc2efc04209b4615ca5f747fd066e50c",
+      "row_count": 12
+    },
+    "25-SPN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "SPN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:59.326850+00:00",
+      "sha256": "78453e0a8f00f99be7b360db3b118bfaec1f0d9ec98433c5cdbd2e720441e94e",
+      "row_count": 36
+    },
+    "25-STA-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 25,
+        "target_university_id": 1,
+        "course_prefix": "STA",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:51.921876+00:00",
+      "sha256": "b3bd66550b19c874ef382e2fd21c0dd656b908c4d81ed05ceb576f70b678d2ec",
+      "row_count": 7
+    },
+    "29-ACG-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "ACG",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:12.057079+00:00",
+      "sha256": "1a784d014403991ac3c33c9c884856dba8904d621522766d528dc6bb83cfb84d",
+      "row_count": 22
+    },
+    "29-AMH-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "AMH",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:19.624706+00:00",
+      "sha256": "fa5a35be2151b8e8fe8eeb70346d6cdc11d8ddf4ae09bba00db6e817bbea2a07",
+      "row_count": 18
+    },
+    "29-ANT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "ANT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:31.853578+00:00",
+      "sha256": "12dd904ac7afc314ed0851c67226c81e0412f0ec188db32b469b9f3321e25361",
+      "row_count": 9
+    },
+    "29-ART-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:58.354047+00:00",
+      "sha256": "dd3c66278d60139cff036e3ddba961929f02c870a0927df1cc409472e3696906",
+      "row_count": 50
+    },
+    "29-ART-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:03.559513+00:00",
+      "sha256": "ca31f85a28e0ede2d75f3bbe77935c7661136b7a516b1109c93c217ed4d5fbc7",
+      "row_count": 15
+    },
+    "29-BSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:33.429434+00:00",
+      "sha256": "a3c9142ac8b129eaf1eb8d5eb905c89efd43711a16dfd7a151c990a8b8a5fb06",
+      "row_count": 50
+    },
+    "29-BSC-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:35.039959+00:00",
+      "sha256": "0c8674df4aa2b92bec2f5ecc9172f2d08bf08841d772f9569db915d94973e55f",
+      "row_count": 16
+    },
+    "29-BUL-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "BUL",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:09.945429+00:00",
+      "sha256": "3b72f635eb1f6fe468bfa9859b8919cd3a12e6d481668eaab676ebfadcfb45dc",
+      "row_count": 9
+    },
+    "29-CGS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "CGS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:46.642754+00:00",
+      "sha256": "2c24002a6a79cc1063c808cb991e92ffcf38ea43d81d10acd6b0fd5eb2e4d96f",
+      "row_count": 35
+    },
+    "29-CHM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "CHM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:58.521903+00:00",
+      "sha256": "73ad77898178a02299c9a22db17e0235325ec22d28067a53a70fec661f116825",
+      "row_count": 48
+    },
+    "29-CIS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "CIS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:17.633603+00:00",
+      "sha256": "b1f9468ee7470816279412bc4e29d1b063f690843388aaead7859cce43dd93d1",
+      "row_count": 20
+    },
+    "29-COP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "COP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:07.441811+00:00",
+      "sha256": "5bd5a70559e6634136b6108d86273fab780d9c9c6763cde79aaf2482eb5549ae",
+      "row_count": 40
+    },
+    "29-DEP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "DEP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:48.646896+00:00",
+      "sha256": "476ed97512e6fb89db085295381a791d7f53a3a352d2d922b54c388d7b61af40",
+      "row_count": 9
+    },
+    "29-ECO-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "ECO",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:14.892607+00:00",
+      "sha256": "723edcefd2b3e37504c1e6bc440961d056390ac524ace85db54b1d0f3491be31",
+      "row_count": 16
+    },
+    "29-EET-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "EET",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:39.901585+00:00",
+      "sha256": "358a72a2b602a645bf349de8b1d2a068e1afb704a3ac909376ca54881779b8bd",
+      "row_count": 45
+    },
+    "29-EGN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "EGN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:27.440615+00:00",
+      "sha256": "24081d80674854b7268c39045841523c3eeb704bbba6bb8e5bf644cead935e5c",
+      "row_count": 17
+    },
+    "29-EME-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "EME",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:08.218926+00:00",
+      "sha256": "8733b0814ae320ee78f78ef7db581ade5197951809be9000c014eb75ac97f37e",
+      "row_count": 2
+    },
+    "29-ENC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "ENC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:26.083217+00:00",
+      "sha256": "28e60a59788520ee99a1432bf05f24f770868b9e815cc5883af730fbb0bc42c9",
+      "row_count": 50
+    },
+    "29-ENC-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "ENC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:27.554066+00:00",
+      "sha256": "2d310ae82b961fd47d477f3c8d136d774b4cb2a92fb70d3d8d1b330ee4b18d3d",
+      "row_count": 9
+    },
+    "29-FIN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "FIN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:37.740206+00:00",
+      "sha256": "f7d2996f966790b75e44e4bcdb2fd73535a8ef778dd5cda53ec044038e0ae960",
+      "row_count": 11
+    },
+    "29-HSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "HSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:00.640610+00:00",
+      "sha256": "1edb6ca59da0502392d7e351e807f7632aa065bbea484386c81b04bb0f997cba",
+      "row_count": 26
+    },
+    "29-HUM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "HUM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:15.188870+00:00",
+      "sha256": "1325b39e4eb540eebac7ee7c1153d366112f1aac328bad53670e227023830aa8",
+      "row_count": 50
+    },
+    "29-HUM-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "HUM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:16.586248+00:00",
+      "sha256": "384ced8478a87fef9a6b493fcc32b958af591f0910982c1910cfb026f605eb3f",
+      "row_count": 1
+    },
+    "29-MAC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "MAC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:35.422232+00:00",
+      "sha256": "ad30b076babfef7933465687e1588cb9982ad9b67e14e568608661b4c7378823",
+      "row_count": 26
+    },
+    "29-MAR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "MAR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:51.028368+00:00",
+      "sha256": "6f90bf36af7069ce0f017c547097ffe8c26ddaf91fbc46b35c48c17dc0d31eb1",
+      "row_count": 16
+    },
+    "29-MAT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "MAT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:25.611830+00:00",
+      "sha256": "cb4f01657027a4f1a3b5640783f420c299a82ab87ca0ec4ccffa5ee311dd721f",
+      "row_count": 49
+    },
+    "29-MUL-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "MUL",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:33.584051+00:00",
+      "sha256": "e5c85ebf5d318eaccc65032e9704051d7b189f4e8e34e14fa5ddce0ff6e3cdd8",
+      "row_count": 5
+    },
+    "29-NUR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:11.393539+00:00",
+      "sha256": "f8e8db076f03ccd2ec2ba2526c3c2670b8b85af4a6d808d9c8eb561cc6c6abbd",
+      "row_count": 50
+    },
+    "29-NUR-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:12.894837+00:00",
+      "sha256": "8bb46d23c79b87a1abf5306ac02d131675303f1d15d6aa13420c510e896a9616",
+      "row_count": 50
+    },
+    "29-NUR-100": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=100&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:14.306315+00:00",
+      "sha256": "7444f8c8c78b29ee1fe4e18c752dbc8b63580109e93ee89764341d00a930b5db",
+      "row_count": 22
+    },
+    "29-PHY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "PHY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:43.089301+00:00",
+      "sha256": "61299e777a8ea4e794bbc110509911b67182e2422629c3f29e39eb98c12a9839",
+      "row_count": 32
+    },
+    "29-POS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "POS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:41.218464+00:00",
+      "sha256": "372aae31b2291efa4957dc893de7637962a730aa55e517c73b7707f79209e514",
+      "row_count": 25
+    },
+    "29-PSY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "PSY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:50.539951+00:00",
+      "sha256": "cdf87c96bea5bd97edc6db309794b9dea974ab067c6e83c8505d58f3ab43b513",
+      "row_count": 17
+    },
+    "29-SPN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "SPN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:06.152245+00:00",
+      "sha256": "f6578fbbdd2bffc05c935068c807af010e8c09fcffc55cb8d8864c038bd4082a",
+      "row_count": 23
+    },
+    "29-STA-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 29,
+        "target_university_id": 1,
+        "course_prefix": "STA",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:57.699249+00:00",
+      "sha256": "c3c485fbd1e6480d2248771262ea772d1dcdf9e98a8b27dd227f0982280787f9",
+      "row_count": 10
+    },
+    "30-ACG-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "ACG",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:07.279058+00:00",
+      "sha256": "522c7f4d2fae8096c3a031912c494d706b7a0cff9a08d0c23fe7a2cffe9b7e7f",
+      "row_count": 15
+    },
+    "30-AMH-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "AMH",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:15.053876+00:00",
+      "sha256": "9828b907e5f1441a95f365dd636cfd62aef1e052cb716449dd0ca890be99d5a9",
+      "row_count": 17
+    },
+    "30-ANT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "ANT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:24.874981+00:00",
+      "sha256": "9c4e9d66af25b298d39866c0f02084d5dca9d387d3f1e82eb65a4ced192adea2",
+      "row_count": 10
+    },
+    "30-ART-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:46.578320+00:00",
+      "sha256": "a6cccfaf95498b2f686f49ea6298e9ef9dcf1bb33baa7533bce4683fc1d1322d",
+      "row_count": 50
+    },
+    "30-ART-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:48.122028+00:00",
+      "sha256": "93c60d1b92400eb7b9628f581eac82a5ab5bb47e0e54594050b86af5f552184d",
+      "row_count": 13
+    },
+    "30-BSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:23.027204+00:00",
+      "sha256": "6823168e0505daeacfcfa93ac399dd6aeeab8e9b03be342af4082f494b2de65d",
+      "row_count": 50
+    },
+    "30-BSC-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:24.758683+00:00",
+      "sha256": "b7ad8a8cc1870e49ada6e10069a1aaf7a3eed2c7773ad4bd08754fad2cb475ea",
+      "row_count": 4
+    },
+    "30-BUL-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "BUL",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:06.006740+00:00",
+      "sha256": "cc0cecc9eb57616655be5b1e780bd1e0743599c82080ab4e4611e75f493d7477",
+      "row_count": 11
+    },
+    "30-CGS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "CGS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:39.962164+00:00",
+      "sha256": "0bcec47a52ddad2dd218d49ac339cba74d48b0bee30038385427f06568b51862",
+      "row_count": 46
+    },
+    "30-CHM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "CHM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:49.863088+00:00",
+      "sha256": "45e26171b679679ffb767f373907ed01a800204cd507ad0c3038208fbb0e9381",
+      "row_count": 26
+    },
+    "30-CIS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "CIS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:12.964684+00:00",
+      "sha256": "6e2e392f41379327a94cfef157a79ea9cb891f88bf99bcc93868c5dc0249978b",
+      "row_count": 18
+    },
+    "30-COP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "COP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:03.049243+00:00",
+      "sha256": "92a0cc034fb91c82a80c1c668dacb211af351e81e203e79abadedade64aa8ec1",
+      "row_count": 29
+    },
+    "30-DEP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "DEP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:44.057560+00:00",
+      "sha256": "0024d3fd9faafcdd2f43e35abb16a62ef6942fd2dfeffc519f40c55e8c2eda0a",
+      "row_count": 11
+    },
+    "30-ECO-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "ECO",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:10.445978+00:00",
+      "sha256": "9e73ecb0a130d172d543ae8cd72e788b1af0ff334de56336e450656452d8e4c7",
+      "row_count": 6
+    },
+    "30-EET-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "EET",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:34.619155+00:00",
+      "sha256": "48c3cfedc16bb60673238873e019b39817f863dc91937bf5adc5ecb5f5637e32",
+      "row_count": 28
+    },
+    "30-EGN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "EGN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:20.429036+00:00",
+      "sha256": "f2170750399bb16a19e2316b7ca6680396d06e9bfb7dde3c9f49295ac62a4f60",
+      "row_count": 5
+    },
+    "30-EME-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "EME",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:03.899426+00:00",
+      "sha256": "76f1d7c209303f000102280828318fb6ecfabae7fbbd95b5916139c999ab814a",
+      "row_count": 3
+    },
+    "30-ENC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "ENC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:19.480450+00:00",
+      "sha256": "0773e55c4a0a564dfeb46780239af68c351609c84a571496266bd9d0d74051e6",
+      "row_count": 29
+    },
+    "30-FIN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "FIN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:31.883178+00:00",
+      "sha256": "0646fbf74cd06019e951556b65cbd4f70f2d272c331f45718202893348cf9415",
+      "row_count": 18
+    },
+    "30-HSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "HSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:52.929454+00:00",
+      "sha256": "fc5880515e22465991a6cae7418d706286f267cd8a91e7c0c6d1ee31822603d2",
+      "row_count": 25
+    },
+    "30-HUM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "HUM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:09.060817+00:00",
+      "sha256": "09102059a465402c1a17002bd04801aba3f570e9c8212b944dacba47821b9490",
+      "row_count": 36
+    },
+    "30-MAC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "MAC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:30.674282+00:00",
+      "sha256": "3c05bce986d5c7e1b0a58a7ccc452410f77a6a98f946656afcfbefad68e79b1b",
+      "row_count": 21
+    },
+    "30-MAR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "MAR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:44.740433+00:00",
+      "sha256": "10d0603af163cbf78feae55d3ad20b27f570c1205e19d9265f92a0c6e963b599",
+      "row_count": 17
+    },
+    "30-MAT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "MAT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:20.976330+00:00",
+      "sha256": "4dbc650539ab6cfc62f9fa3e54f0a25715f1a7b947893b4ff5d31826931deebd",
+      "row_count": 19
+    },
+    "30-MUL-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "MUL",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:28.126703+00:00",
+      "sha256": "f0f73300e2e882081407ee473bb3ec278939d76fb3f6d73fbbc380edb4841e83",
+      "row_count": 6
+    },
+    "30-NUR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:13.063370+00:00",
+      "sha256": "67d6011b4c922320b10064079cb47ea5aef23c375b89dd3dc1661c8df0965eb2",
+      "row_count": 50
+    },
+    "30-NUR-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:14.957031+00:00",
+      "sha256": "9583cc619a0755aaf808bf80838d0b4474296ada33ba931f20b0104046b5ba83",
+      "row_count": 34
+    },
+    "30-PHY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "PHY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:38.365521+00:00",
+      "sha256": "472b0147ddcf3fa2b628e3c7beef542acb3a0b33040ab2f2c9c99192c77f4ee3",
+      "row_count": 10
+    },
+    "30-POS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "POS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:36.614105+00:00",
+      "sha256": "d2d005cbe4141f8cd301bdc7d72be37766ed44b818873a866a7315c6c2d8b54e",
+      "row_count": 8
+    },
+    "30-PSY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "PSY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:46.038314+00:00",
+      "sha256": "1a8ce815b39df8ef9c6211087d82a5dcd76830e3bae62391ba04c00f21f2fa1a",
+      "row_count": 8
+    },
+    "30-SPN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "SPN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:00.958585+00:00",
+      "sha256": "f6fb7d6f49a0462f49955fcd6427e6327356ea44427171be478573918cdcb637",
+      "row_count": 9
+    },
+    "30-STA-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 30,
+        "target_university_id": 1,
+        "course_prefix": "STA",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:53.287200+00:00",
+      "sha256": "fa403e012a55a9a0e2525e533519b61d6c707cc1df07a5e8c89cc7185d4acb72",
+      "row_count": 4
+    },
+    "38-ACG-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "ACG",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:10.614653+00:00",
+      "sha256": "e7525e7c5948e8809b0adf23b8931dba002a0c1540fa1dff1ea79bac9976352f",
+      "row_count": 20
+    },
+    "38-AMH-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "AMH",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:18.132530+00:00",
+      "sha256": "378ed30cda74de8884abd5667bb0c4882b18acac3d8ad0a3fb22c73bd659acc3",
+      "row_count": 32
+    },
+    "38-ANT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "ANT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:29.684992+00:00",
+      "sha256": "2c92f31e9e0f14e51ba524f31bf335e0e7da5335302fc03cc541e3ca68d38e9b",
+      "row_count": 23
+    },
+    "38-ART-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "ART",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:55.033967+00:00",
+      "sha256": "a37ce342938b667db0326a2c02ff29fca58d603b13f440d633ce6061261b87a5",
+      "row_count": 21
+    },
+    "38-BSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:29.993507+00:00",
+      "sha256": "6d277a451ee1079d226c4f3716de005538364b8f116fc0a0e1ab75d4dc8698ab",
+      "row_count": 50
+    },
+    "38-BSC-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "BSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:31.652622+00:00",
+      "sha256": "bd09ee2ca0b9cd3246119cac8552c7386253757e79e6377c9417558aac5d4106",
+      "row_count": 13
+    },
+    "38-BUL-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "BUL",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:08.423147+00:00",
+      "sha256": "76e777ba57978729b648956f9552b7f6f68daeef3b4b65396a671c5743d18754",
+      "row_count": 7
+    },
+    "38-CGS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "CGS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:45.130097+00:00",
+      "sha256": "5a7d991c8c6d7e38bb75f0703e61092a9cdf5e812622d13923e1c4ce63b42bfa",
+      "row_count": 42
+    },
+    "38-CHM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "CHM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:07:54.803880+00:00",
+      "sha256": "04530d0ea96376a6fe667aef82ff289834ee8b3c91a133592e4f428eacc38950",
+      "row_count": 50
+    },
+    "38-CIS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "CIS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:16.292223+00:00",
+      "sha256": "0f9ccef9d482f8999e66afa49190a125381af1472db2297a6bf496f5a3c45b47",
+      "row_count": 17
+    },
+    "38-DEP-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "DEP",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:47.057523+00:00",
+      "sha256": "2255d8e30606cdccd3e0f5ebc0d5d3917dbc10383db535487d0d235de7ed80ca",
+      "row_count": 11
+    },
+    "38-ECO-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "ECO",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:13.389659+00:00",
+      "sha256": "1d7c6d598ee87c0ae5710e6269fe2766391d665137ab3b2e8dcd26fa8018cb3e",
+      "row_count": 14
+    },
+    "38-EET-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "EET",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:37.575479+00:00",
+      "sha256": "0cb87b067c731896a8cbe2ab08012cba223107587abde2634d18e5059e4f2979",
+      "row_count": 41
+    },
+    "38-EGN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "EGN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:24.784934+00:00",
+      "sha256": "4f0bfe0202cc5f2b61adbd01c180c84f7ca820e911a360c0bfcefac8f364bc3e",
+      "row_count": 4
+    },
+    "38-EME-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "EME",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:06.792778+00:00",
+      "sha256": "3c44d8452b93d54a2222c06fa80100d131b88d7944930c99afd2baa07dd86be3",
+      "row_count": 3
+    },
+    "38-ENC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "ENC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:24.430056+00:00",
+      "sha256": "efe0a48c03d6456ed5c178299784bb034acfb6330b41244fcb2e8bf8b2373824",
+      "row_count": 50
+    },
+    "38-FIN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "FIN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:35.664101+00:00",
+      "sha256": "bd9ac5ef8f989d56127bd1737cb80bc2c6bd603372d0810c0db37bb15f684944",
+      "row_count": 10
+    },
+    "38-HSC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "HSC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:58.382121+00:00",
+      "sha256": "246a3eeb6cb70404bd325d89710adcf995eab54bfc421eed8d1a7f88d19b5de9",
+      "row_count": 25
+    },
+    "38-HUM-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "HUM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:12.199904+00:00",
+      "sha256": "28e855c4abc5e2e90118c971314b452bdf23f5faf59d7b7c82ef90964dfd8ff3",
+      "row_count": 50
+    },
+    "38-HUM-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "HUM",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:13.611554+00:00",
+      "sha256": "0070017accb33d05e3b0582bee4fba04bc11593d0f93375c928b529fa2aea523",
+      "row_count": 7
+    },
+    "38-MAC-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "MAC",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:33.863046+00:00",
+      "sha256": "6eae5801519e393e9ccd342a3e25517d470100bb77593a4b3eb1db107c09d5af",
+      "row_count": 32
+    },
+    "38-MAR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "MAR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:10:49.359747+00:00",
+      "sha256": "b7f21ac7e5507e8e01140fac607fce5929f721a7ac1bfac967d188f7c2e88c1c",
+      "row_count": 13
+    },
+    "38-MAT-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "MAT",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:24.107864+00:00",
+      "sha256": "8f2885144d8e87bf355b88cc090ef48da8eaa7a3b38fb3edba7cb4cd35cbc946",
+      "row_count": 40
+    },
+    "38-MUL-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "MUL",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:32.380765+00:00",
+      "sha256": "9ba0842c30704b9cb85b4a50555738eeada56ec5ed8b5f0f82edf24550c90fcf",
+      "row_count": 3
+    },
+    "38-MUS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "MUS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:11:00.532640+00:00",
+      "sha256": "5e1221c1dec10baf4dce09a5ec7ff33986958c078a5e5782c42417c6bff41098",
+      "row_count": 5
+    },
+    "38-NUR-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:08.246614+00:00",
+      "sha256": "2ed02f1fa14c8cda60eacb5277170be0761c644463d78814a6f615067b0fad29",
+      "row_count": 50
+    },
+    "38-NUR-050": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=50&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "NUR",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:14:09.888582+00:00",
+      "sha256": "0757b557c450b423ad641b0b2cb96add3bae1bd70174cbe9a2ab523a16769f83",
+      "row_count": 16
+    },
+    "38-PHY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "PHY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:41.564979+00:00",
+      "sha256": "fe41e2dbdc19e76cff57a4851747306dfd9f73769729be92d63c56c66c140173",
+      "row_count": 30
+    },
+    "38-POS-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "POS",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:39.695136+00:00",
+      "sha256": "f4a26540c3452a6b70edcb04da99d586e9e775f11b9cff0e15c4ab0ea158aed6",
+      "row_count": 17
+    },
+    "38-PSY-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "PSY",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:49.013214+00:00",
+      "sha256": "59f90bb40df61d2ad48c06f32d30f0567d289c2d1325ace32b2a4241ff923863",
+      "row_count": 15
+    },
+    "38-SPN-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "SPN",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:09:04.610725+00:00",
+      "sha256": "4f99dd9e3c0a39627ce99c7cdc5b87f15ada82a69f47ab5a0b9d4060eed521c3",
+      "row_count": 15
+    },
+    "38-STA-000": {
+      "url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+      "query": {
+        "source_university_id": 38,
+        "target_university_id": 1,
+        "course_prefix": "STA",
+        "sort_by": "source_course"
+      },
+      "observed_utc": "2026-12-11T19:08:56.264959+00:00",
+      "sha256": "f080e1e948bfecdf9d6ddcae397ab7a49b07bd64b6e7fcb30af546f8b81ce17e",
+      "row_count": 4
+    }
+  },
+  "ucf_valencia": {
+    "url": "https://csprod-ss.net.ucf.edu/psc/CSPROD/EMPLOYEE/SA/c/FX_TRNSFR_EQUIV_MENU.FX_TRNSFR_EQUIV.GBL",
+    "publisher_scope": "https://registrar.ucf.edu/transfer-student-resources/",
+    "query": {
+      "sending_institution": "Valencia College"
+    },
+    "observed_utc": "2026-12-11T19:13:31.054Z",
+    "visible_table_sha256": "217b93a44459195dd06c5f8958f8ea50d4cb035bb20455b69710dea76a04e811",
+    "visible_row_count": 1842,
+    "excluded": {
+      "generic_reviewed_credit": 31,
+      "missing_named_course": 4
+    }
+  }
+}

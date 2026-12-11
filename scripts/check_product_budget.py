@@ -28,7 +28,8 @@ def product_paths():
     )
     package = (ROOT / ".github/ci/package_pages.sh").read_text()
     assets = package.split("assets=(\n", 1)[1].split("\n)", 1)[0].split()
-    return sorted(set(python_paths) | {path for path in assets if not path.endswith("/data.js")})
+    generated = {"data.js", "audit-data.js"}
+    return sorted(set(python_paths) | {path for path in assets if Path(path).name not in generated})
 
 
 def size(blobs):

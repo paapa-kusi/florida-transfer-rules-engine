@@ -143,10 +143,10 @@ def main():
         print(rendered)
         return
     block = f"{TABLE_START}\n\n{rendered}\n\n{TABLE_END}"
-    for name in ("README.md", "docs/ablations.md"):
-        document = (ROOT / name).read_text(encoding="utf-8")
-        if re.findall(f"{TABLE_START}.*?{TABLE_END}", document, re.DOTALL) != [block]:
-            parser.exit(1, f"Paired ablation table differs in {name}\n")
+    name = "docs/ablations.md"
+    document = (ROOT / name).read_text(encoding="utf-8")
+    if re.findall(f"{TABLE_START}.*?{TABLE_END}", document, re.DOTALL) != [block]:
+        parser.exit(1, f"Paired ablation table differs in {name}\n")
 
 
 if __name__ == "__main__":

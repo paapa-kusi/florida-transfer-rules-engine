@@ -98,7 +98,7 @@ async function verifyLayout(width, height) {
     if (url.startsWith("http")) network.push(url);
   });
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(new URL("index.html", import.meta.url).href);
+  await page.goto(new URL("index.html#student-check", import.meta.url).href);
   await page.locator("#origin").waitFor();
   await page.getByRole("link", { name: "View evidence" }).click();
   const results = page.locator("#status");
@@ -129,11 +129,10 @@ async function verifyLayout(width, height) {
   await verifyCourseMappings(page, width);
   await page.getByRole("link", { name: "Student check" }).click();
   await verifyPrerequisite(page, width);
-  await page.locator("#destination").selectOption("ucf");
-  await page.locator("#student-check button").click();
-  assert.match(await page.locator("#check-result").innerText(), /Not covered yet/);
-  assert.equal(await page.locator(":focus").getAttribute("id"), "check-result");
-  await inspect(page, `${width}-unsupported`);
+  assert.match(await page.locator("#legacy-scope-note").innerText(), /Spring 2027 applications/);
+  await page.getByRole("link", { name: "UF transfer advising" }).waitFor();
+  assert.deepEqual(await page.locator("#destination option").allTextContents(),
+    ["Choose a destination", "University of Florida"]);
   await page.getByRole("link", {name: "Brand guide"}).click();
   await page.getByRole("heading", {level: 1}).waitFor();
   await inspect(page, `${width}-brand`);
@@ -155,7 +154,7 @@ async function verifyIncompleteEvidence() {
         },
       });
     });
-    await page.goto(new URL("index.html", import.meta.url).href);
+    await page.goto(new URL("index.html#student-check", import.meta.url).href);
     const citation = page.locator("#passages .citation").first();
     await citation.waitFor({state: "attached"});
     assert.equal(await citation.getAttribute("href"), null);

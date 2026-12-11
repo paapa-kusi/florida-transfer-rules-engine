@@ -168,6 +168,13 @@ jobs:
           test -s build/ci/browser/hero.png
           node .github/ci/check_browser_coverage.mjs build/ci/browser/explorer-v8-coverage.json
           node showcase/copilot/browser-audit.mjs "$browser_deps/playwright" "$browser_deps/axe-core" "$chromium_path" build/ci/copilot
+          node --test tests/audit-engine.test.cjs
+          pages_stage=$(bash .github/ci/package_pages.sh)
+          python scripts/import_transfer_sources.py --check
+          node scripts/check_transfer_audits.cjs "$pages_stage"
+          AUDIT_PAGE="$pages_stage/index.html" CHROME_PATH="$chromium_path" \
+            node "$browser_deps/@playwright/test/cli.js" test showcase/copilot/audit.spec.cjs \
+              --workers=1 --output build/ci/copilot/student-audit
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: explorer-browser-audit

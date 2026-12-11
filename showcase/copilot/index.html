@@ -5,21 +5,94 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Check your next transfer step | Florida Transfer Pathway</title>
+  <title>Florida Transfer Auditor | Florida Transfer Pathway</title>
   <link rel="stylesheet" href="brand/tokens.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="motion.css">
   <script defer src="data.js"></script>
+  <script defer src="audit-data.js"></script>
+  <script defer src="audit-engine.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <a class="skip-link proof-skip" href="#proof">Skip to evidence</a>
-  <header class="bar wrap"><strong class="wordmark"><img src="brand/logo.svg" width="36" height="36" alt=""><span>Florida Transfer <b>Pathway</b></span></strong><nav><a href="#proof" aria-label="View evidence"><span class="nav-verb">View </span>evidence</a><a href="#student-check">Student check</a></nav></header>
+  <header class="bar wrap">
+    <a class="wordmark" href="#audit"><img src="brand/logo.svg" width="36" height="36" alt=""><span>Florida Transfer <b>Pathway</b></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#audit">Course audit</a>
+      <a href="#proof" aria-label="View evidence">Evidence</a>
+      <a href="#student-check" class="legacy-nav">Student check</a>
+    </nav>
+  </header>
   <main id="main" tabindex="-1">
+    <section class="wrap" id="audit" aria-labelledby="audit-title">
+      <div class="audit-intro">
+        <div>
+          <h1 id="audit-title">Florida Transfer Auditor</h1>
+          <p>See which of your courses have published matches and what your transfer program still lists as prerequisites.</p>
+        </div>
+        <a class="physics-link" href="#student-check">UF Physics II check</a>
+      </div>
+      <div class="audit-grid">
+        <section class="audit-output" aria-labelledby="audit-results-title">
+          <header class="audit-output-header">
+            <div>
+              <h2 id="audit-results-title" tabindex="-1">Your course audit</h2>
+              <p id="audit-context">Example plan · Florida State College at Jacksonville → University of Florida · Business prerequisites</p>
+            </div>
+            <a class="audit-edit-link" id="audit-edit-link" href="#audit-editor" hidden>Edit courses</a>
+          </header>
+          <div id="audit-results">
+            <article class="audit-result-row" data-kind="equivalent">
+              <div class="audit-result-identity">
+                <span class="audit-state">Published match</span>
+                <h3>ACG 2021 <span class="audit-arrow">→</span> UF ACG 2021</h3>
+              </div>
+              <p class="audit-time">Effective term unstated. This is what the university published when observed.</p>
+              <ul class="audit-citations"><li><a href="https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/#equivalent-universal-tracking-courses">UF Warrington mapping table</a> · observed <time datetime="2026-12-11">Dec 11, 2026</time></li></ul>
+              <div class="audit-hours">
+                <strong>Catalog credit gap · 1 credit</strong>
+                <p>FSCJ lists 3 credits, and UF lists 4 credits. Ask how the receiving university records the credit.</p>
+                <ul class="audit-citations">
+                  <li><a href="https://catalog.fscj.edu/courses/1000961">FSCJ course catalog</a> · observed <time datetime="2026-12-11">Dec 11, 2026</time></li>
+                  <li><a href="https://catalog.ufl.edu/UGRD/courses/accounting/">UF course catalog</a> · observed <time datetime="2026-12-11">Dec 11, 2026</time></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <p class="audit-scope">For planning. The receiving university decides how credit is awarded and whether you meet admission requirements.</p>
+          <p class="visually-hidden" id="audit-announcement" role="status" aria-atomic="true"></p>
+        </section>
+        <p class="audit-editor panel" id="audit-unavailable">Open the page with its companion scripts to edit your courses and check program prerequisites.</p>
+        <section class="audit-editor panel" id="audit-editor" aria-labelledby="audit-editor-title" tabindex="-1" hidden>
+          <h2 id="audit-editor-title">Your transfer plan</h2>
+          <div class="audit-route-fields">
+            <label>From <select id="audit-origin"></select></label>
+            <label>To <select id="audit-destination"></select></label>
+            <label>Program or scope <select id="audit-program"></select></label>
+            <label>Term (optional) <input id="audit-term" type="text" maxlength="28" placeholder="e.g. Spring 2027" aria-describedby="audit-term-help"></label>
+          </div>
+          <p class="audit-hint" id="audit-term-help">Leave the term blank to check the published snapshot.</p>
+          <div class="audit-course-heading"><h3>Your courses</h3><p id="audit-total"></p></div>
+          <ul id="audit-courses" class="audit-courses"></ul>
+          <form class="audit-add" id="audit-add" aria-label="Add a course">
+            <div class="audit-add-fields">
+              <label>Course code <input id="audit-code" type="text" maxlength="12" list="audit-suggestions" placeholder="e.g. ECO 2013" required autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="audit-form-message"><datalist id="audit-suggestions"></datalist></label>
+              <label>New course status <select id="audit-course-status"><option value="completed">Completed</option><option value="in_progress">In progress</option></select></label>
+            </div>
+            <p class="audit-hint" id="audit-form-message" role="status"></p>
+            <div class="audit-add-actions"><button type="submit">Add course</button><a href="#audit-results-title">View audit</a></div>
+          </form>
+          <section class="audit-examples" id="audit-examples" aria-labelledby="audit-examples-title" hidden>
+            <h3 id="audit-examples-title">Try a published example</h3>
+            <div id="audit-presets"></div>
+          </section>
+        </section>
+      </div>
+    </section>
     <section class="wrap" id="student-check">
       <div class="introduction"><h1>Know your next step <em>before</em> you transfer.</h1>
-      <p>Check the Physics II requirement for UF residential CLAS Computer Science, Spring 2027 applications.</p>
+      <p id="legacy-scope-note">Check the Physics II requirement for UF residential CLAS Computer Science, Spring 2027 applications. For other terms or majors, use UF transfer advising.</p>
       <p class="scope-note">For planning only. UF determines course equivalency, transfer credit, and admission.</p>
       <img class="landscape" src="brand/landscape.svg" alt="">
       </div>
@@ -38,27 +111,22 @@
             <select id="destination" required>
               <option value="">Choose a destination</option>
               <option value="uf">University of Florida</option>
-              <option value="ucf">University of Central Florida</option>
-              <option value="other">Another destination</option>
             </select></label>
           <label>Intended major
             <select id="major" required>
               <option value="">Choose a major</option>
               <option value="cs">Residential CLAS Computer Science</option>
-              <option value="other">Another major or study mode</option>
             </select></label>
           <label>Planned entry term
             <select id="term" required>
               <option value="">Choose an entry term</option>
               <option value="spring">Spring 2027</option>
-              <option value="other">Another entry term</option>
             </select></label>
           <label>Course or requirement to check
             <select id="course" required>
               <option value="">Choose a requirement</option>
               <option value="2054">Physics II (PHY 2054) with corresponding lab</option>
               <option value="2049">Physics II (PHY 2049) with corresponding lab</option>
-              <option value="other">Another requirement</option>
             </select></label>
         </div>
         <p>Your school is planning context. Ask UF how your courses count toward its requirements.</p>
