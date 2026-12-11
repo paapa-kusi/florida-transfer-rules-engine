@@ -24,7 +24,7 @@ node audit/browser.test.cjs    # needs: npm ci --prefix .github/ci/browser --ign
 Only combinations with published backing data are offered in the menus. Measured counts (from `python3 scripts/validate_data.py`, which also fails CI if any row lacks an official `https` source URL and an observation date):
 
 <!-- counts:start -->
-Run `python3 scripts/validate_data.py` for the current numbers. At the last build: 21,527 equivalency records (including 207 statewide-numbering rule rows and 40 UF Warrington tracking cells) across 10 college→university routes; 1,583 distinct direct course-to-course mappings; 7,518 elective-credit-only records; 11,879 explicit no-equivalent records.
+Run `python3 scripts/validate_data.py` for the current numbers. At the last build: 21,880 equivalency records (including 560 statewide-numbering rule rows for UF and USF programs, and 40 UF Warrington tracking cells) across 10 college→university routes; 1,687 distinct direct course-to-course mappings; 7,518 elective-credit-only records; 11,879 explicit no-equivalent records.
 <!-- counts:end -->
 
 ## Where the data comes from
@@ -34,7 +34,8 @@ Run `python3 scripts/validate_data.py` for the current numbers. At the last buil
 | USF public equivalency lookup (`robots.txt` allows all; polite rate limit) | Every published college→USF record for the five colleges, including explicit "Reviewed by USF — no equivalent course" and generic elective targets | `scripts/ingest_usf.py` |
 | UF Warrington tracking-course matrix | Per-college equivalents for the UF business prerequisites, including bundles | `scripts/ingest_uf_warrington.py` |
 | UF Undergraduate Catalog, "Admission": same prefix and last three digits at a Florida public college means equivalent | Applied only to UF CISE/CLAS requirement courses the college actually offers; combined lecture+lab matches are flagged *inferred* | `scripts/derive_uf_rule_rows.py` |
-| UF CISE / CLAS / Warrington and USF + FLVC Common Prerequisites pages | Required courses, minimum grades, GPA, UF/USF catalog credit hours | `data/requirements/*.json`, `data/courses/*.json` |
+| USF selective-major page: prerequisites listed in statewide-numbering "x" notation (ACG x021, ACG x001 AND ACG x011) | The same prefix + last-three-digits rule applied to USF program prerequisites (program-scoped rows; the lookup's own row still decides how a course *posts*, e.g. Broward ACG 2001 alone posts as elective credit but counts toward the Financial Accounting prerequisite only together with ACG 2011); college "C"-suffix variants flagged *inferred* | `scripts/derive_uf_rule_rows.py` |
+| UF CISE / CLAS / Warrington and FLVC Common Prerequisites pages | Required courses, minimum grades, GPA, UF/USF catalog credit hours | `data/requirements/*.json`, `data/courses/*.json` |
 
 `python3 scripts/build_audit_data.py` compiles these into `audit/data/*.js` (the bundle the page loads).
 
