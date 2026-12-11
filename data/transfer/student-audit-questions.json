@@ -1,0 +1,3026 @@
+{
+  "schema": 1,
+  "seed": 20261211,
+  "case_definition": "Authored scenarios on public publisher records; no student records.",
+  "frozen_on": "2026-12-11",
+  "cases": [
+    {
+      "question": "I finished PHY2048 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "PHY2048",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "PHY2048"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1245061,
+        "capture": "21-PHY-000.json",
+        "capture_file_sha256": "04f9a4dec065c02308d717ea9c93d074ca790e787d231c2cbaaf96fd735b3d25",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-001"
+    },
+    {
+      "question": "I finished CGS1000 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CGS1000",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CGS1000"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1237477,
+        "capture": "21-CGS-000.json",
+        "capture_file_sha256": "b4e69792de3716c584ad944ea4c53d7269b880763b54aa771833035d539fbc4a",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-002"
+    },
+    {
+      "question": "I finished BSC1005 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC1005",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "BSC1005"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1237288,
+        "capture": "21-BSC-000.json",
+        "capture_file_sha256": "ee79cca7b34aa9a0855ed027ee16d000d75355c8698f98975cff082ed486a155",
+        "start": "1992-08-01",
+        "end": null
+      },
+      "id": "audit-003"
+    },
+    {
+      "question": "I finished ECO210 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ECO210",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ECO2013"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1240123,
+        "capture": "21-ECO-000.json",
+        "capture_file_sha256": "898038bdf66a4879cb522435f76078ed2a067d9cb4c5e58762e20791ee5fe879",
+        "start": "1977-01-01",
+        "end": null
+      },
+      "id": "audit-004"
+    },
+    {
+      "question": "I finished SPN2340 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "SPN2340",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "SPN2340"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1245747,
+        "capture": "21-SPN-000.json",
+        "capture_file_sha256": "79820a879fc249a823c39e64d018f3e0ddfde7e0ffedad1ba7a4398294be3a3a",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-005"
+    },
+    {
+      "question": "I finished MAC2233 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAC2233",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAC2233"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1242457,
+        "capture": "21-MAC-000.json",
+        "capture_file_sha256": "7a1ec7c5b11b1405d27948d559bba28b750a80a683e5243fcee5c1afa4b37044",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-006"
+    },
+    {
+      "question": "I finished MAC2241 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAC2241",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAC2241"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1242458,
+        "capture": "21-MAC-000.json",
+        "capture_file_sha256": "7a1ec7c5b11b1405d27948d559bba28b750a80a683e5243fcee5c1afa4b37044",
+        "start": "2017-08-01",
+        "end": null
+      },
+      "id": "audit-007"
+    },
+    {
+      "question": "I finished BSC2085L at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC2085L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "BSC2085L"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1237317,
+        "capture": "21-BSC-000.json",
+        "capture_file_sha256": "ee79cca7b34aa9a0855ed027ee16d000d75355c8698f98975cff082ed486a155",
+        "start": "1972-08-01",
+        "end": null
+      },
+      "id": "audit-008"
+    },
+    {
+      "question": "I finished CHM2210L at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM2210L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM2210L"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1237595,
+        "capture": "21-CHM-050.json",
+        "capture_file_sha256": "0ff781c7e302a954586ff4c6dd4bdd259b527c09a4aa2fab87eee4ee15e1582e",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-009"
+    },
+    {
+      "question": "I finished MAC2313 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAC2313",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAC2313"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1242461,
+        "capture": "21-MAC-000.json",
+        "capture_file_sha256": "7a1ec7c5b11b1405d27948d559bba28b750a80a683e5243fcee5c1afa4b37044",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-010"
+    },
+    {
+      "question": "Does the USF listing for MAC1147 at Miami Dade College establish it applied on 1960-07-31?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAC1147",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "1960-07-31",
+          "end": "1960-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1242453,
+        "capture": "21-MAC-000.json",
+        "capture_file_sha256": "7a1ec7c5b11b1405d27948d559bba28b750a80a683e5243fcee5c1afa4b37044",
+        "start": "1960-08-01",
+        "end": null
+      },
+      "id": "audit-011"
+    },
+    {
+      "question": "Does the USF listing for CGS1060C at Miami Dade College establish it applied on 2016-07-31?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CGS1060C",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2016-07-31",
+          "end": "2016-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1237482,
+        "capture": "21-CGS-000.json",
+        "capture_file_sha256": "b4e69792de3716c584ad944ea4c53d7269b880763b54aa771833035d539fbc4a",
+        "start": "2016-08-01",
+        "end": null
+      },
+      "id": "audit-012"
+    },
+    {
+      "question": "Does the USF listing for ENG102 at Miami Dade College establish it applied on 1968-12-31?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENG102",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "1968-12-31",
+          "end": "1968-12-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1240348,
+        "capture": "21-ENC-050.json",
+        "capture_file_sha256": "38578f74fee4b10b88a37cb458f57a12fde7724e69b9b70784a2c57bf45c9461",
+        "start": "1969-01-01",
+        "end": null
+      },
+      "id": "audit-013"
+    },
+    {
+      "question": "Does the USF listing for MUL2010 at Miami Dade College establish it applied on 1998-07-31?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MUL2010",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "1998-07-31",
+          "end": "1998-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1243444,
+        "capture": "21-MUL-000.json",
+        "capture_file_sha256": "8b32d036bdf6f9a8a07e9eac7d2d0b50f73f86a2e25cdce00d89af61c8998c15",
+        "start": "1998-08-01",
+        "end": null
+      },
+      "id": "audit-014"
+    },
+    {
+      "question": "Does the USF listing for MTH110 at Miami Dade College establish it applied on 1966-04-30?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MTH110",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "1966-04-30",
+          "end": "1966-04-30"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1243413,
+        "capture": "21-MAC-000.json",
+        "capture_file_sha256": "7a1ec7c5b11b1405d27948d559bba28b750a80a683e5243fcee5c1afa4b37044",
+        "start": "1966-05-01",
+        "end": null
+      },
+      "id": "audit-015"
+    },
+    {
+      "question": "I finished ENC0001L at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENC0001L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1240292,
+        "capture": "21-ENC-000.json",
+        "capture_file_sha256": "0147ba2649a51ffd838011441d3737a4128e26c7b845cb58d2391e63398916b2",
+        "start": "1986-05-01",
+        "end": null
+      },
+      "id": "audit-016"
+    },
+    {
+      "question": "I finished NUR1204L at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR1204L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1244417,
+        "capture": "21-NUR-000.json",
+        "capture_file_sha256": "d79ce9cb4f7221dfbe2ae554d857b3502e0b37713b1e689893d7e6d848eff57b",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-017"
+    },
+    {
+      "question": "I finished CGS2140 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CGS2140",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1237516,
+        "capture": "21-CGS-000.json",
+        "capture_file_sha256": "b4e69792de3716c584ad944ea4c53d7269b880763b54aa771833035d539fbc4a",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-018"
+    },
+    {
+      "question": "I finished HSC1431 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "HSC1431",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1242221,
+        "capture": "21-HSC-000.json",
+        "capture_file_sha256": "4aa5a06dd614c4457c0d8638234c57fb0daf1a9bf35d12743c16b373b54d958f",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-019"
+    },
+    {
+      "question": "I finished ENC0010 at Miami Dade College. What does USF list for it?",
+      "query": {
+        "origin": "Miami Dade College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENC0010",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1240297,
+        "capture": "21-ENC-000.json",
+        "capture_file_sha256": "0147ba2649a51ffd838011441d3737a4128e26c7b845cb58d2391e63398916b2",
+        "start": "1998-08-01",
+        "end": null
+      },
+      "id": "audit-020"
+    },
+    {
+      "question": "I finished BSC1011C at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC1011C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "BSC1011C"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255015,
+        "capture": "25-BSC-000.json",
+        "capture_file_sha256": "6f3d1ddaa797bf1f1ca8f85f4eb558623f553659093e39239c51951afa2dd816",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-021"
+    },
+    {
+      "question": "I finished PSY2012 at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "PSY2012",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "PSY2012"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1261962,
+        "capture": "25-PSY-000.json",
+        "capture_file_sha256": "16692ecb48fda9a429cf762d8cec247d15a5460d679dd1f7c3c4d6fe82457a16",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-022"
+    },
+    {
+      "question": "I finished SPN1120 at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "SPN1120",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "SPN1120"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1262994,
+        "capture": "25-SPN-000.json",
+        "capture_file_sha256": "b987395d22c446ce3be500ce8c773d94dd3ab5a6a592c3f0eeb0e00022e17619",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-023"
+    },
+    {
+      "question": "I finished ART2400C at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ART2400C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ART2400C"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1254256,
+        "capture": "25-ART-000.json",
+        "capture_file_sha256": "e9edb9a41a717f6e605ff435ba2afafc1fe49c4c9c95b1b9aaed5085544bb354",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-024"
+    },
+    {
+      "question": "I finished CHM2210L at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM2210L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM2210L"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255256,
+        "capture": "25-CHM-000.json",
+        "capture_file_sha256": "5bad32c86649324ad22e981d9292bdaedbcac8ebafcc2de437a1c2c7f3b5b0ba",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-025"
+    },
+    {
+      "question": "I finished CGS2060 at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CGS2060",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CGS2060"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255195,
+        "capture": "25-CGS-000.json",
+        "capture_file_sha256": "6ae2087ab0cf492ce80e007b31eaebf69d3241e308bb477ff559b24579a8039c",
+        "start": "2015-08-01",
+        "end": null
+      },
+      "id": "audit-026"
+    },
+    {
+      "question": "I finished ECO1000 at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ECO1000",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ECO1000"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1256781,
+        "capture": "25-ECO-000.json",
+        "capture_file_sha256": "ae07bfae4f406eb4a567cdeb945f1bd223a9f29f614c2ee36c5318b9b73faef4",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-027"
+    },
+    {
+      "question": "I finished CHM2210 at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM2210",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM2210"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255255,
+        "capture": "25-CHM-000.json",
+        "capture_file_sha256": "5bad32c86649324ad22e981d9292bdaedbcac8ebafcc2de437a1c2c7f3b5b0ba",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-028"
+    },
+    {
+      "question": "I finished ANT2000U at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ANT2000U",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ANT2000"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1254122,
+        "capture": "25-ANT-000.json",
+        "capture_file_sha256": "04394290613c14333c0325d96f00007bfbd40df1cd903a72dfc651c241a57a65",
+        "start": "2006-01-01",
+        "end": null
+      },
+      "id": "audit-029"
+    },
+    {
+      "question": "I finished DEP2004 at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "DEP2004",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "DEP2004"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1256624,
+        "capture": "25-DEP-000.json",
+        "capture_file_sha256": "2c120bcaf05028acef57d45688ffc5b9a763d5efbdbd2517bbcd6ff8de0d0138",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-030"
+    },
+    {
+      "question": "Does the USF listing for BSC2085L at Broward College establish it applied on 2012-07-31?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC2085L",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2012-07-31",
+          "end": "2012-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255031,
+        "capture": "25-BSC-000.json",
+        "capture_file_sha256": "6f3d1ddaa797bf1f1ca8f85f4eb558623f553659093e39239c51951afa2dd816",
+        "start": "2012-08-01",
+        "end": null
+      },
+      "id": "audit-031"
+    },
+    {
+      "question": "Does the USF listing for BSC2086L at Broward College establish it applied on 2012-07-31?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC2086L",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2012-07-31",
+          "end": "2012-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255034,
+        "capture": "25-BSC-000.json",
+        "capture_file_sha256": "6f3d1ddaa797bf1f1ca8f85f4eb558623f553659093e39239c51951afa2dd816",
+        "start": "2012-08-01",
+        "end": null
+      },
+      "id": "audit-032"
+    },
+    {
+      "question": "Does the USF listing for BSC2010 at Broward College establish it applied on 2012-07-31?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC2010",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2012-07-31",
+          "end": "2012-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255026,
+        "capture": "25-BSC-000.json",
+        "capture_file_sha256": "6f3d1ddaa797bf1f1ca8f85f4eb558623f553659093e39239c51951afa2dd816",
+        "start": "2012-08-01",
+        "end": null
+      },
+      "id": "audit-033"
+    },
+    {
+      "question": "Does the USF listing for BSC1011 at Broward College establish it applied on 2000-07-31?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC1011",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2000-07-31",
+          "end": "2000-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255014,
+        "capture": "25-BSC-000.json",
+        "capture_file_sha256": "6f3d1ddaa797bf1f1ca8f85f4eb558623f553659093e39239c51951afa2dd816",
+        "start": "2000-08-01",
+        "end": null
+      },
+      "id": "audit-034"
+    },
+    {
+      "question": "Does the USF listing for BSC2011 at Broward College establish it applied on 2012-07-31?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC2011",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2012-07-31",
+          "end": "2012-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1255028,
+        "capture": "25-BSC-000.json",
+        "capture_file_sha256": "6f3d1ddaa797bf1f1ca8f85f4eb558623f553659093e39239c51951afa2dd816",
+        "start": "2012-08-01",
+        "end": null
+      },
+      "id": "audit-035"
+    },
+    {
+      "question": "I finished ENC0017C at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENC0017C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1257989,
+        "capture": "25-ENC-000.json",
+        "capture_file_sha256": "19392b10b2633e827037f85032e70cde5df2bba42f4ced5f7775e4874e41c336",
+        "start": "2013-08-01",
+        "end": null
+      },
+      "id": "audit-036"
+    },
+    {
+      "question": "I finished NUR1021C at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR1021C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1260860,
+        "capture": "25-NUR-000.json",
+        "capture_file_sha256": "b4369630e1ee2e1c917c4dfbebb353724afb711c70cdf5d59d731910a686fb49",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-037"
+    },
+    {
+      "question": "I finished NUR2943C at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR2943C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1260978,
+        "capture": "25-NUR-100.json",
+        "capture_file_sha256": "9ec9b59dbacaadc5ee31d201aac029ca5bf2c4c9c2e52b5813d09b59d2cad67f",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-038"
+    },
+    {
+      "question": "I finished NUR2930L at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR2930L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1260972,
+        "capture": "25-NUR-100.json",
+        "capture_file_sha256": "9ec9b59dbacaadc5ee31d201aac029ca5bf2c4c9c2e52b5813d09b59d2cad67f",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-039"
+    },
+    {
+      "question": "I finished NUR1730 at Broward College. What does USF list for it?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR1730",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1260914,
+        "capture": "25-NUR-050.json",
+        "capture_file_sha256": "69bbdd75d6ec6842aec1f5fd03a13dbe68577e668f4244a1323b058e5b57edeb",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-040"
+    },
+    {
+      "question": "I finished MAC1147 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAC1147",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAC1147"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1284204,
+        "capture": "29-MAC-000.json",
+        "capture_file_sha256": "9cf9c1eb27e45bff2bfad37dde193fcc4546e36b620f5078535d73c3b81f8344",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-041"
+    },
+    {
+      "question": "I finished HUM2930 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "HUM2930",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "HUM2930"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1284035,
+        "capture": "29-HUM-000.json",
+        "capture_file_sha256": "63b47c91f2232b43c0ca3899644baa7e4688fef8a1e68ab166f54c29db972044",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-042"
+    },
+    {
+      "question": "I finished MAT2930 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAT2930",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAT2930"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1284313,
+        "capture": "29-MAT-000.json",
+        "capture_file_sha256": "f42b13ef5c49536b05b0aeee0329238d8e5946e08f3b77249a37cb07eed909ec",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-043"
+    },
+    {
+      "question": "I finished CHM1045C at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM1045C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM1045C"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1282557,
+        "capture": "29-CHM-000.json",
+        "capture_file_sha256": "7a4549d1caf6ee277557ec78474811d8d37fb4018872c0c45f6ab064643a3a57",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-044"
+    },
+    {
+      "question": "I finished MAC1114 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAC1114",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAC1114"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1284197,
+        "capture": "29-MAC-000.json",
+        "capture_file_sha256": "9cf9c1eb27e45bff2bfad37dde193fcc4546e36b620f5078535d73c3b81f8344",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-045"
+    },
+    {
+      "question": "I finished ENG1101 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENG1101",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ENC1101"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1283275,
+        "capture": "29-ENC-050.json",
+        "capture_file_sha256": "baf019c93c46ed741c1269746f4b25dd7e18c03c9f9ba3c8c5cf8a12dc029299",
+        "start": "1976-01-01",
+        "end": null
+      },
+      "id": "audit-046"
+    },
+    {
+      "question": "I finished ART2500 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ART2500",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ART2500C"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1281713,
+        "capture": "29-ART-000.json",
+        "capture_file_sha256": "94e7c32f6a8aa2f50d75f6640e3f5f41b52a15cf89dfc3a5f2c11afb92d9f6a0",
+        "start": "2004-08-01",
+        "end": null
+      },
+      "id": "audit-047"
+    },
+    {
+      "question": "I finished PHY2053C at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "PHY2053C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "PHY2053C"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1285159,
+        "capture": "29-PHY-000.json",
+        "capture_file_sha256": "6ff790a5186b7466181bd7571cf71617ecf52145806e89bddf4c06a115b8a094",
+        "start": "2014-08-01",
+        "end": null
+      },
+      "id": "audit-048"
+    },
+    {
+      "question": "I finished ECO2013H at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ECO2013H",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ECO2013"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1283027,
+        "capture": "29-ECO-000.json",
+        "capture_file_sha256": "7a9862a3caa18ff5879a298461fce844974b239dec3939b355a732613e0f417a",
+        "start": "2000-08-01",
+        "end": null
+      },
+      "id": "audit-049"
+    },
+    {
+      "question": "I finished SPN2340 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "SPN2340",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "SPN2340"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1286157,
+        "capture": "29-SPN-000.json",
+        "capture_file_sha256": "1045569666577913e326df88ef6ab360d11852cd00d18a90bfd9c9e84ab544b5",
+        "start": "2015-08-01",
+        "end": null
+      },
+      "id": "audit-050"
+    },
+    {
+      "question": "Does the USF listing for BSC2011C at Valencia College establish it applied on 2010-04-30?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC2011C",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2010-04-30",
+          "end": "2010-04-30"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1281908,
+        "capture": "29-BSC-000.json",
+        "capture_file_sha256": "ae360cbdb2bb604e4b28a4c880675ba7aee1848aa3121c86a8caf71978c537c2",
+        "start": "2010-05-01",
+        "end": null
+      },
+      "id": "audit-051"
+    },
+    {
+      "question": "Does the USF listing for PSY2012H at Valencia College establish it applied on 2012-07-31?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "PSY2012H",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2012-07-31",
+          "end": "2012-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1285260,
+        "capture": "29-PSY-000.json",
+        "capture_file_sha256": "bd7a32b4f215844ff49c455b70f326dc6024afc32f76b3f5202f70dd7b73aed7",
+        "start": "2012-08-01",
+        "end": null
+      },
+      "id": "audit-052"
+    },
+    {
+      "question": "Does the USF listing for SPN1121 at Valencia College establish it applied on 2009-07-31?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "SPN1121",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2009-07-31",
+          "end": "2009-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1286147,
+        "capture": "29-SPN-000.json",
+        "capture_file_sha256": "1045569666577913e326df88ef6ab360d11852cd00d18a90bfd9c9e84ab544b5",
+        "start": "2009-08-01",
+        "end": null
+      },
+      "id": "audit-053"
+    },
+    {
+      "question": "Does the USF listing for ECO2012 at Valencia College establish it applied on 1999-07-31?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ECO2012",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "1999-07-31",
+          "end": "1999-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1283025,
+        "capture": "29-ECO-000.json",
+        "capture_file_sha256": "7a9862a3caa18ff5879a298461fce844974b239dec3939b355a732613e0f417a",
+        "start": "1999-08-01",
+        "end": null
+      },
+      "id": "audit-054"
+    },
+    {
+      "question": "Does the USF listing for CGS1060C at Valencia College establish it applied on 2014-07-31?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CGS1060C",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2014-07-31",
+          "end": "2014-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1282503,
+        "capture": "29-CGS-000.json",
+        "capture_file_sha256": "95264e18bbbcfd1088e29b3e3b7eea0d5cab680bbaac4e2fc798889de8fe01cb",
+        "start": "2014-08-01",
+        "end": null
+      },
+      "id": "audit-055"
+    },
+    {
+      "question": "I finished ENC0010L at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENC0010L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1283220,
+        "capture": "29-ENC-000.json",
+        "capture_file_sha256": "da02c4d586c8c65db395280662e00ef43d40963ce450a2b5834938f0c353a30f",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-056"
+    },
+    {
+      "question": "I finished CHM2941 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM2941",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1282584,
+        "capture": "29-CHM-000.json",
+        "capture_file_sha256": "7a4549d1caf6ee277557ec78474811d8d37fb4018872c0c45f6ab064643a3a57",
+        "start": "1997-08-01",
+        "end": null
+      },
+      "id": "audit-057"
+    },
+    {
+      "question": "I finished ENC00112L at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENC00112L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1283223,
+        "capture": "29-ENC-000.json",
+        "capture_file_sha256": "da02c4d586c8c65db395280662e00ef43d40963ce450a2b5834938f0c353a30f",
+        "start": "1993-05-01",
+        "end": null
+      },
+      "id": "audit-058"
+    },
+    {
+      "question": "I finished FIN2051 at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "FIN2051",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1283615,
+        "capture": "29-FIN-000.json",
+        "capture_file_sha256": "145efa649c4945d0a9976b2316db0def15780691d873d675fa80a9f5b86134eb",
+        "start": "2014-08-01",
+        "end": null
+      },
+      "id": "audit-059"
+    },
+    {
+      "question": "I finished EET2541C at Valencia College. What does USF list for it?",
+      "query": {
+        "origin": "Valencia College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "EET2541C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1283099,
+        "capture": "29-EET-000.json",
+        "capture_file_sha256": "3931817ce1e12b92eb34387c6e9016efa953d6992c631a4248e67d68b6a8df95",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-060"
+    },
+    {
+      "question": "I finished ACG2021 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ACG2021",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ACG2021"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1285481,
+        "capture": "30-ACG-000.json",
+        "capture_file_sha256": "9251993e55cf9e92acd8e9a74aa6be39adece5c7072d7279e5fdb78cd348138e",
+        "start": "1996-08-01",
+        "end": null
+      },
+      "id": "audit-061"
+    },
+    {
+      "question": "I finished CHM2046 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM2046",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM2046"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1286599,
+        "capture": "30-CHM-000.json",
+        "capture_file_sha256": "3e6ce046678bcac1037c7069287eefe9249375373f11645a7f1ad556223a999f",
+        "start": "2015-01-01",
+        "end": null
+      },
+      "id": "audit-062"
+    },
+    {
+      "question": "I finished NUR4895 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR4895",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "NUR4895"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1291473,
+        "capture": "30-NUR-050.json",
+        "capture_file_sha256": "13439bd36a4da7b71107b28d1a409d345f733a00ee12278f5ef1b161a1db6e39",
+        "start": "2015-01-01",
+        "end": null
+      },
+      "id": "audit-063"
+    },
+    {
+      "question": "I finished ECY201 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ECY201",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "BSC201C"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1286977,
+        "capture": "30-BSC-050.json",
+        "capture_file_sha256": "3e069362d9e605ce271453c5277a73b299e12e8efdd4855822df57208070fa15",
+        "start": "1975-01-01",
+        "end": null
+      },
+      "id": "audit-064"
+    },
+    {
+      "question": "I finished MAC2311 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAC2311",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAC2311"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1289061,
+        "capture": "30-MAC-000.json",
+        "capture_file_sha256": "233c3a089e1c9a86120374a785f6d05c8a70f439c7682b2d06ac5ff52990b07b",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-065"
+    },
+    {
+      "question": "I finished ENC2210 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENC2210",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ENC2210"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1287168,
+        "capture": "30-ENC-000.json",
+        "capture_file_sha256": "e7410e361b7f7f5f4f92d9253c748324d5bc14eab006211cbaff350e65932c43",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-066"
+    },
+    {
+      "question": "I finished MAC2313 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAC2313",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAC2313"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1289063,
+        "capture": "30-MAC-000.json",
+        "capture_file_sha256": "233c3a089e1c9a86120374a785f6d05c8a70f439c7682b2d06ac5ff52990b07b",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-067"
+    },
+    {
+      "question": "I finished CHM1045C at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM1045C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM1045C"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1286593,
+        "capture": "30-CHM-000.json",
+        "capture_file_sha256": "3e6ce046678bcac1037c7069287eefe9249375373f11645a7f1ad556223a999f",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-068"
+    },
+    {
+      "question": "I finished NUR3125 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR3125",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "NUR3125"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1291469,
+        "capture": "30-NUR-050.json",
+        "capture_file_sha256": "13439bd36a4da7b71107b28d1a409d345f733a00ee12278f5ef1b161a1db6e39",
+        "start": "2013-01-01",
+        "end": null
+      },
+      "id": "audit-069"
+    },
+    {
+      "question": "I finished BSC2933 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC2933",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "BSC2933"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1286381,
+        "capture": "30-BSC-050.json",
+        "capture_file_sha256": "3e069362d9e605ce271453c5277a73b299e12e8efdd4855822df57208070fa15",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-070"
+    },
+    {
+      "question": "Does the USF listing for COP2250 at Florida State College at Jacksonville establish it applied on 2004-07-31?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "COP2250",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2004-07-31",
+          "end": "2004-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1286688,
+        "capture": "30-COP-000.json",
+        "capture_file_sha256": "f4bdabca8ca17a93c1d69a6e66c504cb94773389cffa57e97e319858a54090a2",
+        "start": "2004-08-01",
+        "end": null
+      },
+      "id": "audit-071"
+    },
+    {
+      "question": "Does the USF listing for MAT0013 at Florida State College at Jacksonville establish it applied on 1977-12-31?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAT0013",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "1977-12-31",
+          "end": "1977-12-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1289129,
+        "capture": "30-MAT-000.json",
+        "capture_file_sha256": "63f1e03874e1d305125ad873aaa16b4a69ff00e9a58dca626adbde7108b00446",
+        "start": "1978-01-01",
+        "end": null
+      },
+      "id": "audit-072"
+    },
+    {
+      "question": "Does the USF listing for ART2500C at Florida State College at Jacksonville establish it applied on 2004-12-31?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ART2500C",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2004-12-31",
+          "end": "2004-12-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1285765,
+        "capture": "30-ART-000.json",
+        "capture_file_sha256": "a3779ebe5269b1693fa1281c1e825ebb562297f89fe518f3427ca340a3a97201",
+        "start": "2005-01-01",
+        "end": null
+      },
+      "id": "audit-073"
+    },
+    {
+      "question": "Does the USF listing for MAT0023 at Florida State College at Jacksonville establish it applied on 1976-12-31?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAT0023",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "1976-12-31",
+          "end": "1976-12-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1289133,
+        "capture": "30-MAT-000.json",
+        "capture_file_sha256": "63f1e03874e1d305125ad873aaa16b4a69ff00e9a58dca626adbde7108b00446",
+        "start": "1977-01-01",
+        "end": null
+      },
+      "id": "audit-074"
+    },
+    {
+      "question": "Does the USF listing for BSC1010C at Florida State College at Jacksonville establish it applied on 2001-12-31?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC1010C",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2001-12-31",
+          "end": "2001-12-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1285948,
+        "capture": "30-BSC-000.json",
+        "capture_file_sha256": "5b679a9035b9fa328f83f77a09eaf1bb592fb847f89fd3d2c2c276886958d58d",
+        "start": "2002-01-01",
+        "end": null
+      },
+      "id": "audit-075"
+    },
+    {
+      "question": "I finished NUR1200C at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR1200C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1291410,
+        "capture": "30-NUR-000.json",
+        "capture_file_sha256": "f7e31cb249a9ad359afaf9059cf3ab1ce1a385e0d6c1733317b2ca70c25a1590",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-076"
+    },
+    {
+      "question": "I finished NUR1318 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR1318",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1291415,
+        "capture": "30-NUR-000.json",
+        "capture_file_sha256": "f7e31cb249a9ad359afaf9059cf3ab1ce1a385e0d6c1733317b2ca70c25a1590",
+        "start": "2017-08-01",
+        "end": null
+      },
+      "id": "audit-077"
+    },
+    {
+      "question": "I finished NUR2313C at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "NUR2313C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1291448,
+        "capture": "30-NUR-050.json",
+        "capture_file_sha256": "13439bd36a4da7b71107b28d1a409d345f733a00ee12278f5ef1b161a1db6e39",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-078"
+    },
+    {
+      "question": "I finished CGS1550 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CGS1550",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1286534,
+        "capture": "30-CGS-000.json",
+        "capture_file_sha256": "9d55fae545a4ed73c8a000355dda76b29606e2e74284a946014ed495955fc912",
+        "start": "1996-08-01",
+        "end": null
+      },
+      "id": "audit-079"
+    },
+    {
+      "question": "I finished EET1037 at Florida State College at Jacksonville. What does USF list for it?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "EET1037",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1287025,
+        "capture": "30-EET-000.json",
+        "capture_file_sha256": "327399a6794501dea242defbfa33edf6ed5a155ef0db86bc980024361a88b5f9",
+        "start": "1989-08-01",
+        "end": null
+      },
+      "id": "audit-080"
+    },
+    {
+      "question": "I finished ENC1121 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ENC1121",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ENC1101"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1332597,
+        "capture": "38-ENC-000.json",
+        "capture_file_sha256": "f77a54cccf953fff0032b2f44ed4bd303c9a5f2d42d7af945c54a560932fd5ac",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-081"
+    },
+    {
+      "question": "I finished CY111C at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CY111C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM2045L"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1331573,
+        "capture": "38-CHM-000.json",
+        "capture_file_sha256": "b8f66c43d181dcf076d46f521de2d8ed01f945e203d2e47c39cfb391e4319dcc",
+        "start": "1968-05-01",
+        "end": null
+      },
+      "id": "audit-082"
+    },
+    {
+      "question": "I finished MAR3700 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAR3700",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "MAR3700"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1334346,
+        "capture": "38-MAR-000.json",
+        "capture_file_sha256": "069496516683f8f0a8657d807c95f35f2829803dc8a3f65843d7ef1a1aad9a7d",
+        "start": "2025-01-01",
+        "end": null
+      },
+      "id": "audit-083"
+    },
+    {
+      "question": "I finished CHM2210 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM2210",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM2210"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1331298,
+        "capture": "38-CHM-000.json",
+        "capture_file_sha256": "b8f66c43d181dcf076d46f521de2d8ed01f945e203d2e47c39cfb391e4319dcc",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-084"
+    },
+    {
+      "question": "I finished CHM2211L at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM2211L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM2211L"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1331301,
+        "capture": "38-CHM-000.json",
+        "capture_file_sha256": "b8f66c43d181dcf076d46f521de2d8ed01f945e203d2e47c39cfb391e4319dcc",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-085"
+    },
+    {
+      "question": "I finished CHM2211 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CHM2211",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "CHM2211"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1331300,
+        "capture": "38-CHM-000.json",
+        "capture_file_sha256": "b8f66c43d181dcf076d46f521de2d8ed01f945e203d2e47c39cfb391e4319dcc",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-086"
+    },
+    {
+      "question": "I finished BSC1010 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "BSC1010",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "BSC1010"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1330577,
+        "capture": "38-BSC-000.json",
+        "capture_file_sha256": "f2902cececcfa876103b388bf8b9eaa44a7547f1d1e83675b06aa93a112a17ec",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-087"
+    },
+    {
+      "question": "I finished PHY2049 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "PHY2049",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "PHY2049"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1336060,
+        "capture": "38-PHY-000.json",
+        "capture_file_sha256": "816d7fe0e0349809d0f1a18059c3d7c98181db894d6e570b62d757feabd75855",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-088"
+    },
+    {
+      "question": "I finished ACG2071 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ACG2071",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ACG2071"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1330196,
+        "capture": "38-ACG-000.json",
+        "capture_file_sha256": "f062bb1eda7de794172351cfd643028cff967caea0793d2ff4ec82040cdd9665",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-089"
+    },
+    {
+      "question": "I finished PHY2054 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "PHY2054",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "PHY2054"
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1336064,
+        "capture": "38-PHY-000.json",
+        "capture_file_sha256": "816d7fe0e0349809d0f1a18059c3d7c98181db894d6e570b62d757feabd75855",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-090"
+    },
+    {
+      "question": "Does the USF listing for MAR3023 at Santa Fe College establish it applied on 2014-07-31?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAR3023",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2014-07-31",
+          "end": "2014-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1334345,
+        "capture": "38-MAR-000.json",
+        "capture_file_sha256": "069496516683f8f0a8657d807c95f35f2829803dc8a3f65843d7ef1a1aad9a7d",
+        "start": "2014-08-01",
+        "end": null
+      },
+      "id": "audit-091"
+    },
+    {
+      "question": "Does the USF listing for HUM2230 at Santa Fe College establish it applied on 2000-07-31?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "HUM2230",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2000-07-31",
+          "end": "2000-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1333608,
+        "capture": "38-HUM-000.json",
+        "capture_file_sha256": "a3b2d54ecd5ad0f7878185930318156196556a707619b3d71e0a812c3d387929",
+        "start": "2000-08-01",
+        "end": null
+      },
+      "id": "audit-092"
+    },
+    {
+      "question": "Does the USF listing for HUM2210 at Santa Fe College establish it applied on 2000-07-31?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "HUM2210",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2000-07-31",
+          "end": "2000-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1333602,
+        "capture": "38-HUM-000.json",
+        "capture_file_sha256": "a3b2d54ecd5ad0f7878185930318156196556a707619b3d71e0a812c3d387929",
+        "start": "2000-08-01",
+        "end": null
+      },
+      "id": "audit-093"
+    },
+    {
+      "question": "Does the USF listing for CGS1060C at Santa Fe College establish it applied on 2000-07-31?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "CGS1060C",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2000-07-31",
+          "end": "2000-07-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1331207,
+        "capture": "38-CGS-000.json",
+        "capture_file_sha256": "c1c302dde7a53db959583b7c54d6768ad676d04c2e0fd9e75547980556476fbf",
+        "start": "2000-08-01",
+        "end": null
+      },
+      "id": "audit-094"
+    },
+    {
+      "question": "Does the USF listing for PHY2046 at Santa Fe College establish it applied on 2003-12-31?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "PHY2046",
+            "status": "completed"
+          }
+        ],
+        "term": {
+          "start": "2003-12-31",
+          "end": "2003-12-31"
+        }
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1336056,
+        "capture": "38-PHY-000.json",
+        "capture_file_sha256": "816d7fe0e0349809d0f1a18059c3d7c98181db894d6e570b62d757feabd75855",
+        "start": "2004-01-01",
+        "end": null
+      },
+      "id": "audit-095"
+    },
+    {
+      "question": "I finished EET2155L at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "EET2155L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1332467,
+        "capture": "38-EET-000.json",
+        "capture_file_sha256": "4df2855dab66b07f153c94c4129ca14c9635da76845d06019336bc5e03921403",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-096"
+    },
+    {
+      "question": "I finished ACG1949 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ACG1949",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1330190,
+        "capture": "38-ACG-000.json",
+        "capture_file_sha256": "f062bb1eda7de794172351cfd643028cff967caea0793d2ff4ec82040cdd9665",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-097"
+    },
+    {
+      "question": "I finished EET1015L at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "EET1015L",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1332439,
+        "capture": "38-EET-000.json",
+        "capture_file_sha256": "4df2855dab66b07f153c94c4129ca14c9635da76845d06019336bc5e03921403",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-098"
+    },
+    {
+      "question": "I finished MAR2905 at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "MAR2905",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1334343,
+        "capture": "38-MAR-000.json",
+        "capture_file_sha256": "069496516683f8f0a8657d807c95f35f2829803dc8a3f65843d7ef1a1aad9a7d",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-099"
+    },
+    {
+      "question": "I finished EET1202C at Santa Fe College. What does USF list for it?",
+      "query": {
+        "origin": "Santa Fe College",
+        "destination": "University of South Florida",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "EET1202C",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "no_equivalent",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/search",
+        "source_record": 1332452,
+        "capture": "38-EET-000.json",
+        "capture_file_sha256": "4df2855dab66b07f153c94c4129ca14c9635da76845d06019336bc5e03921403",
+        "start": "1900-01-01",
+        "end": null
+      },
+      "id": "audit-100"
+    },
+    {
+      "question": "I'm at Broward. Does ACG 2001 alone cover UF Financial Accounting?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of Florida",
+        "program": "Business prerequisites",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ACG2001",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "partial_bundle",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/#equivalent-universal-tracking-courses",
+        "capture": "uf-warrington.html",
+        "capture_file_sha256": "f7ec15f3b0d8ae03d79fb6838f28929a0e2fa77615525ce55321de95acc5a86e"
+      },
+      "id": "audit-101"
+    },
+    {
+      "question": "I finished ACG 2001 and I'm taking ACG 2011 at Broward. Do I have the UF accounting match yet?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of Florida",
+        "program": "Business prerequisites",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ACG2001",
+            "status": "completed"
+          },
+          {
+            "code": "ACG2011",
+            "status": "in_progress"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "partial_bundle",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/#equivalent-universal-tracking-courses",
+        "capture": "uf-warrington.html",
+        "capture_file_sha256": "f7ec15f3b0d8ae03d79fb6838f28929a0e2fa77615525ce55321de95acc5a86e"
+      },
+      "id": "audit-102"
+    },
+    {
+      "question": "I finished both ACG 2001 and ACG 2011 at Broward. What is the published UF accounting match?",
+      "query": {
+        "origin": "Broward College",
+        "destination": "University of Florida",
+        "program": "Business prerequisites",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ACG2001",
+            "status": "completed"
+          },
+          {
+            "code": "ACG2011",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ACG2021"
+      },
+      "reference": {
+        "source_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/#equivalent-universal-tracking-courses",
+        "capture": "uf-warrington.html",
+        "capture_file_sha256": "f7ec15f3b0d8ae03d79fb6838f28929a0e2fa77615525ce55321de95acc5a86e"
+      },
+      "id": "audit-103"
+    },
+    {
+      "question": "FSCJ lists ACG 2021 for three credits. What's the UF course and how many catalog credits does it list?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of Florida",
+        "program": "Business prerequisites",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ACG2021",
+            "status": "completed"
+          }
+        ],
+        "term": null
+      },
+      "answer": {
+        "kind": "equivalent",
+        "target": "ACG2021",
+        "catalog_hours": [
+          3,
+          4,
+          1
+        ]
+      },
+      "reference": {
+        "source_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/#equivalent-universal-tracking-courses",
+        "capture": "uf-warrington.html",
+        "capture_file_sha256": "f7ec15f3b0d8ae03d79fb6838f28929a0e2fa77615525ce55321de95acc5a86e"
+      },
+      "id": "audit-104"
+    },
+    {
+      "question": "Can the current UF Warrington table confirm my FSCJ ACG 2021 mapping for Fall 2020?",
+      "query": {
+        "origin": "Florida State College at Jacksonville",
+        "destination": "University of Florida",
+        "program": "Business prerequisites",
+        "asOf": "2026-12-11",
+        "courses": [
+          {
+            "code": "ACG2021",
+            "status": "completed"
+          }
+        ],
+        "term": "Fall 2020"
+      },
+      "answer": {
+        "kind": "no_evidence",
+        "target": null
+      },
+      "reference": {
+        "source_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/#equivalent-universal-tracking-courses",
+        "capture": "uf-warrington.html",
+        "capture_file_sha256": "f7ec15f3b0d8ae03d79fb6838f28929a0e2fa77615525ce55321de95acc5a86e"
+      },
+      "id": "audit-105"
+    }
+  ]
+}
