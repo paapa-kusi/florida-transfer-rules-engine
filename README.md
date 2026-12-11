@@ -24,7 +24,7 @@ node audit/browser.test.cjs    # needs: npm ci --prefix .github/ci/browser --ign
 Only combinations with published backing data are offered in the menus. Measured counts (from `python3 scripts/validate_data.py`, which also fails CI if any row lacks an official `https` source URL and an observation date):
 
 <!-- counts:start -->
-Run `python3 scripts/validate_data.py` for the current numbers. At the last build: 21,522 published equivalency records across 10 college→university routes; 1,583 distinct direct course-to-course mappings; 7,518 elective-credit-only records; 11,879 explicit no-equivalent records.
+Run `python3 scripts/validate_data.py` for the current numbers. At the last build: 21,527 equivalency records (including 207 statewide-numbering rule rows and 40 UF Warrington tracking cells) across 10 college→university routes; 1,583 distinct direct course-to-course mappings; 7,518 elective-credit-only records; 11,879 explicit no-equivalent records.
 <!-- counts:end -->
 
 ## Where the data comes from
@@ -40,7 +40,7 @@ Run `python3 scripts/validate_data.py` for the current numbers. At the last buil
 
 ## Limits you should know
 
-- **Credit hours** for sending courses come from the published equivalency records; `data/courses/college-credit-checks.json` records how many were cross-checked against the colleges' own catalogs and which could not be.
+- **Credit hours** are shown only when the sending course's credits were verified in the college's own catalog (`data/courses/college-credit-checks.json`: 125 of 151 checked courses verified, 26 not found). The USF lookup's credit column proved unreliable (many 4–5 credit courses listed as 3), so it is never used for a credit-gap warning.
 - **The statewide course-numbering site (SCNS) refuses automated clients (HTTP 403, even `robots.txt`).** We did not work around it; UF coverage for CS/Biology therefore rests on UF's own published rule rather than SCNS tables.
 - **Equivalency is a planning aid.** The receiving university decides credit and admission; USF calls its lookup "preliminary".
 - USF's lookup carries no effective end dates for most rows, so "expired catalog" questions are answered by abstaining (only 2026–2027 requirement data is shipped), not by guessing.
