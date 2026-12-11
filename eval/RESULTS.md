@@ -27,3 +27,14 @@ USF's selective-major page is the source of truth for USF prerequisites. Removed
 
 ## Known gold disagreement left as is
 holdout2 h280 ("calc 1 & 2", no course codes typed) expects MAC 2311/2312 to be met; the router cannot infer codes from names, so it scores wrong there (88/89).
+
+## Round 3: holdout-3 (144 q, frozen in 9df51c6, run before any change made for it)
+
+| Run | Covered exact | Correct abstention | Wrong affirmatives | Wrong-version affirmatives |
+|---|---|---|---|---|
+| **First untouched run** | **87/96 = 90.6%** | **37/48 = 77.1%** | **9** | **3 of 9 catalog-year questions** (gate failed) |
+| After fixes from reading its failures (now a development set) | 95/96 = 99.0% | 46/48 = 95.8% | 0 | 0 |
+
+First-run trend over three untouched sets: covered exact 60.0% -> 76.4% -> 90.6%; abstention 84.6% -> 87.5% -> 77.1% (later authors wrote harder abstention cases); the three wrong-version affirmatives were "my catalog year is 2023", "24-25", "spring '19 ... back then".
+Fixed in round 3: major words inside course titles ("chem for health sciences", "cybersecurity in cloud computing") no longer trigger unsupported_major (a major counts only when named as the goal); "admission" as a modifier ("what's still missing for UF business admission") is not an admission-odds question; two-digit and apostrophe years, "catalog year is ...", "back then"; "not yet"/"IP"/"midway" status cues; negation gaps containing a single digit; contradicting elective rows with different targets; UF Bio BA "or higher MAC course" now accepts calculus courses; requirement credits only taken from a requirement's canonical option (stopped MAC 2233 showing a false 1-credit gap).
+Known misses left (2 abstention + 1 covered): MAC 2331 / STA 2032 are not real course numbers; the product only knows the USF lookup's codes, so it answers "not listed" instead of "unknown course"; Broward `COP 2360C` is absent from USF's lookup so the numbering rule has no row for it.
