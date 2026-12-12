@@ -8,10 +8,10 @@ Nothing has been pushed, merged, deployed or published. No credentials in this r
 - **Tests**: `node --test audit/engine.test.cjs`, `node audit/browser.test.cjs` (Playwright via `.github/ci/browser`, system Chrome), `node eval/run_eval.cjs <questions.json> [--gate]`.
 
 ## Evidence (measured, see `eval/RESULTS.md`)
-Blind-authored question sets, each frozen in git before its first run. First untouched runs (covered exact / abstention / wrong affirmatives): #1 60.0 / 84.6 / 4, #2 76.4 / 87.5 / 4, #3 90.6 / 77.1 / 9, #4 74.2 / 81.7 / 7, #5 81.7 / 96.6 / 2, #6 93.5 / 96.5 / 2 (no Miami Dade or Santa Fe items; their catalogs blocked the author). Each was fixed generically afterwards; the same files then score 97–100%, but those are development numbers, not holdout numbers. **No untouched set has passed the gate yet** (gate: >=90% covered, >=95% abstention, 0 wrong affirmatives, 0 wrong-version).
+Blind-authored question sets, each frozen in git before its first run. First untouched runs (covered exact / abstention / wrong affirmatives): #1 60.0 / 84.6 / 4, #2 76.4 / 87.5 / 4, #3 90.6 / 77.1 / 9, #4 74.2 / 81.7 / 7, #5 81.7 / 96.6 / 2, #6 93.5 / 96.5 / 2 (no Miami Dade or Santa Fe items), #7 88.2 / 98.3 / 1 (mostly Santa Fe and Miami Dade senders). Each was fixed generically afterwards; the same files then score 94–100%, but those are development numbers, not holdout numbers. **No untouched set has passed the gate yet** (gate: >=90% covered, >=95% abstention, 0 wrong affirmatives, 0 wrong-version).
 
 ## Open items
-1. Seventh untouched set (holdout 7; should include Miami Dade and Santa Fe) is the next honest gate attempt.
+1. No untouched set has passed yet; new failures are new phrasings of lab states, grades and statuses. An eighth set is the next honest attempt, or accept the measured 88–94% / ~97% / 1–2 wrong affirmatives as the true state.
 2. Frozen 57-question Colab study (`handoff/gpt-transfer-audit` tooling): not run. The one Colab slot is held by another assignment (not ours); the earlier attempt timed out waiting for it (`~/.t3/swarm/transfer-colab/frozen57-attempt.json`). Needs a free slot or Paapa's decision.
 3. Cross-family blind reviewer: Gemini quota exhausted until ~Dec 13; GPT/Codex not used (needs Paapa's OK). Same-family review would not count as sign-off.
 4. Merge / push / Pages deploy: awaiting Paapa.

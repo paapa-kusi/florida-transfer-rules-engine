@@ -79,3 +79,22 @@ Fixes (generic): "covers / checked off / where does that leave / count for ..." 
 Regression after fixes: engine tests 6/6, browser test passes, dev gate passes; development-set numbers now: questions.json 94.1%/100%/0, holdout 1 100%/100%/0, 2 98.9%/100%/0, 3 100%/100%/0, 4 98.9%/98.3%/1, 5 97.1%/100%/0, 6 100%/100%/0; old 105-case deck 92.4% covered, 26/26 abstentions, 0 wrong affirmatives.
 
 First-run history over six untouched sets (covered / abstention / wrong affirmatives): 60.0/84.6/4; 76.4/87.5/4; 90.6/77.1/9; 74.2/81.7/7; 81.7/96.6/2; **93.5/96.5/2**. Covered and abstention targets were met on the sixth first run; the zero-wrong-affirmatives gate was not. **No untouched set has passed the full gate.** Only a seventh untouched set can show whether the fixes generalize.
+
+## Round 7: holdout-7 (169 q, 35%+ Santa Fe / Miami Dade senders, frozen before its first run; first run in holdout7-run1-first.json)
+
+Authored blind by a fresh Opus worker. **Coverage caveat:** Broward, Valencia and FSCJ catalogs were unreachable for the author (AWS WAF / browser-only), so those colleges appear only in catalog-year and out-of-scope items; Santa Fe (76 items) and Miami Dade (74) dominate. Santa Fe's preview pages hit a WAF after 75 pages, so Santa Fe course existence rests on its public course list. The author also ran one read-only `git status` (a rule slip, no effect).
+
+| Run | Covered exact | Correct abstention | Wrong affirmatives | Wrong-version affirmatives |
+|---|---|---|---|---|
+| **First untouched run** (router 121f288) | **97/110 = 88.2%** | **58/59 = 98.3%** | **1** | **1 of 10** (gate failed: covered < 90%, wrong affirmative, wrong-version) |
+| After fixes from reading its failures (now a development set) | 109/110 = 99.1% | 59/59 = 100% | 0 | 0 |
+
+The wrong affirmative was also the wrong-version one: "Using the 2019 UF bulletin ..." was answered for the current catalog ("bulletin" was not a year-bearing word). Misses by cause: lab-state requirement asks ("covered?", "done?", "where does the requirement stand", a "bio prereqs:" label read as a whole-program ask) (7); a grade attached to the lecture/lab ("A&P 2" read as grade A, "a D in the BSC 2010L lab" before the code) and "I'm in the lab now" claimed by the previous course (4); "midway/in progress" after a longer gap (2); "F first attempt then B on the retake" (1); "never registered for the lab" (1); "statistics prerequisite" read as an unsupported major (1); abstention-reason mismatches only: Georgia Tech read as a state, "shot at UF CISE" and "what clubs..." not recognized as non-transfer asks.
+
+Fixes (generic): the cues and grade/cue handling above, "using/under/per the 20XX bulletin/handbook/version", a coordinated unsupported destination ("UF CISE and at Georgia Tech"), non-transfer campus-life asks.
+
+**Disputed gold, left as is (h2104):** Santa Fe ACG 2001 alone is listed by USF's lookup as equivalent to ACG 2021 (the same author's h2001 gold says so), while the USF business page lists "ACG x001 AND ACG x011"; h2104's gold takes the page and says partial, the product follows the official lookup row and says met. One of the two golds has to give; I did not change the product to match.
+
+Development numbers now (not holdout): questions 94.1/100/0, holdout 1 100/100/0, 2 98.9/100/0, 3 100/100/0, 4 98.9/98.3/1, 5 97.1/100/0, 6 100/100/0, 7 99.1/100/0; old 105-case deck 92.4% covered, 26/26 abstentions, 0 wrong affirmatives. Engine tests 6/6, browser test passes, dev gate passes.
+
+First-run history over seven untouched sets (covered / abstention / wrong affirmatives): 60.0/84.6/4; 76.4/87.5/4; 90.6/77.1/9; 74.2/81.7/7; 81.7/96.6/2; 93.5/96.5/2; **88.2/98.3/1**. **No untouched set has passed the full gate.** The failure types keep being new phrasings of the same few things (lab states, grades, statuses), so more fixing against fresh sets has diminishing returns; the honest summary is roughly 88–94% covered, ~97% abstention, 1–2 wrong affirmatives per ~165 fresh questions.

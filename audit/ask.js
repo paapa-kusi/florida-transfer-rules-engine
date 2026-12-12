@@ -28,11 +28,11 @@
     /\bsouthwestern\b/i, /\bflorida\s+keys\b/i, /\bgeorgia\b|\btexas\b|\bohio\b|\bcalifornia\b|\bharvard\b|\bnew\s+york\b|\bpenn\b/i,
     /\bmiami\b(?![\s-]*dade)|\buniv(?:ersity|\.)?\s+of\s+(?!florida\b|south\s+florida\b)[a-z]+/i,
   ];
-  const ADMISSION = /\badmit(ted)?\b|\bget(?:ting)?\s+in(?:to)?\b|\bacceptance|\baccept(ed)?\s+(me|into)|\bam\s+i\s+(?:going\s+to\s+)?(?:be\s+)?accepted|\b(?:chances?|odds)\b|\bscholarship|\bfinancial\s+aid|\bgpa\s+(do|to)|\bwhat\s+gpa|\bgpa\b.*\b(enough|competitive|good\s+enough)\b|\b(?:get|gets|getting|be)\s+accepted\b|\bacceptance\s+rate|\bpercent\w*\b[^?.]{0,40}\b(?:accepted|admitted)\b|\bguarantee|\btuition|\bapplication\s+deadline|\bdeadline|\badmissions?\s+(?:decision|odds|chances?|likel\w+|probab\w+|committee|rate|office)\b|\b(?:will|would|can)\s+(?:i|they|uf|usf)\s+(?:be\s+)?(?:admit\w*|accept\s+me|let\s+me)\b/i;
+  const ADMISSION = /\badmit(ted)?\b|\bget(?:ting)?\s+in(?:to)?\b|\bacceptance|\baccept(ed)?\s+(me|into)|\bam\s+i\s+(?:going\s+to\s+)?(?:be\s+)?accepted|\b(?:chances?|odds)\b|\bscholarship|\bfinancial\s+aid|\bgpa\s+(do|to)|\bwhat\s+gpa|\bgpa\b.*\b(enough|competitive|good\s+enough)\b|\b(?:get|gets|getting|be)\s+accepted\b|\bacceptance\s+rate|\bpercent\w*\b[^?.]{0,40}\b(?:accepted|admitted)\b|\b(?:a\s+)?shot\s+(?:at|in|for)\b|\bguarantee|\btuition|\bapplication\s+deadline|\bdeadline|\badmissions?\s+(?:decision|odds|chances?|likel\w+|probab\w+|committee|rate|office)\b|\b(?:will|would|can)\s+(?:i|they|uf|usf)\s+(?:be\s+)?(?:admit\w*|accept\s+me|let\s+me)\b/i;
   const CATALOG_YEAR = /\b(20\d\d)\s*[-–\/]\s*(20)?(\d\d)\b|\b(20\d\d)\s+catalog|\bcatalog\s+year\s+(20\d\d)|\bcatalog\s+from\s+(20\d\d)/i;
   const CURRENT_YEARS = new Set(['2026-27', '2026-2027', '2026/27']);
   const CREDIT = /\bcredits?\b|credit[\s-]*hours?|\bhours?\b|\bunits?\b|\bshortfall\b|\bcredits-wise\b/i;
-  const NONTRANSFER = /\b(fafsa|bright\s+futures|housing|dorm|meal\s+plan|parking|scholarships?|financial\s+aid|tuition|merit|stipend|weather|football|tickets?)\b/i;
+  const NONTRANSFER = /\b(fafsa|bright\s+futures|housing|dorm|meal\s+plan|parking|scholarships?|financial\s+aid|tuition|merit|stipend|weather|football|tickets?|clubs?|campus\s+life|student\s+life|greek\s+life|fraternit\w+|sorority|dining|intramurals?|orientation|shuttle)\b/i;
   const INPROG = /\b(currently|in progress|in-progress|enrolled|taking|am taking|this (semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish)\b/i;
   const CREDIT_OLD = /\bcredit[\s-]*hours?|\bhow many credits|\bcredits?\b.*\b(short|fewer|less|lose|lost|gap|full|count|four|4|three|3)\b|\bfull\s+credit|\bshort\b|\bshortfall|\bcredit\s+gap|\bfewer\s+credits|\bunits?\b/i;
   const PROGRAMS = [
@@ -51,7 +51,7 @@
   // "major in zoology", "mechanical engineering at UF"), never when it is just part of a course title ("chem for health sciences",
   // "IT Project Management", "Consumer Economics").
   const UNS_WORDS = 'nursing|fisher|engineering|mechanical|electrical|civil|psychology|pre[\\s-]*med|medicine|law|education|teaching|criminology|criminal justice|architecture|music|art|nutrition|chemistry|physics|math(?:ematics)?|data science|cybersecurity|information technology|health(?: sciences?)?|pharmacy|public health|journalism|communications?|political science|sociology|history|english|microbiology|biomedical(?: sciences?)?|neuroscience|biochem\\w*|biotech\\w*|economics|supply\\s+chain|real\\s+estate|hospitality|entrepreneurship|zoology|botany|ecology|genetics|geology|astronomy|statistics|analytics|business\\s+analytics|artificial\\s+intelligence|cell\\s+and\\s+molecular|molecular|kinesiology|forensic\\w*|marine|environmental|anthropology|linguistics|philosophy|religion|theatre|theater|dance|sports?\\s+management|film|physical\\s+therapy|veterinary|dentistry|dental';
-  const UNS = '(?:' + UNS_WORDS + ')(?:\\s+(?:and\\s+\\w+\\s+)?(?:biology|sciences?|studies|engineering))?';
+  const UNS = '(?:(?!(?:statistics|math(?:ematics)?|economics|english|genetics)\\s+(?:prereq\\w*|prerequisites?|requirements?|courses?|classes?|credits?)\\b)(?:' + UNS_WORDS + '))(?:\\s+(?:and\\s+\\w+\\s+)?(?:biology|sciences?|studies|engineering))?';
   const GOAL_CTX = new RegExp([
     '\\b(?:uf|usf|bulls|gators?)\\b(?:[\'\u2019]s)?\\s+(?:(?:the|a|an|its|college|school|of)\\s+){0,3}(?:\\w+\\s+){0,1}?' + UNS + '\\b',
     '\\b' + UNS + '\\s+(?:major|degree|program|prereq\\w*|prerequisites?|school|college|bs|ba|b\\.s\\.?|b\\.a\\.?)\\b',
@@ -127,7 +127,7 @@
     // "I go to Hillsborough CC", "I attend ...": where the student is, not where they want to transfer
     if (/\b(?:go|goes|going|went|attend\w*|enrolled\s+at|study\w*\s+at)\s+(?:to\s+|at\s+)?$/.test(before)) return 'sender';
     // "USF finance and FSU finance", "USF vs UCF": an institution coordinated with a destination is a destination
-    if (/\b(?:usf|uf|ufl|south\s+florida|gators|bulls)\b[^.?;]{0,30}\b(?:and|or|vs\.?|versus|&|\/)\s+(?:the\s+)?$/i.test(text.slice(Math.max(0, index - 45), index))) return 'dest';
+    if (/\b(?:usf|uf|ufl|south\s+florida|gators|bulls)\b[^.?;]{0,30}\b(?:and|or|vs\.?|versus|&|\/)\s+(?:(?:at|to)\s+)?(?:the\s+)?$/i.test(text.slice(Math.max(0, index - 45), index))) return 'dest';
     if (/\b(to|into|toward|towards|for)\s+(the\s+)?$/.test(before) || /\bapply\s+to\s+$/.test(before) || /(?:\u2192|->|=>)\s*$/.test(before)) return 'dest';
     return 'sender';
   }
@@ -137,6 +137,7 @@
 
   /** Status of each course = the nearest cue before it in the same sentence (or just after it if none before). */
   function inferStatuses(text, courses) {
+    const gradeOk = (g) => g !== 'C-';
     const cues = [];
     for (const [re, status] of [[DONE_CUE, 'completed'], [PEND_CUE, 'in_progress']]) {
       let m;
@@ -147,17 +148,25 @@
     return courses.map((c) => {
       const sentStart = Math.max(text.lastIndexOf('.', c.index), text.lastIndexOf('?', c.index), text.lastIndexOf('!', c.index), text.lastIndexOf(';', c.index), text.lastIndexOf('\n', c.index)) + 1;
       // transcript grades right after the code ("ACG 2011 W", "MAC 2311 = F", "STA 2023: C-", "(IP)"); upper-case so "a" the article never counts
-      let gradeM = /^\s*(?:[:=\-\u2013\u2014(\[]|grade\s+(?:of\s+)?|got\s+an?\s+)?\s*([ABCD][+-]?|F|WF|WP|W|IP|S|U)(?![A-Za-z0-9#+])(?!-?[a-z])/.exec(text.slice(c.end, c.end + 18));
+      let gradeM = /^\s*(?:[:=\-\u2013\u2014(\[]|grade\s+(?:of\s+)?|got\s+an?\s+)?\s*([ABCD][+-]?|F|WF|WP|W|IP|S|U)(?![A-Za-z0-9#+&\/])(?!-?[a-z])(?!\s*&)/.exec(text.slice(c.end, c.end + 18));
       // a grade in brackets must be closed right after it: "(B)" is a grade, "(C programming)" is not
       if (gradeM && /[(\[]/.test(gradeM[0].replace(gradeM[1], '')) && !/^\s*[)\]]/.test(text.slice(c.end + gradeM[0].length, c.end + gradeM[0].length + 3))) gradeM = null;
       const nextIdx = courses.reduce((m, o) => (o.index >= c.end && o.index < m ? o.index : m), Math.min(text.length, c.end + 60));
       const seg = text.slice(c.end, nextIdx); // this course's own stretch of text, up to the next course
       if (/^\s*[(,]?\s*(?:withdr[ae]w\w*|dropped|failed|flunked)\b/i.test(seg)) return { code: c.code, status: /\bretak\w*\s+(?:it\s+)?(?:now|this|currently|right\s+now)/i.test(seg) ? 'in_progress' : 'not_taken' };
       if (/\b(?:done|finished|got|earned)\s+(?:w\/|with)\s+(?:an?\s+)?[ABC][+-]?\b/i.test(seg)) return { code: c.code, status: 'completed' };
+      // a grade stated before the course: "a D in the BSC 2010L lab", "got a B in BSC 2010"
+      if (!gradeM) {
+        const pre = /(?:^|[\s(])([ABCDF][+-]?)\s+(?:in|for|on)\s+(?:the\s+)?$/.exec(text.slice(Math.max(sentStart, c.index - 14), c.index));
+        if (pre) gradeM = [pre[0], pre[1]];
+      }
       if (gradeM) {
         const g = gradeM[1];
         if (g === 'IP') return { code: c.code, status: 'in_progress' };
         if (/^(W|WF|WP|F|U|D[+-]?|C-)$/.test(g)) {
+          // "F first attempt then B on the retake": the later grade stands
+          const later = /\b(?:then|retook|retaken|second\s+(?:try|attempt)|on\s+the\s+retake|after\s+(?:the\s+)?retake)\b[^.;\n]{0,30}?\b([ABC][+-]?)(?![A-Za-z0-9])/.exec(seg);
+          if (later && gradeOk(later[1])) return { code: c.code, status: 'completed', grade: later[1] };
           const retakeNow = /\bretak\w*\s+(?:it\s+)?(?:now|this|currently|right\s+now)/i.test(seg);
           return { code: c.code, status: retakeNow ? 'in_progress' : 'not_taken' };
         }
@@ -169,14 +178,16 @@
       }
       // "ACG 2071 (W)" / "ECO 2023 = W" handled above; "retaking now" without a grade
       if (/^[^.;\n]{0,12}\bretak\w*\s+(?:it\s+)?(?:now|this|currently|right\s+now)/i.test(seg)) return { code: c.code, status: 'in_progress' };
-      const claimed = (q) => courses.some((o) => o !== c && o.end <= q.at && o.index < c.index && q.at - o.end <= 22 && !/[,;]/.test(text.slice(o.end, q.at).replace(/[A-Za-z ]/g, '')) && /^[A-Za-z0-9\s]*$/.test(text.slice(o.end, q.at)));
+      const claimed = (q) => !/^i(?:['\u2019]m|\s+am)\b/i.test(text.slice(q.at, q.end)) && courses.some((o) => o !== c && o.end <= q.at && o.index < c.index && q.at - o.end <= 22 && !/[,;]/.test(text.slice(o.end, q.at).replace(/[A-Za-z ]/g, '')) && /^[A-Za-z0-9\s]*$/.test(text.slice(o.end, q.at)));
       const before = cues.filter((q) => q.end <= c.index && q.at >= sentStart && !claimed(q)).pop();
       // a cue glued to the course ("ECO 2023 in progress", "CHM 2045 (done)") belongs to it; otherwise the nearest cue before it
       // in the clause does; a cue further after it is only a fallback
       const attached = cues.find((q) => q.at >= c.end && /^\s*[)\]]?\s*[(,\u2013\u2014:-]?\s*(?:is|are|was|were)?\s*$/i.test(text.slice(c.end, q.at)));
-      const later = cues.find((q) => q.at >= c.end && q.at - c.end <= 22 && !courses.some((o) => o !== c && o.index >= c.end && o.index < q.at) && !/[.;?!]/.test(text.slice(c.end, q.at)));
+      const later = cues.find((q) => q.at >= c.end && q.at - c.end <= 40 && !courses.some((o) => o !== c && o.index >= c.end && o.index < q.at) && !/[.;?!]/.test(text.slice(c.end, q.at)));
       // "ECO 2013 + STA 2023 enrolled this term": a cue after a list of courses applies to the whole list
       const listLater = cues.find((q) => q.at >= c.end && q.at - c.end <= 60 && text.slice(c.end, q.at).replace(new RegExp(CODE.source, 'gi'), ' ').replace(/\b(?:and|&|\+|,|\/)\b|[&+,\/\s]/gi, '').length === 0);
+      const bothM = /^(?:\s*(?:,|and|&|\+)\s*(?:[A-Z]{3}\s*)?\d{3,4}[A-Z]?)+\s*,?\s*(?:both|all|each)\s+(?:are\s+|is\s+)?(in[\s-]progress|currently|midway)/i.exec(text.slice(c.end, c.end + 70));
+      if (bothM) return { code: c.code, status: 'in_progress' };
       const hit = attached || before || listLater || later;
       // negation right before the course: "did NOT take ACG 2001", "haven't taken trig (MAC 1114)", "not 2001" -> not taken
       // (but "not done yet", "haven't finished" still mean in progress)
@@ -187,7 +198,7 @@
       const neg = negs.pop();
       if (neg) {
         const gap = clause.slice(neg.index + neg[0].length);
-        if (gap.length <= 22 && !/\d{3}|[;.?!,)]/.test(gap)) {
+        if ((gap.length <= 22 || (gap.length <= 34 && /^\s*(?:registered|signed\s+up|enrolled|take|taken|took|done|did|do|attempted)\b/i.test(gap) && !/\b(?:but|and|then|so|because)\b/i.test(gap))) && !/\d{3}|[;.?!,)]/.test(gap)) {
           const pending = /\bnot\s+(?:done|finished|complete)/i.test(text.slice(neg.index, c.end + 20)) || (/haven|have\s+not|hasn|has\s+not/i.test(neg[0]) && /finish|complet/i.test(gap));
           return { code: c.code, status: pending ? 'in_progress' : 'not_taken' };
         }
@@ -227,8 +238,8 @@
     // (dates, "in 2019", "fall 2019", "2019 catalog"); otherwise it may be a course number ("ACG 2001, not 2011").
     const yearsFound = [];
     for (const [re, g] of [[/\b(19\d\d|20\d\d)(?=[-\/]\d\d(?!\d)|[-\/](?:19|20)\d\d(?![\dA-Za-z]))/g, 1], [/\b\d{1,2}\/\d{1,2}\/(19\d\d|20\d\d)\b/g, 1],
-      [/\b(?:in|since|by|from|before|after|during|until|through|as of|back in|around|class of|catalog|term|fall|spring|summer|winter|semester|year|started|start|began|graduating|entered|applied)\s+(?:(?:is|was|of|the|in)\s+)*(19\d\d|20\d\d)\b/gi, 1],
-      [/\b(19\d\d|20\d\d)\s+(?:catalog|term|semester|edition|fall|spring|summer|school\s+year|academic\s+year|rules|requirements)\b/gi, 1]]) {
+      [/\b(?:in|since|by|from|before|after|during|until|through|as of|back in|around|class of|catalog|term|fall|spring|summer|winter|semester|year|started|start|began|graduating|entered|applied|using|under|per|according\s+to)\s+(?:(?:is|was|of|the|in)\s+)*(19\d\d|20\d\d)\b/gi, 1],
+      [/\b(19\d\d|20\d\d)\s+(?:(?:uf|usf|ufl)\s+)?(?:catalog|bulletin|handbook|version|guide|plan|degree\s+(?:map|audit|plan)|term|semester|edition|fall|spring|summer|school\s+year|academic\s+year|rules|requirements)\b/gi, 1]]) {
       let y;
       while ((y = re.exec(text))) yearsFound.push(Number(y[g]));
     }
@@ -348,7 +359,7 @@
     const p = parse(text);
     if (p.yearBad) return abstain('catalog_year');
     // a same-named college in another state ("santa fe in new mexico", "not the florida one")
-    if (/\bnot\s+the\s+(?:florida|gainesville)\b|\bnew\s+mexico\b|\b(?:in|at|from)\s+(?:new\s+mexico|texas|georgia|ohio|california|new\s+york|north\s+carolina|south\s+carolina|alabama|arizona|colorado|illinois|michigan|virginia|washington)\b/i.test(text)) return abstain('unsupported_college');
+    if (/\bnot\s+the\s+(?:florida|gainesville)\b|\bnew\s+mexico\b|\b(?:in|at|from)\s+(?:new\s+mexico|texas|georgia|ohio|california|new\s+york|north\s+carolina|south\s+carolina|alabama|arizona|colorado|illinois|michigan|virginia|washington)\b(?!\s+(?:tech|state|southern|institute|university|college|u\b|a&m))/i.test(text)) return abstain('unsupported_college');
     // a supported college mixed with an unsupported one / an unsupported destination in the same request
     if (p.bad.some((b) => b.role === 'dest') && p.dest) return abstain('unsupported_destination', { origin: p.sender, destination: p.dest });
     if (p.bad.some((b) => b.role === 'sender' && /\b(college|tallahassee|hillsborough|hcc|daytona|pasco|polk|seminole|eastern\s+florida|petersburg|indian\s+river|pensacola|lake|chipola|gateway|southwestern|keys|palm\s+beach)\b/i.test(b.text)) && p.sender) return abstain('unsupported_college', { destination: p.dest });
@@ -405,10 +416,12 @@
     const creditMulti = uniq.length > 1 && !oneBundle && CREDIT.test(text) && !statusAsk && !/\b(left|missing|checklist|stand|status|prereqs? (?:met|done))\b/i.test(text);
     // a whole-program ask (plural requirements, "where do I stand", "what's left") rather than one named requirement
     const explicitStatus = /\b(requirements|prereqs|prerequisites|where\s+do\s+i\s+stand|what'?s\s+left|checklist|my\s+progress|what\s+am\s+i\s+missing|how\s+close)\b/i.test(text);
+    // "USF bio prereqs: ..." is a label, not a whole-program ask
+    const explicitStatusReq = /\b(requirements|prereqs|prerequisites|where\s+do\s+i\s+stand|what'?s\s+left|checklist|my\s+progress|what\s+am\s+i\s+missing|how\s+close)\b(?!\s*:)/i.test(text);
     const wantsStatus = program && !creditMulti && (explicitStatus || (!oneBundle && (uniq.length > 1 || statusAsk)));
     const reqEarly = program ? data.reqs[`${p.dest}__${program}`] : null;
-    const reqLevel = /\b(?:is|are|was|were|am|been)\b[^.?]{0,40}\b(?:met|done|complete[d]?|covered|satisfied|fulfilled)\b|\bsatisf\w+|\bknock\w*\s+out|\bfulfill\w*|\bcount(?:s|ed)?\s+(?:yet|as\s+done|toward)|\bdoes\b[^?.]{0,30}\bcount\w*\s+(?:that|this|it|them)\s+as\s+the\b|\bcount(?:s|ed)?\b[^?.]{0,30}\bas\s+(?:done|complete|met|covered)|\bcheck\s+off|\brequirement\s+(?:met|done|complete)|\bcovers?\s+(?:the|my|that|this|it|UF|USF)\b|\bcheck(?:ed)?\s+off|\bwhere\s+(?:does|do)\s+(?:that|this|it)\s+leave|\bcount(?:s|ed)?\b[^?.]{0,24}\b(?:as|for|toward|towards)\b[^?.]{0,40}\b(?:gen(?:eral)?|chem\w*|phys\w*|bio\w*|calc\w*|first|second|i|ii|1|2|lab)\b/i.test(text);
-    if (reqEarly && reqLevel && !explicitStatus && !oneBundle && !(uniq.length === 1 && /\blecture\b/i.test(text) && !/\blab\b/i.test(text))) {
+    const reqLevel = /\b(?:is|are|was|were|am|been)\b[^.?]{0,40}\b(?:met|done|complete[d]?|covered|satisfied|fulfilled)\b|\bsatisf\w+|\bknock\w*\s+out|\bfulfill\w*|\bcount(?:s|ed)?\s+(?:yet|as\s+done|toward)|\bdoes\b[^?.]{0,30}\bcount\w*\s+(?:that|this|it|them)\s+as\s+the\b|\bcount(?:s|ed)?\b[^?.]{0,30}\bas\s+(?:done|complete|met|covered)|\bcheck\s+off|\brequirement\s+(?:met|done|complete)|\bcovers?\s+(?:the|my|that|this|it|UF|USF)\b|\bcheck(?:ed)?\s+off|\bwhere\s+(?:does|do)\s+(?:that|this|it)\s+leave|\brequirement\s+stand|\blab\b[^?]{0,40}\b(?:done|complete[d]?|covered|satisfied|met|checked\s+off)\s*\?\s*$|\b(?:covered|checked\s+off)\s*\?\s*$|\bcount(?:s|ed)?\b[^?.]{0,24}\b(?:as|for|toward|towards)\b[^?.]{0,40}\b(?:gen(?:eral)?|chem\w*|phys\w*|bio\w*|calc\w*|first|second|i|ii|1|2|lab)\b/i.test(text);
+    if (reqEarly && reqLevel && !explicitStatusReq && !oneBundle && !(uniq.length === 1 && /\blecture\b/i.test(text) && !/\blab\b/i.test(text))) {
       // the question touches exactly one multi-part requirement (lecture + lab, or a two-course option): answer for that requirement
       const res = E.audit(pair, reqEarly, { courses: uniq, asOf });
       const touched = res.requirements.filter((r) => r.state !== 'none' && r.state !== 'unmapped');
