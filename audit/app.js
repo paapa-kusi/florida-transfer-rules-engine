@@ -238,7 +238,7 @@
     not_listed: () => REASON.unknown_course,
   };
   async function askQuestion(text) {
-    const r = window.TPAAsk.ask({ manifest: M, pairs: window.TPA.pairs, reqs: window.TPA.reqs }, text, {});
+    const r = window.TPAAsk.ask({ manifest: M, pairs: window.TPA.pairs, reqs: window.TPA.reqs, catalog: window.TPA.catalog }, text, {});
     const line = $('ask-answer');
     if (r.disposition === 'abstain') { line.textContent = REASON[r.abstain_reason] || 'I cannot answer that from published data.'; return; }
     await applyAsk(r, text);
@@ -255,6 +255,7 @@
   async function preloadAll() {
     window.TPA = window.TPA || { pairs: {}, reqs: {} };
     await Promise.all([
+      loadScript('data/catalog.js'),
       ...Object.keys(M.pairs).map((k) => loadScript(`data/pair-${k}.js`)),
       ...Object.keys(M.programs).map((k) => loadScript(`data/req-${k}.js`)),
     ]);

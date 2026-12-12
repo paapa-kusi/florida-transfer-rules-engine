@@ -387,6 +387,16 @@
     const postAsk = /\bcourse\s+itself\b|\btransfer(?:s|red)?\s+in\s+as\b|\bcome(?:s)?\s+in\s+as\b|\bpost(?:s|ed)?\s+as\b/i.test(text);
     const d = decideCourse(pair, postAsk ? null : program, uniq, CREDIT.test(text), asOf, data.reqs);
     if (d.disposition === 'conflicting_records') return abstain('conflicting_records', { origin: p.sender, destination: p.dest, program: program || null, courses: uniq.map((x) => x.code) });
+    if (d.disposition === 'not_listed') {
+      // the lookup has no row: a real course the lookup omits is "not listed"; a code the college's own catalog does not carry is unknown
+      const cat = data.catalog && data.catalog[p.sender];
+      if (cat && cat.status === 'complete') {
+        const have = new Set(cat.codes);
+        const bare = new Set(cat.codes.map((c) => c.replace(/[A-Z]$/, '')));
+        const exists = uniq.some((u) => have.has(u.code) || bare.has(u.code.replace(/[A-Z]$/, '')));
+        if (!exists) return abstain('unknown_course', { origin: p.sender, destination: p.dest, program: program || null, courses: uniq.map((x) => x.code) });
+      }
+    }
     return Object.assign(base, { targets: d.targets, missing: d.missing, credit_delta: d.credit_delta == null ? null : d.credit_delta, disposition: d.disposition, abstain_reason: d.disposition === 'not_listed' ? 'unknown_course' : d.disposition === 'conflicting_records' ? 'conflicting_records' : null, row: d.row });
   }
 

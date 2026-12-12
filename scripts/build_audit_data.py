@@ -141,6 +141,12 @@ def main():
         (OUT / f"req-{dest}__{prog}.js").write_text(js(f'reqs["{dest}__{prog}"]', payload))
         manifest["programs"][f"{dest}__{prog}"] = {"label": req["label"], "destination": dest, "program": prog,
                                                   "requirements": len(reqs)}
+    # every course code each college currently lists in its own catalog (distinguishes "real, but USF lists no match" from "no such course")
+    cat_path = DATA / "courses" / "college-catalog-codes.json"
+    if cat_path.exists():
+        cat = json.loads(cat_path.read_text())
+        payload = {k: {"status": v["status"], "codes": sorted(v["codes"]), "url": v["source_url"]} for k, v in cat["colleges"].items() if k in COLLEGES}
+        (OUT / "catalog.js").write_text(js("catalog", payload))
     manifest["counts"] = dict(manifest["counts"])
     manifest["presets"] = presets(manifest)
     (OUT / "manifest.js").write_text(f"window.TPA_MANIFEST={json.dumps(manifest, separators=(',', ':'), sort_keys=True)};\n")

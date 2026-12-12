@@ -19,7 +19,7 @@ const file = process.argv[2];
 const raw = fs.readFileSync(file);
 const doc = JSON.parse(raw);
 const asOf = '2026-12-11';
-const data = { manifest: ctx.TPA_MANIFEST, pairs: ctx.TPA.pairs, reqs: ctx.TPA.reqs };
+const data = { manifest: ctx.TPA_MANIFEST, pairs: ctx.TPA.pairs, reqs: ctx.TPA.reqs, catalog: ctx.TPA.catalog };
 const AFFIRM = new Set(['equivalent', 'elective_only', 'bundle_complete', 'credit_gap', 'in_progress', 'program_status', 'bundle_partial']);
 const same = (a, b) => JSON.stringify([...(a || [])].sort()) === JSON.stringify([...(b || [])].sort());
 
