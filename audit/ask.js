@@ -36,7 +36,7 @@
   const INPROG = /\b(currently|in progress|in-progress|enrolled|taking|am taking|this (semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish)\b/i;
   const CREDIT_OLD = /\bcredit[\s-]*hours?|\bhow many credits|\bcredits?\b.*\b(short|fewer|less|lose|lost|gap|full|count|four|4|three|3)\b|\bfull\s+credit|\bshort\b|\bshortfall|\bcredit\s+gap|\bfewer\s+credits|\bunits?\b/i;
   const PROGRAMS = [
-    ['uf', 'clas-computer-science', /\bclas\b.*\b(comp(uter)?\.?\s*sci|computer|cs)|\b(computer|comp\s*sci|cs)\b.*\bclas\b|liberal\s+arts.*computer/i],
+    ['uf', 'clas-computer-science', /\bclas\b.*\b(comp(uter)?\.?\s*sci|computer|cs)|\b(computer|comp\s*sci|cs)\b.*\bclas\b|liberal\s+arts.*\b(?:computer|comp|cs)\b/i],
     ['uf', 'cise-computer-science', /\bcise\b|computer\s+(and|&)\s+information|\bcomputer\s+science\b(?!.*\bclas\b)|\bcs\s+(major|degree)|\bcs\b(?!\w)|\bcomp(uter)?\.?\s*sci(ence)?\b(?!.*\bclas\b)/i],
     ['uf', 'clas-biology-bs', /\bbio(logy)?\b.*\bb\.?s\b|\bb\.?s\b.*\bbio(logy)?\b/i],
     ['uf', 'clas-biology-ba', /\bbio(logy)?\b.*\bb\.?a\b|\bb\.?a\b.*\bbio(logy)?\b/i],
@@ -105,7 +105,11 @@
   function mentions(text) {
     const out = { senders: [], dests: [], other: [] };
     const at = Object.entries(SENDERS).map(([k, re]) => [k, text.search(re)]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1]);
-    out.senders = at.map(([k]) => k); // earliest mention first: "valencia ... (fscj has one, mine is valencia)" -> valencia
+    out.senders = at.map(([k]) => k);
+    // "I took classes at FSCJ, Valencia AND Broward, but this one's the Broward one" / "mine is Valencia": the named one comes first
+    for (const [k, re] of Object.entries(SENDERS)) {
+      if (new RegExp('\\bthe\\s+(?:' + re.source + ')\\s+one\\b|\\bmine\\s+is\\s+(?:the\\s+)?(?:' + re.source + ')', 'i').test(text)) out.senders = [k, ...out.senders.filter((x) => x !== k)];
+    } // earliest mention first: "valencia ... (fscj has one, mine is valencia)" -> valencia
     const dtext = text.replace(/\b(?:not|instead\s+of|rather\s+than|nor)\s+(?:the\s+)?(?:uf|usf|university\s+of\s+(?:south\s+)?florida)\b/gi, ' ');
     for (const [k, re] of Object.entries(DESTS)) if (re.test(dtext)) out.dests.push(k);
     for (const re of OTHER) {
@@ -161,10 +165,11 @@
       }
       // "ACG 2071 (W)" / "ECO 2023 = W" handled above; "retaking now" without a grade
       if (/^[^.;\n]{0,12}\bretak\w*\s+(?:it\s+)?(?:now|this|currently|right\s+now)/i.test(seg)) return { code: c.code, status: 'in_progress' };
-      const before = cues.filter((q) => q.end <= c.index && q.at >= sentStart).pop();
+      const claimed = (q) => courses.some((o) => o !== c && o.end <= q.at && o.index < c.index && q.at - o.end <= 22 && !/[,;]/.test(text.slice(o.end, q.at).replace(/[A-Za-z ]/g, '')) && /^[A-Za-z0-9\s]*$/.test(text.slice(o.end, q.at)));
+      const before = cues.filter((q) => q.end <= c.index && q.at >= sentStart && !claimed(q)).pop();
       // a cue glued to the course ("ECO 2023 in progress", "CHM 2045 (done)") belongs to it; otherwise the nearest cue before it
       // in the clause does; a cue further after it is only a fallback
-      const attached = cues.find((q) => q.at >= c.end && /^\s*\(?\s*(?:is|are|was|were)?\s*$/i.test(text.slice(c.end, q.at)));
+      const attached = cues.find((q) => q.at >= c.end && /^\s*[)\]]?\s*[(,\u2013\u2014:-]?\s*(?:is|are|was|were)?\s*$/i.test(text.slice(c.end, q.at)));
       const later = cues.find((q) => q.at >= c.end && q.at - c.end <= 22 && !courses.some((o) => o !== c && o.index >= c.end && o.index < q.at) && !/[.;?!]/.test(text.slice(c.end, q.at)));
       // "ECO 2013 + STA 2023 enrolled this term": a cue after a list of courses applies to the whole list
       const listLater = cues.find((q) => q.at >= c.end && q.at - c.end <= 60 && text.slice(c.end, q.at).replace(new RegExp(CODE.source, 'gi'), ' ').replace(/\b(?:and|&|\+|,|\/)\b|[&+,\/\s]/gi, '').length === 0);
@@ -178,7 +183,7 @@
       const neg = negs.pop();
       if (neg) {
         const gap = clause.slice(neg.index + neg[0].length);
-        if (gap.length <= 22 && !/\d{3}|[;.?!]/.test(gap)) {
+        if (gap.length <= 22 && !/\d{3}|[;.?!,)]/.test(gap)) {
           const pending = /\bnot\s+(?:done|finished|complete)/i.test(text.slice(neg.index, c.end + 20)) || (/haven|have\s+not|hasn|has\s+not/i.test(neg[0]) && /finish|complet/i.test(gap));
           return { code: c.code, status: pending ? 'in_progress' : 'not_taken' };
         }
@@ -188,7 +193,7 @@
   }
 
   function pickProgram(text, dest) {
-    text = text.replace(/\(?\bnot\s+(?:the\s+)?b\.?[as]\b\)?/gi, ' ');
+    text = text.replace(/\(?\bnot\s+(?:the\s+)?b\.?[as]\b\)?/gi, ' ').replace(/\(\s*not\s+[^)]{1,25}\)/gi, ' ');
     const goal = GOAL_CTX.exec(text) || (dest === 'usf' ? GOAL_MAJOR_USF.exec(text) : null);
     if (goal) {
       const rest = text.replace(new RegExp(GOAL_CTX.source, 'gi'), ' ');
@@ -235,7 +240,8 @@
       const start = /^(fall|autumn)$/i.test(t[1]) ? Number(t[2]) : Number(t[2]) - 1;
       if (start !== 2026) termBad = true;
     }
-    const otherYear = termBad || /\b(?:\d+|one|two|three|four|five|few|couple\s+of|several)\s+(?:years?|semesters?|terms?)\s+ago\b|\blast\s+year\b|\bnext\s+year\b/i.test(text) || yearsFound.some((y) => y < 2026 || y > 2027) ||
+    for (const y of text.matchAll(/\bAY\s?(20\d\d|\d\d)\b/gi)) yearsFound.push(y[1].length === 2 ? 2000 + Number(y[1]) : Number(y[1]));
+    const otherYear = termBad || (!extractCourses(text).length && /\b(?:\d+|one|two|three|four|five|few|couple\s+of|several)\s+(?:years?|semesters?|terms?)\s+ago\b|\blast\s+year\b|\bnext\s+year\b/i.test(text)) || yearsFound.some((y) => y < 2026 || y > 2027) ||
       /\b(?:back\s+then|old(?:er)?\s+catalog|previous\s+catalog|prior\s+catalog|last\s+year'?s\s+(?:catalog|rules)|at\s+the\s+time\s+i|when\s+i\s+(?:started|first\s+took|enrolled))\b/i.test(text);
     let yearBad = false;
     if (year) {
@@ -255,7 +261,12 @@
     return PREFIXES;
   }
   function lookupRows(pair, code) {
-    return pair.rows.filter((r) => r.src.includes(code));
+    const exact = pair.rows.filter((r) => r.src.includes(code));
+    if (exact.length) return exact;
+    // the college's catalog code carries a combined-section "C" the lookup/matrix omits (or the other way round): same course
+    const alt = /C$/.test(code) && !/\dC$/.test('') ? code.slice(0, -1) : code + 'C';
+    if (/^[A-Z]{3}\d{4}C?$/.test(code) && pair.destination === 'uf') return pair.rows.filter((r) => r.src.includes(alt) && r.kind === 'tracking');
+    return exact;
   }
 
   function decideCourse(pair, program, statuses, credit, asOf, reqs) {
@@ -277,7 +288,7 @@
         const pending = bundle.src.filter((c) => have.get(c) === 'in_progress');
         // a part that is only in progress is not done yet: partial, with that part still listed as missing
         const stillMissing = [...missing, ...pending];
-        return { disposition: stillMissing.length ? 'bundle_partial' : 'bundle_complete', targets: bundle.tgt, missing: stillMissing, row: bundle };
+        return { disposition: stillMissing.length ? 'bundle_partial' : 'bundle_complete', targets: requirementIdFor(reqs, pair.destination, program, bundle.tgt) || bundle.tgt, missing: stillMissing, row: bundle };
       }
     }
     const primary = per[0];
@@ -297,6 +308,14 @@
     return { disposition: 'not_listed', targets: [], missing: [] };
   }
 
+  /** The requirement whose option is exactly these courses ("CHM-SEQ", "ACG2021"): the thing a student actually needs to complete. */
+  function requirementIdFor(reqs, dest, program, targets) {
+    const req = reqs && program ? reqs[`${dest}__${program}`] : null;
+    if (!req) return null;
+    const r = req.requirements.find((q) => q.options.some((o) => o.courses.length === targets.length && o.courses.every((c) => targets.includes(c))));
+    return r ? [r.id] : null;
+  }
+
   function destCredits(reqs, dest, targets) {
     for (const [k, req] of Object.entries(reqs)) {
       if (!k.startsWith(dest + '__')) continue;
@@ -311,7 +330,7 @@
 
   function withCredit(pair, row, code, have, credit, reqs) {
     const out = { targets: row.tgt, missing: [], row };
-    const sc = (pair.courses[code] || {}).c;
+    const sc = ((pair.courses[code] || pair.courses[code.replace(/C$/, '')] || pair.courses[code + 'C'] || {})).c;
     const tc = row.tc != null ? row.tc : destCredits(reqs, pair.destination, row.tgt);
     out.credit_delta = sc != null && tc != null ? tc - sc : null;
     if (have.get(code) === 'in_progress') out.disposition = 'in_progress';
@@ -334,7 +353,7 @@
     if (p.bad.length && p.sender && !p.dest) return abstain('unsupported_destination');
     if (p.bad.length && p.dest && !p.sender) return abstain('unsupported_college');
     if (!p.sender && !p.dest && !p.courses.length) return abstain('not_a_transfer_question');
-    if (/\b(professor|instructor|syllabus|knowledge|(?:can|should)\s+i\s+take|sign\s+up|register(?:ing)?\s+for|class\s+schedule)\b/i.test(text)) return abstain('not_a_transfer_question');
+    if (/\b(essay|laptop|personal\s+statement|recommendation\s+letter|resume|professor|instructor|syllabus|knowledge|(?:can|should)\s+i\s+take|sign\s+up|register(?:ing)?\s+for|class\s+schedule)\b/i.test(text)) return abstain('not_a_transfer_question');
     if (NONTRANSFER.test(text) && !p.courses.length) return abstain('not_a_transfer_question');
     if (ADMISSION.test(text.replace(/\bnot\s+(?:asking\s+about\s+|an?\s+|about\s+)?(?:admissions?|admit\w*|chances?)\b/gi, ' '))) return abstain('admission_decision');
     if (/\bshould\s+i\s+(?:major|study|pick|choose)|which\s+(?:is|one\s+is)\s+better|\bharder\b|\beasier\b|worth\s+it/i.test(text)) return abstain('not_a_transfer_question');
@@ -359,7 +378,7 @@
     let uniq = [...byCode.values()];
     // a destination course named as the thing being asked about ("does that count as CGS 2531?", "...for ACG 2021") is the
     // target, not a course the student took: drop codes that are the published target of another listed course
-    const isTarget = (c) => pair.rows.some((r) => r.tgt.includes(c.code) && r.src.every((x) => x !== c.code && uniq.some((u) => u.code === x)));
+    const isTarget = (c) => pair.rows.some((r) => r.tgt.includes(c.code) && r.src.every((x) => x !== c.code + 'L' && c.code !== x + 'L' && x !== c.code && uniq.some((u) => u.code === x)));
     const kept = uniq.filter((c) => !isTarget(c));
     if (kept.length && kept.length < uniq.length) uniq = kept;
     if (!uniq.length) return abstain('unknown_course', { origin: p.sender, destination: p.dest });
@@ -368,7 +387,28 @@
     const statusAsk = /\b(nothing\s+else|that'?s\s+(?:it|all)|so\s+far|am\s+i\s+(?:set|ready|covered)|what\s+am\s+i\s+missing|how\s+close|where do i stand|status|prerequisites?\b.*\b(met|left|needed)|still need|what'?s left|remaining|how many (?:prereq\w*|requirements|courses|classes) |(?:my|degree|prereq\w*)\s+progress|progress\s+(?:check|report)|my plan|stand on each|met or)\b/i.test(text);
     // several courses + a credit-hours question and no checklist wording: answer course by course
     const creditMulti = uniq.length > 1 && !oneBundle && CREDIT.test(text) && !statusAsk && !/\b(left|missing|checklist|stand|status|prereqs? (?:met|done))\b/i.test(text);
-    const wantsStatus = program && !oneBundle && !creditMulti && (uniq.length > 1 || statusAsk);
+    // a whole-program ask (plural requirements, "where do I stand", "what's left") rather than one named requirement
+    const explicitStatus = /\b(requirements|prereqs|prerequisites|where\s+do\s+i\s+stand|what'?s\s+left|checklist|my\s+progress|what\s+am\s+i\s+missing|how\s+close)\b/i.test(text);
+    const wantsStatus = program && !creditMulti && (explicitStatus || (!oneBundle && (uniq.length > 1 || statusAsk)));
+    const reqEarly = program ? data.reqs[`${p.dest}__${program}`] : null;
+    const reqLevel = /\b(?:is|are|was|were|am|been)\b[^.?]{0,40}\b(?:met|done|complete[d]?|covered|satisfied|fulfilled)\b|\bsatisf\w+|\bknock\w*\s+out|\bfulfill\w*|\bcount(?:s|ed)?\s+(?:yet|as\s+done|toward)|\bdoes\b[^?.]{0,30}\bcount\w*\s+(?:that|this|it|them)\s+as\s+the\b|\bcount(?:s|ed)?\b[^?.]{0,30}\bas\s+(?:done|complete|met|covered)|\bcheck\s+off|\brequirement\s+(?:met|done|complete)/i.test(text);
+    if (reqEarly && reqLevel && !explicitStatus && !oneBundle) {
+      // the question touches exactly one multi-part requirement (lecture + lab, or a two-course option): answer for that requirement
+      const res = E.audit(pair, reqEarly, { courses: uniq, asOf });
+      const touched = res.requirements.filter((r) => r.state !== 'none' && r.state !== 'unmapped');
+      const t = touched.length === 1 ? touched[0] : null;
+      if (t && t.parts && t.parts.length > 1) {
+        const done = new Set(uniq.filter((u) => u.status === 'completed').map((u) => u.code));
+        const need = [];
+        for (const part of t.parts) {
+          const srcs = part.row && part.row.src ? part.row.src : [part.code];
+          for (const c of srcs) if (!done.has(c) && !need.includes(c)) need.push(c);
+        }
+        const complete = t.state === 'met';
+        return Object.assign({ origin: p.sender, destination: p.dest, program, courses: uniq.map((x) => x.code), requirements: null, credit_delta: null, abstain_reason: null },
+          { disposition: complete ? 'bundle_complete' : 'bundle_partial', targets: [t.id], missing: complete ? [] : need });
+      }
+    }
     const base = { origin: p.sender, destination: p.dest, program: program || null, courses: uniq.map((s) => s.code), requirements: null };
     const req = program ? data.reqs[`${p.dest}__${program}`] : null;
     const bundleHit = uniq.length >= 1 && uniq.some((s) => pair.rows.some((r) => r.src.length > 1 && r.src.includes(s.code) && (!program || !r.prog || r.prog === program)));

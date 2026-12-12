@@ -51,3 +51,14 @@ Left open: non-existent course codes (MAC 2316, ECO 2033, STA 2123, COP 2510 at 
 
 ## Catalog code lists (added after round 4)
 `data/courses/college-catalog-codes.json` (5 colleges, all `complete`, current catalogs; see `CATALOG_CODES_NOTES.md`) lets the router separate "real course the USF lookup omits" (not_listed) from "no such course in that college's current catalog" (abstain, unknown_course). Effect, same code otherwise: holdout-3 abstention 95.8% -> 100% (48/48), holdout-4 91.7% -> 98.3% (59/60); development set `questions.json` covered 100% -> 94.1% because six of its `not_listed` gold items (Broward CAI 1001C/2300C/2840C, Santa Fe FIN 2100 and COP 2945, Miami Dade ECO 2410) are courses the current catalogs do not list; the product now declines those with unknown_course (the safe direction). Gold left unchanged.
+
+## Round 5: holdout-5 (163 q, realistic mix ~60% ordinary / 40% edge, frozen in d6a8512, run before any change made for it)
+
+| Run | Covered exact | Correct abstention | Wrong affirmatives | Wrong-version affirmatives |
+|---|---|---|---|---|
+| **First untouched run** (router c1c7e92, with catalog code lists) | **85/104 = 81.7%** | **57/59 = 96.6%** | **2** | **1 of 11** (gate failed: covered < 90%, wrong affirmatives > 0) |
+| After fixes from reading its failures (now a development set) | 102/104 = 98.1% | 59/59 = 100% | 0 | 0 |
+
+First-run history over five untouched sets (covered / abstention / wrong affirmatives): 60.0% / 84.6% / 4; 76.4% / 87.5% / 4; 90.6% / 77.1% / 9; 74.2% / 81.7% / 7; 81.7% / 96.6% / 2. Abstention is now at target on the first run, covered accuracy and zero wrong affirmatives are not.
+Weak spot found in round 5: lecture + lab (and two-course option) requirements asked as a requirement ("is physics 1 + lab done?") were answered as a whole-program checklist or a single course; they now answer at the requirement (bundle_complete/bundle_partial with the missing college course). Also: "C"-suffix tolerance for UF's matrix (FSCJ CGS 1100C, Valencia ACG 2071C), "(…)" and list-wide status cues, a cue after one course is not reused for the next, "the Broward one" / "mine is Valencia" picks the college, bundle targets use the requirement id (CHM-SEQ).
+Left open: h857/h862 (Valencia ACG 2071C credit gap: the catalog credit of the "C" variant is not in the verified-credit list), h737 (computer engineering vs computer science in one sentence), h611 ("just 2011").

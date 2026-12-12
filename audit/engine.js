@@ -110,8 +110,16 @@
     const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const asOf = input.asOf || new Date().toISOString().slice(0, 10);
     const have = new Map();
+    // UF's Warrington matrix lists some colleges' courses without the combined-section "C" the college catalog carries (FSCJ CGS 1100C, Valencia ACG 2071C): same course
+    const trackSrc = new Set(pair.rows.filter((r) => r.kind === 'tracking').flatMap((r) => r.src));
+    const anySrc = new Set(pair.rows.flatMap((r) => r.src));
+    const same = (code) => {
+      if (anySrc.has(code) || !/^[A-Z]{3}\d{4}C?$/.test(code)) return code;
+      const alt = /C$/.test(code) ? code.slice(0, -1) : code + 'C';
+      return trackSrc.has(alt) ? alt : code;
+    };
     for (const c of input.courses || []) {
-      const code = norm(c.code);
+      const code = same(norm(c.code));
       if (code && have.get(code) !== 'completed') have.set(code, c.status === 'in_progress' ? 'in_progress' : 'completed');
     }
     const entries = [...have].map(([code, status]) => ({ code, status }));
