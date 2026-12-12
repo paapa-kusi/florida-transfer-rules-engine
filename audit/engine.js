@@ -122,9 +122,21 @@
       const code = same(norm(c.code));
       if (code && have.get(code) !== 'completed') have.set(code, c.status === 'in_progress' ? 'in_progress' : 'completed');
     }
+    // a typed grade below a requirement's minimum grade means that course does not count toward that requirement
+    const GR = { A: 4, B: 3, C: 2, D: 1 };
+    const gv = (g) => (g ? GR[g[0]] + (g[1] === '+' ? 0.3 : g[1] === '-' ? -0.3 : 0) : null);
+    const gradeOf = new Map();
+    for (const c of input.courses || []) if (c.grade && gv(c.grade) != null) gradeOf.set(same(norm(c.code)), gv(c.grade));
+    const haveFor = (r) => {
+      const need = r.min_grade ? gv(r.min_grade) : null;
+      if (need == null || !gradeOf.size) return have;
+      const h = new Map(have);
+      for (const [code, g] of gradeOf) if (g < need - 1e-9) h.delete(code);
+      return h;
+    };
     const entries = [...have].map(([code, status]) => ({ code, status }));
     const byTarget = indexByTarget(pair.rows, req.program, asOf);
-    const requirements = req.requirements.map((r) => evaluateRequirement(r, byTarget, have, pair));
+    const requirements = req.requirements.map((r) => evaluateRequirement(r, byTarget, haveFor(r), pair));
     const tally = (s) => requirements.filter((r) => r.state === s).length;
     const result = {
       asOf, origin: pair.origin, destination: pair.destination, program: req.program,

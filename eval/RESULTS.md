@@ -62,3 +62,20 @@ Left open: non-existent course codes (MAC 2316, ECO 2033, STA 2123, COP 2510 at 
 First-run history over five untouched sets (covered / abstention / wrong affirmatives): 60.0% / 84.6% / 4; 76.4% / 87.5% / 4; 90.6% / 77.1% / 9; 74.2% / 81.7% / 7; 81.7% / 96.6% / 2. Abstention is now at target on the first run, covered accuracy and zero wrong affirmatives are not.
 Weak spot found in round 5: lecture + lab (and two-course option) requirements asked as a requirement ("is physics 1 + lab done?") were answered as a whole-program checklist or a single course; they now answer at the requirement (bundle_complete/bundle_partial with the missing college course). Also: "C"-suffix tolerance for UF's matrix (FSCJ CGS 1100C, Valencia ACG 2071C), "(…)" and list-wide status cues, a cue after one course is not reused for the next, "the Broward one" / "mine is Valencia" picks the college, bundle targets use the requirement id (CHM-SEQ).
 Left open: h857/h862 (Valencia ACG 2071C credit gap: the catalog credit of the "C" variant is not in the verified-credit list), h737 (computer engineering vs computer science in one sentence), h611 ("just 2011").
+
+## Round 6: holdout-6 (164 q, realistic mix, frozen in a9b14a4, run before any change made for it)
+
+Authored blind by a fresh Opus worker from official sources fetched 2026-12-11. **Coverage caveat:** the author could not verify Miami Dade (catalog returned 403) or Santa Fe (AWS WAF challenge) and did not try to get around either, so this set has no Miami Dade or Santa Fe items and only partial FSCJ coverage (Broward, Valencia, FSCJ only). Not a statement about those colleges.
+
+| Run | Covered exact | Correct abstention | Wrong affirmatives | Wrong-version affirmatives |
+|---|---|---|---|---|
+| **First untouched run** (router 7e77826) | **100/107 = 93.5%** | **55/57 = 96.5%** | **2** | **0 of 10** (gate failed on wrong affirmatives only) |
+| After fixes from reading its failures (now a development set) | 107/107 = 100% | 57/57 = 100% | 0 | 0 |
+
+The two wrong affirmatives: "compare USF finance and FSU finance" was answered for USF only (FSU, coordinated with a supported destination, was read as a sender), and "Valencia CHM 2047 + lab" (no such course) fell through to a program checklist. First-run misses by cause: requirement-level lecture+lab asks phrased "that covers / checked off / does that count for the second physics" (6), grade below a requirement's minimum (USF CS Calculus I needs B; C+ was counted as met), nonexistent course codes inside program asks (2), an admission-rate ask ("what percentage ... get accepted") (1).
+
+Fixes (generic): "covers / checked off / where does that leave / count for ..." cues reach the requirement-level path; an engine minimum-grade check (a typed grade below a requirement's `min_grade` no longer counts for that requirement; "(C#)", "(C++)" and "(C programming)" are not grades); an institution coordinated with a supported destination is a destination; all-unknown course codes abstain as unknown_course before program/major routing; acceptance-rate phrasing is an admission question.
+
+Regression after fixes: engine tests 6/6, browser test passes, dev gate passes; development-set numbers now: questions.json 94.1%/100%/0, holdout 1 100%/100%/0, 2 98.9%/100%/0, 3 100%/100%/0, 4 98.9%/98.3%/1, 5 97.1%/100%/0, 6 100%/100%/0; old 105-case deck 92.4% covered, 26/26 abstentions, 0 wrong affirmatives.
+
+First-run history over six untouched sets (covered / abstention / wrong affirmatives): 60.0/84.6/4; 76.4/87.5/4; 90.6/77.1/9; 74.2/81.7/7; 81.7/96.6/2; **93.5/96.5/2**. Covered and abstention targets were met on the sixth first run; the zero-wrong-affirmatives gate was not. **No untouched set has passed the full gate.** Only a seventh untouched set can show whether the fixes generalize.
