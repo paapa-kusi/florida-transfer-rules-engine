@@ -38,6 +38,15 @@ def college_books():
             for c in json.loads(line)["source_courses"]:
                 book[c["prefix"] + c["num"]] = {"prefix": c["prefix"], "num": c["num"], "credits": c.get("credits")}
         books[key] = book
+    # courses the college's own current catalog lists, even when the USF lookup has no row for them (data/courses/college-catalog-codes.json)
+    cat_path = ROOT / "data/courses/college-catalog-codes.json"
+    if cat_path.exists():
+        cat = json.loads(cat_path.read_text())["colleges"]
+        for key, book in books.items():
+            for code in cat.get(key, {}).get("codes", []):
+                m = PAT.match(code)
+                if m and code not in book:
+                    book[code] = {"prefix": code[:3], "num": code[3:], "credits": None}
     return books
 
 

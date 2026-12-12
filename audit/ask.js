@@ -91,7 +91,7 @@
       if (lab && /^[A-Z]{3}\d{4}$/.test(base.code)) found.push({ code: base.code + 'L', index: offset, end: offset + lab[0].length, inherited: true });
     }
     // "ACG 2011 only, not 2001" / "(didn't take 2011)": a bare number after a negation inherits the nearest earlier prefix
-    const bare = /\b(?:not|no|never|without|n['\u2019]t(?:\s+take|\s+taken|\s+took)?)\s+(?:take\s+|taken\s+|took\s+)?(\d{4}[A-Za-z]?)\b/gi;
+    const bare = /\b(?:not|no|never|without|n['\u2019]t)\s+(?:(?:take|taken|took|register(?:ed)?|signed?\s+up|enroll(?:ed)?)\s+)?(?:for\s+|in\s+)?(\d{4}[A-Za-z]?)\b/gi;
     let b;
     while ((b = bare.exec(text))) {
       const at = b.index + b[0].length - b[1].length;
@@ -120,12 +120,14 @@
   }
   function roleOf(text, index) {
     const before = text.slice(Math.max(0, index - 28), index).toLowerCase();
+    // "I go to Hillsborough CC", "I attend ...": where the student is, not where they want to transfer
+    if (/\b(?:go|goes|going|went|attend\w*|enrolled\s+at|study\w*\s+at)\s+(?:to\s+|at\s+)?$/.test(before)) return 'sender';
     if (/\b(to|into|toward|towards|for)\s+(the\s+)?$/.test(before) || /\bapply\s+to\s+$/.test(before) || /(?:\u2192|->|=>)\s*$/.test(before)) return 'dest';
     return 'sender';
   }
 
   const DONE_CUE = /\b(did|finished|completed|passed|took|taken|done|earned|got an? [a-c]|i've got|have)\b/gi;
-  const PEND_CUE = /\b(not\s+(?:done|finished|complete[d]?)\s+(?:yet\s+)?(?:with\s+)?|midway(?:\s+through)?|halfway(?:\s+through)?|in\s+the\s+middle\s+of|working\s+on|still\s+taking|IP|finishing|i['’]?m\s+in|now|doing|mid[\s-]*(semester|term)|finals?\b|currently|in progress|in-progress|enrolled|taking|am taking|this (?:semester|term|fall|spring|summer)|right now|registered|plan to finish|will finish|haven't finished)\b/gi;
+  const PEND_CUE = /\b(not\s+(?:done|finished|complete[d]?)\s+(?:yet\s+)?(?:with\s+)?|midway(?:\s+through)?|halfway(?:\s+through)?|in\s+the\s+middle\s+of|working\s+on|still\s+taking|IP|finishing|i['’]?m\s+in|now|doing|mid[\s-]*(semester|term)|finals?\b|currently|in progress|in-progress|enrolled|taking|am taking|this (?:semester|term|fall|spring|summer)|right now|(?<!not\s)(?<!n't\s)(?<!never\s)registered|plan to finish|will finish|haven't finished)\b/gi;
 
   /** Status of each course = the nearest cue before it in the same sentence (or just after it if none before). */
   function inferStatuses(text, courses) {
