@@ -98,3 +98,18 @@ Fixes (generic): the cues and grade/cue handling above, "using/under/per the 20X
 Development numbers now (not holdout): questions 94.1/100/0, holdout 1 100/100/0, 2 98.9/100/0, 3 100/100/0, 4 98.9/98.3/1, 5 97.1/100/0, 6 100/100/0, 7 99.1/100/0; old 105-case deck 92.4% covered, 26/26 abstentions, 0 wrong affirmatives. Engine tests 6/6, browser test passes, dev gate passes.
 
 First-run history over seven untouched sets (covered / abstention / wrong affirmatives): 60.0/84.6/4; 76.4/87.5/4; 90.6/77.1/9; 74.2/81.7/7; 81.7/96.6/2; 93.5/96.5/2; **88.2/98.3/1**. **No untouched set has passed the full gate.** The failure types keep being new phrasings of the same few things (lab states, grades, statuses), so more fixing against fresh sets has diminishing returns; the honest summary is roughly 88–94% covered, ~97% abstention, 1–2 wrong affirmatives per ~165 fresh questions.
+
+## Frozen 57-question policy study (previous crew, 2026-12-11) next to the router
+
+Run by the previous crew at commit 3c7a088 with local models qwen2.5:7b and llama3.1:8b; summary and scores in `eval/frozen57/`. Grades are **model grades** (primary: Claude Opus; an independent Gemini relabel of the answer key agreed 57/57 on disposition); human adjudication is pending and the cross-provider agreement check on the grades was still outstanding.
+
+**This is not a head-to-head with the router.** The 57 questions are UF policy questions (critical-tracking plans, deadlines, catalog versions). The router's sets are transfer-course questions. Different task, different questions, different denominators; the numbers below sit side by side for context only.
+
+| System (on its own question set) | Errors | Correct answers on answerable questions | What it means |
+|---|---|---|---|
+| Full verifier (R+V1+V2), both models | 0/57 | **0/48** | Zero errors only because it declines every question. V2 was rejected by its preregistered rule (net coverage loss 35). Not a usable system. |
+| qwen2.5:7b, retrieval R1 | 2/57 (Wilson 95% 1–12%) | 29/48 by gold-value match; only 14 rows actually declared an answer, and 16 of the "correct" rows declared abstain while stating the value | Lowest-error non-degenerate cell by this count; strictly declared-and-correct is much lower |
+| llama3.1:8b, retrieval R1 | 11/57 (11–31%) | 35/48 | Answers more, errs more |
+| This router, fresh transfer-course sets (rounds 5–7) | 1–2 wrong affirmatives per ~165 | 81.7% / 93.5% / 88.2% exact on covered | Deterministic, no model call; did not pass its own gate on any untouched set |
+
+Takeaway: verification that only removes answers buys its zero-error figure with all of its coverage. The router's gate (zero wrong affirmatives **and** ≥90% covered) is stricter than that trade, and it has not been met either.
