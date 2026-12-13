@@ -256,7 +256,23 @@
       if (start !== 2026) termBad = true;
     }
     for (const y of text.matchAll(/\bAY\s?(20\d\d|\d\d)\b/gi)) yearsFound.push(y[1].length === 2 ? 2000 + Number(y[1]) : Number(y[1]));
-    const otherYear = termBad || (!extractCourses(text).length && /\b(?:\d+|one|two|three|four|five|few|couple\s+of|several)\s+(?:years?|semesters?|terms?)\s+ago\b|\blast\s+year\b|\bnext\s+year\b/i.test(text)) || yearsFound.some((y) => y < 2026 || y > 2027) ||
+    // Generic guard: only the 2026-27 catalog data ships. Any catalog / bulletin / handbook / version reference that is
+    // qualified as older or newer, or sits next to another year, is a different edition the data does not hold.
+    const DOC = '(?:catalog(?:ue)?|bulletin|handbook|version|edition|guide|degree\\s+(?:sheet|map|audit|plan)|curriculum|rules|requirements|sheet)';
+    const oldDoc = new RegExp('\\b(?:old(?:er)?|previous|prior|earlier|former|outdated|archived|original|last\\s+year[\'\u2019]?s|next\\s+year[\'\u2019]?s|upcoming|future)\\s+(?:(?:uf|usf|college|student|academic)\\s+){0,2}' + DOC + '\\b', 'i').test(text);
+    const spans = extractCourses(text).map((c) => [c.index, c.end]);
+    const docRe = new RegExp('\\b' + DOC + '\\b|\\b(?:dated|printed|published)\\b', 'i');
+    let datedDoc = false;
+    for (const y of text.matchAll(/(?<![$\d])\b(19[5-9]\d|20[0-4]\d)\b(?![\s-]*level)/g)) {
+      if (spans.some(([a, b]) => y.index >= a && y.index < b)) continue; // a course number, not a year
+      const n = Number(y[1]);
+      const near = text.slice(Math.max(0, y.index - 40), y.index + 44).split(/[.?!;](?:\s|$)/);
+      if (!near.some((part) => part.includes(y[1]) && docRe.test(part))) continue;
+      // 2027 is spring/summer of the shipped year, but "the 2027 catalog" is the next edition
+      const nextEdition = n === 2027 && !/2026\s*[-\u2013\/]\s*(?:20)?27/.test(text) && new RegExp('2027\\s+(?:(?:uf|usf)\\s+)?' + DOC, 'i').test(text);
+      if (n < 2026 || n > 2027 || nextEdition) datedDoc = true;
+    }
+    const otherYear = oldDoc || datedDoc || termBad || (!extractCourses(text).length && /\b(?:\d+|one|two|three|four|five|few|couple\s+of|several)\s+(?:years?|semesters?|terms?)\s+ago\b|\blast\s+year\b|\bnext\s+year\b/i.test(text)) || yearsFound.some((y) => y < 2026 || y > 2027) ||
       /\b(?:back\s+then|old(?:er)?\s+catalog|previous\s+catalog|prior\s+catalog|last\s+year'?s\s+(?:catalog|rules)|at\s+the\s+time\s+i|when\s+i\s+(?:started|first\s+took|enrolled))\b/i.test(text);
     let yearBad = false;
     if (year) {

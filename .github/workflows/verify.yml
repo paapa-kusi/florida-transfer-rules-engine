@@ -48,7 +48,7 @@ jobs:
         with:
           node-version: '22.14.0'
       - name: Engine tests against the shipped bundle
-        run: node --test audit/engine.test.cjs
+        run: node --test audit/engine.test.cjs audit/ask.test.cjs
       - name: Evaluation gate (shipped bundle and router)
         run: |
           mkdir -p build/ci
