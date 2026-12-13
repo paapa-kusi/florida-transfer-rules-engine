@@ -113,3 +113,13 @@ Run by the previous crew at commit 3c7a088 with local models qwen2.5:7b and llam
 | This router, fresh transfer-course sets (rounds 5–7) | 1–2 wrong affirmatives per ~165 | 81.7% / 93.5% / 88.2% exact on covered | Deterministic, no model call; did not pass its own gate on any untouched set |
 
 Takeaway: verification that only removes answers buys its zero-error figure with all of its coverage. The router's gate (zero wrong affirmatives **and** ≥90% covered) is stricter than that trade, and it has not been met either.
+
+## Cross-family review, partial run (Gemini, 2026-12-13): defects the seven question sets missed
+
+The review stopped on a provider quota before reporting or signing off. Its partial trace showed probes that, reproduced here, exposed real wrong "yes" answers:
+- a stated grade below the program minimum (a C where USF Computer Science needs a B) was answered as equivalent on single-course questions;
+- "... and got a D" after the course was not read, so failed-grade courses were answered as counting;
+- after a question, the on-screen audit marked failed and in-progress courses as completed;
+- "UF accounting" was answered with the business checklist, although UF's accounting (BSAc) transfer standards are separate and not encoded.
+
+Fixed, with regression tests in `audit/ask.test.cjs` and `audit/browser.test.cjs` (synthetic tests, not a holdout). The first-run numbers above are unchanged and describe the router before these fixes; they did not catch these error types, so read them as a floor on the problems, not a complete list.

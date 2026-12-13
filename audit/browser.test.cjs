@@ -58,6 +58,22 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   assert.match(await page.innerText('#ask-answer'), /admission/i);
   await page.close();
 
+  // 4a. asking about a failed or low-graded course never paints it as met
+  page = await open();
+  const askAndRead = async (q) => {
+    await page.fill('#ask-input', q);
+    await page.click('#ask-btn');
+    await page.waitForTimeout(800);
+    return { line: await page.innerText('#ask-answer'), audit: await page.innerText('#results') };
+  };
+  let seen = await askAndRead('FSCJ: ACG 2021 done, failed ECO 2013, STA 2023 in progress. Where do I stand for UF business?');
+  assert.doesNotMatch(seen.audit, /Met\s*ECO 2013/);
+  assert.match(seen.audit, /In progress\s*STA 2023/);
+  seen = await askAndRead('I got a C in MAC 2311 at Valencia. Does that satisfy the Calculus I requirement for USF Computer Science?');
+  assert.match(seen.line, /below the minimum B/);
+  assert.doesNotMatch(seen.audit, /Met\s*MAC 2311/);
+  await page.close();
+
   // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable
   page = await open();
   await page.fill('#term', 'Fall 2025');

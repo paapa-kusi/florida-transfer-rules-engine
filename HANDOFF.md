@@ -17,7 +17,7 @@ Blind-authored question sets, each frozen in git before its first run. First unt
 - Frozen 57-question study: done by the previous crew; summary and scores in `eval/frozen57/`, comparison in `eval/RESULTS.md` (different task, not a head-to-head).
 
 ## Open items
-1. Cross-family blind review of this branch (Gemini).
+1. Cross-family blind review of this branch (Gemini) has not signed off: its first run hit the provider quota on 2026-12-13 mid-review. Its partial trace exposed grade, status and UF-accounting defects (fixed; see `eval/RESULTS.md`). A full run is scheduled after the quota reset. Do not push before it.
 2. Merge to `main` and Pages deploy: awaiting Paapa.
 
 ## Known limits

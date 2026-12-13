@@ -49,3 +49,60 @@ for (const q of CONTROLS) {
     assert.notStrictEqual(run(q).abstain_reason, 'catalog_year');
   });
 }
+
+// Grades, status and the UF accounting scope: found by the cross-family review's partial run.
+const BELOW = [
+  'I got a C in MAC 2311 at Valencia. Does that satisfy the Calculus I requirement for USF Computer Science?',
+  'At Santa Fe I passed MAC 2311 with a C. Is Calculus I met for USF CS?',
+  'I took PHY 2048C at Valencia and got a C. Does that fulfill Physics I for USF computer science?',
+  'MAC 2311 at Valencia, my grade was a C. USF computer science calc one done?',
+];
+for (const q of BELOW) {
+  test(`grade under the program minimum is not a yes: ${q}`, () => {
+    assert.strictEqual(run(q).disposition, 'below_min_grade');
+  });
+}
+
+const NOT_COMPLETED = [
+  'I took MAC 2311 at Santa Fe and got a D. Does that satisfy Calculus I for UF computer science?',
+  'I took ACG 2021 at FSCJ and got a D. Does that meet the financial accounting prerequisite for UF Warrington?',
+  'At Broward I took ECO 2013 and earned a C-. Does that satisfy macroeconomics for USF finance?',
+  'I failed ACG 2021 at FSCJ. Does it count for UF business?',
+];
+for (const q of NOT_COMPLETED) {
+  test(`failed or D grade is declined and labelled as not completed: ${q}`, () => {
+    const r = run(q);
+    assert.strictEqual(r.disposition, 'abstain');
+    assert.strictEqual(r.note, 'not_completed');
+  });
+}
+
+test('a passing grade above the minimum still answers', () => {
+  assert.strictEqual(run('I got an A in MAC 2311 at Valencia. Does it satisfy Calculus I for USF computer science?').disposition, 'equivalent');
+});
+
+test('statuses travel with the answer so the on-screen audit cannot upgrade them', () => {
+  const r = run('FSCJ: ACG 2021 done, failed ECO 2013, STA 2023 in progress. Where do I stand for UF business?');
+  const by = Object.fromEntries(r.course_statuses.map((c) => [c.code, c.status]));
+  assert.deepStrictEqual(by, { ACG2021: 'completed', ECO2013: 'not_taken', STA2023: 'in_progress' });
+});
+
+for (const q of [
+  "I'm at Valencia with ACG 2021. What do I need for UF accounting?",
+  'Broward ACG 2001 and 2011: am I set for the UF accounting major?',
+  'I want to major in accounting at UF. FSCJ ACG 2021 done.',
+]) {
+  test(`UF accounting (BSAc) is not encoded: ${q}`, () => {
+    assert.strictEqual(run(q).abstain_reason, 'unsupported_major');
+  });
+}
+
+for (const q of [
+  "Does FSCJ ACG 2021 cover UF Warrington's financial accounting?",
+  'I took accounting 1, ACG 2021, at FSCJ. Does it count for UF business?',
+  'Valencia ACG 2021 for USF accounting?',
+]) {
+  test(`accounting wording that is supported still answers: ${q}`, () => {
+    assert.notStrictEqual(run(q).disposition, 'abstain');
+  });
+}

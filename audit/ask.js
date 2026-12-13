@@ -160,6 +160,11 @@
         const pre = /(?:^|[\s(])([ABCDF][+-]?)\s+(?:in|for|on)\s+(?:the\s+)?$/.exec(text.slice(Math.max(sentStart, c.index - 14), c.index));
         if (pre) gradeM = [pre[0], pre[1]];
       }
+      // or after it in the same stretch: "... at Santa Fe and got a D", "my grade was a C" ("a B in X" belongs to X)
+      if (!gradeM) {
+        const post = /\b(?:[Gg]ot|[Ee]arned|[Rr]eceived|[Ww]ith|[Mm]ade|[Gg]rade\s+(?:was|is|of))\s+(?:an?\s+)?([ABCDF][+-]?)(?![A-Za-z0-9#+&\/])(?!\s+(?:in|for|on)\s)/.exec(seg.split(/[?!]|\.(?:\s|$)/)[0]);
+        if (post) gradeM = [post[0], post[1]];
+      }
       if (gradeM) {
         const g = gradeM[1];
         if (g === 'IP') return { code: c.code, status: 'in_progress' };
@@ -168,7 +173,7 @@
           const later = /\b(?:then|retook|retaken|second\s+(?:try|attempt)|on\s+the\s+retake|after\s+(?:the\s+)?retake)\b[^.;\n]{0,30}?\b([ABC][+-]?)(?![A-Za-z0-9])/.exec(seg);
           if (later && gradeOk(later[1])) return { code: c.code, status: 'completed', grade: later[1] };
           const retakeNow = /\bretak\w*\s+(?:it\s+)?(?:now|this|currently|right\s+now)/i.test(seg);
-          return { code: c.code, status: retakeNow ? 'in_progress' : 'not_taken' };
+          return { code: c.code, status: retakeNow ? 'in_progress' : 'not_taken', grade: retakeNow ? undefined : g };
         }
         return { code: c.code, status: 'completed', grade: g };
       }
@@ -369,8 +374,44 @@
     return out;
   }
 
+  // "UF accounting" as a major, not an accounting course ("financial accounting", "accounting 1", "accounting class")
+  const NOT_COURSE = '(?!\\s+(?:class(?:es)?|courses?|sequence|credits?|equivalen\\w*|requirement\\b|prereq(?:uisite)?\\b|\\d|i{1,2}\\b))';
+  const UF_ACCOUNTING = new RegExp([
+    '\\bbsac\\b',
+    '\\b(?:uf|gators?|university\\s+of\\s+florida|warrington)(?:[\'\u2019]s)?\\s+(?:school\\s+of\\s+)?account(?:ing|ancy)\\b' + NOT_COURSE,
+    '\\baccount(?:ing|ancy)\\s+(?:major|degree|program)\\b',
+    '\\b(?:major(?:ing)?|degree)\\s+in\\s+account(?:ing|ancy)\\b',
+  ].join('|'), 'i');
+
+  /** A stated grade below the program's minimum is never a "yes", whichever path produced the answer. */
+  const GRADE = { A: 4, B: 3, C: 2, D: 1, F: 0 };
+  const gradeValue = (g) => GRADE[g[0]] + (g[1] === '+' ? 0.3 : g[1] === '-' ? -0.3 : 0);
+  const AFFIRM = ['equivalent', 'credit_gap', 'bundle_complete', 'in_progress', 'elective_only'];
+  function gradeGate(data, r, asOf) {
+    if (!r.program || !AFFIRM.includes(r.disposition)) return r;
+    const pair = data.pairs[`${r.origin}__${r.destination}`];
+    const req = data.reqs[`${r.destination}__${r.program}`];
+    if (!pair || !req) return r;
+    for (const c of r.course_statuses || []) {
+      if (!c.grade || c.status !== 'completed') continue;
+      const hit = E.audit(pair, req, { courses: [{ code: c.code, status: 'completed' }], asOf }).requirements
+        .find((q) => q.min_grade && q.state !== 'none' && q.state !== 'unmapped' && gradeValue(c.grade) < gradeValue(q.min_grade) - 1e-9);
+      if (hit) return Object.assign(r, { disposition: 'below_min_grade', min_grade: hit.min_grade, grade: c.grade, course: c.code, missing: [], credit_delta: null });
+    }
+    return r;
+  }
+
   /** Answer a question against the shipped bundle. */
   function ask(data, text, opts = {}) {
+    const seen = {};
+    const r = route(data, text, opts, seen);
+    if (seen.statuses) r.course_statuses = seen.statuses;
+    // every typed course was failed, withdrawn or below a D: say that, not "not in the table"
+    if (r.disposition === 'abstain' && seen.statuses && seen.statuses.length && seen.statuses.every((c) => c.status === 'not_taken') && r.abstain_reason === 'unknown_course') r.note = 'not_completed';
+    return gradeGate(data, r, opts.asOf || new Date().toISOString().slice(0, 10));
+  }
+
+  function route(data, text, opts, seen) {
     const asOf = opts.asOf || new Date().toISOString().slice(0, 10);
     const p = parse(text);
     if (p.yearBad) return abstain('catalog_year');
@@ -404,6 +445,7 @@
         if (p.courses.every((c) => !real(c.code))) return abstain('unknown_course', { origin: p.sender, destination: p.dest });
       }
     }
+    if (p.dest === 'uf' && UF_ACCOUNTING.test(text)) return abstain('unsupported_major', { origin: p.sender, destination: p.dest });
     const pickedProgram = pickProgram(text, p.dest);
     if (pickedProgram.unsupported && !p.courses.length) return abstain('unsupported_major');
     if (pickedProgram.unsupported) return abstain('unsupported_major');
@@ -412,6 +454,7 @@
     const known = knownPrefixes(data);
     if (p.courses.length && p.courses.every((c) => !known.has(c.code.slice(0, 3)))) return abstain('unknown_course', { origin: p.sender, destination: p.dest });
     const statuses = inferStatuses(text, p.courses);
+    seen.statuses = statuses.map((x) => ({ code: x.code, status: x.status, grade: x.grade || null }));
     const byCode = new Map();
     for (const s of statuses) {
       if (s.status === 'not_taken') continue;

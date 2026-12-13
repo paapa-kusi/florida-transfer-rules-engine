@@ -249,13 +249,17 @@
     bundle_complete: (r) => `Your courses together count as ${r.targets.map(pretty).join(' + ')}.`,
     credit_gap: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')}, with a ${r.credit_delta}-credit-hour shortfall.`,
     in_progress: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')} once you complete it.`,
-    program_status: () => 'Your audit for this plan is shown below.',
+    program_status: () => 'Your audit for this plan is shown above.',
+    below_min_grade: (r) => `Not met: your ${r.grade} in ${pretty(r.course)} is below the minimum ${r.min_grade} this program lists, even though the course itself has a published match.`,
     not_listed: () => REASON.unknown_course,
   };
   async function askQuestion(text) {
     const r = window.TPAAsk.ask({ manifest: M, pairs: window.TPA.pairs, reqs: window.TPA.reqs, catalog: window.TPA.catalog }, text, {});
     const line = $('ask-answer');
-    if (r.disposition === 'abstain') { line.textContent = REASON[r.abstain_reason] || 'I cannot answer that from published data.'; return; }
+    if (r.disposition === 'abstain') {
+      line.textContent = r.note === 'not_completed' ? 'A failed, withdrawn or D-grade course is not counted as completed here, so there is nothing to match. Ask advising about retaking it.' : REASON[r.abstain_reason] || 'I cannot answer that from published data.';
+      return;
+    }
     await applyAsk(r, text);
     line.textContent = (SAY[r.disposition] || (() => ''))(r);
   }
@@ -263,7 +267,11 @@
     const prog = r.program || Object.values(M.programs).find((p) => p.destination === r.destination).program;
     const pair = `${r.origin}__${r.destination}`;
     if (!M.pairs[pair]) return;
-    Object.assign(state, { origin: r.origin, destination: r.destination, program: prog, courses: r.courses.slice(0, MAX).map((code) => ({ code, status: 'completed' })) });
+    // carry status and grade into the audit, so a failed or in-progress course is never shown as completed
+    const typed = new Map((r.course_statuses || []).map((c) => [c.code, c]));
+    const courses = r.courses.map((code) => typed.get(code) || { code, status: 'completed' }).filter((c) => c.status !== 'not_taken').slice(0, MAX)
+      .map((c) => ({ code: c.code, status: c.status, grade: c.grade }));
+    Object.assign(state, { origin: r.origin, destination: r.destination, program: prog, courses });
     syncSelectors();
     await refresh();
   }
