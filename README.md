@@ -8,7 +8,7 @@ No model decides anything. A small deterministic engine (`audit/engine.js`) comp
 
 ```sh
 open audit/index.html          # works from disk, no server
-node --test audit/engine.test.cjs
+node --test audit/engine.test.cjs audit/ask.test.cjs
 node eval/run_eval.cjs eval/questions.json --gate
 node audit/browser.test.cjs    # needs: npm ci --prefix .github/ci/browser --ignore-scripts
 ```
@@ -21,10 +21,10 @@ node audit/browser.test.cjs    # needs: npm ci --prefix .github/ci/browser --ign
 | Universities | UF (Warrington Business, CISE Computer Science, CLAS Computer Science, CLAS Biology BS/BA), USF (Accounting, Finance, Computer Science, Biology) |
 | Hard cases | Two-course bundles (Broward `ACG 2001 + ACG 2011 → UF ACG 2021`), credit-hour gaps (FSCJ 3-credit `ACG 2021` vs UF's 4), explicit "no equivalent" records, generic elective-only credit kept separate from real course equivalents |
 
-Only combinations with published backing data are offered in the menus. Measured counts (from `python3 scripts/validate_data.py`, which also fails CI if any row lacks an official `https` source URL and an observation date):
+Only combinations with published backing data are offered in the menus. UCF is not offered: the only UCF data collected so far is a list of named Valencia course matches, with no program requirements, credit hours or effective dates. Measured counts (from `python3 scripts/validate_data.py`, which also fails CI if any row lacks an official `https` source URL and an observation date):
 
 <!-- counts:start -->
-Run `python3 scripts/validate_data.py` for the current numbers. At the last build: 21,880 equivalency records (including 560 statewide-numbering rule rows for UF and USF programs, and 40 UF Warrington tracking cells) across 10 college→university routes; 1,687 distinct direct course-to-course mappings; 7,518 elective-credit-only records; 11,879 explicit no-equivalent records.
+Run `python3 scripts/validate_data.py` for the current numbers. At the last build: 21,896 equivalency records (including 576 statewide-numbering rule rows for UF and USF programs, and 40 UF Warrington tracking cells) across 10 college→university routes; 1,688 distinct direct course-to-course mappings; 7,518 elective-credit-only records; 11,879 explicit no-equivalent records.
 <!-- counts:end -->
 
 ## Where the data comes from

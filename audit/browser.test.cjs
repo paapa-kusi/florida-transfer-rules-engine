@@ -31,6 +31,10 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   assert.match(first, /Credit-hour difference: your course carries 3 credit hours; the University of Florida requirement is 4/);
   assert.match(first, /Next: /);
   assert.equal(await page.inputValue('#origin'), 'fscj');
+  // the ACG 2021 credit gap is visible on the first screen, without scrolling
+  const gap = await page.locator('#results .req').first();
+  assert.match(await gap.innerText(), /ACG 2021[\s\S]*Credit-hour difference/);
+  assert.ok((await gap.locator('.credit.gap').boundingBox()).y < 900, 'credit gap above the fold');
 
   // 2. Broward bundle preset
   await page.click('button.preset >> text=Broward');
@@ -52,6 +56,19 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   await page.click('#ask-btn');
   await page.waitForTimeout(800);
   assert.match(await page.innerText('#ask-answer'), /admission/i);
+  await page.close();
+
+  // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable
+  page = await open();
+  await page.fill('#term', 'Fall 2025');
+  await page.waitForFunction(() => !document.querySelector('#results .req'));
+  assert.match(await page.innerText('#results'), /only has 2026/);
+  await page.fill('#term', 'Spring 2027');
+  await page.waitForSelector('#results .req');
+  for (const o of await page.locator('#origin option').evaluateAll((os) => os.map((x) => x.value))) {
+    await page.selectOption('#origin', o);
+    assert.deepEqual(await page.locator('#destination option').evaluateAll((os) => os.map((x) => x.value).sort()), ['uf', 'usf']);
+  }
   await page.close();
 
   // 5. no dead ends: every offered origin x destination x major renders requirement cards with a citation

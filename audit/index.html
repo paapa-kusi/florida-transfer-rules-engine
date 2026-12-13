@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Florida Transfer Pathway Auditor</title>
+  <title>Florida Transfer Auditor | Florida Transfer Pathway</title>
   <link rel="stylesheet" href="brand/tokens.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data/manifest.js"></script>
@@ -16,32 +16,47 @@
 <body>
   <a class="skip-link" href="#results">Skip to your audit</a>
   <header class="bar wrap">
-    <strong class="wordmark"><img src="brand/logo.svg" width="32" height="32" alt=""><span>Florida Transfer <b>Pathway</b></span></strong>
-    <span class="scope-note">Planning aid. Each university decides your credit and admission.</span>
+    <strong class="wordmark"><img src="brand/logo.svg" width="36" height="36" alt=""><span>Florida Transfer <b>Pathway</b></span></strong>
+    <nav aria-label="Main navigation"><a href="#main">Course audit</a><a href="#evidence">Accuracy</a></nav>
   </header>
   <main class="wrap" id="main">
-    <h1>Will your courses count? <em>Check in seconds.</em></h1>
+    <div class="audit-intro">
+      <h1>Florida Transfer Auditor</h1>
+      <p>See which of your courses have published matches at UF or USF, and what your program still lists as prerequisites.</p>
+    </div>
     <noscript><p class="panel">This audit runs in your browser and needs JavaScript.</p></noscript>
-    <section class="panel" aria-labelledby="plan-h">
-      <h2 id="plan-h">Your transfer plan</h2>
-      <p class="presets-row"><span id="presets-label">Real examples:</span> <span id="presets" role="group" aria-labelledby="presets-label"></span></p>
-      <div class="fields">
-        <label>Transferring from <select id="origin"></select></label>
-        <label>Transferring to <select id="destination"></select></label>
-        <label>Major <select id="program"></select></label>
-      </div>
-      <div class="add">
-        <label for="course-input">Add a course you took or are taking (1&ndash;8)</label>
-        <div class="add-row">
-          <input id="course-input" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" placeholder="e.g. ACG 2021" maxlength="12">
-          <button type="button" id="add-btn">Add</button>
+    <div class="audit-grid">
+      <section class="audit-output" aria-labelledby="results-h">
+        <h2 id="results-h">Your course audit</h2>
+        <p class="note" id="audit-context"></p>
+        <div id="results" tabindex="-1" aria-live="polite"></div>
+        <p class="note">For planning. The receiving university decides how credit is awarded and whether you meet admission requirements.</p>
+      </section>
+      <section class="panel audit-editor" aria-labelledby="plan-h">
+        <h2 id="plan-h">Your transfer plan</h2>
+        <div class="fields">
+          <label>From <select id="origin"></select></label>
+          <label>To <select id="destination"></select></label>
+          <label>Major <select id="program"></select></label>
+          <label>Term (optional) <input id="term" type="text" maxlength="28" placeholder="e.g. Spring 2027" aria-describedby="term-help"></label>
         </div>
-        <ul id="suggest" role="listbox" aria-label="Matching courses" hidden></ul>
-        <p id="add-msg" class="note" role="status"></p>
-      </div>
-      <ul id="chips" class="chips" aria-label="Your courses"></ul>
-    </section>
-    <section id="results" tabindex="-1" aria-live="polite" aria-label="Your audit"></section>
+        <p class="note" id="term-help">Leave blank to check the published 2026&ndash;2027 data.</p>
+        <div class="add">
+          <label for="course-input">Add a course you took or are taking (1&ndash;8)</label>
+          <div class="add-row">
+            <input id="course-input" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" placeholder="e.g. ACG 2021" maxlength="12">
+            <button type="button" id="add-btn">Add</button>
+          </div>
+          <ul id="suggest" role="listbox" aria-label="Matching courses" hidden></ul>
+          <p id="add-msg" class="note" role="status"></p>
+        </div>
+        <ul id="chips" class="chips" aria-label="Your courses"></ul>
+        <div class="examples">
+          <h3 id="presets-label">Try a published example</h3>
+          <div id="presets" role="group" aria-labelledby="presets-label"></div>
+        </div>
+      </section>
+    </div>
     <section class="panel ask" aria-labelledby="ask-h">
       <h2 id="ask-h">Or just ask</h2>
       <div class="add-row">
@@ -49,6 +64,12 @@
         <button type="button" id="ask-btn">Ask</button>
       </div>
       <p id="ask-answer" class="note" role="status"></p>
+    </section>
+    <section class="panel evidence" id="evidence" aria-labelledby="evidence-h">
+      <h2 id="evidence-h">How accurate is the question box?</h2>
+      <p>No model decides anything here. A rule-based router reads your question, and a small engine matches courses against cited records.</p>
+      <p>We measured the router on seven sets of new questions, each frozen before its first run. On the last three sets it got <strong>82&ndash;94% of answerable questions</strong> exactly right, correctly declined <strong>96&ndash;98%</strong> of unsupported ones, and gave <strong>1&ndash;2 wrong &ldquo;yes&rdquo; answers per set of about 165</strong>. Our target of no wrong &ldquo;yes&rdquo; answers has not been met. Check any answer against its cited source.</p>
+      <p>The course lists and menus above come straight from the published records, without the question box. Covered: Santa Fe, FSCJ, Broward, Valencia and Miami Dade to UF and USF. UCF and other universities are not covered.</p>
     </section>
     <footer class="foot"><p id="foot"></p></footer>
   </main>

@@ -178,7 +178,12 @@
     const meta = el('p', { class: 'note', text: `${req.label} · ${school(state.origin)} → ${school(state.destination)} · computed in ${result.ms.toFixed(1)} ms from cited records · ` },
       link(req.source_url, 'official requirements'));
     const next = result.next ? nextStepBox(result) : el('p', { class: 'next ok', text: 'All listed requirements are met or in progress. Confirm with advising before you apply.' });
-    const list = el('ol', { class: 'reqs' }, ...result.requirements.map(requirementCard));
+    // requirements the student's courses touch come first, in the order the courses were typed
+    const rank = (r) => {
+      const hits = state.courses.map((c, i) => (r.parts.some((p) => p.row && p.state !== 'none' && p.row.src.includes(c.code)) ? i : MAX)).filter((i) => i < MAX);
+      return hits.length ? Math.min(...hits) : MAX;
+    };
+    const list = el('ol', { class: 'reqs' }, ...[...result.requirements].sort((a, b) => rank(a) - rank(b)).map(requirementCard));
     box.replaceChildren(top, meta, next, list, courseTable(result));
   }
   function nextStepBox(result) {
@@ -202,14 +207,24 @@
       el('table', {}, el('thead', {}, el('tr', {}, ...['Course', 'Status', 'Disposition', 'Counts as', 'Cite'].map((t) => el('th', { text: t })))), el('tbody', {}, ...rows)));
   }
 
+  let seq = 0;
   async function refresh() {
+    const turn = ++seq;
     await ensureData();
+    if (turn !== seq) return; // a later change is already loading its own data
     renderChips();
     const pair = pairData();
     const req = reqData();
-    renderResults(E.audit(pair, req, { courses: state.courses }), req);
+    $('audit-context').textContent = `${school(state.origin)} \u2192 ${school(state.destination)} \u00b7 ${req.label}`;
+    // only the 2026-2027 data ships: another term gets no audit, not a current-catalog answer
+    const term = $('term').value.trim();
+    if (term && !termSupported(term)) {
+      $('results').replaceChildren(el('p', { class: 'next', text: REASON.catalog_year }));
+    } else renderResults(E.audit(pair, req, { courses: state.courses }), req);
     $('foot').textContent = `${M.counts.rows.toLocaleString()} published equivalency records ingested across ${Object.keys(M.pairs).length} college→university routes (${M.counts.course} direct course matches, ${M.counts.elective} elective-credit, ${M.counts.no_equivalent} explicit no-equivalent, ${M.counts.tracking} UF tracking-course matches). Data built ${M.built_on}.`;
   }
+
+  const termSupported = (t) => /^\s*(?:(?:fall|autumn)\s*2026|(?:spring|summer)\s*2027|2026\s*[-\u2013\/]\s*(?:20)?27)\s*$/i.test(t);
 
   async function applyPreset(p) {
     Object.assign(state, { origin: p.origin, destination: p.destination, program: p.program, courses: p.courses.map((code) => ({ code, status: 'completed' })) });
@@ -220,7 +235,7 @@
   const REASON = {
     catalog_year: 'This tool only has 2026\u20132027 published data, so it cannot answer for another catalog year. Ask the university advising office for that catalog.',
     unsupported_college: 'That sending college is not covered yet. Supported: Santa Fe, FSCJ, Broward, Valencia, Miami Dade.',
-    unsupported_destination: 'That destination is not covered yet. Supported: UF and USF.',
+    unsupported_destination: 'That destination is not covered. This tool covers UF and USF only.',
     unsupported_major: 'That major has no verified requirement list here. Supported majors are listed in the Major menu.',
     admission_decision: 'Admission, scholarships and deadlines are decided by the university; this tool only checks course transfer.',
     unknown_course: 'That course is not in the published table, so I cannot say how it transfers. Ask advising.',
@@ -269,6 +284,7 @@
       b.addEventListener('click', () => applyPreset(p));
       return b;
     }));
+    $('term').addEventListener('input', () => refresh());
     for (const id of ['origin', 'destination', 'program']) {
       $(id).addEventListener('change', () => { state.origin = $('origin').value; if (id !== 'program') state.courses = []; if (id === 'origin') state.destination = null; if (id !== 'program') state.program = null; syncSelectors(); refresh(); });
     }
