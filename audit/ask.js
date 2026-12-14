@@ -57,6 +57,8 @@
     '\\b' + UNS + '\\s+(?:major|degree|program|prereq\\w*|prerequisites?|school|college|bs|ba|b\\.s\\.?|b\\.a\\.?)\\b',
     '\\b(?:major(?:ing)?|degree|study(?:ing)?|pursu\\w+|become|be)\\s+(?:in\\s+|an?\\s+|the\\s+)?' + UNS + '\\b',
     '\\b' + UNS + '\\b\\s+(?:\\w+\\s+){0,2}(?:at|for|into)\\s+(?:the\\s+)?(?:uf|usf|university)\\b',
+    // "my major is nursing", "intended major: mechanical engineering"
+    '\\b(?:major|degree|program)\\s*(?:is|will\\s+be|would\\s+be|:|=)\\s*(?:in\\s+|an?\\s+|the\\s+|b\\.?s\\.?\\s+in\\s+)?' + UNS + '\\b',
   ].join('|'), 'i');
   const GOAL_MAJOR_USF = /(?:\b(?:usf|bulls)\b\s+(?:(?:the|a)\s+)?|\b(?:for|into|toward|towards)\s+(?:the\s+)?)(?:marketing|management|information\s+systems)\b|\b(?:marketing|management|information\s+systems)\s+(?:major|program|degree)\b/i;
   const CODE = /\b([A-Za-z]{3})[\s\-\/]?(\d{3,4}[A-Za-z]?)\b|\b(econ)(?:omics)?[\s-]?(\d{4}[A-Za-z]?)\b/gi;
@@ -159,8 +161,9 @@
       { const dw = /\b(?:done|finished|got|earned)\s+(?:w\/|with)\s+(?:an?\s+)?([ABC][+-]?)(?![A-Za-z0-9])/i.exec(seg); if (dw) return { code: c.code, status: 'completed', grade: dw[1].toUpperCase() }; }
       // a grade stated before the course: "a D in the BSC 2010L lab", "got a B in BSC 2010"
       if (!gradeM) {
-        const pre = /(?:^|[\s(])([ABCDF][+-]?)\s+(?:in|for|on)\s+(?:the\s+)?$/.exec(text.slice(Math.max(sentStart, c.index - 14), c.index));
-        if (pre) gradeM = [pre[0], pre[1]];
+        const w0 = Math.max(sentStart, c.index - 14);
+        const pre = /(?:^|[\s(])([ABCDF][+-]?)\s+(?:in|for|on)\s+(?:the\s+)?$/.exec(text.slice(w0, c.index));
+        if (pre && !HYPO.test(text.slice(Math.max(0, w0 + pre.index - 40), w0 + pre.index))) gradeM = [pre[0], pre[1]];
       }
       // or after it in the same stretch: "... at Santa Fe and got a D", "my grade was a C" ("a B in X" belongs to X)
       if (!gradeM) {
@@ -225,9 +228,14 @@
   function assignGrades(text, courses, out) {
     const tokens = [];
     const add = (at, end, grade, paren, near) => { if (!HYPO.test(text.slice(Math.max(0, at - 40), at))) tokens.push({ at, end, grade, paren, near }); };
-    for (const m of text.matchAll(/\b(?:an?|grade(?:\s+(?:of|was|is))?|was|got|earned|received|with|made|w\/|both|all|each)\s+(?:an?\s+)?(WF|WP|[ABCDFWSUP][+-]?)(?![A-Za-z0-9#+&\/'\u2019])(?!-[a-z])(?!\s*&)/g)) add(m.index, m.index + m[0].length, m[1]);
+    for (const m of text.matchAll(/\b(?:an?|grade(?:\s+(?:of|was|is))?|was|is|got|earned|received|with|made|w\/|both|all|each)\s+(?:an?\s+)?(WF|WP|[ABCDFWSUP][+-]?)(?![A-Za-z0-9#+&\/'\u2019])(?!-[a-z])(?!\s*&)/g)) add(m.index, m.index + m[0].length, m[1]);
+    // lower-case grades typed in a hurry: "got a c", "earned a d", "grade was c+" (only after a grade verb and before the end of the thought)
+    for (const m of text.matchAll(/\b(?:got|earned|received|made|with|had|grade\s+(?:of|was|is)|was|is|ended\s+with|finished\s+with)\s+(?:an?\s+)?([a-df][+-]?)(?=\s*(?:[.,;?!)]|$)|\s+(?:in|for|on|at|and|but|then|so|does|do|is|will|can|from|last|this|how)\b)/gi)) add(m.index, m.index + m[0].length, m[1].toUpperCase());
+    // a grade that opens the sentence: "C+ in Valencia MAC 2311: does that ...", "C was my grade in MAC 2311"
+    for (const m of text.matchAll(/(?:^|[.?!;\n]\s*)([ABCDF][+-]?)(?=\s+(?:in|for|on)\s)/g)) add(m.index + m[0].length - m[1].length, m.index + m[0].length, m[1]);
+    for (const m of text.matchAll(/(?:^|[.?!;,\n]\s*)([ABCDF][+-]?)\s+(?:was|is)\s+my\s+(?:final\s+)?grade/g)) add(m.index, m.index + m[0].length, m[1]);
     // "MAC 2311 at Santa Fe: D+." / "MAC 2311 = F": a colon or equals sign then the grade, ending the thought
-    for (const m of text.matchAll(/[:=]\s*(WF|WP|[ABCDFWSUPI][+-]?)(?=\s*(?:[.?!;,)]|$|\s+(?:and|but|then|does|do|is|will|can|for|did)\b))/g)) add(m.index, m.index + m[0].length, m[1], false, true);
+    for (const m of text.matchAll(/[:=]\s*(WF|WP|[ABCDFWSUPI][+-]?)(?=\s*(?:[.?!;,)]|$|\s+(?:and|but|then|does|do|is|will|can|for|did)\b))/gi)) add(m.index, m.index + m[0].length, m[1].toUpperCase(), false, true);
     for (const m of text.matchAll(/\(\s*([A-Za-z][+-]?|wf|wp)\s*\)/g)) {
       const g = m[1].toUpperCase();
       if (!/^(?:WF|WP|[ABCDFWSUPI][+-]?)$/.test(g)) continue;
@@ -235,13 +243,16 @@
       if (m[1] === m[1].toLowerCase() && !courses.some((c) => c.end <= m.index && m.index - c.end <= 2)) continue;
       add(m.index, m.index + m[0].length, g, true);
     }
+    // a percentage or grade-point number has no letter value either: "got an 85 in", "a 3.0 in", "82%"
+    for (const m of text.matchAll(/\b(?:got|earned|received|scored|with|made|had)\s+(?:an?\s+)?(?:\d{2,3}\s*%|\d{2,3}(?=\s+(?:in|for|on)\s)|\d\.\d{1,2}(?=\s+(?:in|for|on)\s))/gi)) add(m.index, m.index + m[0].length, 'P');
     for (const m of text.matchAll(/\b(?:pass\s*[\/-]\s*fail|P\/F|S\/U|satisfactory|credit\s*\/\s*no\s+credit|pass\/no\s*pass)\b/gi)) add(m.index, m.index + m[0].length, 'P');
     tokens.sort((a, b) => a.at - b.at);
     const best = new Map(); // course index -> {grade, at}
     const bounds = (i) => { // sentence around position i
       let a = i, b = i;
-      while (a > 0 && !/[.?!;\n]/.test(text[a - 1])) a -= 1;
-      while (b < text.length && !/[.?!;\n]/.test(text[b])) b += 1;
+      const brk = (k) => /[.?!;\n]/.test(text[k]) && !(text[k] === '.' && /\d/.test(text[k - 1] || '') && /\d/.test(text[k + 1] || '')); // "3.0" is not a sentence end
+      while (a > 0 && !brk(a - 1)) a -= 1;
+      while (b < text.length && !brk(b)) b += 1;
       return [a, b];
     };
     let prev = -1;
@@ -338,13 +349,18 @@
       const start = /^(fall|autumn)$/i.test(t[1]) ? yr : yr - 1;
       if (start !== 2026) termBad = true;
     }
-    for (const y of text.matchAll(/\bAY\s?(20\d\d|\d\d)\b/gi)) yearsFound.push(y[1].length === 2 ? 2000 + Number(y[1]) : Number(y[1]));
+    // "AY 2027" / "AY27" alone does not say which fall it starts in, and fiscal years are not catalog years: only "AY 2026-27" is the shipped year
+    for (const y of text.matchAll(/\bAY\s?'?((?:20)?\d\d)(?:\s*[-\u2013\/]\s*((?:20)?\d\d))?\b/gi)) {
+      const n = (v) => (v.length === 2 ? 2000 + Number(v) : Number(v));
+      if (!(y[2] && n(y[1]) === 2026 && n(y[2]) === 2027)) termBad = true;
+    }
+    if (/\bFY\s?'?(?:20)?\d\d\b|\bfiscal\s+year\b/i.test(text)) termBad = true;
     // Generic guard: only the 2026-27 catalog data ships. Any catalog / bulletin / handbook / version reference that is
     // qualified as older or newer, or sits next to another year, is a different edition the data does not hold.
     const DOC = '(?:catalog(?:ue)?|bulletin|handbook|version|edition|guide|degree\\s+(?:sheet|map|audit|plan)|curriculum|rules|requirements|sheet)';
-    const oldDoc = new RegExp('\\b(?:old(?:er)?|previous|prior|earlier|former|outdated|archived|original|last\\s+year[\'\u2019]?s|next\\s+year[\'\u2019]?s|upcoming|future)\\s+(?:(?:uf|usf|college|student|academic)\\s+){0,2}' + DOC + '\\b', 'i').test(text);
-    // a number inside a code is a course number only if its prefix is a real course prefix ("Use 2021" is not ACG 2021)
-    const spans = extractCourses(text).filter((c) => !PFX || PFX.has(c.code.slice(0, 3))).map((c) => [c.index, c.end]);
+    const oldDoc = new RegExp('\\b(?:old(?:er)?|previous|prior|earlier|former|outdated|archived|original|last\\s+(?:academic\\s+)?year[\'\u2019]?s|next\\s+year[\'\u2019]?s|upcoming|future)\\s+(?:(?:uf|usf|college|student|academic)\\s+){0,2}' + DOC + '\\b', 'i').test(text);
+    // a number inside a code is a course number only if that exact code exists in the shipped data ("Use 2021", "Mar 2022", "degree map 2021" are not course codes)
+    const spans = extractCourses(text).filter((c) => !KNOWN || KNOWN.has(c.code) || KNOWN.has(c.code.replace(/[A-Z]$/, ''))).map((c) => [c.index, c.end]);
     const docRe = new RegExp('\\b' + DOC + '\\b|\\b(?:dated|printed|published)\\b', 'i');
     let datedDoc = false;
     for (const y of text.matchAll(/(?<![$\d])\b(19[5-9]\d|20[0-4]\d)\b(?![\s-]*level)/g)) {
@@ -357,8 +373,10 @@
         && new RegExp('(?<!(?:spring|summer)\\s)\\b2027\\s+(?:\\w+\\s+){0,3}' + DOC + '|\\b' + DOC + '\\s+(?:\\w+\\s+){0,2}?(?<!(?:spring|summer)\\s)2027\\b', 'i').test(text);
       if (n < 2026 || n > 2027 || nextEdition) datedDoc = true;
     }
-    const otherYear = oldDoc || datedDoc || termBad || (!extractCourses(text).length && /\b(?:\d+|one|two|three|four|five|few|couple\s+of|several)\s+(?:years?|semesters?|terms?)\s+ago\b|\blast\s+year\b|\bnext\s+year\b/i.test(text)) || yearsFound.some((y) => y < 2026 || y > 2027) ||
-      /\b(?:back\s+then|old(?:er)?\s+catalog|previous\s+catalog|prior\s+catalog|last\s+year'?s\s+(?:catalog|rules)|at\s+the\s+time\s+i|when\s+i\s+(?:started|first\s+took|enrolled))\b/i.test(text);
+    const otherYear = oldDoc || datedDoc || termBad || (!extractCourses(text).length && /\b(?:\d+|one|two|three|four|five|few|couple\s+of|several)\s+(?:years?|semesters?|terms?)\s+ago\b|\blast\s+year\b/i.test(text)) ||
+      /\bnext\s+(?:year|fall|academic\s+year)\b/i.test(text) ||
+      new RegExp('\\b' + DOC + '\\b[^.?!;]{0,30}\\b(?:last\\s+year|(?:\\d+|a|one|two|three|four|five|several|few)\\s+years?\\s+(?:ago|back))\\b|\\b(?:last\\s+year|(?:\\d+|a|one|two|three|four|five|several|few)\\s+years?\\s+(?:ago|back))\\b[^.?!;]{0,30}\\b' + DOC + '\\b', 'i').test(text) || yearsFound.some((y) => y < 2026 || y > 2027) ||
+      /\b(?:back\s+then|(?:before|prior\s+to|until)\s+(?:they|it|the\s+(?:rules|requirements|policy)|that)\s+chang\w+|(?:used\s+to\s+(?:be|require|need)|have\s+since\s+changed|has\s+since\s+changed)|old(?:er)?\s+catalog|previous\s+catalog|prior\s+catalog|last\s+year'?s\s+(?:catalog|rules)|at\s+the\s+time\s+i|when\s+i\s+(?:started|first\s+took|enrolled))\b/i.test(text);
     let yearBad = false;
     if (year) {
       const y1 = year[1] || year[4] || year[5] || year[6];
@@ -368,7 +386,7 @@
     return { m, courses, sender, dest, bad, yearBad: yearBad || otherYear };
   }
 
-  let PFX = null; // course prefixes in the shipped data, set per ask() call
+  let KNOWN = null; // every course code in the shipped data, set per ask() call
   let PREFIXES = null;
   /** Every course prefix that appears in the shipped data: a code outside it ("XYZ 9999") cannot be a Florida college course. */
   function knownPrefixes(data) {
@@ -376,6 +394,15 @@
     PREFIXES = new Set();
     for (const pr of Object.values(data.pairs)) for (const r of pr.rows) for (const c of r.src) PREFIXES.add(c.slice(0, 3));
     return PREFIXES;
+  }
+  let CODES = null;
+  /** Every course code the shipped data knows (equivalency rows, targets, college catalogs). */
+  function knownCodes(data) {
+    if (CODES) return CODES;
+    CODES = new Set();
+    for (const pr of Object.values(data.pairs)) for (const r of pr.rows) { for (const c of r.src) CODES.add(c); for (const c of r.tgt) CODES.add(c); }
+    for (const c of Object.values(data.catalog || {})) for (const code of c.codes || []) CODES.add(code);
+    return CODES;
   }
   function lookupRows(pair, code) {
     const exact = pair.rows.filter((r) => r.src.includes(code));
@@ -425,6 +452,45 @@
     return { disposition: 'not_listed', targets: [], missing: [] };
   }
 
+  /**
+   * The requirements of a program that the question names by title ("Calculus II requirement", "Financial Accounting prerequisite",
+   * "Programming Concepts"). Roman and arabic numerals are the same ("Calculus I" = "calculus 1"); a bare stem ("the calculus
+   * prerequisite") names every requirement that shares it.
+   */
+  function namedRequirements(req, text) {
+    const num = (t) => t.toLowerCase().replace(/[\u2010-\u2015]/g, '-').replace(/\biii\b/g, '3').replace(/\bii\b/g, '2').replace(/\bi\b/g, '1');
+    const hay = ' ' + num(text).replace(/[^a-z0-9+\- ]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    const phrases = (label) => {
+      // "Physics 2 with lab (or Physics with Calculus 2 with lab)": the alternate title names the requirement too
+      const alts = [...label.matchAll(/\(\s*or\s+([^)]*)\)/gi)].map((m) => m[1]).filter((a) => !/\d{4}/.test(a));
+      return [...new Set([...one(label), ...alts.flatMap((a) => one(a))])];
+    };
+    const one = (label) => {
+      let t = num(label.replace(/\(.*?\)/g, ' '));
+      t = t.replace(/\b(?:with|\+)\s+lab\b|\blab\b|\+\s*lab/g, ' ').replace(/\bwith\s+calculus\b|\bcalculus-based\b/g, ' ')
+        .replace(/\b(?:principles\s+of|introduction\s+to|introductory|integrated\s+principles\s+of|survey\s+of|general|analytic(?:al)?\s+geometry\s+and|and\s+analytic(?:al)?\s+geometry|problem\s+solving\s+using)\b/g, ' ');
+      t = t.replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+      // the label as written (minus lab and brackets) also counts: "Physics with Calculus 1"
+      const full = num(label.replace(/\(.*?\)/g, ' ')).replace(/\b(?:with|\+)\s+lab\b|\blab\b|\+\s*lab/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+      return [...new Set([full, t].filter(Boolean))];
+    };
+    const named = [];
+    const stems = new Map();
+    for (const q of req.requirements) for (const ph of phrases(q.label)) {
+      for (const stem of [ph.replace(/\s*\d+$/, ''), ph.split(' for ')[0]]) if (stem && stem !== ph) stems.set(stem, [...(stems.get(stem) || []), q]);
+    }
+    const hits = [];
+    for (const q of req.requirements) for (const ph of phrases(q.label)) if (hay.includes(' ' + ph + ' ')) hits.push({ q, ph });
+    // a phrase inside a longer matched phrase is part of it ("calculus 1" inside "physics with calculus 1")
+    for (const h of hits) if (!hits.some((o) => o.q !== h.q && o.ph.length > h.ph.length && o.ph.includes(h.ph)) && !named.includes(h.q)) named.push(h.q);
+    // a bare stem names its requirements only when it is called a requirement ("the calculus prerequisite"), not when it is part of
+    // a program name ("UF biology BA") or a course title ("cell biology")
+    for (const [stem, qs] of stems) {
+      if (new RegExp(' ' + stem + ' (?:prereq\\w*|prerequisites?|requirements?|class(?:es)?|courses?|credits?|sequence)\\b').test(hay)) for (const q of qs) if (!named.includes(q)) named.push(q);
+    }
+    return named;
+  }
+
   /** The requirement whose option is exactly these courses ("CHM-SEQ", "ACG2021"): the thing a student actually needs to complete. */
   function requirementIdFor(reqs, dest, program, targets) {
     const req = reqs && program ? reqs[`${dest}__${program}`] : null;
@@ -459,7 +525,11 @@
   const NOT_COURSE = '(?!\\s+(?:class(?:es)?|courses?|sequence|credits?|equivalen\\w*|requirement\\b|prereq\\w*|\\d|i{1,2}\\b))';
   const UF_ACCOUNTING = new RegExp([
     '\\bbsac\\b',
-    '\\b(?:uf|gators?|university\\s+of\\s+florida|warrington)(?:[\'\u2019]s)?\\s+(?:school\\s+of\\s+)?account(?:ing|ancy)\\b' + NOT_COURSE,
+    // "UF accounting prerequisites" is the major's list, so prereq/requirement words do not rescue it
+    '\\b(?:uf|gators?|university\\s+of\\s+florida|warrington)(?:[\'\u2019]s)?\\s+(?:school\\s+of\\s+)?account(?:ing|ancy)\\b(?!\\s+(?:class(?:es)?|courses?|sequence|credits?|equivalen\\w*|\\d|i{1,2}\\b))',
+    '\\bmajor\\b[^.?!;]{0,25}?\\baccount(?:ing|ancy)\\b' + NOT_COURSE,
+    '\\bb\\.?\\s?s\\.?\\s+in\\s+account(?:ing|ancy)\\b',
+    '\\b(?:become|be|want\\s+to\\s+be|becoming)\\s+an?\\s+(?:accountant|cpa)\\b',
     '\\baccount(?:ing|ancy)\\s+(?:major|degree|program)\\b',
     '\\b(?:major(?:ing)?|degree)\\s+in\\s+account(?:ing|ancy)\\b',
     // "applying to UF for accounting", "studying accounting at UF", "into accounting", "the accounting track at UF", "accounting concentration"
@@ -493,7 +563,7 @@
   /** Answer a question against the shipped bundle. */
   function ask(data, text, opts = {}) {
     const seen = {};
-    PFX = knownPrefixes(data);
+    KNOWN = knownCodes(data);
     const r = route(data, text, opts, seen);
     if (seen.statuses) r.course_statuses = seen.statuses;
     // every typed course was failed, withdrawn or below a D: say that, not "not in the table"
@@ -635,11 +705,14 @@
         if (!exists) return abstain('unknown_course', { origin: p.sender, destination: p.dest, program: program || null, courses: uniq.map((x) => x.code) });
       }
     }
-    // a real equivalency that the named program never asks for ("does ENC 1101 satisfy the Programming Concepts prerequisite"):
-    // the course transfers, but the answer to "does it meet this program's requirement" is not yes
-    if (req && !postAsk && /\b(?:satisf\w*|fulfil\w*|meets?|meeting|prereq\w*|requirements?|required|counts?\s+(?:for|toward|towards|as))\b/i.test(text) && ['equivalent', 'credit_gap', 'in_progress', 'bundle_complete'].includes(d.disposition) && d.targets.length) {
-      const listed = new Set(req.requirements.flatMap((q) => [q.id, ...q.options.flatMap((o) => o.courses)]));
-      if (!d.targets.some((t) => listed.has(t))) return Object.assign(base, { disposition: 'not_a_prerequisite', targets: d.targets, missing: [], credit_delta: null, abstain_reason: null, row: d.row });
+    // a real equivalency that is not what the question asked it to be ("does ENC 1101 satisfy the Programming Concepts prerequisite",
+    // "does MAC 2311 satisfy Physics I"): the course transfers, but "does it meet this requirement" is not yes
+    if (req && !postAsk && ['equivalent', 'credit_gap', 'in_progress', 'bundle_complete'].includes(d.disposition) && d.targets.length) {
+      const named = namedRequirements(req, text);
+      const pool = named.length ? named : req.requirements;
+      const listed = new Set(pool.flatMap((q) => [q.id, ...q.options.flatMap((o) => o.courses)]));
+      const asksRequirement = /\b(?:satisf\w*|fulfil\w*|meets?|meeting|prereq\w*|requirements?|required|covers?|covered|check(?:s|ed)?\s+off|fills?|counts?\s+(?:for|toward|towards|as))\b/i.test(text);
+      if ((named.length || asksRequirement) && !d.targets.some((t) => listed.has(t))) return Object.assign(base, { disposition: 'not_a_prerequisite', targets: d.targets, missing: [], credit_delta: null, abstain_reason: null, row: d.row, named: named.map((q) => q.label) });
     }
     return Object.assign(base, { targets: d.targets, missing: d.missing, credit_delta: d.credit_delta == null ? null : d.credit_delta, disposition: d.disposition, abstain_reason: d.disposition === 'not_listed' ? 'unknown_course' : d.disposition === 'conflicting_records' ? 'conflicting_records' : null, row: d.row });
   }

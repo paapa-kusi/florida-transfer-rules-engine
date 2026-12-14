@@ -17,7 +17,7 @@ Blind-authored question sets, each frozen in git before its first run. First unt
 - Frozen 57-question study: done by the previous crew; summary and scores in `eval/frozen57/`, comparison in `eval/RESULTS.md` (different task, not a head-to-head).
 
 ## Open items
-1. Cross-family blind review of this branch (Gemini): review #1 hit the quota; review #2 (HEAD d109a1c) returned NO SIGN-OFF with four blockers (UI selectors snapping back, catalog-year gaps, UF accounting / requirement mismatch, grade/status gaps). All fixed with regression tests (see `eval/RESULTS.md`); a third blind review is required before any push.
+1. Cross-family blind review of this branch (Gemini): #1 hit the quota; #2 and #3 each returned NO SIGN-OFF with four blockers (UI selectors, catalog-year, major/requirement mismatch, grade/status phrasings). All fixed with regression tests (see `eval/RESULTS.md`); a fourth blind review is required before any push.
 2. Merge to `main` and Pages deploy: awaiting Paapa.
 
 ## Known limits

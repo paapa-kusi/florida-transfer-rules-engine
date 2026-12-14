@@ -83,6 +83,19 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   assert.equal(await page.inputValue('#program'), 'computer-science');
   await page.close();
 
+  // review 3: lower-case grades, and an abstaining question about a failed course repaints the audit (the 0-click page starts with ACG 2021 met)
+  page = await open();
+  assert.match(await page.innerText('#results'), /Met\s*ACG 2021/);
+  seen = await askAndRead('I failed ACG 2021 at FSCJ. Does it count for UF business?');
+  assert.doesNotMatch(seen.audit, /Met\s*ACG 2021/);
+  for (const q of ['I took MAC 2311 at Valencia and got a c. Does that satisfy Calculus I for USF computer science?',
+    'C+ in Valencia MAC 2311: does that satisfy Calculus I for USF computer science?',
+    'USF CS requires a B in MAC 2311, and I got a C at Valencia. Is Calculus I satisfied?']) {
+    seen = await askAndRead(q);
+    assert.doesNotMatch(seen.audit, /Met\s*MAC 2311/, q);
+  }
+  await page.close();
+
   // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable
   page = await open();
   await page.fill('#term', 'Fall 2025');

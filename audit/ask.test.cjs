@@ -200,3 +200,134 @@ test('a failed grade on one mention outweighs a bare mention of the same course;
 test('a requirement is not a grade: "need a B in" does not record a B', () => {
   assert.strictEqual(run('I need a B in MAC 2311 for USF CS. I took MAC 2311 at Valencia and have a B. Does it count?').disposition, 'equivalent');
 });
+
+// ---- Regression tests from blind review #3 (synthetic, written by the builder after the reviewer's failures; not a holdout) ----
+for (const q of [
+  "Under the UF catalog for next year, does FSCJ ACG 2021 count for UF business?",
+  "Using the UF bulletin from last year, does Broward ACG 2001 and ACG 2011 count for UF business?",
+  "Per the USF handbook from two years ago, does Valencia MAC 2311 satisfy USF computer science?",
+  "Does FSCJ ACG 2021 satisfy UF business for next year?",
+  "I am transferring next year; does Valencia MAC 2311 count for UF CISE computer science?",
+  "For AY 2027, does FSCJ ACG 2021 count for UF business?",
+  "In AY27, does Valencia MAC 2311 satisfy USF computer science?",
+  "Under FY25 rules, does Valencia MAC 2311 satisfy USF CS?",
+  "For FY 2028, does Miami Dade STA 2023 count for USF finance?",
+  "Under the UF catalog printed Mar 2022, does Valencia MAC 2311 satisfy Calculus I for UF CISE?",
+  "Using the UF degree map 2021, does FSCJ ACG 2021 satisfy financial accounting for UF business?",
+  "Under the UF catalog printed Mar 2022, does FSCJ ACG 2021 transfer to UF?",
+  "The Oct 2019 transfer guide: does Broward ECO 2013 count for USF finance?",
+  "According to the plan 2020 handbook, does Santa Fe BSC 2010 count for UF biology?",
+  "Does Valencia MAC 2311 count for UF CS, per the catalog we had two years back?",
+  "Does Valencia MAC 2311 count for UF CS under the catalog from 2 years ago?",
+  "What did last academic year's UF catalog say about Santa Fe BSC 2010?",
+  "Under the 2023 edition of the USF requirements, does Broward STA 2023 count for finance?",
+  "Does FSCJ ACG 2021 count for UF business if I enter Fall 2025?",
+  "Does FSCJ ACG 2021 count for UF business if I started in 2022?",
+  "Valencia MAC 2311 for USF CS, rules from before they changed?"
+]) {
+  test(`another catalog year, relative year, AY/FY or month-word code is declined (review 3): ${q}`, () => assert.strictEqual(run(q).abstain_reason, 'catalog_year'));
+}
+for (const q of [
+  "I am transferring from FSCJ to UF. My major is accounting, and I took ACG 2021.",
+  "I am applying to UF; my intended major is B.S. in Accounting. Does FSCJ ACG 2021 count?",
+  "I'm at Santa Fe and want to become an accountant at UF. Does ACG 2021 count?",
+  "Does FSCJ ACG 2021 satisfy the UF accounting prerequisites?",
+  "I'm at Valencia with ACG 2021C. Does that cover my UF accounting prereqs?",
+  "I am transferring from Valencia to UF. My major is mechanical engineering, and I took MAC 2311.",
+  "I go to Broward and want to transfer to USF. My intended major is nursing; does BSC 2010 count?",
+  "Does Valencia ACG 2021 count toward the Warrington accounting program?",
+  "Santa Fe ACG 2021 for pre-accounting at UF?",
+  "I'm going into UF's accounting department. FSCJ ACG 2021?"
+]) {
+  test(`unsupported major phrased as a goal is declined (review 3): ${q}`, () => assert.strictEqual(run(q).abstain_reason, 'unsupported_major'));
+}
+for (const q of [
+  "Does Valencia MAC 2311 satisfy the Physics I prerequisite for USF computer science?",
+  "Does Santa Fe MAC 2311 satisfy the Calculus II requirement for UF CISE computer science?",
+  "Does FSCJ ECO 2013 satisfy the Financial Accounting prerequisite for UF Warrington business?",
+  "Does FSCJ ECO 2013 satisfy the Microeconomics prerequisite for UF business?",
+  "Does Broward ACG 2021 satisfy the Managerial Accounting prerequisite for USF accounting?",
+  "Does Miami Dade STA 2023 satisfy the Calculus prerequisite for USF finance?",
+  "Does Valencia COP 2800 satisfy the Calculus I requirement for USF computer science?",
+  "Is USF computer science's Programming Concepts covered by Valencia ENC 1101?",
+  "Does ACG 2021 at FSCJ count as managerial accounting for USF finance?",
+  "Does Valencia MAC 2312 meet the Programming Concepts requirement for USF CS?"
+]) {
+  test(`a course that is not the named requirement is not a yes (review 3): ${q}`, () => assert.strictEqual(run(q).disposition, 'not_a_prerequisite'));
+}
+for (const [q, want] of [
+  [
+    "I took MAC 2311 at Valencia and got a c. Does that satisfy Calculus I for USF computer science?",
+    "below_min_grade"
+  ],
+  [
+    "At Santa Fe I earned a d in MAC 2311. Does that satisfy Calculus I for UF CISE?",
+    "abstain"
+  ],
+  [
+    "I got a c+ in PHY 2048C at Valencia. Does it satisfy Physics I for USF CS?",
+    "below_min_grade"
+  ],
+  [
+    "MAC 2311 at Santa Fe: d+. Does it satisfy UF CISE?",
+    "abstain"
+  ],
+  [
+    "At Broward I took ECO 2013 and got a c-. Does that count for USF finance?",
+    "abstain"
+  ],
+  [
+    "C+ in Valencia MAC 2311: does that satisfy Calculus I for USF computer science?",
+    "below_min_grade"
+  ],
+  [
+    "D in Santa Fe MAC 2311: does that satisfy Calculus I for UF CISE?",
+    "abstain"
+  ],
+  [
+    "C was my grade in MAC 2311 at Valencia. Does that satisfy Calculus I for USF CS?",
+    "below_min_grade"
+  ],
+  [
+    "My final grade in MAC 2311 at Valencia is C. Does it satisfy Calculus I for USF computer science?",
+    "below_min_grade"
+  ],
+  [
+    "USF CS requires a B in MAC 2311, and I got a C at Valencia. Is Calculus I satisfied?",
+    "below_min_grade"
+  ],
+  [
+    "I failed ACG 2021 at FSCJ. Does it count for UF business?",
+    "abstain"
+  ],
+  [
+    "I got an 85 in MAC 2311 at Valencia. Does it satisfy Calculus I for USF CS?",
+    "abstain"
+  ],
+  [
+    "I got 82% in MAC 2311 at Valencia. Does it satisfy Calculus I for USF CS?",
+    "abstain"
+  ],
+  [
+    "Earned a 3.0 in MAC 2311 at Valencia; does it satisfy Calculus I for USF CS?",
+    "abstain"
+  ]
+]) {
+  test(`grade or status below the minimum is never a yes (review 3): ${q}`, () => assert.strictEqual(run(q).disposition, want));
+}
+for (const q of [
+  "I took MAC 2311 at Valencia last year. Does it count for UF CISE?",
+  "Does Valencia MAC 2311 count for USF CS under AY 2026-27?",
+  "I took ACG 2021 at FSCJ two years ago. Does it count for UF business?",
+  "Does FSCJ ACG 2021 satisfy Introduction to Financial Accounting for UF Warrington?",
+  "Does Valencia MAC 2311 satisfy the Calculus I requirement for USF computer science?",
+  "Does Valencia COP 2800 satisfy the Programming Concepts requirement for USF CS?",
+  "Does FSCJ ECO 2023 satisfy the Microeconomics prerequisite for UF business?",
+  "Does Santa Fe PHY 2048 satisfy Physics with Calculus 1 for UF CISE?",
+  "USF CS needs a B in MAC 2311; I got a b at Valencia. Does it count?",
+  "got a b in MAC 2311 at Valencia. Does it satisfy Calculus I for USF CS?",
+  "Does FSCJ ACG 2021 count as financial accounting for USF finance?",
+  "Does Valencia COP 2800 meet the Programming Concepts requirement for USF CS?"
+]) {
+  test(`controls still answer (review 3): ${q}`, () => assert.ok(!['abstain', 'not_a_prerequisite', 'below_min_grade'].includes(run(q).disposition)));
+}

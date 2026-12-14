@@ -133,3 +133,14 @@ The reviewer ran the unified branch end to end and found what the question sets 
 4. **Grades and status**: a grade after "done/finished with", a grade far from the code ("a C in my MAC 2311 class", "... last fall semester and got a D"), one grade covering two codes, lower-case "(d)/(f)", S/P pass-fail, "MAC 2311: D+", incomplete/audited/withdrawn, and a course named twice (D in the story, bare in the question) were each answered or painted as met. Now parsed or declined; pass/fail against a letter minimum abstains.
 
 Fixed with regression tests (`audit/ask.test.cjs`, 86 tests with the engine tests; `audit/browser.test.cjs`). These are synthetic tests written after the failures, not a holdout. All eight question sets score exactly as before the fixes (no regressions), which says only that the fixes did not break known cases. A third blind review follows.
+
+## Cross-family review #3 (Gemini, 2026-12-14, HEAD d4f7510): NO SIGN-OFF, four blockers, all reproduced and fixed
+
+Review 2's fixes held (dropdowns, the first set of year traps, grades next to the code). The reviewer then wrote new phrasings and found the same four families still leaking, one level out:
+1. **Catalog year**: "for next year", "from last year / two years ago" (a course was named, which switched the relative-year check off), "AY 2027" / "AY27" (does not say which fall), fiscal years ("FY25"), and "Mar 2022" / "degree map 2021" read as course codes. Now declined; a number inside a code only counts as a course number if that exact code exists in the shipped data.
+2. **Major**: "my major is accounting", "B.S. in Accounting", "become an accountant", "UF accounting prerequisites", and unsupported majors stated as "my major is mechanical engineering / nursing" were answered. Now declined.
+3. **Wrong requirement**: the earlier check asked only whether the course was on the program's list anywhere, so MAC 2311 "for the Physics I prerequisite" or ECO 2013 "for Financial Accounting" still got "equivalent". The router now finds the requirement the question names (titles, Roman/Arabic numerals, alternate titles) and answers `not_a_prerequisite` when the course is not one of that requirement's options.
+4. **Grades**: lower-case grades without brackets ("got a c", "earned a d", ": d+"), grade-first clauses ("C+ in Valencia MAC 2311", "C was my grade"), "is C", a requirement read as the grade ("requires a B in X, and I got a C"), and non-letter marks (85, 82%, 3.0). A question that abstains about a failed course now also repaints the on-screen audit (it used to leave the earlier "Met" card standing). Also fixed: the "Next: finish  to complete" line dropped the missing lab code.
+
+Regression tests added to `audit/ask.test.cjs` (153 tests with the engine tests) and `audit/browser.test.cjs`; synthetic, not a holdout. All eight question sets score exactly as before. Each review has found a new layer of phrasings; no claim is made that the list is closed.
+

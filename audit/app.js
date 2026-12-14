@@ -241,7 +241,7 @@
     unsupported_major: 'That major has no verified requirement list here. Supported majors are listed in the Major menu.',
     admission_decision: 'Admission, scholarships and deadlines are decided by the university; this tool only checks course transfer.',
     unknown_course: 'That course is not in the published table, so I cannot say how it transfers. Ask advising.',
-    pass_fail_grade: 'A pass/fail or satisfactory mark does not show the letter grade this program\u2019s minimum asks for. Ask the university whether it accepts it.',
+    pass_fail_grade: 'A pass/fail, satisfactory, percentage or grade-point mark does not show the letter grade this program\u2019s minimum asks for. Ask the university whether it accepts it.',
     not_a_transfer_question: 'I can only answer Florida college-to-university course transfer questions.',
   };
   const SAY = {
@@ -250,7 +250,7 @@
     no_equivalent: (r) => `${r.courses.map(pretty).join(' + ')} is published as having no equivalent.`,
     bundle_partial: (r) => `This is a bundle. You still need ${r.missing.map(pretty).join(' + ')}.`,
     bundle_complete: (r) => `Your courses together count as ${r.targets.map(pretty).join(' + ')}.`,
-    not_a_prerequisite: (r) => `${r.courses.map(pretty).join(' + ')} transfers as ${r.targets.map(pretty).join(' + ')}, but that is not a prerequisite this program lists, so it does not meet a requirement here.`,
+    not_a_prerequisite: (r) => `${r.courses.map(pretty).join(' + ')} transfers as ${r.targets.map(pretty).join(' + ')}, but that is not ${r.named && r.named.length ? 'what the ' + r.named.join(' / ') + ' requirement asks for' : 'a prerequisite this program lists'}, so it does not meet it.`,
     credit_gap: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')}, with a ${r.credit_delta}-credit-hour shortfall.`,
     in_progress: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')} once you complete it.`,
     program_status: () => 'Your audit for this plan is shown above.',
@@ -262,13 +262,15 @@
     const line = $('ask-answer');
     if (r.disposition === 'abstain') {
       line.textContent = r.note === 'not_completed' ? 'A failed, withdrawn or D-grade course is not counted as completed here, so there is nothing to match. Ask advising about retaking it.' : REASON[r.abstain_reason] || 'I cannot answer that from published data.';
+      // the question named courses with a status: repaint the audit with them, so a failed course never stays shown as met
+      if (r.origin && r.destination && (r.course_statuses || []).length) await applyAsk(r, text);
       return;
     }
     await applyAsk(r, text);
     line.textContent = (SAY[r.disposition] || (() => ''))(r) + (r.note === 'other_not_completed' ? ` Not counted: ${r.not_counted.map(pretty).join(', ')} (failed, withdrawn, incomplete or D-grade), so this answer says nothing about it.` : '');
   }
   async function applyAsk(r) {
-    const prog = r.program || Object.values(M.programs).find((p) => p.destination === r.destination).program;
+    const prog = r.program || (state.destination === r.destination && state.program) || Object.values(M.programs).find((p) => p.destination === r.destination).program;
     const pair = `${r.origin}__${r.destination}`;
     if (!M.pairs[pair]) return;
     // carry status and grade into the audit, so a failed or in-progress course is never shown as completed

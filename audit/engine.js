@@ -87,7 +87,8 @@
       id: req.id, label: req.label, state, min_grade: req.min_grade || null, url: req.url || null, notes: req.notes || null,
       destination_courses: best.parts.map((p) => p.code), parts,
       via: first && first.state !== 'none' ? first.row : null,
-      missing: first ? first.missing : [],
+      // every part still short (a lecture done but its lab missing), not only the first part touched
+      missing: [...new Set(parts.filter((p) => p.state !== 'met' && p.state !== 'in_progress').flatMap((p) => p.missing).concat(first ? first.missing : []))],
       candidates: rows,
       credit: complete && state === 'met' ? creditNote(rows, req.credits, pair.courses) : null,
       bundle: first && first.row && first.row.src.length > 1 ? { size: first.row.src.length, done: first.row.src.length - first.missing.length } : null,
