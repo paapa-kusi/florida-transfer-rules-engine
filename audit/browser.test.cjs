@@ -72,6 +72,15 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   seen = await askAndRead('I got a C in MAC 2311 at Valencia. Does that satisfy the Calculus I requirement for USF Computer Science?');
   assert.match(seen.line, /below the minimum B/);
   assert.doesNotMatch(seen.audit, /Met\s*MAC 2311/);
+  // review 2: lower-case grades, a D on both codes, and a C+/C in a bundle must not be painted as met
+  seen = await askAndRead('At FSCJ I took ACG 2021 (d) and ECO 2013 (f). Do those count as met for UF business?');
+  assert.doesNotMatch(seen.audit, /Met\s*(ACG 2021|ECO 2013)/);
+  seen = await askAndRead('I took BSC 2010 and BSC 2010L at Santa Fe and got a D. Does that count for UF biology?');
+  assert.doesNotMatch(seen.audit, /Met\s*BSC 2010/);
+  seen = await askAndRead('Broward: PHY 2048 and PHY 2048L finished with a C+. Is Physics I met for USF computer science?');
+  assert.doesNotMatch(seen.audit, /Met\s*PHY 2048/);
+  assert.equal(await page.inputValue('#destination'), 'usf');
+  assert.equal(await page.inputValue('#program'), 'computer-science');
   await page.close();
 
   // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable
@@ -96,10 +105,14 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
     const dests = await page.locator('#destination option').evaluateAll((os) => os.map((x) => x.value));
     for (const d of dests) {
       await page.selectOption('#destination', d);
+      assert.equal(await page.inputValue('#destination'), d, `${o}: destination ${d} sticks`);
       const progs = await page.locator('#program option').evaluateAll((os) => os.map((x) => x.value));
       for (const m of progs) {
         await page.selectOption('#program', m);
+        assert.equal(await page.inputValue('#program'), m, `${o}/${d}: major ${m} sticks`);
+        assert.equal(await page.inputValue('#destination'), d, `${o}/${d}/${m}: destination unchanged by major`);
         await page.waitForSelector('#results .req');
+        await page.waitForFunction(([oo, dd, mm]) => { const t = document.getElementById('audit-context').textContent; return t.includes(document.querySelector('#origin option[value="' + oo + '"]').textContent) && t.includes(document.querySelector('#program option[value="' + mm + '"]').textContent); }, [o, d, m]);
         assert.ok((await page.locator('#results .req').count()) > 0, `${o}/${d}/${m} has requirements`);
         assert.ok((await page.locator('#results a[href^="https://"]').count()) > 0, `${o}/${d}/${m} cites sources`);
         combos += 1;

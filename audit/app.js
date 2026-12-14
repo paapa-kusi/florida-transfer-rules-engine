@@ -135,7 +135,9 @@
   function bundleBlock(r) {
     if (!r.bundle) return null;
     const need = r.missing.length ? ` Still need ${codes(r.missing)}.` : '';
-    return el('p', { class: 'bundle', text: `Bundle: ${codes(r.via.src)} count together. ${r.bundle.done} of ${r.bundle.size} complete.${need}` });
+    const bRow = r.via || (r.parts.find((p) => p.row) || {}).row;
+    if (!bRow) return null;
+    return el('p', { class: 'bundle', text: `Bundle: ${codes(bRow.src)} count together. ${r.bundle.done} of ${r.bundle.size} complete.${need}` });
   }
   function partsBlock(r) {
     if (r.parts.length < 2) return null;
@@ -221,7 +223,7 @@
     if (term && !termSupported(term)) {
       $('results').replaceChildren(el('p', { class: 'next', text: REASON.catalog_year }));
     } else renderResults(E.audit(pair, req, { courses: state.courses }), req);
-    $('foot').textContent = `${M.counts.rows.toLocaleString()} published equivalency records ingested across ${Object.keys(M.pairs).length} college→university routes (${M.counts.course} direct course matches, ${M.counts.elective} elective-credit, ${M.counts.no_equivalent} explicit no-equivalent, ${M.counts.tracking} UF tracking-course matches). Data built ${M.built_on}.`;
+    $('foot').textContent = `${M.counts.rows.toLocaleString()} published equivalency records ingested across ${Object.keys(M.pairs).length} college→university routes (${M.counts.course} direct course matches, ${M.counts.elective} elective-credit, ${M.counts.no_equivalent} explicit no-equivalent, ${M.counts.tracking} UF tracking-course matches, ${M.counts.rule || 0} statewide-numbering rule rows). Data built ${M.built_on}.`;
   }
 
   const termSupported = (t) => /^\s*(?:(?:fall|autumn)\s*2026|(?:spring|summer)\s*2027|2026\s*[-\u2013\/]\s*(?:20)?27)\s*$/i.test(t);
@@ -239,6 +241,7 @@
     unsupported_major: 'That major has no verified requirement list here. Supported majors are listed in the Major menu.',
     admission_decision: 'Admission, scholarships and deadlines are decided by the university; this tool only checks course transfer.',
     unknown_course: 'That course is not in the published table, so I cannot say how it transfers. Ask advising.',
+    pass_fail_grade: 'A pass/fail or satisfactory mark does not show the letter grade this program\u2019s minimum asks for. Ask the university whether it accepts it.',
     not_a_transfer_question: 'I can only answer Florida college-to-university course transfer questions.',
   };
   const SAY = {
@@ -247,6 +250,7 @@
     no_equivalent: (r) => `${r.courses.map(pretty).join(' + ')} is published as having no equivalent.`,
     bundle_partial: (r) => `This is a bundle. You still need ${r.missing.map(pretty).join(' + ')}.`,
     bundle_complete: (r) => `Your courses together count as ${r.targets.map(pretty).join(' + ')}.`,
+    not_a_prerequisite: (r) => `${r.courses.map(pretty).join(' + ')} transfers as ${r.targets.map(pretty).join(' + ')}, but that is not a prerequisite this program lists, so it does not meet a requirement here.`,
     credit_gap: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')}, with a ${r.credit_delta}-credit-hour shortfall.`,
     in_progress: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')} once you complete it.`,
     program_status: () => 'Your audit for this plan is shown above.',
@@ -261,7 +265,7 @@
       return;
     }
     await applyAsk(r, text);
-    line.textContent = (SAY[r.disposition] || (() => ''))(r);
+    line.textContent = (SAY[r.disposition] || (() => ''))(r) + (r.note === 'other_not_completed' ? ` Not counted: ${r.not_counted.map(pretty).join(', ')} (failed, withdrawn, incomplete or D-grade), so this answer says nothing about it.` : '');
   }
   async function applyAsk(r) {
     const prog = r.program || Object.values(M.programs).find((p) => p.destination === r.destination).program;
@@ -294,7 +298,14 @@
     }));
     $('term').addEventListener('input', () => refresh());
     for (const id of ['origin', 'destination', 'program']) {
-      $(id).addEventListener('change', () => { state.origin = $('origin').value; if (id !== 'program') state.courses = []; if (id === 'origin') state.destination = null; if (id !== 'program') state.program = null; syncSelectors(); refresh(); });
+      $(id).addEventListener('change', () => {
+        // read the control the student just changed into state first; syncSelectors() rebuilds the others from state
+        state.origin = $('origin').value;
+        if (id !== 'origin') state.destination = $('destination').value;
+        if (id === 'program') state.program = $('program').value;
+        else { state.courses = []; state.program = null; }
+        syncSelectors(); refresh();
+      });
     }
     const input = $('course-input');
     input.addEventListener('input', () => renderSuggest(suggest(input.value)));

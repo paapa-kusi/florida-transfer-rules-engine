@@ -133,7 +133,7 @@
   }
 
   const DONE_CUE = /\b(did|finished|completed|passed|took|taken|done|earned|got an? [a-c]|i've got|have)\b/gi;
-  const PEND_CUE = /\b(not\s+(?:done|finished|complete[d]?)\s+(?:yet\s+)?(?:with\s+)?|midway(?:\s+through)?|halfway(?:\s+through)?|in\s+the\s+middle\s+of|working\s+on|still\s+taking|IP|finishing|i['’]?m\s+in|now|doing|mid[\s-]*(semester|term)|finals?\b|currently|in progress|in-progress|enrolled|taking|am taking|this (?:semester|term|fall|spring|summer)|right now|(?<!not\s)(?<!n't\s)(?<!never\s)registered|plan to finish|will finish|haven't finished)\b/gi;
+  const PEND_CUE = /\b(not\s+(?:done|finished|complete[d]?)\s+(?:yet\s+)?(?:with\s+)?|midway(?:\s+through)?|halfway(?:\s+through)?|in\s+the\s+middle\s+of|working\s+on|still\s+taking|IP|finishing|i['’]?m\s+in|now|doing|mid[\s-]*(semester|term)|finals?\b(?!\s+(?:grade|mark|score|result))|currently|in progress|in-progress|enrolled|taking|am taking|this (?:semester|term|fall|spring|summer)|right now|(?<!not\s)(?<!n't\s)(?<!never\s)registered|plan to finish|will finish|haven't finished)\b/gi;
 
   /** Status of each course = the nearest cue before it in the same sentence (or just after it if none before). */
   function inferStatuses(text, courses) {
@@ -145,16 +145,18 @@
       while ((m = r.exec(text))) cues.push({ at: m.index, end: r.lastIndex, status });
     }
     cues.sort((a, b) => a.at - b.at);
-    return courses.map((c) => {
+    const out = courses.map((c) => {
       const sentStart = Math.max(text.lastIndexOf('.', c.index), text.lastIndexOf('?', c.index), text.lastIndexOf('!', c.index), text.lastIndexOf(';', c.index), text.lastIndexOf('\n', c.index)) + 1;
       // transcript grades right after the code ("ACG 2011 W", "MAC 2311 = F", "STA 2023: C-", "(IP)"); upper-case so "a" the article never counts
       let gradeM = /^\s*(?:[:=\-\u2013\u2014(\[]|grade\s+(?:of\s+)?|got\s+an?\s+)?\s*([ABCD][+-]?|F|WF|WP|W|IP|S|U)(?![A-Za-z0-9#+&\/])(?!-?[a-z])(?!\s*&)/.exec(text.slice(c.end, c.end + 18));
+      if (!gradeM) { const lb = /^\s*[(\[]\s*([abcdfwsu][+-]?|wf|wp|ip)\s*[)\]]/i.exec(text.slice(c.end, c.end + 10)); if (lb) gradeM = [lb[0], lb[1].toUpperCase()]; }
       // a grade in brackets must be closed right after it: "(B)" is a grade, "(C programming)" is not
       if (gradeM && /[(\[]/.test(gradeM[0].replace(gradeM[1], '')) && !/^\s*[)\]]/.test(text.slice(c.end + gradeM[0].length, c.end + gradeM[0].length + 3))) gradeM = null;
       const nextIdx = courses.reduce((m, o) => (o.index >= c.end && o.index < m ? o.index : m), Math.min(text.length, c.end + 60));
       const seg = text.slice(c.end, nextIdx); // this course's own stretch of text, up to the next course
+      if (/\(\s*(?:withdrawn|dropped|failed|audited|incomplete|no\s+credit)\s*\)|[:(]\s*incomplete\b|\bgrade\s+(?:of\s+)?incomplete\b/i.test(seg.split(/[?!]|\.(?:\s|$)/)[0])) return { code: c.code, status: 'not_taken' };
       if (/^\s*[(,]?\s*(?:withdr[ae]w\w*|dropped|failed|flunked)\b/i.test(seg)) return { code: c.code, status: /\bretak\w*\s+(?:it\s+)?(?:now|this|currently|right\s+now)/i.test(seg) ? 'in_progress' : 'not_taken' };
-      if (/\b(?:done|finished|got|earned)\s+(?:w\/|with)\s+(?:an?\s+)?[ABC][+-]?\b/i.test(seg)) return { code: c.code, status: 'completed' };
+      { const dw = /\b(?:done|finished|got|earned)\s+(?:w\/|with)\s+(?:an?\s+)?([ABC][+-]?)(?![A-Za-z0-9])/i.exec(seg); if (dw) return { code: c.code, status: 'completed', grade: dw[1].toUpperCase() }; }
       // a grade stated before the course: "a D in the BSC 2010L lab", "got a B in BSC 2010"
       if (!gradeM) {
         const pre = /(?:^|[\s(])([ABCDF][+-]?)\s+(?:in|for|on)\s+(?:the\s+)?$/.exec(text.slice(Math.max(sentStart, c.index - 14), c.index));
@@ -178,7 +180,7 @@
         return { code: c.code, status: 'completed', grade: g };
       }
       // "withdrew from PHY 2053C", "dropped MAC 2313", "failed STA 2023"
-      if (/\b(?:withdr[ae]w\w*|dropped|failed|flunked|w\/d)\b[^.;,\n\d]{0,24}$/i.test(text.slice(Math.max(sentStart, c.index - 40), c.index))) {
+      if (/\b(?:withdr[ae]w\w*|dropped|failed|flunked|w\/d|audited)\b[^.;,\n\d]{0,24}$/i.test(text.slice(Math.max(sentStart, c.index - 40), c.index))) {
         return { code: c.code, status: /\bretak\w*\s+(?:it\s+)?(?:now|this|currently|right\s+now)/i.test(seg) ? 'in_progress' : 'not_taken' };
       }
       // "ACG 2071 (W)" / "ECO 2023 = W" handled above; "retaking now" without a grade
@@ -209,6 +211,81 @@
         }
       }
       return { code: c.code, status: hit && hit.status === 'in_progress' ? 'in_progress' : 'completed' };
+    });
+    return assignGrades(text, courses, out);
+  }
+
+  /**
+   * Grades stated anywhere in the sentence, not just next to the code: "a C in my MAC 2311 class", "... at FSCJ last fall and got a D",
+   * "BSC 2010 and BSC 2010L ... got a D", "(d)", pass/fail. A grade that is only a requirement or a wish ("need a B in", "if I get a C in")
+   * is not a result. Where one course carries several grades the last one stands (a retake).
+   */
+  const FAILING = /^(?:W|WF|WP|F|U|I|D[+-]?|C-)$/;
+  const HYPO = /\b(?:need\w*|requir\w*|minimum|min\.?|at\s+least|must|should|want\w*|if|would|will|aim\w*|goal|hope|hoping|expect\w*|predict\w*|project\w*|might|could|ask(?:ing)?\s+for|looking\s+for|so\s+i\s+can\s+get)\b[^.?!;]{0,22}$/i;
+  function assignGrades(text, courses, out) {
+    const tokens = [];
+    const add = (at, end, grade, paren, near) => { if (!HYPO.test(text.slice(Math.max(0, at - 40), at))) tokens.push({ at, end, grade, paren, near }); };
+    for (const m of text.matchAll(/\b(?:an?|grade(?:\s+(?:of|was|is))?|was|got|earned|received|with|made|w\/|both|all|each)\s+(?:an?\s+)?(WF|WP|[ABCDFWSUP][+-]?)(?![A-Za-z0-9#+&\/'\u2019])(?!-[a-z])(?!\s*&)/g)) add(m.index, m.index + m[0].length, m[1]);
+    // "MAC 2311 at Santa Fe: D+." / "MAC 2311 = F": a colon or equals sign then the grade, ending the thought
+    for (const m of text.matchAll(/[:=]\s*(WF|WP|[ABCDFWSUPI][+-]?)(?=\s*(?:[.?!;,)]|$|\s+(?:and|but|then|does|do|is|will|can|for|did)\b))/g)) add(m.index, m.index + m[0].length, m[1], false, true);
+    for (const m of text.matchAll(/\(\s*([A-Za-z][+-]?|wf|wp)\s*\)/g)) {
+      const g = m[1].toUpperCase();
+      if (!/^(?:WF|WP|[ABCDFWSUPI][+-]?)$/.test(g)) continue;
+      // a lowercase letter in parentheses is a grade only when it follows a course code ("ACG 2021 (d)"), not a list label
+      if (m[1] === m[1].toLowerCase() && !courses.some((c) => c.end <= m.index && m.index - c.end <= 2)) continue;
+      add(m.index, m.index + m[0].length, g, true);
+    }
+    for (const m of text.matchAll(/\b(?:pass\s*[\/-]\s*fail|P\/F|S\/U|satisfactory|credit\s*\/\s*no\s+credit|pass\/no\s*pass)\b/gi)) add(m.index, m.index + m[0].length, 'P');
+    tokens.sort((a, b) => a.at - b.at);
+    const best = new Map(); // course index -> {grade, at}
+    const bounds = (i) => { // sentence around position i
+      let a = i, b = i;
+      while (a > 0 && !/[.?!;\n]/.test(text[a - 1])) a -= 1;
+      while (b < text.length && !/[.?!;\n]/.test(text[b])) b += 1;
+      return [a, b];
+    };
+    let prev = -1;
+    for (const t of tokens) {
+      const [sa, sb] = bounds(t.at);
+      if (prev < sa) prev = sa;
+      const targets = [];
+      const fwd = new RegExp('^\\s+(?:in|for|on' + (t.paren ? '|from|of' : '') + ')\\s+').exec(text.slice(t.end, sb));
+      if (fwd) {
+        const head = courses.findIndex((c) => c.index >= t.end + fwd[0].length - 1 && c.index < sb && !/[,;]/.test(text.slice(t.end + fwd[0].length, c.index)) && c.index - t.end <= 48
+          && !courses.some((o) => o.index >= t.end && o.index < c.index));
+        if (head >= 0) {
+          targets.push(head);
+          // "a D in BSC 2010 and BSC 2010L"
+          for (let j = head + 1; j < courses.length; j += 1) {
+            if (/^\s*(?:,\s*)?(?:and|&|\+|\/|,)\s*$/.test(text.slice(courses[j - 1].end, courses[j].index)) && courses[j].index < sb) targets.push(j); else break;
+          }
+        }
+      }
+      if (!targets.length && t.paren) {
+        // "(W)" belongs to the code it follows, not to every course earlier in the sentence
+        const i = courses.findIndex((c) => c.end <= t.at && t.at - c.end <= 2);
+        if (i >= 0) targets.push(i);
+      } else if (!targets.length && t.near) {
+        // "BSC 2010 done but BSC 2010L = W": the grade after a colon or equals sign belongs to the nearest code (and codes joined to it by "and")
+        let i = -1;
+        courses.forEach((c, k) => { if (c.end <= t.at && c.index >= sa) i = k; });
+        while (i >= 0) {
+          targets.push(i);
+          if (i > 0 && courses[i - 1].index >= sa && /^\s*(?:,\s*)?(?:and|&|\+|\/|,)\s*$/.test(text.slice(courses[i - 1].end, courses[i].index))) i -= 1; else break;
+        }
+      } else if (!targets.length) {
+        courses.forEach((c, i) => { if (c.end <= t.at && c.index >= prev && c.index >= sa) targets.push(i); });
+      }
+      for (const i of targets) { const o = best.get(i); if (!o || t.at >= o.at) best.set(i, { grade: t.grade, at: t.at }); }
+      prev = t.end;
+    }
+    return out.map((r, i) => {
+      const b = best.get(i);
+      if (!b || r.grade) return r;
+      if (r.status === 'in_progress') return r;
+      if (FAILING.test(b.grade)) return { code: r.code, status: 'not_taken', grade: b.grade };
+      if (r.status === 'not_taken') return r;
+      return { code: r.code, status: 'completed', grade: b.grade };
     });
   }
 
@@ -256,8 +333,9 @@
     for (const y of text.matchAll(/\bbetween\s+(19\d\d|20\d\d)\s+and\s+(19\d\d|20\d\d)\b/gi)) yearsFound.push(Number(y[1]), Number(y[2]));
     // a term belongs to the catalog that starts in the fall: fall 2026 / spring 2027 / summer 2027 = 2026-27; anything else is another catalog
     let termBad = false;
-    for (const t of text.matchAll(/\b(fall|autumn|spring|summer|winter)\s+(?:term\s+|semester\s+|of\s+)?(?:'|\u2019)?(20\d\d)\b/gi)) {
-      const start = /^(fall|autumn)$/i.test(t[1]) ? Number(t[2]) : Number(t[2]) - 1;
+    for (const t of text.matchAll(/\b(fall|autumn|spring|summer|winter)\s+(?:term\s+|semester\s+|of\s+)?(?:(?:'|\u2019)(\d\d)|(20\d\d)|(\d\d))\b(?!\s*(?:credits?|hours?|students?|classes|courses|weeks|%))/gi)) {
+      const yr = t[3] ? Number(t[3]) : 2000 + Number(t[2] || t[4]);
+      const start = /^(fall|autumn)$/i.test(t[1]) ? yr : yr - 1;
       if (start !== 2026) termBad = true;
     }
     for (const y of text.matchAll(/\bAY\s?(20\d\d|\d\d)\b/gi)) yearsFound.push(y[1].length === 2 ? 2000 + Number(y[1]) : Number(y[1]));
@@ -265,7 +343,8 @@
     // qualified as older or newer, or sits next to another year, is a different edition the data does not hold.
     const DOC = '(?:catalog(?:ue)?|bulletin|handbook|version|edition|guide|degree\\s+(?:sheet|map|audit|plan)|curriculum|rules|requirements|sheet)';
     const oldDoc = new RegExp('\\b(?:old(?:er)?|previous|prior|earlier|former|outdated|archived|original|last\\s+year[\'\u2019]?s|next\\s+year[\'\u2019]?s|upcoming|future)\\s+(?:(?:uf|usf|college|student|academic)\\s+){0,2}' + DOC + '\\b', 'i').test(text);
-    const spans = extractCourses(text).map((c) => [c.index, c.end]);
+    // a number inside a code is a course number only if its prefix is a real course prefix ("Use 2021" is not ACG 2021)
+    const spans = extractCourses(text).filter((c) => !PFX || PFX.has(c.code.slice(0, 3))).map((c) => [c.index, c.end]);
     const docRe = new RegExp('\\b' + DOC + '\\b|\\b(?:dated|printed|published)\\b', 'i');
     let datedDoc = false;
     for (const y of text.matchAll(/(?<![$\d])\b(19[5-9]\d|20[0-4]\d)\b(?![\s-]*level)/g)) {
@@ -274,7 +353,8 @@
       const near = text.slice(Math.max(0, y.index - 40), y.index + 44).split(/[.?!;](?:\s|$)/);
       if (!near.some((part) => part.includes(y[1]) && docRe.test(part))) continue;
       // 2027 is spring/summer of the shipped year, but "the 2027 catalog" is the next edition
-      const nextEdition = n === 2027 && !/2026\s*[-\u2013\/]\s*(?:20)?27/.test(text) && new RegExp('2027\\s+(?:(?:uf|usf)\\s+)?' + DOC, 'i').test(text);
+      const nextEdition = n === 2027 && !/2026\s*[-\u2013\/]\s*(?:20)?27/.test(text)
+        && new RegExp('(?<!(?:spring|summer)\\s)\\b2027\\s+(?:\\w+\\s+){0,3}' + DOC + '|\\b' + DOC + '\\s+(?:\\w+\\s+){0,2}?(?<!(?:spring|summer)\\s)2027\\b', 'i').test(text);
       if (n < 2026 || n > 2027 || nextEdition) datedDoc = true;
     }
     const otherYear = oldDoc || datedDoc || termBad || (!extractCourses(text).length && /\b(?:\d+|one|two|three|four|five|few|couple\s+of|several)\s+(?:years?|semesters?|terms?)\s+ago\b|\blast\s+year\b|\bnext\s+year\b/i.test(text)) || yearsFound.some((y) => y < 2026 || y > 2027) ||
@@ -288,6 +368,7 @@
     return { m, courses, sender, dest, bad, yearBad: yearBad || otherYear };
   }
 
+  let PFX = null; // course prefixes in the shipped data, set per ask() call
   let PREFIXES = null;
   /** Every course prefix that appears in the shipped data: a code outside it ("XYZ 9999") cannot be a Florida college course. */
   function knownPrefixes(data) {
@@ -375,12 +456,17 @@
   }
 
   // "UF accounting" as a major, not an accounting course ("financial accounting", "accounting 1", "accounting class")
-  const NOT_COURSE = '(?!\\s+(?:class(?:es)?|courses?|sequence|credits?|equivalen\\w*|requirement\\b|prereq(?:uisite)?\\b|\\d|i{1,2}\\b))';
+  const NOT_COURSE = '(?!\\s+(?:class(?:es)?|courses?|sequence|credits?|equivalen\\w*|requirement\\b|prereq\\w*|\\d|i{1,2}\\b))';
   const UF_ACCOUNTING = new RegExp([
     '\\bbsac\\b',
     '\\b(?:uf|gators?|university\\s+of\\s+florida|warrington)(?:[\'\u2019]s)?\\s+(?:school\\s+of\\s+)?account(?:ing|ancy)\\b' + NOT_COURSE,
     '\\baccount(?:ing|ancy)\\s+(?:major|degree|program)\\b',
     '\\b(?:major(?:ing)?|degree)\\s+in\\s+account(?:ing|ancy)\\b',
+    // "applying to UF for accounting", "studying accounting at UF", "into accounting", "the accounting track at UF", "accounting concentration"
+    '(?<!financial |managerial |cost |principles of |intro |introduction to |tax |auditing and |basic )\\baccount(?:ing|ancy)\\s+(?:track|concentration|specialization|pathway|school|department|student)\\b',
+    '\\b(?:uf|ufl|gators?|university\\s+of\\s+florida|warrington)\\b[^.?!;]{0,40}?\\b(?:for|into|in|toward|towards|pursu\\w+|study\\w*|major\\w*)\\s+(?:the\\s+)?account(?:ing|ancy)\\b' + NOT_COURSE,
+    '\\b(?:for|into|toward|towards|pursu\\w+|study\\w*|studying|major\\w*)\\s+(?:the\\s+)?account(?:ing|ancy)\\b' + NOT_COURSE + '[^.?!;]{0,30}?\\b(?:at|in|for|with|to)\\s+(?:the\\s+)?(?:uf|ufl|gators?|university\\s+of\\s+florida|warrington)\\b',
+    '(?<!financial |managerial |cost |principles of |intro |introduction to |tax |auditing and |basic |[IVX]\\s)\\baccount(?:ing|ancy)\\s+(?:at|for|in)\\s+(?:the\\s+)?(?:uf|ufl|gators?|university\\s+of\\s+florida|warrington)\\b',
   ].join('|'), 'i');
 
   /** A stated grade below the program's minimum is never a "yes", whichever path produced the answer. */
@@ -394,8 +480,11 @@
     if (!pair || !req) return r;
     for (const c of r.course_statuses || []) {
       if (!c.grade || c.status !== 'completed') continue;
+      const letter = /^[A-F]/.test(c.grade);
       const hit = E.audit(pair, req, { courses: [{ code: c.code, status: 'completed' }], asOf }).requirements
-        .find((q) => q.min_grade && q.state !== 'none' && q.state !== 'unmapped' && gradeValue(c.grade) < gradeValue(q.min_grade) - 1e-9);
+        .find((q) => q.min_grade && q.state !== 'none' && q.state !== 'unmapped' && (!letter || gradeValue(c.grade) < gradeValue(q.min_grade) - 1e-9));
+      // a pass/fail or satisfactory mark does not show the letter grade the program's minimum asks for
+      if (hit && !letter) return abstain('pass_fail_grade', { origin: r.origin, destination: r.destination, program: r.program, courses: r.courses, course_statuses: r.course_statuses, min_grade: hit.min_grade });
       if (hit) return Object.assign(r, { disposition: 'below_min_grade', min_grade: hit.min_grade, grade: c.grade, course: c.code, missing: [], credit_delta: null });
     }
     return r;
@@ -404,11 +493,16 @@
   /** Answer a question against the shipped bundle. */
   function ask(data, text, opts = {}) {
     const seen = {};
+    PFX = knownPrefixes(data);
     const r = route(data, text, opts, seen);
     if (seen.statuses) r.course_statuses = seen.statuses;
     // every typed course was failed, withdrawn or below a D: say that, not "not in the table"
     if (r.disposition === 'abstain' && seen.statuses && seen.statuses.length && seen.statuses.every((c) => c.status === 'not_taken') && r.abstain_reason === 'unknown_course') r.note = 'not_completed';
-    return gradeGate(data, r, opts.asOf || new Date().toISOString().slice(0, 10));
+    const out = gradeGate(data, r, opts.asOf || new Date().toISOString().slice(0, 10));
+    // an affirmative answer about the other courses must not read as covering one the student failed or withdrew from
+    const skipped = (seen.statuses || []).filter((c) => c.status === 'not_taken' && c.grade).map((c) => c.code);
+    if (skipped.length && AFFIRM.includes(out.disposition)) { out.note = 'other_not_completed'; out.not_counted = skipped; }
+    return out;
   }
 
   function route(data, text, opts, seen) {
@@ -454,12 +548,26 @@
     const known = knownPrefixes(data);
     if (p.courses.length && p.courses.every((c) => !known.has(c.code.slice(0, 3)))) return abstain('unknown_course', { origin: p.sender, destination: p.dest });
     const statuses = inferStatuses(text, p.courses);
-    seen.statuses = statuses.map((x) => ({ code: x.code, status: x.status, grade: x.grade || null }));
-    const byCode = new Map();
+    // a course named twice (once with its D/W in the story, once in the question) is one course: a stated failing grade stands
+    // unless another mention gives it a passing grade (a retake)
+    const merged = [];
     for (const s of statuses) {
+      const i = merged.findIndex((m) => m.code === s.code);
+      if (i < 0) { merged.push(s); continue; }
+      const a = merged[i];
+      const failed = [a, s].find((x) => x.status === 'not_taken' && x.grade);
+      const passed = [a, s].find((x) => x.status === 'completed' && x.grade);
+      if (failed && !passed) merged[i] = failed;
+      else if (passed) merged[i] = passed;
+      else if (a.status === 'not_taken' && !a.grade && s.status !== 'not_taken') merged[i] = s;
+      else if (a.status !== 'in_progress' && s.status === 'in_progress') merged[i] = s;
+      else if (!a.grade && s.grade && s.status === a.status) merged[i] = s;
+    }
+    seen.statuses = merged.map((x) => ({ code: x.code, status: x.status, grade: x.grade || null }));
+    const byCode = new Map();
+    for (const s of merged) {
       if (s.status === 'not_taken') continue;
-      const seen = byCode.get(s.code);
-      if (!seen || (seen.status !== 'in_progress' && s.status === 'in_progress')) byCode.set(s.code, s);
+      byCode.set(s.code, s);
     }
     let uniq = [...byCode.values()];
     // a destination course named as the thing being asked about ("does that count as CGS 2531?", "...for ACG 2021") is the
@@ -482,7 +590,7 @@
     const reqLevel = /\b(?:is|are|was|were|am|been)\b[^.?]{0,40}\b(?:met|done|complete[d]?|covered|satisfied|fulfilled)\b|\bsatisf\w+|\bknock\w*\s+out|\bfulfill\w*|\bcount(?:s|ed)?\s+(?:yet|as\s+done|toward)|\bdoes\b[^?.]{0,30}\bcount\w*\s+(?:that|this|it|them)\s+as\s+the\b|\bcount(?:s|ed)?\b[^?.]{0,30}\bas\s+(?:done|complete|met|covered)|\bcheck\s+off|\brequirement\s+(?:met|done|complete)|\bcovers?\s+(?:the|my|that|this|it|UF|USF)\b|\bcheck(?:ed)?\s+off|\bwhere\s+(?:does|do)\s+(?:that|this|it)\s+leave|\brequirement\s+stand|\blab\b[^?]{0,40}\b(?:done|complete[d]?|covered|satisfied|met|checked\s+off)\s*\?\s*$|\b(?:covered|checked\s+off)\s*\?\s*$|\bcount(?:s|ed)?\b[^?.]{0,24}\b(?:as|for|toward|towards)\b[^?.]{0,40}\b(?:gen(?:eral)?|chem\w*|phys\w*|bio\w*|calc\w*|first|second|i|ii|1|2|lab)\b/i.test(text);
     if (reqEarly && reqLevel && !explicitStatusReq && !oneBundle && !(uniq.length === 1 && /\blecture\b/i.test(text) && !/\blab\b/i.test(text))) {
       // the question touches exactly one multi-part requirement (lecture + lab, or a two-course option): answer for that requirement
-      const res = E.audit(pair, reqEarly, { courses: uniq, asOf });
+      const res = E.audit(pair, reqEarly, { courses: uniq.map((u) => ({ code: u.code, status: u.status })), asOf }); // grades are judged by gradeGate
       const touched = res.requirements.filter((r) => r.state !== 'none' && r.state !== 'unmapped');
       const t = touched.length === 1 ? touched[0] : null;
       if (t && t.parts && t.parts.length > 1) {
@@ -526,6 +634,12 @@
         const exists = uniq.some((u) => have.has(u.code) || bare.has(u.code.replace(/[A-Z]$/, '')));
         if (!exists) return abstain('unknown_course', { origin: p.sender, destination: p.dest, program: program || null, courses: uniq.map((x) => x.code) });
       }
+    }
+    // a real equivalency that the named program never asks for ("does ENC 1101 satisfy the Programming Concepts prerequisite"):
+    // the course transfers, but the answer to "does it meet this program's requirement" is not yes
+    if (req && !postAsk && /\b(?:satisf\w*|fulfil\w*|meets?|meeting|prereq\w*|requirements?|required|counts?\s+(?:for|toward|towards|as))\b/i.test(text) && ['equivalent', 'credit_gap', 'in_progress', 'bundle_complete'].includes(d.disposition) && d.targets.length) {
+      const listed = new Set(req.requirements.flatMap((q) => [q.id, ...q.options.flatMap((o) => o.courses)]));
+      if (!d.targets.some((t) => listed.has(t))) return Object.assign(base, { disposition: 'not_a_prerequisite', targets: d.targets, missing: [], credit_delta: null, abstain_reason: null, row: d.row });
     }
     return Object.assign(base, { targets: d.targets, missing: d.missing, credit_delta: d.credit_delta == null ? null : d.credit_delta, disposition: d.disposition, abstain_reason: d.disposition === 'not_listed' ? 'unknown_course' : d.disposition === 'conflicting_records' ? 'conflicting_records' : null, row: d.row });
   }

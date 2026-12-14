@@ -124,7 +124,8 @@
     }
     // a typed grade below a requirement's minimum grade means that course does not count toward that requirement
     const GR = { A: 4, B: 3, C: 2, D: 1 };
-    const gv = (g) => (g ? GR[g[0]] + (g[1] === '+' ? 0.3 : g[1] === '-' ? -0.3 : 0) : null);
+    // a pass/fail or satisfactory mark (S, P, U ...) has no letter value: it cannot show a minimum letter grade was earned
+    const gv = (g) => (g ? (GR[String(g)[0]] == null ? -1 : GR[g[0]] + (g[1] === '+' ? 0.3 : g[1] === '-' ? -0.3 : 0)) : null);
     const gradeOf = new Map();
     for (const c of input.courses || []) if (c.grade && gv(c.grade) != null) gradeOf.set(same(norm(c.code)), gv(c.grade));
     const haveFor = (r) => {

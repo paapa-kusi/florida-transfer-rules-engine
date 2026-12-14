@@ -2,7 +2,7 @@
 
 ## Typed evaluator roast remediation (DEVELOPMENT, 2026-12-06)
 
-Isolated worktree `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-91df2401-5e01146d1b18642a` started clean at `848ee7b`; `git switch --detach 923dbf9d6e7f7806417b879b05b7a2f72a4f0977` and `git rev-parse HEAD` verified before any edit; then local branch `t3/typed-roast-remediation`. Local commits only. Read: `docs/typed-evaluator-roast-2026-12-06.md` (roast with line refs, fixes, deferrals, measured table), `docs/typed-policy-benchmark-2026-12-06.json` (SHA-256 `f2741fc0d86ef60625d4f5d6a646b78bec20b8d266c899f542f48dc140ccfee6`), `scripts/benchmark_typed_policy.py`.
+Isolated worktree `~/.t3/worktrees/transfer-pathway/t3-91df2401-5e01146d1b18642a` started clean at `848ee7b`; `git switch --detach 923dbf9d6e7f7806417b879b05b7a2f72a4f0977` and `git rev-parse HEAD` verified before any edit; then local branch `t3/typed-roast-remediation`. Local commits only. Read: `docs/typed-evaluator-roast-2026-12-06.md` (roast with line refs, fixes, deferrals, measured table), `docs/typed-policy-benchmark-2026-12-06.json` (SHA-256 `f2741fc0d86ef60625d4f5d6a646b78bec20b8d266c899f542f48dc140ccfee6`), `scripts/benchmark_typed_policy.py`.
 
 - Engine commits: `f96820a7056583ca70d87bbc77c52426181e84b4`, `fc991064b7940d231db2871002bd542e99ab8cad` (the benchmark's "new" ref). Changed: `typed_policy.py`, one line in `policy/florida-typed-clauses.json` (`list_only_requirements`), tests, the benchmark script. No frozen fact, label, prediction, report, scorer or receipt changed.
 - Measured (one machine, 7 trials x 1100 calls over the 11 DEVELOPMENT facts): warm default 394.4 ms to 86.6 ms (4.56x), explicit 33.7 to 35.6 ms (about 5% slower), cold import +1.6 ms, peak RSS unchanged (about 22 MB; Python floor 8.0 MB). Amdahl ceiling 11.7x. End-to-end score read not run.
@@ -19,7 +19,7 @@ Isolated worktree started at `848ee7b`, then `git switch --detach 8541833e844d6a
 
 ## December 6 blind results receipt
 
-Verified worktree `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-31363830-8ff2a2d4f7416f02` with `pwd`, `git worktree list` and `git status --short --branch`. It started clean at `848ee7ba16e985e5ea529a098dba5b308cf2444b`. Before editing, `git switch --detach 4d97767855a58ca424b47a86b3d65977bf043fb7` and `git show -s --format='%H %P'` verified the frozen commit and direct parent `5e1792366dd8448f05f50c87da04c36f1a7ff1b4`.
+Verified worktree `~/.t3/worktrees/transfer-pathway/t3-31363830-8ff2a2d4f7416f02` with `pwd`, `git worktree list` and `git status --short --branch`. It started clean at `848ee7ba16e985e5ea529a098dba5b308cf2444b`. Before editing, `git switch --detach 4d97767855a58ca424b47a86b3d65977bf043fb7` and `git show -s --format='%H %P'` verified the frozen commit and direct parent `5e1792366dd8448f05f50c87da04c36f1a7ff1b4`.
 
 - [Comparison and limits](docs/florida-results-comparison-2026-12-06.md), SHA-256 `a81bbfd9decbd4329fbc2588969f33bc174b90fdd50e6050d2cd8873c603982c`.
 - [Generated case-level comparison](docs/florida-results-comparison-2026-12-06.json), SHA-256 `7b70d91f63c64b8d90c4bec182a79a16793b8e9c718420f1285d65635203fe2e`.
@@ -40,7 +40,7 @@ Next step for the coordinator's fresh review is to rerun the comparison and veri
 
 ## Reconciliation evidence guard and UF CLAS pair demo
 
-Isolation: T3 worktree `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-e1828286-794d13d7c397c986`, branch `t3/guard-reconciliation-evidence`, started at `848ee7b`, then `git checkout --detach 7457537f4e6112ab4865ebc4b64f33e8da0f0f24` and `git rev-parse HEAD` confirmed before any edit. Local commits only: no push, remote, PR, install, port, secret, external transfer or paid fallback. No frozen input, reconciliation, bundle, policy or source registry file changed (`git diff 7457537 -- docs policy` is empty).
+Isolation: T3 worktree `~/.t3/worktrees/transfer-pathway/t3-e1828286-794d13d7c397c986`, branch `t3/guard-reconciliation-evidence`, started at `848ee7b`, then `git checkout --detach 7457537f4e6112ab4865ebc4b64f33e8da0f0f24` and `git rev-parse HEAD` confirmed before any edit. Local commits only: no push, remote, PR, install, port, secret, external transfer or paid fallback. No frozen input, reconciliation, bundle, policy or source registry file changed (`git diff 7457537 -- docs policy` is empty).
 
 **Red (measured, old `evaluation.py`).** Injecting excluded `p11` (`controlling_sources` `valencia-current`, `ucf-guarantee`; status `Institution route documented`; ref `docs/florida-reconciliation-2026-12-06.json#p01`) into the unchanged label bundle gave `verified 3`, qualified scored 3 and exact 3, latest-only scored 3 and exact 2. p11 became a third verified label. The new guard tests also failed against the old code (2 failures, 58 errors in the new class; the errors are the new `reconciliation_bytes` argument).
 
@@ -84,7 +84,7 @@ Local verdict is pass for the narrow retrospective pair and metric regression. F
 
 Historical pre-reconciliation integration record.
 
-Integration task `1919f938-1059-4692-b57f-33711423e788` verified detached HEAD at `a249457ffbe137ac6e93a075ce17b56674a331ec` in `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-94fe5d70-c0ecc077bdfa8071`. The two selected diffs had disjoint paths and passed whitespace checks. The baseline passed 28 tests.
+Integration task `1919f938-1059-4692-b57f-33711423e788` verified detached HEAD at `a249457ffbe137ac6e93a075ce17b56674a331ec` in `~/.t3/worktrees/transfer-pathway/t3-94fe5d70-c0ecc077bdfa8071`. The two selected diffs had disjoint paths and passed whitespace checks. The baseline passed 28 tests.
 
 | Sender → receiver | Artifact and test output | Verdict |
 | --- | --- | --- |
@@ -211,7 +211,7 @@ Manually check the two official references for one origin continuity clause and 
 
 ## Typed policy evaluator (DEVELOPMENT comparison), December 6
 
-Isolation: T3 worktree `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-0c04e596-7ab6b7a7521283bc` (started on `848ee7b`). `git rev-parse` before any edit, then `git checkout --detach 8fcf2aff8cb727527562e14239196c514efced57`, a verified direct descendant of results base `9aca5ffb1f73a896cd0b04aa6ba738bbcbd66415` (`git merge-base --is-ancestor` true). No merge, reset, remote, push, install, port, upload, secret or new public read. Local commit only; the SHA is in the coordinator message.
+Isolation: T3 worktree `~/.t3/worktrees/transfer-pathway/t3-0c04e596-7ab6b7a7521283bc` (started on `848ee7b`). `git rev-parse` before any edit, then `git checkout --detach 8fcf2aff8cb727527562e14239196c514efced57`, a verified direct descendant of results base `9aca5ffb1f73a896cd0b04aa6ba738bbcbd66415` (`git merge-base --is-ancestor` true). No merge, reset, remote, push, install, port, upload, secret or new public read. Local commit only; the SHA is in the coordinator message.
 
 Skills read as files (not in the Skill tool list): `.omp/skills/plan-test-build/SKILL.md`, `.omp/skills/source-evidence-gate/SKILL.md`. Decision changed: the 11-case result is treated as a coverage and contract limit; the smallest evidenced slice is a typed evaluator for UF CLAS CS Physics II lab and IRSC to UCF, not the whole research spec.
 
@@ -235,7 +235,7 @@ Verified `git rev-parse HEAD` = `c3f086d82b61657f0f0accf056643e1dca64ab4d` and a
 
 ## Frozen 8-case typed holdout scoring (2026-12-06)
 
-- **Worktree & base:** `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-67fb7d49-b864cc9d2163e7d9` on branch `t3/score-frozen-holdout`, reset from `848ee7b` to exact prediction commit `29c712e5e4f420f0c911a41cbce6818850edb40a` (verified parent `36b0e93e78d33787f131158659f68b8f29bb7cbf`) before any edits.
+- **Worktree & base:** `~/.t3/worktrees/transfer-pathway/t3-67fb7d49-b864cc9d2163e7d9` on branch `t3/score-frozen-holdout`, reset from `848ee7b` to exact prediction commit `29c712e5e4f420f0c911a41cbce6818850edb40a` (verified parent `36b0e93e78d33787f131158659f68b8f29bb7cbf`) before any edits.
 - **Skills read:** `.omp/skills/independent-review/SKILL.md`, `.omp/skills/source-evidence-gate/SKILL.md`, `.omp/skills/portfolio-evidence/SKILL.md` (alongside `AGENTS.md`, `README.md`, `START.md`). Decisions: kept predictions, adapter, engine, registry, and prior 11-case DEVELOPMENT artifacts untouched; treated adapter constructor failures as distinct from engine abstentions; reported primary gold as headline and coordinator's pre-prediction FL-TH-02 dispute as an unpromoted sensitivity.
 - **Added scoring artifacts (only):**
   - `docs/florida-typed-holdout-labels-2026-12-06.json` (byte-for-byte copy from `0f5877aef42004077a01118a7f2596095970790b`, SHA-256 `b5cc4d820d3b842cb0a895a90bf0a18fec5bba8c453357eb52925ebebd746a84`)
@@ -248,7 +248,7 @@ Verified `git rev-parse HEAD` = `c3f086d82b61657f0f0accf056643e1dca64ab4d` and a
 
 ## Fresh 7-case Florida checklist independent scoring (2026-12-06)
 
-- **Worktree & base:** `/Users/paapakusi/.t3/worktrees/transfer-pathway/t3-75f7e4a9-3876611987128759` on branch `t3/review-fresh-label-scoring`, fast-forwarded from `848ee7b` to exact blind-predictions commit `bc230ee67b407660fbd9fbd50965174f1ffbd18e` (verified direct parent `8cda7b8828daf7e600d5c3ab89e305b9c1facc18`; old comparator pin `36b0e93e78d33787f131158659f68b8f29bb7cbf`) before edits.
+- **Worktree & base:** `~/.t3/worktrees/transfer-pathway/t3-75f7e4a9-3876611987128759` on branch `t3/review-fresh-label-scoring`, fast-forwarded from `848ee7b` to exact blind-predictions commit `bc230ee67b407660fbd9fbd50965174f1ffbd18e` (verified direct parent `8cda7b8828daf7e600d5c3ab89e305b9c1facc18`; old comparator pin `36b0e93e78d33787f131158659f68b8f29bb7cbf`) before edits.
 - **Skills read:** `.omp/skills/independent-review/SKILL.md`, `.omp/skills/source-evidence-gate/SKILL.md`, `.omp/skills/portfolio-evidence/SKILL.md` (alongside `AGENTS.md`, `README.md`, `START.md`). Decisions: preserved all frozen facts, labels, predictions, adapter, evaluator, registry, and prior 8-case holdout unchanged; preserved `FC-20261206-04` as expected `abstain` with its pre-prediction `label_ambiguity_disclosed` receipt verbatim; enforced strict controlling-clause set equality (extra as mismatch, missing separate; neither URL nor context substitutes); separated pre-evaluation adapter/constructor errors from native engine abstentions.
 - **Added scoring artifacts (only):**
   - `docs/florida-checklist-fresh-labels-2026-12-06.json` (unchanged copy from `047800ffc656ad767772912468720de05c7fc72c`, SHA-256 `b5b31f1465701d64ef61039d754afbd15640ff05a5438ade9eb0f5b491b313a6`)
