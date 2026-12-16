@@ -331,3 +331,74 @@ test('a code the program page names is not credited to the numbering rule', () =
   assert.notEqual(course(fake, 'COP2800').outcome, 'rule');
   assert.ok(byId(fake, 'COP2510').parts.every((p) => !p.row || p.row.kind !== 'rule' || p.row.exact));
 });
+
+test('a match the audit cannot confirm is never shown as partial progress', () => {
+  const a = byId(run('miami-dade__usf', 'usf__biology', 'CHM1045'), 'CHM2045');
+  assert.equal(a.state, 'confirm');
+  assert.match(a.why, /disagree/);
+  assert.ok(a.missing.includes('CHM2045L'), 'the part with no course is still named');
+  const b = byId(run('fscj__uf', 'uf__clas-biology-ba', 'CHM1030C'), 'CHM-SEQ');
+  assert.equal(b.state, 'confirm');
+});
+
+test('partial means completed, supported coursework; anything else says so', () => {
+  const pending = (route, program, code) => E.audit(pairs[route], reqs[program], { courses: [{ code, status: 'in_progress' }] });
+  const r = byId(pending('broward__uf', 'uf__warrington-business', 'ACG2001'), 'ACG2021');
+  assert.equal(r.state, 'partial');
+  assert.equal(r.started, true);
+  assert.equal(byId(run('broward__uf', 'uf__warrington-business', 'ACG2001'), 'ACG2021').started, false);
+  // sweep every single course on every route and program
+  for (const [route, pair] of Object.entries(pairs)) {
+    for (const [key, q] of Object.entries(reqs)) {
+      if (!key.startsWith(`${route.split('__')[1]}__`)) continue;
+      for (const code of new Set(pair.rows.flatMap((row) => row.src))) {
+        for (const status of ['completed', 'in_progress']) {
+          for (const x of E.audit(pair, q, { courses: [{ code, status }] }).requirements) {
+            if (x.state !== 'partial') continue;
+            const supported = x.parts.some((p) => p.row && !['none', 'confirm'].includes(p.state));
+            assert.ok(supported, `${route} ${key} ${code}: partial on nothing confirmed`);
+            assert.equal(x.started, status === 'in_progress', `${route} ${key} ${code} ${status}`);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('application conditions state who each rule applies to', () => {
+  const text = (key) => reqs[key].apply.join(' ');
+  for (const key of ['usf__computer-science', 'usf__biology', 'usf__accounting', 'usf__finance']) {
+    assert.match(text(key), /Florida College System/, key);
+    assert.ok(reqs[key].apply_sources.some((s) => /academic-requirements/.test(s.url) && s.observed_on), key);
+  }
+  for (const key of ['usf__computer-science', 'usf__biology']) assert.match(text(key), /below 60 credits/, key);
+  assert.match(text('usf__computer-science'), /SAT math/);
+  assert.doesNotMatch(text('usf__computer-science'), /needs at least a 2\.50/);
+  for (const key of ['uf__clas-biology-ba', 'uf__clas-biology-bs', 'uf__clas-computer-science']) {
+    assert.match(reqs[key].apply[0], /AA degree/, key);
+    assert.match(text(key), /half/, key);
+  }
+  assert.match(text('uf__cise-computer-science'), /AA degree/);
+  assert.match(text('uf__warrington-business'), /other two in progress/);
+  assert.match(text('uf__warrington-business'), /dual enrollment/);
+});
+
+test('the data check rejects an unofficial source or an impossible date', () => {
+  const os = require('node:os');
+  const { spawnSync } = require('node:child_process');
+  const root = path.join(__dirname, '..');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'validate-'));
+  for (const d of ['data', 'scripts']) fs.cpSync(path.join(root, d), path.join(tmp, d), { recursive: true });
+  const file = path.join(tmp, 'data', 'equivalency', 'usf', 'broward.jsonl');
+  const original = fs.readFileSync(file, 'utf8');
+  const check = (patch) => {
+    const [head, ...rest] = original.split('\n');
+    fs.writeFileSync(file, [JSON.stringify({ ...JSON.parse(head), ...patch }), ...rest].join('\n'));
+    return spawnSync('python3', [path.join(tmp, 'scripts', 'validate_data.py')], { encoding: 'utf8' }).status;
+  };
+  assert.equal(check({}), 0, 'the unchanged copy passes');
+  assert.notEqual(check({ source_url: 'https://example.invalid/synthetic' }), 0);
+  assert.notEqual(check({ observed_on: '2099-12-31' }), 0);
+  assert.notEqual(check({ observed_on: '2026-99-99' }), 0);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

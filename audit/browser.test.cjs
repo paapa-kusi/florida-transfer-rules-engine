@@ -121,6 +121,32 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   }
   fs.rmSync(broken, { recursive: true, force: true });
 
+  // 4f. unconfirmed or unfinished work is never badged as partly met
+  page = await open();
+  await page.selectOption('#origin', 'miami-dade');
+  await page.selectOption('#destination', 'usf');
+  await page.selectOption('#program', 'biology');
+  await page.waitForFunction(() => /Miami Dade/.test(document.getElementById('audit-context').textContent) && /Biology/.test(document.getElementById('audit-context').textContent));
+  while (await page.locator('.chip-x').count()) await page.locator('.chip-x').first().click();
+  await page.fill('#course-input', 'CHM 1045');
+  await page.click('#add-btn');
+  const card = page.locator('#results .req', { hasText: 'CHM 2045' }).first();
+  await page.waitForFunction(() => /CHM 1045/.test(document.getElementById('results').textContent));
+  assert.equal(await card.locator('.badge').innerText(), 'Ask advising');
+  assert.match(await card.innerText(), /still needed: CHM 2045L/i);
+  await page.selectOption('#origin', 'broward');
+  await page.selectOption('#destination', 'uf');
+  await page.selectOption('#program', 'warrington-business');
+  await page.waitForFunction(() => /Broward/.test(document.getElementById('audit-context').textContent) && /Business Administration/.test(document.getElementById('audit-context').textContent));
+  while (await page.locator('.chip-x').count()) await page.locator('.chip-x').first().click();
+  await page.fill('#course-input', 'ACG 2001');
+  await page.click('#add-btn');
+  await page.locator('.chip-status').click();
+  const bundle = page.locator('#results .req', { hasText: 'ACG 2021' }).first();
+  await page.waitForFunction(() => /in progress/i.test(document.getElementById('results').textContent));
+  assert.equal(await bundle.locator('.badge').innerText(), 'In progress, not complete');
+  await page.close();
+
   // 4e. the program's application conditions are on the page
   page = await open();
   await page.selectOption('#destination', 'usf');
