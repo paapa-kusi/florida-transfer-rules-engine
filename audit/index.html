@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Florida Transfer Auditor | Florida Transfer Pathway</title>
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/manifest.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to your audit</a>
+  <header class="bar wrap">
+    <strong class="wordmark"><img src="brand/logo.svg" width="36" height="36" alt=""><span>Florida Transfer <b>Pathway</b></span></strong>
+    <nav aria-label="Main navigation"><a href="#main">Course audit</a><a href="#evidence">Accuracy</a></nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="audit-intro">
+      <h1>Florida Transfer Auditor</h1>
+      <p>See which of your courses have published matches at UF or USF, and what your program still lists as prerequisites.</p>
+    </div>
+    <noscript><p class="panel">This audit runs in your browser and needs JavaScript.</p></noscript>
+    <div class="audit-grid">
+      <section class="audit-output" aria-labelledby="results-h">
+        <h2 id="results-h">Your course audit</h2>
+        <p class="note" id="audit-context"></p>
+        <div id="results" tabindex="-1" aria-live="polite"></div>
+        <p class="note">For planning. The receiving university decides how credit is awarded and whether you meet admission requirements. Your college may set its own grade conditions on a course, to continue in a sequence or to transfer; only the ones we have recorded are shown, so check each course description.</p>
+      </section>
+      <section class="panel audit-editor" aria-labelledby="plan-h">
+        <h2 id="plan-h">Your transfer plan</h2>
+        <div class="fields">
+          <label>From <select id="origin"></select></label>
+          <label>To <select id="destination"></select></label>
+          <label>Major <select id="program"></select></label>
+          <label>Term (optional) <input id="term" type="text" maxlength="28" placeholder="e.g. Spring 2027" aria-describedby="term-help"></label>
+        </div>
+        <p class="note" id="term-help">Leave blank to check the published 2026&ndash;2027 data.</p>
+        <div class="add">
+          <label for="course-input">Add a course you took or are taking (1&ndash;8)</label>
+          <div class="add-row">
+            <input id="course-input" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" placeholder="e.g. ACG 2021" maxlength="12">
+            <button type="button" id="add-btn">Add</button>
+          </div>
+          <ul id="suggest" role="listbox" aria-label="Matching courses" hidden></ul>
+          <p id="add-msg" class="note" role="status"></p>
+        </div>
+        <ul id="chips" class="chips" aria-label="Your courses"></ul>
+        <div class="examples">
+          <h3 id="presets-label">Try a published example</h3>
+          <div id="presets" role="group" aria-labelledby="presets-label"></div>
+        </div>
+      </section>
+    </div>
+    <section class="panel evidence" id="evidence" aria-labelledby="evidence-h">
+      <h2 id="evidence-h">How far can you trust it?</h2>
+      <p>No model decides anything here. The menus are the full audit: they match your courses against cited published records, each with the date it was checked. They do not read grades, so check the minimum grade shown on each requirement. Where the published records disagree, or a match rests on our assumption, the audit says to ask advising instead of counting it as met. Some matches follow the statewide course-numbering rule rather than a course-by-course posting, and are labelled that way.</p>
+      <p>There is no free-text question box: earlier versions gave wrong &ldquo;yes&rdquo; answers in review, so it was removed.</p>
+      <p>Covered: Santa Fe, FSCJ, Broward, Valencia and Miami Dade to UF and USF. UCF and other universities are not covered.</p>
+    </section>
+    <footer class="foot"><p id="foot"></p></footer>
+  </main>
+</body>
+</html>

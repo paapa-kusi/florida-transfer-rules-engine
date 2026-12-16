@@ -1,6 +1,6 @@
 # Blind Source-Evidence Method Note (`2026-12-06`)
 
-- **Artifact**: [florida-results-blind-2026-12-06.json](file:///Users/paapakusi/.t3/worktrees/transfer-pathway/t3-5cd6d4f3-ee933a975f3df466/docs/florida-results-blind-2026-12-06.json)
+- **Artifact**: [florida-results-blind-2026-12-06.json](file://~/.t3/worktrees/transfer-pathway/t3-5cd6d4f3-ee933a975f3df466/docs/florida-results-blind-2026-12-06.json)
 - **Base Commit**: `5e1792366dd8448f05f50c87da04c36f1a7ff1b4` (detached in isolated worktree)
 - **Observation Timestamp (UTC)**: `2026-12-06T06:44:26Z` (`as_of_observation_date: 2026-12-06`)
 - **Blind-Lane Isolation**: Authored without opening `README.md`, `START.md`, evaluator code/outputs, prior fixtures, scores, or prior case labels. All student records are synthetic. No publisher full text or raw HTML/PDF bytes are committed to Git.

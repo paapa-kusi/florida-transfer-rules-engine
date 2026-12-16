@@ -1,0 +1,218 @@
+{
+  "ACG2021": {
+    "title": "Introduction to Financial Accounting",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=ACG%202021",
+    "observed_on": "2026-12-11"
+  },
+  "ACG2071": {
+    "title": "Introduction to Managerial Accounting",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=ACG%202071",
+    "observed_on": "2026-12-11"
+  },
+  "BSC2010": {
+    "title": "Integrated Principles of Biology 1",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=BSC%202010",
+    "observed_on": "2026-12-11"
+  },
+  "BSC2010L": {
+    "title": "Integrated Principles of Biology Laboratory",
+    "credits": 1,
+    "source_url": "https://catalog.ufl.edu/search/?P=BSC%202010L",
+    "observed_on": "2026-12-11"
+  },
+  "BSC2011": {
+    "title": "Integrated Principles of Biology 2",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=BSC%202011",
+    "observed_on": "2026-12-11"
+  },
+  "BSC2011L": {
+    "title": "Integrated Principles of Biology Laboratory 2",
+    "credits": 1,
+    "source_url": "https://catalog.ufl.edu/search/?P=BSC%202011L",
+    "observed_on": "2026-12-11"
+  },
+  "CGS2531": {
+    "title": "Problem Solving Using Computer Software",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=CGS%202531",
+    "observed_on": "2026-12-11"
+  },
+  "CHM1030": {
+    "title": "Basic Chemistry Concepts and Applications 1",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=CHM%201030",
+    "observed_on": "2026-12-11"
+  },
+  "CHM1031": {
+    "title": "Basic Chemistry Concepts and Applications 2",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=CHM%201031",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2045": {
+    "title": "General Chemistry 1",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=CHM%202045",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2045L": {
+    "title": "General Chemistry Laboratory",
+    "credits": 1,
+    "source_url": "https://catalog.ufl.edu/search/?P=CHM%202045L",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2046": {
+    "title": "General Chemistry 2",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=CHM%202046",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2046L": {
+    "title": "General Chemistry 2 Laboratory",
+    "credits": 1,
+    "source_url": "https://catalog.ufl.edu/search/?P=CHM%202046L",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2210": {
+    "title": "Organic Chemistry 1",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=CHM%202210",
+    "observed_on": "2026-12-11"
+  },
+  "COP3502C": {
+    "title": "Programming Fundamentals 1",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=COP%203502C",
+    "observed_on": "2026-12-11"
+  },
+  "COP3504C": {
+    "title": "Advanced Programming Fundamentals for CIS Majors",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=COP%203504C",
+    "observed_on": "2026-12-11"
+  },
+  "ECO2013": {
+    "title": "Principles of Macroeconomics",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=ECO%202013",
+    "observed_on": "2026-12-11"
+  },
+  "ECO2023": {
+    "title": "Principles of Microeconomics",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=ECO%202023",
+    "observed_on": "2026-12-11"
+  },
+  "ISM3013": {
+    "title": "Introduction to Information Systems",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=ISM%203013",
+    "observed_on": "2026-12-11"
+  },
+  "MAC1114": {
+    "title": "Trigonometry",
+    "credits": 2,
+    "source_url": "https://catalog.ufl.edu/search/?P=MAC%201114",
+    "observed_on": "2026-12-11"
+  },
+  "MAC1140": {
+    "title": "Precalculus Algebra",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=MAC%201140",
+    "observed_on": "2026-12-11"
+  },
+  "MAC1147": {
+    "title": "Algebra and Trigonometry",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=MAC%201147",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2233": {
+    "title": "Survey of Calculus 1",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=MAC%202233",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2234": {
+    "title": "Survey of Calculus 2",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=MAC%202234",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2311": {
+    "title": "Analytic Geometry and Calculus 1",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=MAC%202311",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2312": {
+    "title": "Analytic Geometry and Calculus 2",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=MAC%202312",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2313": {
+    "title": "Analytic Geometry and Calculus 3",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=MAC%202313",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2048": {
+    "title": "Physics with Calculus 1",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=PHY%202048",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2048L": {
+    "title": "Laboratory for PHY 2048",
+    "credits": 1,
+    "source_url": "https://catalog.ufl.edu/search/?P=PHY%202048L",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2049": {
+    "title": "Physics with Calculus 2",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=PHY%202049",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2049L": {
+    "title": "Laboratory for PHY 2049",
+    "credits": 1,
+    "source_url": "https://catalog.ufl.edu/search/?P=PHY%202049L",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2053": {
+    "title": "Physics 1",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=PHY%202053",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2053L": {
+    "title": "Laboratory for PHY 2053",
+    "credits": 1,
+    "source_url": "https://catalog.ufl.edu/search/?P=PHY%202053L",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2054": {
+    "title": "Physics 2",
+    "credits": 4,
+    "source_url": "https://catalog.ufl.edu/search/?P=PHY%202054",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2054L": {
+    "title": "Laboratory for PHY 2054",
+    "credits": 1,
+    "source_url": "https://catalog.ufl.edu/search/?P=PHY%202054L",
+    "observed_on": "2026-12-11"
+  },
+  "STA2023": {
+    "title": "Introduction to Statistics 1",
+    "credits": 3,
+    "source_url": "https://catalog.ufl.edu/search/?P=STA%202023",
+    "observed_on": "2026-12-11"
+  }
+}

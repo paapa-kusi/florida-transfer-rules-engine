@@ -1,0 +1,18 @@
+[
+ {
+  "origin": "broward",
+  "courses": ["ACG2001", "ACG2011"],
+  "text": "Broward's catalog: ACG 2011 requires a grade of C or better in ACG 2001, and a grade below C in either course does not transfer to upper division.",
+  "url": "https://catalog.broward.edu/course-descriptions/acg/",
+  "observed_on": "2026-12-15",
+  "basis": "search excerpt; the catalog page refuses automated reads"
+ },
+ {
+  "origin": "broward",
+  "courses": ["ACG2071"],
+  "text": "Broward's catalog: a grade of C or better in ACG 2011 is required before ACG 2071, and an ACG 2011 grade below C does not transfer to upper division.",
+  "url": "https://catalog.broward.edu/course-descriptions/acg/",
+  "observed_on": "2026-12-15",
+  "basis": "search excerpt; the catalog page refuses automated reads"
+ }
+]

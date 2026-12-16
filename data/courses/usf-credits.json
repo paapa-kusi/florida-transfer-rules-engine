@@ -1,0 +1,570 @@
+{
+  "ACG2001": {
+    "title": "Principles of Accounting I",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer alternative listed on USF selective-major page; not a native USF catalog course (pseudo=true in equivalency files)."
+  },
+  "ACG2011": {
+    "title": "Principles of Accounting II",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer alternative listed on USF selective-major page; appears in data/equivalency/usf/*.jsonl with credits=0 (transfer placeholder)."
+  },
+  "ACG2021": {
+    "title": "Principles of Financial Accounting",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+    "observed_on": "2026-12-11"
+  },
+  "ACG2022": {
+    "title": "Accounting Principles (Condensed)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer alternative listed on USF selective-major page; native USF credit hours not verified in USF catalog."
+  },
+  "ACG2071": {
+    "title": "Principles of Managerial Accounting",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+    "observed_on": "2026-12-11"
+  },
+  "ACG2301": {
+    "title": "Managerial Accounting (SCNS x301 alternative)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer alternative (ACG x301) listed on USF selective-major page; native USF credit hours not verified in USF catalog."
+  },
+  "BSC1010": {
+    "title": "General Biology I (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "BSC1010C": {
+    "title": "General Biology I with Lab (Combined)",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 4 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "BSC1010L": {
+    "title": "General Biology I Lab (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "BSC1011": {
+    "title": "General Biology II (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "BSC1011C": {
+    "title": "General Biology II with Lab (Combined)",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 4 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "BSC1011L": {
+    "title": "General Biology II Lab (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "BSC2010": {
+    "title": "Biology I Cellular Processes",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "BSC2010C": {
+    "title": "Biology I Cellular Processes with Lab",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Appears in data/equivalency/usf/fscj.jsonl with credits=0; native USF split is BSC 2010 (3 cr) + BSC 2010L (1 cr)."
+  },
+  "BSC2010L": {
+    "title": "Biology I Cellular Processes Laboratory",
+    "credits": 1,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "BSC2011": {
+    "title": "Biodiversity",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "BSC2011C": {
+    "title": "Biodiversity with Lab",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Appears in data/equivalency/usf/*.jsonl with credits=0; native USF split is BSC 2011 (3 cr) + BSC 2011L (1 cr)."
+  },
+  "BSC2011L": {
+    "title": "Biology II Diversity Laboratory",
+    "credits": 1,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "CGS1000": {
+    "title": "Computer Literacy: Business",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3645/10855",
+    "observed_on": "2026-12-11",
+    "notes": "CPM Financial Services lists 3 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "CGS1100": {
+    "title": "Computers in Business (SCNS 1xxx)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS CGS x100 equivalent; appears in data/equivalency/usf/*.jsonl with credits=0 (native USF course is CGS 2100, 3 cr)."
+  },
+  "CGS1570": {
+    "title": "Microcomputer Software Packages I",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3645/10855",
+    "observed_on": "2026-12-11",
+    "notes": "CPM Financial Services lists 3 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "CGS2000": {
+    "title": "Computers in Business (SCNS CGS x000)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS CGS x000 alternative listed on USF selective-major page; native USF credit hours not verified."
+  },
+  "CGS2060": {
+    "title": "Introduction to Computers and Computer Programming",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3645/10855",
+    "observed_on": "2026-12-11"
+  },
+  "CGS2100": {
+    "title": "Computers in Business",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+    "observed_on": "2026-12-11"
+  },
+  "CGS2530": {
+    "title": "Microcomputer Applications (SCNS CGS x530)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS CGS x530 alternative listed on USF selective-major page; native USF credit hours not verified."
+  },
+  "CGS2531": {
+    "title": "Integrated Software",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3645/10855",
+    "observed_on": "2026-12-11"
+  },
+  "CGS2570": {
+    "title": "Microcomputer Applications (SCNS CGS x570)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS CGS x570 alternative listed on USF selective-major page; native USF credit hours not verified."
+  },
+  "CHM1040": {
+    "title": "General Chemistry (Expanded Sequence: 1 of 3)",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 4 credits; pseudo=true (3 cr) in equivalency files."
+  },
+  "CHM1041": {
+    "title": "General Chemistry (Expanded Sequence: 2 of 3)",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 4 credits; pseudo=true (3 cr) in equivalency files."
+  },
+  "CHM1045": {
+    "title": "General Chemistry I (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "CHM1045C": {
+    "title": "General Chemistry I with Lab (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "CHM1045L": {
+    "title": "General Chemistry I Lab (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; pseudo=true (3 cr) in equivalency files, native USF lab is CHM 2045L (1 cr)."
+  },
+  "CHM1046": {
+    "title": "General Chemistry II (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "CHM1046C": {
+    "title": "General Chemistry II with Lab (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "CHM1046L": {
+    "title": "General Chemistry II Lab (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "SCNS transfer code; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "CHM2045": {
+    "title": "General Chemistry I",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2045C": {
+    "title": "General Chemistry I (Combined)",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 4 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "CHM2045L": {
+    "title": "General Chemistry I Laboratory",
+    "credits": 1,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2046": {
+    "title": "General Chemistry II",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2046C": {
+    "title": "General Chemistry II (Combined)",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 4 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "CHM2046L": {
+    "title": "General Chemistry II Laboratory",
+    "credits": 1,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2210": {
+    "title": "Organic Chemistry I",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2210C": {
+    "title": "Organic Chemistry I (Combined)",
+    "credits": 5,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 5 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "CHM2210L": {
+    "title": "Organic Chemistry Laboratory I",
+    "credits": 2,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2211": {
+    "title": "Organic Chemistry II",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "CHM2211C": {
+    "title": "Organic Chemistry II (Combined)",
+    "credits": 5,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 5 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "CHM2211L": {
+    "title": "Organic Chemistry Laboratory II",
+    "credits": 2,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "COP1220": {
+    "title": "Introductory Programming in C (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer substitute listed on USF selective-major page; appears in data/equivalency/usf/*.jsonl with credits=0."
+  },
+  "COP2030": {
+    "title": "Programming Concepts Substitute (SCNS)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer substitute listed on USF selective-major page; native USF credit hours not verified."
+  },
+  "COP2220": {
+    "title": "Programming in C++ (Substitute)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/cs_26_27_fuse.pdf",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer substitute listed in USF 2026-27 CS FUSE plan; pseudo=true (3 cr) in equivalency files."
+  },
+  "COP2224": {
+    "title": "Intro to Programming in C/C++ (Substitute)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer substitute listed on USF selective-major page; pseudo=true (3 cr) in equivalency files."
+  },
+  "COP2250": {
+    "title": "Object-Oriented Programming (Java SE)",
+    "credits": 3,
+    "source_url": "https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/cs_26_27_fuse.pdf",
+    "observed_on": "2026-12-11",
+    "notes": "Listed as COP 2510 substitute in USF 2026-27 CS FUSE plan; pseudo=false (3 cr) in data/equivalency/usf/fscj.jsonl."
+  },
+  "COP2360": {
+    "title": "Programming in C# (Substitute)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer substitute listed on USF selective-major page and CS FUSE plan; pseudo=true (3 cr) in equivalency files."
+  },
+  "COP2510": {
+    "title": "Programming Concepts",
+    "credits": 3,
+    "source_url": "https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/cs_26_27_fuse.pdf",
+    "observed_on": "2026-12-11"
+  },
+  "COP2800": {
+    "title": "Java Programming (Substitute)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer substitute listed on USF selective-major page; pseudo=true (3 cr) in equivalency files."
+  },
+  "ECO2013": {
+    "title": "Economic Principles (Macroeconomics)",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+    "observed_on": "2026-12-11"
+  },
+  "ECO2023": {
+    "title": "Principles of Microeconomics",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+    "observed_on": "2026-12-11"
+  },
+  "ISM2411": {
+    "title": "Introduction to Python for Business",
+    "credits": 3,
+    "source_url": "https://catalog.usf.edu/index.php?catoid=25",
+    "observed_on": "2026-12-11",
+    "notes": "Active 3-credit USF course verified via catalog search; accepted in Muma College of Business."
+  },
+  "MAC2230": {
+    "title": "Calculus for Business (SCNS alternative)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Alternative listed on USF selective-major page; native USF credit hours not verified in catalog."
+  },
+  "MAC2233": {
+    "title": "Calculus for Business",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2234": {
+    "title": "Calculus for Business & Social Science II",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2241": {
+    "title": "Life Sciences Calculus I",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2242": {
+    "title": "Life Sciences Calculus II",
+    "credits": 3,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2281": {
+    "title": "Engineering Calculus I",
+    "credits": 4,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2282": {
+    "title": "Engineering Calculus II",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2311": {
+    "title": "Calculus I",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11"
+  },
+  "MAC2312": {
+    "title": "Calculus II",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11"
+  },
+  "MAN2812": {
+    "title": "Computers in Business (SCNS MAN x812)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer alternative listed on USF selective-major page; not a native USF catalog course."
+  },
+  "PHY1054C": {
+    "title": "General Physics II (Combined, 2 Sem Seq)",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 4 credits; pseudo=true (3 cr) in equivalency files."
+  },
+  "PHY2045": {
+    "title": "General Physics I (SCNS x045)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer alternative listed on USF selective-major page; native USF calculus-based Physics I is PHY 2048 (3 cr)."
+  },
+  "PHY2045L": {
+    "title": "General Physics I Lab (SCNS x045L)",
+    "credits": null,
+    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+    "observed_on": "2026-12-11",
+    "notes": "Transfer alternative listed on USF selective-major page; native USF calculus-based Physics I Lab is PHY 2048L (1 cr)."
+  },
+  "PHY2048": {
+    "title": "General Physics I - Calculus Based",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2048C": {
+    "title": "General Physics with Calculus I (Combined)",
+    "credits": 5,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 5 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "PHY2048L": {
+    "title": "General Physics I Laboratory",
+    "credits": 1,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2049": {
+    "title": "General Physics II - Calculus Based",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2049C": {
+    "title": "General Physics with Calculus II (Combined)",
+    "credits": 5,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 5 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "PHY2049L": {
+    "title": "General Physics II Laboratory",
+    "credits": 1,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2053": {
+    "title": "General Physics I",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2053C": {
+    "title": "General Physics I (Combined)",
+    "credits": 4,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11",
+    "notes": "CPM 2026-27 lists 4 credits; data/equivalency/usf/*.jsonl lists credits=0."
+  },
+  "PHY2053L": {
+    "title": "General Physics I Laboratory",
+    "credits": 1,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2054": {
+    "title": "General Physics II",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "PHY2054L": {
+    "title": "General Physics II Laboratory",
+    "credits": 1,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "QMB2100": {
+    "title": "Quantitative Methods & Business Decisions I",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3645/10855",
+    "observed_on": "2026-12-11"
+  },
+  "STA2023": {
+    "title": "Introductory Statistics I",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3631/10779",
+    "observed_on": "2026-12-11"
+  },
+  "STA2122": {
+    "title": "Social Science Statistics",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3645/10855",
+    "observed_on": "2026-12-11"
+  },
+  "STA3024": {
+    "title": "Introductory Statistics II",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  },
+  "STA4321": {
+    "title": "Mathematical Statistics",
+    "credits": 3,
+    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
+    "observed_on": "2026-12-11"
+  }
+}

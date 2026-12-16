@@ -1,0 +1,908 @@
+[
+ {
+  "origin": "santa-fe",
+  "code": "ACG2021",
+  "name": "Intro To Financial Accounting",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "ACG2071",
+  "name": "Intro To Managerial Accounting",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "BSC2010",
+  "name": "General Core Biology I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "BSC2010L",
+  "name": "General Core Biology I Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "BSC2011",
+  "name": "General Core Biology II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "BSC2011L",
+  "name": "General Core Biology II Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "CGS1000",
+  "name": "Intro Computers",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "CHM1030",
+  "name": "Elem Chemistry I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "CHM1031",
+  "name": "Elem Chemistry II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "CHM2045",
+  "name": "Gen Chemistry I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "CHM2045L",
+  "name": "Gen Chemistry I Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "CHM2046",
+  "name": "Gen Chemistry II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "CHM2046L",
+  "name": "Gen Chemistry II Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "ECO2013",
+  "name": "Prin Economics",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "ECO2023",
+  "name": "Prin Economics",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "MAC1114",
+  "name": "Trigonometry",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "MAC1140",
+  "name": "Precalculus Algebra",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "MAC1147",
+  "name": "Precal Alg Trig",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "MAC2233",
+  "name": "Elem Calculus",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "MAC2311",
+  "name": "Calculus 1 Anal Geom",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "MAC2312",
+  "name": "Calculus 2 Anal Geom",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "MAC2313",
+  "name": "Calculus 3 Anal Geom",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "PHY2048",
+  "name": "Gen Phys Calculus I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "PHY2048L",
+  "name": "Gen Phys Calc I Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "PHY2049",
+  "name": "Gen Phys Calculus II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "PHY2049L",
+  "name": "Gen Phys Calc II Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "PHY2053",
+  "name": "Gen Physics I W/Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "PHY2053L",
+  "name": "General Physics I Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "PHY2054",
+  "name": "Gen Physics II W/Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "PHY2054L",
+  "name": "Gen Physics II Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "santa-fe",
+  "code": "STA2023",
+  "name": "Intro Statistics I      *",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "ACG2021",
+  "name": "Financial Accounting",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "ACG2071",
+  "name": "Managerial Acctg",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "BSC1010L",
+  "name": "Gen Biol Lab I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "BSC2010",
+  "name": "Princ Of Biology",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "BSC2010C",
+  "name": "Prin Biology I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "BSC2011",
+  "name": "Princ Biology II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "BSC2011C",
+  "name": "Prin Biology II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "CGS1100",
+  "name": "Microcmptr Ap Bus&Mic",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "CHM2045",
+  "name": "Gen Chem Qual I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "CHM2045C",
+  "name": "Gen Chem&Quali Anal I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "CHM2046",
+  "name": "Gen Chm Qual II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "CHM2046C",
+  "name": "Gen Chem&Quali Anal 2",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "ECO2013",
+  "name": "Prin Economics I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "ECO2023",
+  "name": "Prin Economics II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "MAC1114",
+  "name": "College Trigonometry",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "MAC1140",
+  "name": "Precalculus Algebra",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "MAC1147",
+  "name": "Precalculus Alg/Trig",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "MAC2233",
+  "name": "Calc Bus & Soc Sci I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "MAC2311",
+  "name": "Calculus Anal Geom I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "MAC2312",
+  "name": "Calculus Anal Geom II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "MAC2313",
+  "name": "Calc Anal Geom III",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "PHY2048",
+  "name": "Phys I W Calcul",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "PHY2048C",
+  "name": "Physics I Calculus",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "PHY2049C",
+  "name": "Physics II Calculus",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "PHY2053",
+  "name": "Physics 1",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "PHY2053C",
+  "name": "General Physics I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "PHY2054C",
+  "name": "General Physics II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "fscj",
+  "code": "STA2023",
+  "name": "Elementary Statistic",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "ACG2001",
+  "name": "Principles Of Accounting I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "ACG2011",
+  "name": "Prin Accounting II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "ACG2071",
+  "name": "Managerial Accounting",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "BSC1010C",
+  "name": "Intro To Biology I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "BSC1011C",
+  "name": "Int To Biology 2",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "BSC2010",
+  "name": "Intro Bio I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "BSC2010L",
+  "name": "Intro Bio Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "BSC2011",
+  "name": "Intro Bio II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "BSC2011L",
+  "name": "Intro To Bio II Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "CGS1060C",
+  "name": "Comp Literacy",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "CHM1030",
+  "name": "Chm Health Sci",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "CHM1045",
+  "name": "General Chemistry I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "CHM1045L",
+  "name": "Gen Chm I(Laboratory)",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "CHM1046",
+  "name": "General Chemistry II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "CHM1046L",
+  "name": "Gen Chm II  Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "ECO2013",
+  "name": "Prin Economics I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "ECO2023",
+  "name": "Prin Economics II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "MAC1114",
+  "name": "Trigonometry",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "MAC1140",
+  "name": "Pre-Calculus Algebra",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "MAC1147",
+  "name": "Pre-Calculus Math I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "MAC2233",
+  "name": "Business Calculus",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "MAC2311",
+  "name": "Calc & Anal Geom I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "MAC2312",
+  "name": "Calc & Anal Geom II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "MAC2313",
+  "name": "Calc & Anal Geom III",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "PHY2048",
+  "name": "Gen Phys Calculus I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "PHY2048L",
+  "name": "Gen Physics Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "PHY2049",
+  "name": "Gen Phys Calculus II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "PHY2049L",
+  "name": "Gen Physics Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "PHY2053",
+  "name": "General Physics I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "PHY2053L",
+  "name": "Gen Physics I Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "PHY2054",
+  "name": "General Physics II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "PHY2054L",
+  "name": "Gen Physics II Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "broward",
+  "code": "STA2023",
+  "name": "Statistics",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "ACG2021C",
+  "name": "Prin Of Financial Accounting",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "ACG2071",
+  "name": "Prin Managerial Acc",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "BSC1010",
+  "name": "Fund Biology",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "BSC1010C",
+  "name": "Fund Biology",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "BSC1011",
+  "name": "Fund Biology II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "BSC2011C",
+  "name": "Fund Of Biology II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "CGS2100C",
+  "name": "Computer Fundamentals And Appl",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "CHM1045",
+  "name": "Gn. Chm Q1 Anl I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "CHM1045C",
+  "name": "Gen Chem Qual Anal I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "CHM1046",
+  "name": "Gen Chem Qual II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "CHM1046C",
+  "name": "Gen Chem Qual Anal II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "ECO2013",
+  "name": "Prin Economics Macro",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "ECO2023",
+  "name": "Prin Economics Micro",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "MAC1114",
+  "name": "College Trigonometry",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "MAC1140",
+  "name": "Precalculus Algebra",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "MAC1147",
+  "name": "Precalculus",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "MAC2233",
+  "name": "Calc Bus & Soc Sci",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "MAC2311",
+  "name": "Calculus Anal Geom I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "MAC2312",
+  "name": "Calculus Anal Geom II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "MAC2313",
+  "name": "Calc Anal Geom III",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "PHY1053",
+  "name": "Intro Physics I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "PHY1054",
+  "name": "Int Physics II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "PHY2048",
+  "name": "Gen Phys Cal I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "PHY2048C",
+  "name": "Gen Phys Calculus I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "PHY2049",
+  "name": "Gen Phy Cal II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "PHY2049C",
+  "name": "Gen Physics W/ Calculus II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "PHY2053C",
+  "name": "College Physics I With Algebra",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "PHY2054C",
+  "name": "College Physics II With Algebr",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "valencia",
+  "code": "STA2023",
+  "name": "Statistical Methods",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "ACG2021",
+  "name": "Financial Acctg",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "ACG2071",
+  "name": "Managerial Accounting",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "BSC2010",
+  "name": "Principles Biology 1",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "BSC2010L",
+  "name": "Prin Bio Lab I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "BSC2011",
+  "name": "Principles Biology 2",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "BSC2011L",
+  "name": "Prin Biology Lab 2",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "CGS1060",
+  "name": "Intro Microcomp Usage",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "CHM1030",
+  "name": "Chm Hlth & Rel Sci",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "CHM1045",
+  "name": "Gen Chem/Qualitative Analysis",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "CHM1045L",
+  "name": "General Chemistry Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "CHM2046",
+  "name": "Gen Chm & Qual Anal",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "CHM2046L",
+  "name": "Gen Chm & Qual Anal L",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "ECO2013",
+  "name": "Prin Economics Macro",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "ECO2023",
+  "name": "Prin Economics Micro",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "MAC1114",
+  "name": "Trigonometry",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "MAC1140",
+  "name": "Pre-Calculus Math",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "MAC1147",
+  "name": "Precalculus Alg/Trig",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "MAC2233",
+  "name": "Business Calculus",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "MAC2311",
+  "name": "Calculus Anal Geom",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "MAC2312",
+  "name": "Calculus Anal Geom 2",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "MAC2313",
+  "name": "Calculus Anal Geom 3",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "PHY2048",
+  "name": "Physics W/ Calculus",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "PHY2048L",
+  "name": "Physics W/ Calc Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "PHY2049",
+  "name": "Physics W/ Calculus",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "PHY2049L",
+  "name": "Physics W/ Calc Lab",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "PHY2053",
+  "name": "Physics",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "PHY2053L",
+  "name": "Physics Lab I",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "PHY2054",
+  "name": "Physics",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "PHY2054L",
+  "name": "Physics Lab II",
+  "credits_in_usf_record": 3
+ },
+ {
+  "origin": "miami-dade",
+  "code": "STA2023",
+  "name": "Statistical Methods",
+  "credits_in_usf_record": 3
+ }
+]

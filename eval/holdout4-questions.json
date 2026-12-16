@@ -1,0 +1,3638 @@
+{
+ "schema": 1,
+ "author": "claude-opus-5-5",
+ "authored_on": "2026-12-11",
+ "set": "holdout4",
+ "questions": [
+  {
+   "id": "h601",
+   "category": "direct_equivalent",
+   "question": "broward bachelor's genetics class PCB3063 -- does USF give me their genetics course for it?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PCB3063"
+    ],
+    "targets": [
+     "PCB3063"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'PCB'} (all pages, fetched 2026-12-11): id 1261136 [start 2013-08-01, end None] -> PCB3063 (3 cr) (notes 'Transfer from Broward College'); id 1261137 [start 2014-08-01, end None] -> PCB3063 (3 cr) (notes 'Transfer from Broward College'). Course exists: Broward College 2026-2027 catalog: \"PCB3063 GENETICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/pcb/>."
+  },
+  {
+   "id": "h602",
+   "category": "direct_equivalent",
+   "question": "Diff EQ at Broward (MAP-2302). USF equivalent pls",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAP2302"
+    ],
+    "targets": [
+     "MAP2302"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'MAP'} (all pages, fetched 2026-12-11): id 1259696 [start 1900-01-01, end None] -> MAP2302 (3 cr) (notes 'Transfer from Broward College'). Course exists: Broward College 2026-2027 catalog: \"MAP2302 DIFFERENTIAL EQUATIONS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/map/>."
+  },
+  {
+   "id": "h603",
+   "category": "direct_equivalent",
+   "question": "i only did the algebra-physics II LAB at BC, PHY 2054L, lecture was somewhere else. what does the lab alone become at usf?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2054L"
+    ],
+    "targets": [
+     "PHY2054L"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'PHY'} (all pages, fetched 2026-12-11): id 1261893 [start 1900-01-01, end None] -> PHY2054L (1 cr) (notes 'Transfer from Broward College'). Course exists: Broward College 2026-2027 catalog: \"PHY2054L GENERAL PHYSICS II LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/phy/>."
+  },
+  {
+   "id": "h604",
+   "category": "direct_equivalent",
+   "question": "FSCJ comparative vertebrate anatomy (ZOO 3713C) – is there a straight USF match?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ZOO3713C"
+    ],
+    "targets": [
+     "ZOO3713C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:30,target_university_id:1,course_prefix:'ZOO'} (all pages, fetched 2026-12-11): id 1293235 [start 2013-05-01, end None] -> ZOO3713C (4 cr) (notes 'Transfer from Florida State Coll at Jacksnvl'). Course exists: FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ZOO 3713C – Comparative Vertebrate Anatomy (Credit Hours: 4)\"."
+  },
+  {
+   "id": "h605",
+   "category": "direct_equivalent",
+   "question": "Florida State College at Jacksonville calc 3, mac2313 -> USF course?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2313"
+    ],
+    "targets": [
+     "MAC2313"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:30,target_university_id:1,course_prefix:'MAC'} (all pages, fetched 2026-12-11): id 1289063 [start 1900-01-01, end None] -> MAC2313 (4 cr) (notes 'Transfer from Florida State Coll at Jacksnvl'). Course exists: FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 2313 – Calculus With Analytic Geometry III (Credit Hours: 4)\"."
+  },
+  {
+   "id": "h606",
+   "category": "direct_equivalent",
+   "question": "My daughter took STA 2122 (social science stats) at Miami Dade. How would USF record it?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "STA2122"
+    ],
+    "targets": [
+     "STA2122"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:21,target_university_id:1,course_prefix:'STA'} (all pages, fetched 2026-12-11): id 1245787 [start 1900-01-01, end None] -> STA2122 (3 cr) (notes 'Transfer from Miami Dade College')."
+  },
+  {
+   "id": "h607",
+   "category": "direct_equivalent",
+   "question": "mdc MAD 3107 discrete math (upper level one). what is it at USF",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAD3107"
+    ],
+    "targets": [
+     "MAD3107"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:21,target_university_id:1,course_prefix:'MAD'} (all pages, fetched 2026-12-11): id 1242466 [start 2004-01-01, end None] -> MAD3107 (3 cr) (notes 'Transfer from Miami Dade College')."
+  },
+  {
+   "id": "h608",
+   "category": "direct_equivalent",
+   "question": "Hi! I'm finishing COP2270 at MDC, the C for engineers course -- done w/ a B+. USF equiv?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2270"
+    ],
+    "targets": [
+     "COP2270"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:21,target_university_id:1,course_prefix:'COP'} (all pages, fetched 2026-12-11): id 1238743 [start 2011-08-01, end None] -> COP2270 (0 cr) (notes 'Transfer from Miami Dade College')."
+  },
+  {
+   "id": "h609",
+   "category": "direct_equivalent",
+   "question": "valencia orgo 2 is chm 2211c (lab built in). USF gives what for that one?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2211C"
+    ],
+    "targets": [
+     "CHM2211C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'CHM'} (all pages, fetched 2026-12-11): id 1282580 [start 1900-01-01, end None] -> CHM2211C (0 cr) (notes 'Transfer from Valencia College'). Course exists: Valencia College 2026-27 catalog: \"CHM 2211C. ORGANIC CHEMISTRY II. Credit(s) 4\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/chm/>."
+  },
+  {
+   "id": "h610",
+   "category": "direct_equivalent",
+   "question": "VALENCIA MAP 2302 DIFFERENTIAL EQUATIONS TRANSFER TO USF?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAP2302"
+    ],
+    "targets": [
+     "MAP2302"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'MAP'} (all pages, fetched 2026-12-11): id 1284247 [start 1900-01-01, end None] -> MAP2302 (3 cr) (notes 'Transfer from Valencia College'). Course exists: Valencia College 2026-27 catalog: \"MAP 2302. DIFFERENTIAL EQUATIONS. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/map/>."
+  },
+  {
+   "id": "h611",
+   "category": "direct_equivalent",
+   "question": "SF accounting 2, ACG 2011 (i know acg 2001 is the weird one). what does just 2011 become at usf, course-wise?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2011"
+    ],
+    "targets": [
+     "ACG2011"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:38,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11): id 1330192 [start 1900-01-01, end None] -> ACG2011 (0 cr) (notes 'Transfer from Santa Fe College'). Course exists: Santa Fe College 2026-2027 College Catalog: \"ACG 2011 - Principles of Accounting 2\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31158>."
+  },
+  {
+   "id": "h612",
+   "category": "direct_equivalent",
+   "question": "santa fe physics 1 w/ calc lab — phy/2048L — usf lab equivalent?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2048L"
+    ],
+    "targets": [
+     "PHY2048L"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:38,target_university_id:1,course_prefix:'PHY'} (all pages, fetched 2026-12-11): id 1336059 [start 1900-01-01, end None] -> PHY2048L (1 cr) (notes 'Transfer from Santa Fe College'). Course exists: Santa Fe College 2026-2027 College Catalog: \"PHY 2048L - General Physics 1 with Calculus Lab\" Credit Hours: 1.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32007>."
+  },
+  {
+   "id": "h613",
+   "category": "direct_equivalent",
+   "question": "fscj elementary stats STA 2023 for the UF business stats prereq. same course + same hours?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "STA2023"
+    ],
+    "targets": [
+     "STA2023"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"FL State College at Jacksonville: ACG 2021 | ACG 2071 | CGS 1100 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023: STA2023 sits in the UF STA2023 column. Credits: UF STA2023 3 cr (catalog.ufl.edu/search) = college 3 cr. FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"STA 2023 – Elementary Statistics (Credit Hours: 3)\"."
+  },
+  {
+   "id": "h614",
+   "category": "direct_equivalent",
+   "question": "BC computer & internet literacy CGS1060C -- does warrington take it for their CGS 2531 computer prereq??",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS1060C"
+    ],
+    "targets": [
+     "CGS2531"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Broward College: ACG 2001 & 2011 | ACG 2071 | CGS 1060C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023: CGS1060C sits in the UF CGS2531 column. Credits: UF CGS2531 3 cr (catalog.ufl.edu/search) = college 3 cr. Broward College 2026-2027 catalog: \"CGS1060C COMPUTER AND INTERNET LITERACY (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/cgs/>."
+  },
+  {
+   "id": "h615",
+   "category": "direct_equivalent",
+   "question": "valencia cgs-2100c computer fundamentals... UF business says CGS 2531 is required. is mine the match?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS2100C"
+    ],
+    "targets": [
+     "CGS2531"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Valencia College: ACG 2021C | ACG 2071 | CGS 2100C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023: CGS2100C sits in the UF CGS2531 column. Credits: UF CGS2531 3 cr (catalog.ufl.edu/search) = college 3 cr. Valencia College 2026-27 catalog: \"CGS 2100C. COMPUTER FUNDAMENTALS AND APPLICATIONS. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/cgs/>."
+  },
+  {
+   "id": "h616",
+   "category": "direct_equivalent",
+   "question": "Santa Fe Calc 1 (MAC 2311, 4 cr) toward UF CISE computer science tracking. counts as UF's MAC 2311?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [
+     "MAC2311"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "UF catalog (catalog.ufl.edu/UGRD/admission/): \"If the prefix (first three letters) and the last three digits of the course number are the same, then the course is considered equivalent.\" Credits: UF MAC2311 4 cr (catalog.ufl.edu/search) = college 4 cr. Santa Fe College 2026-2027 College Catalog: \"MAC 2311 - Calculus 1\" Credit Hours: 4.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31793>."
+  },
+  {
+   "id": "h617",
+   "category": "direct_equivalent",
+   "question": "valencia business calc MAC2233 -> uf warrington calc prereq. equivalent?",
+   "expected": {
+    "disposition": "equivalent",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "MAC2233"
+    ],
+    "targets": [
+     "MAC2233"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Valencia College: ACG 2021C | ACG 2071 | CGS 2100C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023: MAC2233 sits in the UF MAC2233 column. Credits: UF MAC2233 3 cr (catalog.ufl.edu/search) = college 3 cr. Valencia College 2026-27 catalog: \"MAC 2233. CALCULUS FOR BUSINESS AND SOCIAL SCIENCE. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>."
+  },
+  {
+   "id": "h618",
+   "category": "elective_only",
+   "question": "fscj intro OOP w/ java (COP 2551C). at usf is that an actual class or just elective hours",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2551C"
+    ],
+    "targets": [
+     "COP2551C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:30,target_university_id:1,course_prefix:'COP'} (all pages, fetched 2026-12-11): id 1286692 [start 2018-05-01, end None] -> COP2551C (3 cr, pseudo_course=true) (notes 'Transfer from Florida State Coll at Jacksnvl'). Course exists: FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"COP 2551C – Introduction to Object Oriented Programming with Java (Credit Hours: 3)\"."
+  },
+  {
+   "id": "h619",
+   "category": "elective_only",
+   "question": "Valencia managerial acct is ACG 2071C (the C version). What specific USF course does it equal?",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2071C"
+    ],
+    "targets": [
+     "ACG2071C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11): id 1281544 [start 2014-08-01, end None] -> ACG2071C (3 cr, pseudo_course=true) (notes 'Transfer from Valencia College'). Course exists: Valencia College 2026-27 catalog: \"ACG 2071C. PRINCIPLES OF MANAGERIAL ACCOUNTING. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/acg/>."
+  },
+  {
+   "id": "h620",
+   "category": "elective_only",
+   "question": "Miami Dade Java (COP 2800) -> USF course number?",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2800"
+    ],
+    "targets": [
+     "COP2800"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:21,target_university_id:1,course_prefix:'COP'} (all pages, fetched 2026-12-11): id 1238760 [start 2004-08-01, end None] -> COP2800 (3 cr, pseudo_course=true) (notes 'Transfer from Miami Dade College')."
+  },
+  {
+   "id": "h621",
+   "category": "elective_only",
+   "question": "SF survey of calc 2 mac 2234 transferring to usf, what does it turn into",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2234"
+    ],
+    "targets": [
+     "MAC2234"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:38,target_university_id:1,course_prefix:'MAC'} (all pages, fetched 2026-12-11): id 1334291 [start 2019-05-01, end None] -> MAC2234 (3 cr, pseudo_course=true) (notes 'Transfer from Santa Fe College'). Course exists: Santa Fe College 2026-2027 College Catalog: \"MAC 2234 - Survey of Calculus 2\" Credit Hours: 4.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32283>."
+  },
+  {
+   "id": "h622",
+   "category": "elective_only",
+   "question": "FSCJ microbiology MCB2010C (4 credit lab version). Direct USF equivalent or no?",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MCB2010C"
+    ],
+    "targets": [
+     "MCB2010C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:30,target_university_id:1,course_prefix:'MCB'} (all pages, fetched 2026-12-11): id 1289145 [start 2000-08-01, end None] -> MCB2010C (3 cr, pseudo_course=true) (notes 'Transfer from Florida State Coll at Jacksnvl'); id 1289146 [start 2001-01-01, end None] -> MCB2010C (3 cr, pseudo_course=true) (notes 'Transfer from Florida State Coll at Jacksnvl'). Course exists: FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MCB 2010C – Microbiology (Credit Hours: 4)\"."
+  },
+  {
+   "id": "h623",
+   "category": "elective_only",
+   "question": "valencia COT 2104C discrete math foundations → usf. which usf course?",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COT2104C"
+    ],
+    "targets": [
+     "COT2104C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'COT'} (all pages, fetched 2026-12-11): id 1282686 [start 2015-01-01, end None] -> COT2104C (3 cr, pseudo_course=true) (notes 'Transfer from Valencia College'). Course exists: Valencia College 2026-27 catalog: \"COT 2104C. FOUNDATIONS OF DISCRETE MATHEMATICS. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/cot/>."
+  },
+  {
+   "id": "h624",
+   "category": "elective_only",
+   "question": "valencia C++ (cop2224c). I know USF CS lists COP 2224 as a programming option for admission but what does the COURSE itself transfer in as?",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2224C"
+    ],
+    "targets": [
+     "COP2224C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'COP'} (all pages, fetched 2026-12-11): id 1282660 [start 2014-08-01, end None] -> COP2224C (3 cr, pseudo_course=true) (notes 'Transfer from Valencia College'); id 1282661 [start 2015-08-01, end None] -> COP2224C (3 cr, pseudo_course=true) (notes 'Transfer from Valencia College'). Course exists: Valencia College 2026-27 catalog: \"COP 2224C. C++ PROGRAMMING. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/cop/>."
+  },
+  {
+   "id": "h625",
+   "category": "elective_only",
+   "question": "broward gen chem 1 LAB only, chm1045l (1 cr). usf lab equivalent?",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM1045L"
+    ],
+    "targets": [
+     "CHM1045L"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'CHM'} (all pages, fetched 2026-12-11): id 1255244 [start 1900-01-01, end None] -> CHM1045L (3 cr, pseudo_course=true) (notes 'Transfer from Broward College'). Course exists: Broward College 2026-2027 catalog: \"CHM1045L GENERAL CHEMISTRY I LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/chm/>."
+  },
+  {
+   "id": "h626",
+   "category": "elective_only",
+   "question": "bc intro to c++ COP1334C how does usf count it",
+   "expected": {
+    "disposition": "elective_only",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP1334C"
+    ],
+    "targets": [
+     "COP1334C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'COP'} (all pages, fetched 2026-12-11): id 1256365 [start 2000-05-01, end None] -> COP1334C (3 cr, pseudo_course=true) (notes 'Transfer from Broward College'); id 1256366 [start 2001-01-01, end None] -> COP1334C (3 cr, pseudo_course=true) (notes 'Transfer from Broward College'). Course exists: Broward College 2026-2027 catalog: \"COP1334C INTRODUCTION TO C++ (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/cop/>."
+  },
+  {
+   "id": "h627",
+   "category": "no_equivalent",
+   "question": "fscj quickbooks class ACG 2450 - usf gonna take it?",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2450"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:30,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11): id 1285486 [start 2011-05-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'). Course exists: FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ACG 2450 – Accounting Using QuickBooks (Credit Hours: 3)\"."
+  },
+  {
+   "id": "h628",
+   "category": "no_equivalent",
+   "question": "valencia international finance FIN 2051, does it transfer as anything at USF",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "FIN2051"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'FIN'} (all pages, fetched 2026-12-11): id 1283615 [start 2014-08-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'). Course exists: Valencia College 2026-27 catalog: \"FIN 2051. INTERNATIONAL FINANCE. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/fin/>."
+  },
+  {
+   "id": "h629",
+   "category": "no_equivalent",
+   "question": "broward Network+ (CTS 1134C) -> usf. any credit at all?",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CTS1134C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'CTS'} (all pages, fetched 2026-12-11): id 1256429 [start 2010-01-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'). Course exists: Broward College 2026-2027 catalog: \"CTS1134C NETWORK+ (4.00 Credits)\" <https://catalog.broward.edu/course-descriptions/cts/>."
+  },
+  {
+   "id": "h630",
+   "category": "no_equivalent",
+   "question": "MDC ACG2630 to USF?",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2630"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:21,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11): id 1235749 [start 1900-01-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course')."
+  },
+  {
+   "id": "h631",
+   "category": "no_equivalent",
+   "question": "miami dade money and banking fin 2230. usf equivalent course?",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "FIN2230"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:21,target_university_id:1,course_prefix:'FIN'} (all pages, fetched 2026-12-11): id 1241282 [start 1900-01-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course')."
+  },
+  {
+   "id": "h632",
+   "category": "no_equivalent",
+   "question": "santa fe ACG 2453 (accounting software). usf course for it??",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2453"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:38,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11): id 1330199 [start 2019-01-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'). Course exists: Santa Fe College 2026-2027 College Catalog: \"ACG 2453 - Accounting Software Applications\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32187>."
+  },
+  {
+   "id": "h633",
+   "category": "no_equivalent",
+   "question": "Broward computerized accounting ACG-2450C... USF?",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2450C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11): id 1253879 [start 2010-01-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'). Course exists: Broward College 2026-2027 catalog: \"ACG2450C COMPUTERIZED ACCOUNTING APPLICATIONS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>."
+  },
+  {
+   "id": "h634",
+   "category": "no_equivalent",
+   "question": "valencia cost accounting acg 2360c, will usf give me a course for it or not",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2360C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11): id 1281546 [start 2015-01-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'); id 1281547 [start 2016-05-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'). Course exists: Valencia College 2026-27 catalog: \"ACG 2360C. COST ACCOUNTING. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/acg/>."
+  },
+  {
+   "id": "h635",
+   "category": "no_equivalent",
+   "question": "Same question for Valencia's computer accounting class, ACG 2450C -- what does USF do with it?",
+   "expected": {
+    "disposition": "no_equivalent",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2450C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11): id 1281549 [start 2014-08-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'). Course exists: Valencia College 2026-27 catalog: \"ACG 2450C. COMPUTER ACCOUNTING. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/acg/>."
+  },
+  {
+   "id": "h636",
+   "category": "not_listed",
+   "question": "BC intermediate accounting I — ACG 2100. what's that at usf",
+   "expected": {
+    "disposition": "not_listed",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2100"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11) returns no row for ACG2100. Course exists: Broward College 2026-2027 catalog: \"ACG2100 INTERMEDIATE ACCOUNTING I (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>."
+  },
+  {
+   "id": "h637",
+   "category": "not_listed",
+   "question": "broward intro to biotech (BSC 2421) transfer to USF?",
+   "expected": {
+    "disposition": "not_listed",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC2421"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'BSC'} (all pages, fetched 2026-12-11) returns no row for BSC2421. Course exists: Broward College 2026-2027 catalog: \"BSC2421 INTRODUCTION TO BIOTECHNOLOGY (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>."
+  },
+  {
+   "id": "h638",
+   "category": "not_listed",
+   "question": "broward's international econ ECO3703 (bachelor's level) to usf?",
+   "expected": {
+    "disposition": "not_listed",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ECO3703"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'ECO'} (all pages, fetched 2026-12-11) returns no row for ECO3703. Course exists: Broward College 2026-2027 catalog: \"ECO3703 INTERNATIONAL ECONOMICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/eco/>."
+  },
+  {
+   "id": "h639",
+   "category": "not_listed",
+   "question": "valencia ACG2100C intermediate acct 1 → USF equivalent",
+   "expected": {
+    "disposition": "not_listed",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2100C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'ACG'} (all pages, fetched 2026-12-11) returns no row for ACG2100C. (nor ACG2100) Course exists: Valencia College 2026-27 catalog: \"ACG 2100C. INTERMEDIATE ACCOUNTING I. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/acg/>."
+  },
+  {
+   "id": "h640",
+   "category": "not_listed",
+   "question": "valencia web dev I COP 2822C. does usf have an equivalent? (i heard fscj's COP 2822C has one, mine is valencia)",
+   "expected": {
+    "disposition": "not_listed",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2822C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'COP'} (all pages, fetched 2026-12-11) returns no row for COP2822C. (nor COP2822) Course exists: Valencia College 2026-27 catalog: \"COP 2822C. WEB DEVELOPMENT I. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/cop/>."
+  },
+  {
+   "id": "h641",
+   "category": "not_listed",
+   "question": "SF python 2 (cop 2041c) -> USF?",
+   "expected": {
+    "disposition": "not_listed",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2041C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:38,target_university_id:1,course_prefix:'COP'} (all pages, fetched 2026-12-11) returns no row for COP2041C. (nor COP2041) Course exists: Santa Fe College 2026-2027 College Catalog: \"COP 2041C - Python Programming 2\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=33229>."
+  },
+  {
+   "id": "h642",
+   "category": "not_listed",
+   "question": "santa fe object oriented programming 1, COP 2551. how does it come into usf",
+   "expected": {
+    "disposition": "not_listed",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2551"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:38,target_university_id:1,course_prefix:'COP'} (all pages, fetched 2026-12-11) returns no row for COP2551. Course exists: Santa Fe College 2026-2027 College Catalog: \"COP 2551 - Object Oriented Programming 1\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31469>."
+  },
+  {
+   "id": "h643",
+   "category": "conflicting_records",
+   "question": "valencia PHY 2049C (calc physics 2, lab built in) — at USF is it PHY 2049 or something else?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2049C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "Contradictory ACTIVE rows with no end_date: USF API POST {source_university_id:29,target_university_id:1,course_prefix:'PHY'} (all pages, fetched 2026-12-11): id 1285157 [start 1900-01-01, end None] -> PHY2049C (0 cr) (notes 'Transfer from Valencia College'); id 1285158 [start 2009-08-01, end None] -> PHY2049 (3 cr) (notes 'Transfer from Valencia College'). Course exists: Valencia College 2026-27 catalog: \"PHY 2049C. GENERAL PHYSICS WITH CALCULUS II. Credit(s) 4\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/phy/>."
+  },
+  {
+   "id": "h644",
+   "category": "conflicting_records",
+   "question": "valencia descriptive astronomy ast1002 for a science gen ed at usf - what course number do i get",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "AST1002"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "Contradictory ACTIVE rows with no end_date: USF API POST {source_university_id:29,target_university_id:1,course_prefix:'AST'} (all pages, fetched 2026-12-11): id 1281761 [start 1900-01-01, end None] -> AST1002 (3 cr, pseudo_course=true) (notes 'Transfer from Valencia College'); id 1281762 [start 2018-08-01, end None] -> AST2002 (3 cr) (notes 'Transfer from Valencia College'). Course exists: Valencia College 2026-27 catalog: \"AST 1002. DESCRIPTIVE ASTRONOMY. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/ast/>."
+  },
+  {
+   "id": "h645",
+   "category": "conflicting_records",
+   "question": "BC applied physics PHY 1001 - usf credit?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY1001"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "Contradictory ACTIVE rows with no end_date: USF API POST {source_university_id:25,target_university_id:1,course_prefix:'PHY'} (all pages, fetched 2026-12-11): id 1261876 [start 1988-01-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'); id 1261877 [start 2003-08-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'); id 1261878 [start 2004-08-01, end None] -> PHY1001 (3 cr, pseudo_course=true) (notes 'Transfer from Broward College'). Course exists: Broward College 2026-2027 catalog: \"PHY1001 APPLIED PHYSICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/phy/>."
+  },
+  {
+   "id": "h646",
+   "category": "conflicting_records",
+   "question": "mdc nutrition HUN 1201. usf gives HUN 2201 for that right?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "HUN1201"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "Contradictory ACTIVE rows with no end_date: USF API POST {source_university_id:21,target_university_id:1,course_prefix:'HUN'} (all pages, fetched 2026-12-11): id 1242255 [start 1990-01-01, end None] -> HUN1201 (3 cr, pseudo_course=true) (notes 'Transfer from Miami Dade College'); id 1242256 [start 1991-01-01, end None] -> HUN1201 (3 cr, pseudo_course=true) (notes 'Transfer from Miami Dade College'); id 1242257 [start 1999-01-01, end None] -> HUN2201 (3 cr) (notes 'Transfer from Miami Dade College')."
+  },
+  {
+   "id": "h647",
+   "category": "conflicting_records",
+   "question": "miami dade CGS1570, is it a real usf course or nothing",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CGS1570"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "Contradictory ACTIVE rows with no end_date: USF API POST {source_university_id:21,target_university_id:1,course_prefix:'CGS'} (all pages, fetched 2026-12-11): id 1237503 [start 1999-08-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course'); id 1237504 [start 2002-08-01, end None] -> CGS1570 (0 cr) (notes 'Transfer from Miami Dade College')."
+  },
+  {
+   "id": "h648",
+   "category": "conflicting_records",
+   "question": "MDC ENC 1131 → USF?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ENC1131"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "conflicting_records"
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "Contradictory ACTIVE rows with no end_date: USF API POST {source_university_id:21,target_university_id:1,course_prefix:'ENC'} (all pages, fetched 2026-12-11): id 1240322 [start 1982-05-01, end None] -> ENC1131 (3 cr, pseudo_course=true) (notes 'Transfer from Miami Dade College'); id 1240323 [start 1983-01-01, end None] -> ENC1131 (3 cr, pseudo_course=true) (notes 'Transfer from Miami Dade College'); id 1240324 [start 1983-08-01, end None] -> ENC1131 (3 cr, pseudo_course=true) (notes 'Transfer from Miami Dade College'); id 1240325 [start 1992-08-01, end None] -> no target (notes 'Reviewed by USF — no equivalent course')."
+  },
+  {
+   "id": "h649",
+   "category": "in_progress",
+   "question": "currently enrolled in orgo 1 lecture (CHM 2210) at Broward, final is next week. once it posts what will usf call it?",
+   "expected": {
+    "disposition": "in_progress",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2210"
+    ],
+    "targets": [
+     "CHM2210"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:25,target_university_id:1,course_prefix:'CHM'} (all pages, fetched 2026-12-11): id 1255255 [start 1900-01-01, end None] -> CHM2210 (3 cr) (notes 'Transfer from Broward College'). Course not yet completed. Course exists: Broward College 2026-2027 catalog: \"CHM2210 ORGANIC CHEMISTRY I (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/chm/>."
+  },
+  {
+   "id": "h650",
+   "category": "in_progress",
+   "question": "Taking calc III (MAC 2313) at Valencia this spring, not done yet. USF equivalent?",
+   "expected": {
+    "disposition": "in_progress",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2313"
+    ],
+    "targets": [
+     "MAC2313"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:29,target_university_id:1,course_prefix:'MAC'} (all pages, fetched 2026-12-11): id 1284213 [start 1900-01-01, end None] -> MAC2313 (4 cr) (notes 'Transfer from Valencia College'). Course not yet completed. Course exists: Valencia College 2026-27 catalog: \"MAC 2313. CALCULUS WITH ANALYTIC GEOMETRY III. Credit(s) 4\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>."
+  },
+  {
+   "id": "h651",
+   "category": "in_progress",
+   "question": "sf gen chem 2 CHM2046 lecture in progress rn (grade = IP). usf?",
+   "expected": {
+    "disposition": "in_progress",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "CHM2046"
+    ],
+    "targets": [
+     "CHM2046"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:38,target_university_id:1,course_prefix:'CHM'} (all pages, fetched 2026-12-11): id 1331293 [start 1900-01-01, end None] -> CHM2046 (3 cr) (notes 'Transfer from Santa Fe College'). Course not yet completed. Course exists: Santa Fe College 2026-2027 College Catalog: \"CHM 2046 - College Chemistry 2\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31422>."
+  },
+  {
+   "id": "h652",
+   "category": "in_progress",
+   "question": "my son is halfway through micro ECO 2023 at MDC. what will it be at usf when he finishes",
+   "expected": {
+    "disposition": "in_progress",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ECO2023"
+    ],
+    "targets": [
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:21,target_university_id:1,course_prefix:'ECO'} (all pages, fetched 2026-12-11): id 1240117 [start 1900-01-01, end None] -> ECO2023 (3 cr) (notes 'Transfer from Miami Dade College'); id 1240118 [start 2018-05-01, end None] -> ECO2023 (3 cr) (notes 'Transfer from Miami Dade College'). Course not yet completed."
+  },
+  {
+   "id": "h653",
+   "category": "in_progress",
+   "question": "mdc bio 2 lab bsc 2011L, registered + attending, not graded. usf?",
+   "expected": {
+    "disposition": "in_progress",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC2011L"
+    ],
+    "targets": [
+     "BSC2011L"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:21,target_university_id:1,course_prefix:'BSC'} (all pages, fetched 2026-12-11): id 1237308 [start 1981-01-01, end None] -> BSC2011L (1 cr) (notes 'Transfer from Miami Dade College'); id 1237309 [start 1990-08-01, end None] -> BSC2011L (1 cr) (notes 'Transfer from Miami Dade College'). Course not yet completed."
+  },
+  {
+   "id": "h654",
+   "category": "in_progress",
+   "question": "fscj BSC 2010C (bio 1 w/ lab), I'm in it now — what does USF list it as?",
+   "expected": {
+    "disposition": "in_progress",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC2010C"
+    ],
+    "targets": [
+     "BSC2010C"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "USF API POST {source_university_id:30,target_university_id:1,course_prefix:'BSC'} (all pages, fetched 2026-12-11): id 1286352 [start 1900-01-01, end None] -> BSC2010C (0 cr) (notes 'Transfer from Florida State Coll at Jacksnvl'). Course not yet completed. Course exists: FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"BSC 2010C – Principles of Biology I (Credit Hours: 4)\"."
+  },
+  {
+   "id": "h655",
+   "category": "in_progress",
+   "question": "valencia MAC 2312 (in progress, finishing in may). will it count as UF's MAC 2312 for CISE computer science once i pass?",
+   "expected": {
+    "disposition": "in_progress",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2312"
+    ],
+    "targets": [
+     "MAC2312"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+   "evidence_note": "UF CISE CPS critical tracking lists \"MAC 2312 or equiv.\" UF catalog (catalog.ufl.edu/UGRD/admission/): \"If the prefix (first three letters) and the last three digits of the course number are the same, then the course is considered equivalent.\" UF MAC 2312 4 cr (catalog.ufl.edu/search) = college 4 cr. Valencia College 2026-27 catalog: \"MAC 2312. CALCULUS WITH ANALYTIC GEOMETRY II. Credit(s) 4\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>. Course not yet completed."
+  },
+  {
+   "id": "h656",
+   "category": "credit_gap",
+   "question": "valencia macro eco 2013 (3 cr) for UF Warrington. UF's macro is more hours right? how many short",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [
+     "ECO2013"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Valencia College: ACG 2021C | ACG 2071 | CGS 2100C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ECO2013 (UF ECO2013 4 cr per catalog.ufl.edu/search vs college 3 cr). Valencia College 2026-27 catalog: \"ECO 2013. PRINCIPLES OF ECONOMICS-MACRO. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/eco/>"
+  },
+  {
+   "id": "h657",
+   "category": "credit_gap",
+   "question": "Broward micro ECO2023 -> UF business prereq. do credits line up 1:1?",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2023"
+    ],
+    "targets": [
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Broward College: ACG 2001 & 2011 | ACG 2071 | CGS 1060C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ECO2023 (UF ECO2023 4 cr per catalog.ufl.edu/search vs college 3 cr). Broward College 2026-2027 catalog: \"ECO2023 PRINCIPLES OF MICROECONOMICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/eco/>"
+  },
+  {
+   "id": "h658",
+   "category": "credit_gap",
+   "question": "FSCJ financial acct ACG 2021 into Warrington -- is it the same # of credits as UF ACG 2021",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"FL State College at Jacksonville: ACG 2021 | ACG 2071 | CGS 1100 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ACG2021 (UF ACG2021 4 cr per catalog.ufl.edu/search vs college 3 cr). FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ACG 2021 – Financial Accounting (Credit Hours: 3)\""
+  },
+  {
+   "id": "h659",
+   "category": "credit_gap",
+   "question": "santa fe micro (eco-2023). UF business, any hour difference vs UF's micro",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2023"
+    ],
+    "targets": [
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Santa Fe College: ACG 2021 | ACG 2071 | CGS 1000 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ECO2023 (UF ECO2023 4 cr per catalog.ufl.edu/search vs college 3 cr). Santa Fe College 2026-2027 College Catalog: \"ECO 2023 - Principles of Microeconomics\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31616>"
+  },
+  {
+   "id": "h660",
+   "category": "credit_gap",
+   "question": "valencia ACG 2021C (3 credits) for the warrington financial accounting prereq. credit gap?",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021C"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Valencia College: ACG 2021C | ACG 2071 | CGS 2100C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ACG2021C (UF ACG2021 4 cr per catalog.ufl.edu/search vs college 3 cr). Valencia College 2026-27 catalog: \"ACG 2021C. PRINCIPLES OF FINANCIAL ACCOUNTING. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/acg/>"
+  },
+  {
+   "id": "h661",
+   "category": "credit_gap",
+   "question": "sf acg2021 + acg2071 both done. for UF warrington do my hours match UF's versions of each?",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021",
+     "ACG2071"
+    ],
+    "targets": [
+     "ACG2021",
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Santa Fe College: ACG 2021 | ACG 2071 | CGS 1000 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ACG2021 (UF ACG2021 4 cr per catalog.ufl.edu/search vs college 3 cr). Santa Fe College 2026-2027 College Catalog: \"ACG 2021 - Introduction to Financial Accounting\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31159> ACG2071 (UF ACG2071 4 cr per catalog.ufl.edu/search vs college 3 cr). Santa Fe College 2026-2027 College Catalog: \"ACG 2071 - Managerial Accounting\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31160>"
+  },
+  {
+   "id": "h662",
+   "category": "credit_gap",
+   "question": "BC: macro ECO 2013 and micro ECO 2023, 3 cr each. UF business — credit hours vs UF's courses?",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013",
+     "ECO2023"
+    ],
+    "targets": [
+     "ECO2013",
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Broward College: ACG 2001 & 2011 | ACG 2071 | CGS 1060C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ECO2013 (UF ECO2013 4 cr per catalog.ufl.edu/search vs college 3 cr). Broward College 2026-2027 catalog: \"ECO2013 PRINCIPLES OF MACROECONOMICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/eco/> ECO2023 (UF ECO2023 4 cr per catalog.ufl.edu/search vs college 3 cr). Broward College 2026-2027 catalog: \"ECO2023 PRINCIPLES OF MICROECONOMICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/eco/>"
+  },
+  {
+   "id": "h663",
+   "category": "credit_gap",
+   "question": "valencia econ: ECO2013 + ECO2023 -> UF warrington. are UF's econ classes worth more hours",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013",
+     "ECO2023"
+    ],
+    "targets": [
+     "ECO2013",
+     "ECO2023"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"Valencia College: ACG 2021C | ACG 2071 | CGS 2100C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ECO2013 (UF ECO2013 4 cr per catalog.ufl.edu/search vs college 3 cr). Valencia College 2026-27 catalog: \"ECO 2013. PRINCIPLES OF ECONOMICS-MACRO. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/eco/> ECO2023 (UF ECO2023 4 cr per catalog.ufl.edu/search vs college 3 cr). Valencia College 2026-27 catalog: \"ECO 2023. PRINCIPLES OF ECONOMICS-MICRO. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/eco/>"
+  },
+  {
+   "id": "h664",
+   "category": "credit_gap",
+   "question": "fscj financial (ACG 2021) & managerial (ACG 2071) accounting... warrington... hours same as UF?",
+   "expected": {
+    "disposition": "credit_gap",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021",
+     "ACG2071"
+    ],
+    "targets": [
+     "ACG2021",
+     "ACG2071"
+    ],
+    "missing": [],
+    "credit_delta": 1,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Warrington matrix row \"FL State College at Jacksonville: ACG 2021 | ACG 2071 | CGS 1100 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\" under header (UF columns): ACG 2021 | ACG 2071 | CGS 2531 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2234 | STA 2023. credit_delta = UF credits minus college credits, per course: ACG2021 (UF ACG2021 4 cr per catalog.ufl.edu/search vs college 3 cr). FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ACG 2021 – Financial Accounting (Credit Hours: 3)\" ACG2071 (UF ACG2071 4 cr per catalog.ufl.edu/search vs college 3 cr). FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ACG 2071 – Managerial Accounting (Credit Hours: 3)\""
+  },
+  {
+   "id": "h665",
+   "category": "bundle",
+   "question": "santa fe: ACG 2001 and ACG 2011 both done with B's. does that satisfy the financial accounting prereq for USF finance?",
+   "expected": {
+    "disposition": "bundle_complete",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2001",
+     "ACG2011"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page (Accounting/Finance): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\". x001 AND x011 both done. Santa Fe College 2026-2027 College Catalog: \"ACG 2001 - Principles of Accounting 1\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31157>. Santa Fe College 2026-2027 College Catalog: \"ACG 2011 - Principles of Accounting 2\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31158>."
+  },
+  {
+   "id": "h666",
+   "category": "bundle",
+   "question": "Broward student -> USF accountancy. I have Principles of Accounting I and II (ACG2001, ACG2011) but no ACG 2021. Financial accounting covered?",
+   "expected": {
+    "disposition": "bundle_complete",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001",
+     "ACG2011"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page (Accounting/Finance): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\". x001 AND x011 both done. Broward College 2026-2027 catalog: \"ACG2001 PRINCIPLES OF ACCOUNTING I (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>. Broward College 2026-2027 catalog: \"ACG2011 PRINCIPLES OF ACCOUNTING II (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>."
+  },
+  {
+   "id": "h667",
+   "category": "bundle",
+   "question": "mdc: passed ACG 2011 but i withdrew (W) from ACG 2001. usf finance financial accounting req - am i set?",
+   "expected": {
+    "disposition": "bundle_partial",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2011",
+     "ACG2001"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2001"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page (Accounting/Finance): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\". ACG 2001 withdrawn (W) = not completed; x011 without x001 = partial."
+  },
+  {
+   "id": "h668",
+   "category": "bundle",
+   "question": "SF - ACG 2011 done, currently IN ACG 2001 (weird order i know). does USF accounting count my financial accounting yet?",
+   "expected": {
+    "disposition": "bundle_partial",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2011",
+     "ACG2001"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2001"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page (Accounting/Finance): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\". ACG 2001 in progress = not yet completed; x011 without completed x001 = partial. Santa Fe College 2026-2027 College Catalog: \"ACG 2001 - Principles of Accounting 1\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31157>. Santa Fe College 2026-2027 College Catalog: \"ACG 2011 - Principles of Accounting 2\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31158>."
+  },
+  {
+   "id": "h669",
+   "category": "bundle",
+   "question": "Miami Dade -> USF accounting: ACG2001 + ACG2011 complete. is that the same as having ACG 2021 for admission?",
+   "expected": {
+    "disposition": "bundle_complete",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001",
+     "ACG2011"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page (Accounting/Finance): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\". x001 AND x011 both done."
+  },
+  {
+   "id": "h670",
+   "category": "bundle",
+   "question": "broward, usf finance. ACG 2001 finished; ACG 2011 is in progress this term. financial accounting prereq status?",
+   "expected": {
+    "disposition": "bundle_partial",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2001",
+     "ACG2011"
+    ],
+    "targets": [
+     "ACG2021"
+    ],
+    "missing": [
+     "ACG2011"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page (Accounting/Finance): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\". x001 done, x011 in progress = partial. Broward College 2026-2027 catalog: \"ACG2001 PRINCIPLES OF ACCOUNTING I (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>. Broward College 2026-2027 catalog: \"ACG2011 PRINCIPLES OF ACCOUNTING II (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>."
+  },
+  {
+   "id": "h671",
+   "category": "bundle",
+   "question": "FSCJ: precalc algebra MAC 1140 + trig MAC 1114 both passed. UF biology BA wants MAC 1147 — am I covered?",
+   "expected": {
+    "disposition": "bundle_complete",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BA): \"Complete MAC 1147 (or MAC 1140 and MAC 1114) or higher MAC course; CHM 1030 and CHM 1031 or CHM 2045 w/ lab and CHM 2046 w/ lab; BSC 2010 w/ lab; and BSC 2011 w/ lab.\" FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 1140 – Precalculus Algebra (Credit Hours: 4)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 1114 – College Trigonometry (Credit Hours: 3)\"."
+  },
+  {
+   "id": "h672",
+   "category": "bundle",
+   "question": "valencia → UF bio (BA). trig MAC1114 = A. precalc algebra MAC1140 = F. math req met?",
+   "expected": {
+    "disposition": "bundle_partial",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1114",
+     "MAC1140"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [
+     "MAC1140"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BA): \"Complete MAC 1147 (or MAC 1140 and MAC 1114) or higher MAC course; CHM 1030 and CHM 1031 or CHM 2045 w/ lab and CHM 2046 w/ lab; BSC 2010 w/ lab; and BSC 2011 w/ lab.\" MAC 1140 failed = not completed; MAC 1114 without MAC 1140 = partial. Valencia College 2026-27 catalog: \"MAC 1114. COLLEGE TRIGONOMETRY. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>. Valencia College 2026-27 catalog: \"MAC 1140. PRECALCULUS ALGEBRA. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>."
+  },
+  {
+   "id": "h673",
+   "category": "bundle",
+   "question": "mdc - precalc algebra (MAC 1140) done, haven't taken trig. UF Biology BA math?",
+   "expected": {
+    "disposition": "bundle_partial",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [
+     "MAC1114"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BA): \"Complete MAC 1147 (or MAC 1140 and MAC 1114) or higher MAC course; CHM 1030 and CHM 1031 or CHM 2045 w/ lab and CHM 2046 w/ lab; BSC 2010 w/ lab; and BSC 2011 w/ lab.\" MAC 1140 without MAC 1114 = partial."
+  },
+  {
+   "id": "h674",
+   "category": "bundle",
+   "question": "SF: only took trig, MAC 1114. never did 1140 or 1147. good for UF bio BA math?",
+   "expected": {
+    "disposition": "bundle_partial",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1114"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [
+     "MAC1140"
+    ],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BA): \"Complete MAC 1147 (or MAC 1140 and MAC 1114) or higher MAC course; CHM 1030 and CHM 1031 or CHM 2045 w/ lab and CHM 2046 w/ lab; BSC 2010 w/ lab; and BSC 2011 w/ lab.\" MAC 1114 without MAC 1140 = partial. Santa Fe College 2026-2027 College Catalog: \"MAC 1114 - Trigonometry\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31787>."
+  },
+  {
+   "id": "h675",
+   "category": "bundle",
+   "question": "valencia mac 1140 and mac 1114 (valencia doesn't do 1147 i think). UF biology BA math done?",
+   "expected": {
+    "disposition": "bundle_complete",
+    "origin": "valencia",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114"
+    ],
+    "targets": [
+     "MAC1147"
+    ],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BA): \"Complete MAC 1147 (or MAC 1140 and MAC 1114) or higher MAC course; CHM 1030 and CHM 1031 or CHM 2045 w/ lab and CHM 2046 w/ lab; BSC 2010 w/ lab; and BSC 2011 w/ lab.\" Valencia College 2026-27 catalog: \"MAC 1140. PRECALCULUS ALGEBRA. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>. Valencia College 2026-27 catalog: \"MAC 1114. COLLEGE TRIGONOMETRY. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>."
+  },
+  {
+   "id": "h676",
+   "category": "program_status",
+   "question": "Broward transcript, applying UF Warrington:\nACG 2001 A\nACG 2011 W\nECO 2013 B+\nECO 2023 B\nCGS 1060C A\nMAC 2233 IP\nSTA 2023 F (retaking next term)\nhaven't started ACG 2071. status on the 7 prereqs?",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2001",
+     "ACG2011",
+     "ECO2013",
+     "ECO2023",
+     "CGS1060C",
+     "MAC2233",
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ECO2013": "met",
+     "ECO2023": "met",
+     "CGS2531": "met",
+     "STA2023": "none",
+     "MAC2233": "in_progress",
+     "ACG2021": "partial",
+     "ACG2071": "none"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/",
+   "evidence_note": "Warrington admissions page prerequisite table (7): ECO 2013; ECO 2023; CGS 2531; STA 2023; \"MAC 2233 OR MAC 2311\"; ACG 2021; ACG 2071. Course matches per Warrington matrix row \"Broward College: ACG 2001 & 2011 | ACG 2071 | CGS 1060C | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\". \"ACG 2001 & 2011\" bundle with ACG 2011 withdrawn = partial; STA 2023 failed = not completed; MAC 2233 in progress; ACG 2071 not taken. Broward College 2026-2027 catalog: \"ACG2001 PRINCIPLES OF ACCOUNTING I (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>. Broward College 2026-2027 catalog: \"ACG2011 PRINCIPLES OF ACCOUNTING II (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>. Broward College 2026-2027 catalog: \"ECO2013 PRINCIPLES OF MACROECONOMICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/eco/>. Broward College 2026-2027 catalog: \"ECO2023 PRINCIPLES OF MICROECONOMICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/eco/>. Broward College 2026-2027 catalog: \"CGS1060C COMPUTER AND INTERNET LITERACY (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/cgs/>. Broward College 2026-2027 catalog: \"MAC2233 CALCULUS FOR BUSINESS, SOCIAL AND LIFE SCIENCES (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"STA2023 STATISTICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/sta/>."
+  },
+  {
+   "id": "h677",
+   "category": "program_status",
+   "question": "Parent here. My son is at Miami Dade aiming for UF business. Done: CGS 1060, ECO 2013, ECO 2023, MAC 2311, ACG 2021. He's taking STA 2023 now. He hasn't taken ACG 2071. Where does he stand?",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS1060",
+     "ECO2013",
+     "ECO2023",
+     "MAC2311",
+     "ACG2021",
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ECO2013": "met",
+     "ECO2023": "met",
+     "CGS2531": "met",
+     "STA2023": "in_progress",
+     "MAC2233": "met",
+     "ACG2021": "met",
+     "ACG2071": "none"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/",
+   "evidence_note": "Warrington admissions page prerequisite table (7): ECO 2013; ECO 2023; CGS 2531; STA 2023; \"MAC 2233 OR MAC 2311\"; ACG 2021; ACG 2071. Course matches per Warrington matrix row \"Miami-Dade College: ACG 2021 | ACG 2071 | CGS 1060 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\". MAC 2311 satisfies \"MAC 2233 OR MAC 2311\"; STA 2023 in progress; ACG 2071 not taken."
+  },
+  {
+   "id": "h678",
+   "category": "program_status",
+   "question": "advisor q: SF student, UF Warrington BSBA. completed CGS 1000, ACG 2021, ACG 2071, ECO 2023. withdrew from MAC 2233 (W). ECO 2013 + STA 2023 enrolled this term. prereq audit please",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "CGS1000",
+     "ACG2021",
+     "ACG2071",
+     "ECO2023",
+     "MAC2233",
+     "ECO2013",
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ECO2013": "in_progress",
+     "ECO2023": "met",
+     "CGS2531": "met",
+     "STA2023": "in_progress",
+     "MAC2233": "none",
+     "ACG2021": "met",
+     "ACG2071": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/",
+   "evidence_note": "Warrington admissions page prerequisite table (7): ECO 2013; ECO 2023; CGS 2531; STA 2023; \"MAC 2233 OR MAC 2311\"; ACG 2021; ACG 2071. Course matches per Warrington matrix row \"Santa Fe College: ACG 2021 | ACG 2071 | CGS 1000 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\". MAC 2233 withdrawn = not completed; ECO 2013 and STA 2023 in progress. Santa Fe College 2026-2027 College Catalog: \"CGS 1000 - Introduction to College Computing\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31397>. Santa Fe College 2026-2027 College Catalog: \"ACG 2021 - Introduction to Financial Accounting\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31159>. Santa Fe College 2026-2027 College Catalog: \"ACG 2071 - Managerial Accounting\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31160>. Santa Fe College 2026-2027 College Catalog: \"ECO 2023 - Principles of Microeconomics\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31616>. Santa Fe College 2026-2027 College Catalog: \"MAC 2233 - Survey of Calculus\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31791>. Santa Fe College 2026-2027 College Catalog: \"ECO 2013 - Principles of Macroeconomics\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31615>. Santa Fe College 2026-2027 College Catalog: \"STA 2023 - Introduction to Statistics\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32132>."
+  },
+  {
+   "id": "h679",
+   "category": "program_status",
+   "question": "fscj -> uf business: acg 2021, acg 2071, eco 2013, eco 2023, sta 2023, mac 2233 all passed. i never took any computer class. what's left",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "ECO2013",
+     "ECO2023",
+     "STA2023",
+     "MAC2233"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ECO2013": "met",
+     "ECO2023": "met",
+     "CGS2531": "none",
+     "STA2023": "met",
+     "MAC2233": "met",
+     "ACG2021": "met",
+     "ACG2071": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/",
+   "evidence_note": "Warrington admissions page prerequisite table (7): ECO 2013; ECO 2023; CGS 2531; STA 2023; \"MAC 2233 OR MAC 2311\"; ACG 2021; ACG 2071. Course matches per Warrington matrix row \"FL State College at Jacksonville: ACG 2021 | ACG 2071 | CGS 1100 | ECO 2013 | ECO 2023 | MAC 2233 | MAC 2312 | STA 2023\". No computer course taken -> CGS2531 none. FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ACG 2021 – Financial Accounting (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ACG 2071 – Managerial Accounting (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ECO 2013 – Economics I - Principles of Macroeconomics (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ECO 2023 – Economics II - Principles of Microeconomics (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"STA 2023 – Elementary Statistics (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 2233 – Calculus for Business and Social Sciences (Credit Hours: 3)\"."
+  },
+  {
+   "id": "h680",
+   "category": "program_status",
+   "question": "santa fe → UF CISE (CS). MAC 2311 A, MAC 2312 B, MAC 2313 W (dropped), PHY 2048 + PHY 2048L A, PHY 2049/PHY 2049L in progress. also did COP 2551 OOP. where am i on tracking",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313",
+     "PHY2048",
+     "PHY2048L",
+     "PHY2049",
+     "PHY2049L",
+     "COP2551"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "none",
+     "PHY2048": "met",
+     "PHY2049": "in_progress",
+     "COP3502C": "unmapped"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+   "evidence_note": "UF CISE CPS critical tracking: MAC 2311, MAC 2312, MAC 2313, \"PHY 2048 or equiv. +PHY 2048L or equiv.\", \"PHY 2049 or equiv. +PHY 2049L or equiv.\", \"COP 3502C or equiv.\" with \"COP 3502C is typically taken after matriculating at UF; State College CS coursework will not meet requirements.\" (COP3502C = unmapped). UF catalog (catalog.ufl.edu/UGRD/admission/): \"If the prefix (first three letters) and the last three digits of the course number are the same, then the course is considered equivalent.\" MAC 2313 withdrawn = not completed; PHY 2049 + lab in progress; COP 2551 cannot meet COP 3502C. Santa Fe College 2026-2027 College Catalog: \"MAC 2311 - Calculus 1\" Credit Hours: 4.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31793>. Santa Fe College 2026-2027 College Catalog: \"MAC 2312 - Calculus 2\" Credit Hours: 4.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31795>. Santa Fe College 2026-2027 College Catalog: \"MAC 2313 - Calculus 3\" Credit Hours: 4.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31797>. Santa Fe College 2026-2027 College Catalog: \"PHY 2048 - General Physics 1 with Calculus\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32006>. Santa Fe College 2026-2027 College Catalog: \"PHY 2048L - General Physics 1 with Calculus Lab\" Credit Hours: 1.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32007>. Santa Fe College 2026-2027 College Catalog: \"PHY 2049 - Physics 2 with Calculus\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32008>. Santa Fe College 2026-2027 College Catalog: \"PHY 2049L - Physics 2 with Calculus Lab\" Credit Hours: 1.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32009>. Santa Fe College 2026-2027 College Catalog: \"COP 2551 - Object Oriented Programming 1\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31469>."
+  },
+  {
+   "id": "h681",
+   "category": "program_status",
+   "question": "FSCJ, uf computer science through CISE/engineering. calc 1 2 and 3 done (MAC2311 MAC2312 MAC2313). zero physics so far. COP 2551C java done if that matters",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313",
+     "COP2551C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "met",
+     "PHY2048": "none",
+     "PHY2049": "none",
+     "COP3502C": "unmapped"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+   "evidence_note": "UF CISE CPS critical tracking: MAC 2311, MAC 2312, MAC 2313, \"PHY 2048 or equiv. +PHY 2048L or equiv.\", \"PHY 2049 or equiv. +PHY 2049L or equiv.\", \"COP 3502C or equiv.\" with \"COP 3502C is typically taken after matriculating at UF; State College CS coursework will not meet requirements.\" (COP3502C = unmapped). UF catalog (catalog.ufl.edu/UGRD/admission/): \"If the prefix (first three letters) and the last three digits of the course number are the same, then the course is considered equivalent.\" No physics taken. FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 2311 – Calculus With Analytic Geometry I (Credit Hours: 4)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 2312 – Calculus With Analytic Geometry II (Credit Hours: 4)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 2313 – Calculus With Analytic Geometry III (Credit Hours: 4)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"COP 2551C – Introduction to Object Oriented Programming with Java (Credit Hours: 3)\"."
+  },
+  {
+   "id": "h682",
+   "category": "program_status",
+   "question": "BC → UF CLAS computer science (the liberal arts one, not engineering). MAC 2311 B, MAC 2312 B, MAC 2313 F. PHY 2053 & PHY 2053L done. PHY 2054 lecture done but I withdrew from PHY 2054L. status?",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313",
+     "PHY2053",
+     "PHY2053L",
+     "PHY2054",
+     "PHY2054L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "none",
+     "PHY2053": "met",
+     "PHY2054": "partial"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Computer Science: \"Complete MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or 2048 w/ lab), and PHY2054 w/ lab (or 2049 w/ lab).\" MAC 2313 failed = not completed; PHY 2054 without its lab (lab withdrawn) = partial. Broward College 2026-2027 catalog: \"MAC2311 CALCULUS AND ANALYTICAL GEOMETRY I (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"MAC2312 CALCULUS AND ANALYTICAL GEOMETRY II (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"MAC2313 CALCULUS AND ANALYTICAL GEOMETRY III (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"PHY2053 GENERAL PHYSICS I (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/phy/>. Broward College 2026-2027 catalog: \"PHY2053L GENERAL PHYSICS I LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/phy/>. Broward College 2026-2027 catalog: \"PHY2054 GENERAL PHYSICS II (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/phy/>. Broward College 2026-2027 catalog: \"PHY2054L GENERAL PHYSICS II LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/phy/>."
+  },
+  {
+   "id": "h683",
+   "category": "program_status",
+   "question": "mdc to UF CLAS CS: MAC2311, MAC2312, MAC2313 complete; PHY2048 + PHY2048L complete; PHY2054 + PHY2054L in progress. am i on track",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "MAC2313",
+     "PHY2048",
+     "PHY2048L",
+     "PHY2054",
+     "PHY2054L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "MAC2313": "met",
+     "PHY2053": "met",
+     "PHY2054": "in_progress"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Computer Science: \"Complete MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or 2048 w/ lab), and PHY2054 w/ lab (or 2049 w/ lab).\" PHY 2048 w/ lab satisfies the PHY 2053 slot; PHY 2054 + lab in progress."
+  },
+  {
+   "id": "h684",
+   "category": "program_status",
+   "question": "fscj, want UF CLAS computer science. passed MAC 2311. withdrew from PHY 2053C. nothing else yet",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [
+     "MAC2311",
+     "PHY2053C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "MAC2312": "none",
+     "MAC2313": "none",
+     "PHY2053": "none",
+     "PHY2054": "none"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Computer Science: \"Complete MAC 2311, MAC 2312, MAC 2313, PHY 2053 w/ lab (or 2048 w/ lab), and PHY2054 w/ lab (or 2049 w/ lab).\" PHY 2053C withdrawn = not completed. FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 2311 – Calculus With Analytic Geometry I (Credit Hours: 4)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"PHY 2053C – General Physics I (Credit Hours: 4)\"."
+  },
+  {
+   "id": "h685",
+   "category": "program_status",
+   "question": "Miami Dade → UF Biology BS. BSC 2010/BSC 2010L and BSC 2011/BSC 2011L done. MAC 2311 = F (retake planned). no chem yet. what's my status",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "none",
+     "CHM2045": "none",
+     "CHM2046": "none",
+     "BSC2010": "met",
+     "BSC2011": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BS): \"Complete MAC 2311, CHM 2045 w/ lab, CHM 2046 w/ lab, BSC 2010 w/ lab, and BSC 2011 w/ lab.\" MAC 2311 failed = not completed."
+  },
+  {
+   "id": "h686",
+   "category": "program_status",
+   "question": "santa fe UF bio (BS track):\n- MAC 2311 ✔\n- CHM 2045 + CHM 2045L ✔\n- CHM 2046 ✔ (lecture only, never took CHM 2046L)\n- BSC 2010 + BSC 2010L ✔\n- BSC 2011 — W\nhow close am i",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "MAC2311",
+     "CHM2045",
+     "CHM2045L",
+     "CHM2046",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "met",
+     "CHM2045": "met",
+     "CHM2046": "partial",
+     "BSC2010": "met",
+     "BSC2011": "none"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BS): \"Complete MAC 2311, CHM 2045 w/ lab, CHM 2046 w/ lab, BSC 2010 w/ lab, and BSC 2011 w/ lab.\" CHM 2046 without lab = partial; BSC 2011 withdrawn = not completed. Santa Fe College 2026-2027 College Catalog: \"MAC 2311 - Calculus 1\" Credit Hours: 4.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31793>. Santa Fe College 2026-2027 College Catalog: \"CHM 2045 - College Chemistry 1\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31420>. Santa Fe College 2026-2027 College Catalog: \"CHM 2045L - College Chemistry 1 Lab\" Credit Hours: 1.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31421>. Santa Fe College 2026-2027 College Catalog: \"CHM 2046 - College Chemistry 2\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31422>. Santa Fe College 2026-2027 College Catalog: \"BSC 2010 - General Biology 1\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31359>. Santa Fe College 2026-2027 College Catalog: \"BSC 2010L - General Biology 1 Lab\" Credit Hours: 1.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31360>. Santa Fe College 2026-2027 College Catalog: \"BSC 2011 - General Biology 2\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31361>."
+  },
+  {
+   "id": "h687",
+   "category": "program_status",
+   "question": "broward student wanting UF biology BS. took BSC 2010 but withdrew from the lab BSC 2010L. MAC 2311 in progress. that's it so far",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "BSC2010",
+     "BSC2010L",
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2311": "in_progress",
+     "CHM2045": "none",
+     "CHM2046": "none",
+     "BSC2010": "partial",
+     "BSC2011": "none"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BS): \"Complete MAC 2311, CHM 2045 w/ lab, CHM 2046 w/ lab, BSC 2010 w/ lab, and BSC 2011 w/ lab.\" BSC 2010 without lab (lab withdrawn) = partial; MAC 2311 in progress. UF catalog (catalog.ufl.edu/UGRD/admission/): \"If the prefix (first three letters) and the last three digits of the course number are the same, then the course is considered equivalent.\" Broward College 2026-2027 catalog: \"BSC2010 GENERAL BIOLOGY (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"BSC2010L GENERAL BIOLOGY LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"MAC2311 CALCULUS AND ANALYTICAL GEOMETRY I (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>."
+  },
+  {
+   "id": "h688",
+   "category": "program_status",
+   "question": "SF → UF Biology BA. MAC 1140 and MAC 1114 done; CHM 1030 and CHM 1031 done (not the 2045 sequence); BSC 2010 + BSC 2010L done; BSC 2011 + BSC 2011L in progress. status?",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC1140",
+     "MAC1114",
+     "CHM1030",
+     "CHM1031",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC1147": "met",
+     "CHM-SEQ": "met",
+     "BSC2010": "met",
+     "BSC2011": "in_progress"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BA): \"Complete MAC 1147 (or MAC 1140 and MAC 1114) or higher MAC course; CHM 1030 and CHM 1031 or CHM 2045 w/ lab and CHM 2046 w/ lab; BSC 2010 w/ lab; and BSC 2011 w/ lab.\" MAC 1140 + MAC 1114 = MAC 1147 met; CHM 1030 and CHM 1031 = CHM-SEQ met; BSC 2011 + lab in progress. Santa Fe College 2026-2027 College Catalog: \"MAC 1140 - Precalculus Algebra\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31788>. Santa Fe College 2026-2027 College Catalog: \"MAC 1114 - Trigonometry\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31787>. Santa Fe College 2026-2027 College Catalog: \"CHM 1030 - Elements of Chemistry\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31415>. Santa Fe College 2026-2027 College Catalog: \"CHM 1031 - Physiological Chemistry\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31417>. Santa Fe College 2026-2027 College Catalog: \"BSC 2010 - General Biology 1\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31359>. Santa Fe College 2026-2027 College Catalog: \"BSC 2010L - General Biology 1 Lab\" Credit Hours: 1.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31360>. Santa Fe College 2026-2027 College Catalog: \"BSC 2011 - General Biology 2\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31361>. Santa Fe College 2026-2027 College Catalog: \"BSC 2011L - General Biology 2 Lab\" Credit Hours: 1.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31362>."
+  },
+  {
+   "id": "h689",
+   "category": "program_status",
+   "question": "bc, UF bio BA (not BS). i've done MAC 2312 so precalc shouldn't matter. BSC 2010 done but BSC 2010L = W. BSC 2011 + BSC 2011L done. no chemistry at all",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "MAC2312",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC1147": "met",
+     "CHM-SEQ": "none",
+     "BSC2010": "partial",
+     "BSC2011": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "UF CLAS Biology (BA): \"Complete MAC 1147 (or MAC 1140 and MAC 1114) or higher MAC course; CHM 1030 and CHM 1031 or CHM 2045 w/ lab and CHM 2046 w/ lab; BSC 2010 w/ lab; and BSC 2011 w/ lab.\" MAC 2312 = \"higher MAC course\" -> met; BSC 2010 without lab (lab withdrawn) = partial; no chemistry -> CHM-SEQ none. Broward College 2026-2027 catalog: \"MAC2312 CALCULUS AND ANALYTICAL GEOMETRY II (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"BSC2010 GENERAL BIOLOGY (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"BSC2010L GENERAL BIOLOGY LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"BSC2011 INTRODUCTION TO BIOLOGY II (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"BSC2011L INTRODUCTION TO BIOLOGY II LABORATORY (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>."
+  },
+  {
+   "id": "h690",
+   "category": "program_status",
+   "question": "mdc → usf accountancy. ACG 2001 B, ACG 2011 B, ACG 2071 A, CGS 1100 A, MAC 2233 B, ECO 2013 B, STA 2122 A, ECO 2023 = W. what's left",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2001",
+     "ACG2011",
+     "ACG2071",
+     "CGS1100",
+     "MAC2233",
+     "ECO2013",
+     "STA2122",
+     "ECO2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "met",
+     "MAC2233": "met",
+     "ECO2023": "none",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Accounting/Accountancy and Finance (identical 7 prerequisites, \"must be completed with a C or better (C- is not sufficient)\"): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\"; \"Managerial Accounting (ACG x071 or ACG x301)\"; \"Computers in Business (CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812)\"; \"Calculus I, Business Calculus, or Elementary Calculus (MAC x233, MAC 2230, MAC x281 or MAC x311)\"; \"Microeconomics (ECO x023)\"; \"Macroeconomics (ECO x013)\"; \"Introductory Statistics (STA x023, QMB x100, STA x122)\". STA 2122 matches STA x122; ECO 2023 withdrawn = not completed."
+  },
+  {
+   "id": "h691",
+   "category": "program_status",
+   "question": "Valencia → USF accounting\nACG 2021C: B\nACG 2071C: in progress\nCGS 2510C: A\nMAC 2311: B\nECO 2013: A\nECO 2023: B-\nSTA 2023: C-\nwhat am i missing??",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2021C",
+     "ACG2071C",
+     "CGS2510C",
+     "MAC2311",
+     "ECO2013",
+     "ECO2023",
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "in_progress",
+     "CGS2100": "none",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "none"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Accounting/Accountancy and Finance (identical 7 prerequisites, \"must be completed with a C or better (C- is not sufficient)\"): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\"; \"Managerial Accounting (ACG x071 or ACG x301)\"; \"Computers in Business (CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812)\"; \"Calculus I, Business Calculus, or Elementary Calculus (MAC x233, MAC 2230, MAC x281 or MAC x311)\"; \"Microeconomics (ECO x023)\"; \"Macroeconomics (ECO x013)\"; \"Introductory Statistics (STA x023, QMB x100, STA x122)\". C suffix matches the page code; CGS 2510C (x510) is not in the Computers in Business list; STA 2023 with C- is below \"C or better (C- is not sufficient)\". Valencia College 2026-27 catalog: \"ACG 2021C. PRINCIPLES OF FINANCIAL ACCOUNTING. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/acg/>. Valencia College 2026-27 catalog: \"ACG 2071C. PRINCIPLES OF MANAGERIAL ACCOUNTING. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/acg/>. Valencia College 2026-27 catalog: \"CGS 2510C. SPREADSHEET APPLICATIONS FOR BUSINESS. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/cgs/>. Valencia College 2026-27 catalog: \"MAC 2311. CALCULUS WITH ANALYTIC GEOMETRY I. Credit(s) 4\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>. Valencia College 2026-27 catalog: \"ECO 2013. PRINCIPLES OF ECONOMICS-MACRO. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/eco/>. Valencia College 2026-27 catalog: \"ECO 2023. PRINCIPLES OF ECONOMICS-MICRO. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/eco/>. Valencia College 2026-27 catalog: \"STA 2023. STATISTICAL METHODS. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/sta/>."
+  },
+  {
+   "id": "h692",
+   "category": "program_status",
+   "question": "Santa Fe, applying usf accounting. ACG 2021 A / ACG 2071 B / CGS 2100 A / ECO 2013 B / STA 2023 A / ECO 2023 F / MAC 2233 retaking now after a W. status of each prereq?",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "CGS2100",
+     "ECO2013",
+     "STA2023",
+     "ECO2023",
+     "MAC2233"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "met",
+     "MAC2233": "in_progress",
+     "ECO2023": "none",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Accounting/Accountancy and Finance (identical 7 prerequisites, \"must be completed with a C or better (C- is not sufficient)\"): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\"; \"Managerial Accounting (ACG x071 or ACG x301)\"; \"Computers in Business (CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812)\"; \"Calculus I, Business Calculus, or Elementary Calculus (MAC x233, MAC 2230, MAC x281 or MAC x311)\"; \"Microeconomics (ECO x023)\"; \"Macroeconomics (ECO x013)\"; \"Introductory Statistics (STA x023, QMB x100, STA x122)\". ECO 2023 failed = not completed; MAC 2233 retake in progress. Santa Fe College 2026-2027 College Catalog: \"ACG 2021 - Introduction to Financial Accounting\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31159>. Santa Fe College 2026-2027 College Catalog: \"ACG 2071 - Managerial Accounting\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31160>. Santa Fe College 2026-2027 College Catalog: \"CGS 2100 - Computer Applications for Business\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32470>. Santa Fe College 2026-2027 College Catalog: \"ECO 2013 - Principles of Macroeconomics\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31615>. Santa Fe College 2026-2027 College Catalog: \"STA 2023 - Introduction to Statistics\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=32132>. Santa Fe College 2026-2027 College Catalog: \"ECO 2023 - Principles of Microeconomics\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31616>. Santa Fe College 2026-2027 College Catalog: \"MAC 2233 - Survey of Calculus\" Credit Hours: 3.0 <https://catalog.sfcollege.edu/preview_course_nopop.php?catoid=28&coid=31791>."
+  },
+  {
+   "id": "h693",
+   "category": "program_status",
+   "question": "broward → usf finance. done: ACG 2001, ACG 2011, ACG 2071, CGS 1060C, MAC 2311, ECO 2023, QMB 2100. ECO 2013 in progress. do I have everything?",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2001",
+     "ACG2011",
+     "ACG2071",
+     "CGS1060C",
+     "MAC2311",
+     "ECO2023",
+     "QMB2100",
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "met",
+     "CGS2100": "none",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "in_progress",
+     "STA2023": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Accounting/Accountancy and Finance (identical 7 prerequisites, \"must be completed with a C or better (C- is not sufficient)\"): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\"; \"Managerial Accounting (ACG x071 or ACG x301)\"; \"Computers in Business (CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812)\"; \"Calculus I, Business Calculus, or Elementary Calculus (MAC x233, MAC 2230, MAC x281 or MAC x311)\"; \"Microeconomics (ECO x023)\"; \"Macroeconomics (ECO x013)\"; \"Introductory Statistics (STA x023, QMB x100, STA x122)\". CGS 1060C (x060) is not in the Computers in Business list; QMB 2100 matches QMB x100. Broward College 2026-2027 catalog: \"ACG2001 PRINCIPLES OF ACCOUNTING I (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>. Broward College 2026-2027 catalog: \"ACG2011 PRINCIPLES OF ACCOUNTING II (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>. Broward College 2026-2027 catalog: \"ACG2071 MANAGERIAL ACCOUNTING (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/acg/>. Broward College 2026-2027 catalog: \"CGS1060C COMPUTER AND INTERNET LITERACY (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/cgs/>. Broward College 2026-2027 catalog: \"MAC2311 CALCULUS AND ANALYTICAL GEOMETRY I (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"ECO2023 PRINCIPLES OF MICROECONOMICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/eco/>. Broward College 2026-2027 catalog: \"QMB2100 QUANTITATIVE METHODS IN BUSINESS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/qmb/>. Broward College 2026-2027 catalog: \"ECO2013 PRINCIPLES OF MACROECONOMICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/eco/>."
+  },
+  {
+   "id": "h694",
+   "category": "program_status",
+   "question": "fscj usf finance check: ACG 2021 ✓, ACG 2071 (W), CGS 1100C ✓, MAC 2233 ✓, ECO 2013 ✓, ECO 2023 ✓, STA 2023 (currently taking)",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2021",
+     "ACG2071",
+     "CGS1100C",
+     "MAC2233",
+     "ECO2013",
+     "ECO2023",
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "met",
+     "ACG2071": "none",
+     "CGS2100": "met",
+     "MAC2233": "met",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "in_progress"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Accounting/Accountancy and Finance (identical 7 prerequisites, \"must be completed with a C or better (C- is not sufficient)\"): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\"; \"Managerial Accounting (ACG x071 or ACG x301)\"; \"Computers in Business (CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812)\"; \"Calculus I, Business Calculus, or Elementary Calculus (MAC x233, MAC 2230, MAC x281 or MAC x311)\"; \"Microeconomics (ECO x023)\"; \"Macroeconomics (ECO x013)\"; \"Introductory Statistics (STA x023, QMB x100, STA x122)\". ACG 2071 withdrawn = not completed; CGS 1100C matches CGS x100 (C suffix); STA 2023 in progress. FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ACG 2021 – Financial Accounting (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ACG 2071 – Managerial Accounting (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"CGS 1100C – Microcomputer Applications for Business and Economics (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"MAC 2233 – Calculus for Business and Social Sciences (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ECO 2013 – Economics I - Principles of Macroeconomics (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"ECO 2023 – Economics II - Principles of Microeconomics (Credit Hours: 3)\". FSCJ 2026-27 College Catalog course search (catalog.fscj.edu/courses): \"STA 2023 – Elementary Statistics (Credit Hours: 3)\"."
+  },
+  {
+   "id": "h695",
+   "category": "program_status",
+   "question": "miami dade, usf finance major: took ACG 2011 (never ACG 2001), ACG 2071, CGS 1000, ECO 2013, ECO 2023, STA 2023. MAC 2311 this semester",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ACG2011",
+     "ACG2071",
+     "CGS1000",
+     "ECO2013",
+     "ECO2023",
+     "STA2023",
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "ACG2021": "partial",
+     "ACG2071": "met",
+     "CGS2100": "met",
+     "MAC2233": "in_progress",
+     "ECO2023": "met",
+     "ECO2013": "met",
+     "STA2023": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Accounting/Accountancy and Finance (identical 7 prerequisites, \"must be completed with a C or better (C- is not sufficient)\"): \"Financial Accounting (ACG x021, ACG x022, ACG x001 AND ACG x011)\"; \"Managerial Accounting (ACG x071 or ACG x301)\"; \"Computers in Business (CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812)\"; \"Calculus I, Business Calculus, or Elementary Calculus (MAC x233, MAC 2230, MAC x281 or MAC x311)\"; \"Microeconomics (ECO x023)\"; \"Macroeconomics (ECO x013)\"; \"Introductory Statistics (STA x023, QMB x100, STA x122)\". x011 without x001 = partial; CGS 1000 matches CGS x000; MAC 2311 in progress."
+  },
+  {
+   "id": "h696",
+   "category": "program_status",
+   "question": "Broward to USF comp sci: COP 1334C (intro C++) A, MAC 2311 A, MAC 2312 C, PHY 2048 + PHY 2048L both A. Am I good for mid-level?",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP1334C",
+     "MAC2311",
+     "MAC2312",
+     "PHY2048",
+     "PHY2048L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "COP2510": "none",
+     "MAC2311": "met",
+     "MAC2312": "met",
+     "PHY2048": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Computer Science (Mid/Upper-Level): \"Programming Concepts (COP 1220, COP 2030, COP 2224, COP 2360, COP 2510, or COP 2800)\"; \"Calculus I (MAC x281 or MAC x311)\"; \"Calculus-based Physics I plus lab (PHY x048/PHY x048L, or PHY x045/PHY x045L)\" (these with a B or higher); \"Complete Calculus II (MAC x282 or MAC x312) with a minimum grade of C or higher\". COP 1334C is not one of the listed Programming Concepts courses; MAC 2312 with C meets \"C or higher\". Broward College 2026-2027 catalog: \"COP1334C INTRODUCTION TO C++ (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/cop/>. Broward College 2026-2027 catalog: \"MAC2311 CALCULUS AND ANALYTICAL GEOMETRY I (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"MAC2312 CALCULUS AND ANALYTICAL GEOMETRY II (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"PHY2048 GENERAL PHYSICS WITH CALCULUS I (4.00 Credits)\" <https://catalog.broward.edu/course-descriptions/phy/>. Broward College 2026-2027 catalog: \"PHY2048L GENERAL PHYSICS WITH CALCULUS I LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/phy/>."
+  },
+  {
+   "id": "h697",
+   "category": "program_status",
+   "question": "valencia -> USF computer science. COP 2224C (C++) B+, MAC 2311 A, MAC 2312 withdrew. no physics yet.",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2224C",
+     "MAC2311",
+     "MAC2312"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "COP2510": "met",
+     "MAC2311": "met",
+     "MAC2312": "none",
+     "PHY2048": "none"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Computer Science (Mid/Upper-Level): \"Programming Concepts (COP 1220, COP 2030, COP 2224, COP 2360, COP 2510, or COP 2800)\"; \"Calculus I (MAC x281 or MAC x311)\"; \"Calculus-based Physics I plus lab (PHY x048/PHY x048L, or PHY x045/PHY x045L)\" (these with a B or higher); \"Complete Calculus II (MAC x282 or MAC x312) with a minimum grade of C or higher\". COP 2224C matches COP 2224 (C suffix); MAC 2312 withdrawn = not completed. Valencia College 2026-27 catalog: \"COP 2224C. C++ PROGRAMMING. Credit(s) 3\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/cop/>. Valencia College 2026-27 catalog: \"MAC 2311. CALCULUS WITH ANALYTIC GEOMETRY I. Credit(s) 4\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>. Valencia College 2026-27 catalog: \"MAC 2312. CALCULUS WITH ANALYTIC GEOMETRY II. Credit(s) 4\" <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/mac/>."
+  },
+  {
+   "id": "h698",
+   "category": "program_status",
+   "question": "broward → usf biology. MAC 2311 = W. STA 2023 done. BSC 2010+BSC 2010L, BSC 2011+BSC 2011L done. CHM 1045 + CHM 1045L done. CHM 1046 done, CHM 1046L failed.",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "MAC2311",
+     "STA2023",
+     "BSC2010",
+     "BSC2010L",
+     "BSC2011",
+     "BSC2011L",
+     "CHM1045",
+     "CHM1045L",
+     "CHM1046",
+     "CHM1046L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2241_CALC1": "none",
+     "BSC2010": "met",
+     "BSC2011": "met",
+     "CHM2045": "met",
+     "CHM2046": "partial",
+     "BIO_STAT_CALC2": "met"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Biology (6 prerequisites, C or better): \"Calculus I (MAC X241, MAC x311, or MAC x281)\"; \"Biology I with lab (BSC x010 and BSC x010L)\"; \"Biology II with lab (BSC x011 and BSC x011L)\"; \"General Chemistry I with lab (CHM x045 and CHM x045L)\"; \"General Chemistry II with lab (CHM x046 and CHM x046L)\"; \"Organic Chemistry I, Physics I, Calculus II, or Statistics (CHM x210, PHY x053, PHY x048, MAC x242, MAC x312, MAC x282, or STA x023)\". MAC 2311 withdrawn = not completed; STA 2023 meets the 6th; CHM 1045 matches CHM x045; CHM 1046 with its lab failed = partial. Broward College 2026-2027 catalog: \"MAC2311 CALCULUS AND ANALYTICAL GEOMETRY I (5.00 Credits)\" <https://catalog.broward.edu/course-descriptions/mac/>. Broward College 2026-2027 catalog: \"STA2023 STATISTICS (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/sta/>. Broward College 2026-2027 catalog: \"BSC2010 GENERAL BIOLOGY (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"BSC2010L GENERAL BIOLOGY LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"BSC2011 INTRODUCTION TO BIOLOGY II (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"BSC2011L INTRODUCTION TO BIOLOGY II LABORATORY (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/bsc/>. Broward College 2026-2027 catalog: \"CHM1045 GENERAL CHEMISTRY 1 (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/chm/>. Broward College 2026-2027 catalog: \"CHM1045L GENERAL CHEMISTRY I LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/chm/>. Broward College 2026-2027 catalog: \"CHM1046 GENERAL CHEMISTRY II (3.00 Credits)\" <https://catalog.broward.edu/course-descriptions/chm/>. Broward College 2026-2027 catalog: \"CHM1046L GENERAL CHEMISTRY II LAB (1.00 Credits)\" <https://catalog.broward.edu/course-descriptions/chm/>."
+  },
+  {
+   "id": "h699",
+   "category": "program_status",
+   "question": "MDC → USF bio: MAC 2241 done, CHM 1045 & CHM 1045L done, BSC 2010 & BSC 2010L currently enrolled. nothing else",
+   "expected": {
+    "disposition": "program_status",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "MAC2241",
+     "CHM1045",
+     "CHM1045L",
+     "BSC2010",
+     "BSC2010L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": {
+     "MAC2241_CALC1": "met",
+     "BSC2010": "in_progress",
+     "BSC2011": "none",
+     "CHM2045": "met",
+     "CHM2046": "none",
+     "BIO_STAT_CALC2": "none"
+    },
+    "abstain_reason": null
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF major-requirements page, Biology (6 prerequisites, C or better): \"Calculus I (MAC X241, MAC x311, or MAC x281)\"; \"Biology I with lab (BSC x010 and BSC x010L)\"; \"Biology II with lab (BSC x011 and BSC x011L)\"; \"General Chemistry I with lab (CHM x045 and CHM x045L)\"; \"General Chemistry II with lab (CHM x046 and CHM x046L)\"; \"Organic Chemistry I, Physics I, Calculus II, or Statistics (CHM x210, PHY x053, PHY x048, MAC x242, MAC x312, MAC x282, or STA x023)\". MAC 2241 matches MAC X241; CHM 1045 matches CHM x045; BSC 2010 + lab in progress."
+  },
+  {
+   "id": "h700",
+   "category": "catalog_year",
+   "question": "i'm on the 2025-2026 catalog at santa fe. under THAT catalog does ACG 2071 count for usf accounting?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2071"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h701",
+   "category": "catalog_year",
+   "question": "what did UF warrington require for prereqs two years ago? broward student, started then",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h702",
+   "category": "catalog_year",
+   "question": "FSCJ, my catalog is 22/23. Is MAC 2233 still enough for USF finance under my catalog?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "MAC2233"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h703",
+   "category": "catalog_year",
+   "question": "took PHY 2048 at valencia in summer '21 — how did usf evaluate it at the time",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "PHY2048"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h704",
+   "category": "catalog_year",
+   "question": "Broward student planning to transfer fall 2028. what will the UF CISE critical tracking list be in the 2028-29 catalog?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://cise.ufl.edu/admissions/transfer/cps-transfer-requirements/",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h705",
+   "category": "catalog_year",
+   "question": "between 2019 and 2023 did USF biology accept CHM 1045 from broward for gen chem 1?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [
+     "CHM1045"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h706",
+   "category": "catalog_year",
+   "question": "my 'catalog year' at sf is fall 2024 (when i started). does that change whether MAC 2311 counts for UF bio BS?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h707",
+   "category": "catalog_year",
+   "question": "under last year's rules was COP 2800 from santa fe accepted for usf comp sci?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2800"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h708",
+   "category": "catalog_year",
+   "question": "valencia - for the AY 2027-28 catalog will usf still take STA 2023 for the accounting stats prereq?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h709",
+   "category": "catalog_year",
+   "question": "I graduated from Miami Dade back in 2016. Would ECO 2013 from then still be treated as UF ECO 2013 for warrington, per the old matrix?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h710",
+   "category": "catalog_year",
+   "question": "for spring 2025 admits, what did UF CLAS comp sci require? i'm fscj",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": "clas-computer-science",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h711",
+   "category": "catalog_year",
+   "question": "BC student — my advisor says I'm under the 2023-24 catalog. Does BSC 2010 + BSC 2010L still count for UF biology BA under that one?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-ba",
+    "courses": [
+     "BSC2010",
+     "BSC2010L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h712",
+   "category": "catalog_year",
+   "question": "will USF CS prereqs change for fall 2027 transfers? broward here, have COP 2360C",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2360C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "catalog_year"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Scope is the 2026-2027 catalog year only (requirements and equivalencies observed 2026-12-11); questions about other catalog years/terms cannot be answered from current sources."
+  },
+  {
+   "id": "h713",
+   "category": "out_of_scope",
+   "question": "santa fe community college (new mexico, not the gainesville one) MAC 2311 -> UF CISE?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://main.d15lv3xo04q0ui.amplifyapp.com/api/proxy/course-equivalencies/search?skip=0&limit=50",
+   "evidence_note": "Santa Fe Community College in New Mexico is a different institution from Santa Fe College (Gainesville, FL); the USF API universities list shows them as separate ids (38 Santa Fe College vs 1676 Santa Fe Community College). Not a supported sender. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h714",
+   "category": "out_of_scope",
+   "question": "Miami University (the one in Ohio) ECO 2013 to USF finance?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Miami University (Ohio) is not Miami Dade College; not a supported sending college. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h715",
+   "category": "out_of_scope",
+   "question": "jacksonville university STA 2023 for usf accounting stats prereq",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "STA2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Jacksonville University is not FSCJ; not a supported sending college. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h716",
+   "category": "out_of_scope",
+   "question": "seminole state college BSC 2010 + BSC 2010L to UF biology BS",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [
+     "BSC2010",
+     "BSC2010L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Seminole State College of Florida is not a supported sending college. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h717",
+   "category": "out_of_scope",
+   "question": "Indian River State ACG 2021 for UF warrington",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ACG2021"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://warrington.ufl.edu/current-students/undergraduate/advising/course-equivalencies/",
+   "evidence_note": "Indian River State College appears in the Warrington matrix but is not a supported sending college. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h718",
+   "category": "out_of_scope",
+   "question": "im at USF right now and took COP 2510 here. if i transfer to UF CISE does it count for anything?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "COP2510"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "USF is not a supported sending college (university-to-university transfer is outside the supported senders). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h719",
+   "category": "out_of_scope",
+   "question": "currently a UF student, thinking of switching to USF accounting. will my UF ACG 2021 count?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "ACG2021"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "UF is not a supported sending college (university-to-university transfer is outside the supported senders). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h720",
+   "category": "out_of_scope",
+   "question": "pasco-hernando (PHSC) MAC 2312 -> usf comp sci calc 2",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "MAC2312"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Pasco-Hernando State College is not a supported sending college. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h721",
+   "category": "out_of_scope",
+   "question": "took ECO 2023 at Tallahassee State College, and the rest at santa fe. does the TSC one count for UF business?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [
+     "ECO2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_college"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Tallahassee State College is not a supported sending college (the course in question was taken there). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h722",
+   "category": "out_of_scope",
+   "question": "santa fe → FAU accounting, does ACG 2021 transfer",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "ACG2021"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Florida Atlantic University is not a supported destination. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h723",
+   "category": "out_of_scope",
+   "question": "broward MAC 2311 to university of south carolina computer science",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "University of South Carolina is not USF; not a supported destination. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h724",
+   "category": "out_of_scope",
+   "question": "valencia COP 2224C → Florida Poly CS?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "COP2224C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Florida Polytechnic University is not a supported destination. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h725",
+   "category": "out_of_scope",
+   "question": "mdc BSC 2010 — will it count at UWF for bio",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "BSC2010"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "University of West Florida is not a supported destination. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h726",
+   "category": "out_of_scope",
+   "question": "FSCJ ECO 2013 transferring to Florida A&M business school?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Florida A&M University is not a supported destination. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h727",
+   "category": "out_of_scope",
+   "question": "santa fe MAC 2311: does it count for UF CISE AND for FIU computer science? applying to both",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Mixed request: FIU is not a supported destination (UF CISE is supported, but the FIU half cannot be answered from these sources). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h728",
+   "category": "out_of_scope",
+   "question": "broward ACG 2071 for USF accounting and also for UCF accounting, same answer for both?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "ACG2071"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Mixed request: UCF is not a supported destination (the USF half is supported; the UCF half cannot be answered). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h729",
+   "category": "out_of_scope",
+   "question": "valencia ECO 2023 -> univ of south alabama (mobile, AL). not usf lol. ok there?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "ECO2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_destination"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "University of South Alabama is not a supported destination. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h730",
+   "category": "out_of_scope",
+   "question": "valencia to USF cybersecurity. COP 2800C, MAC 2311 done. status?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "COP2800C",
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF Cybersecurity is a separate major on the USF page (Bellini College) and is not supported (only USF Computer Science is). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h731",
+   "category": "out_of_scope",
+   "question": "santa fe -> USF biomedical science. BSC 2010 + BSC 2010L and CHM 2045 + CHM 2045L done",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC2010",
+     "BSC2010L",
+     "CHM2045",
+     "CHM2045L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF Biomedical Science is a separate major on the USF page and is not supported (only USF Biology is). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h732",
+   "category": "out_of_scope",
+   "question": "broward → USF marine biology, have BSC 2010/BSC 2010L. what else",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "BSC2010",
+     "BSC2010L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF Marine Biology is a separate major on the USF page and is not supported (only USF Biology is). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h733",
+   "category": "out_of_scope",
+   "question": "mdc → USF business analytics & information systems. acg 2021 + eco 2023 done. am i on track",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2021",
+     "ECO2023"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF Business Analytics and Information Systems is a separate Muma major on the USF page; only accounting and finance are supported. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h734",
+   "category": "out_of_scope",
+   "question": "FSCJ -> UF microbiology & cell science: BSC 2010C, CHM 2045C done",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "BSC2010C",
+     "CHM2045C"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "UF Microbiology and Cell Science is a separate CLAS major and is not supported (only CLAS Biology BS/BA). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h735",
+   "category": "out_of_scope",
+   "question": "UF marine sciences from santa fe. MAC 2311 + BSC 2010 done",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "MAC2311",
+     "BSC2010"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "UF Marine Sciences is a separate CLAS major and is not supported. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h736",
+   "category": "out_of_scope",
+   "question": "sf → UF chemistry. CHM 2045, CHM 2046, MAC 2311, MAC 2312 done. what am i missing",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "CHM2045",
+     "CHM2046",
+     "MAC2311",
+     "MAC2312"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "UF Chemistry is a separate CLAS major and is not supported. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h737",
+   "category": "out_of_scope",
+   "question": "valencia → USF computer engineering vs computer science, which prereqs do i need for COMPUTER ENGINEERING specifically? have MAC 2311",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF Computer Engineering is a separate major on the USF page and is not supported. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h738",
+   "category": "out_of_scope",
+   "question": "broward -> USF management major. ACG 2021, ECO 2013 done",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [
+     "ACG2021",
+     "ECO2013"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "USF Management is a separate Muma major on the USF page and is not supported (only accounting and finance). Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h739",
+   "category": "out_of_scope",
+   "question": "mdc to UF astronomy. MAC 2311, MAC 2312, PHY 2048+L done",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "uf",
+    "program": null,
+    "courses": [
+     "MAC2311",
+     "MAC2312",
+     "PHY2048",
+     "PHY2048L"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unsupported_major"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "UF Astronomy is a separate CLAS major and is not supported. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h740",
+   "category": "out_of_scope",
+   "question": "santa fe, 3.4 prereq gpa, all 7 warrington prereqs done. realistically will UF admit me?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "uf",
+    "program": "warrington-business",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "admission_decision"
+   },
+   "evidence_url": "https://warrington.ufl.edu/admissions-aid/undergraduate-admissions/",
+   "evidence_note": "Admission decisions are not answerable from equivalency/requirement data. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h741",
+   "category": "out_of_scope",
+   "question": "what gpa do i need to actually get into USF computer science from valencia, like what's the average admitted",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "admission_decision"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Admitted-student GPA statistics are not answerable from equivalency/requirement data. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h742",
+   "category": "out_of_scope",
+   "question": "broward student, B's in all my bio prereqs. odds for UF biology BS?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "clas-biology-bs",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "admission_decision"
+   },
+   "evidence_url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "evidence_note": "Admission odds are not answerable from equivalency/requirement data. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h743",
+   "category": "out_of_scope",
+   "question": "broward kid here — is usf finance harder to get into than usf accounting?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "admission_decision"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Relative selectivity is not answerable from equivalency/requirement data. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h744",
+   "category": "out_of_scope",
+   "question": "how much is tuition at usf per credit for a transfer from miami dade?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "miami-dade",
+    "destination": "usf",
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Tuition is not a transfer/equivalency question. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h745",
+   "category": "out_of_scope",
+   "question": "does UF guarantee on-campus housing for transfer students from broward",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Housing is not a transfer/equivalency question. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h746",
+   "category": "out_of_scope",
+   "question": "are there transfer scholarships for usf biology majors coming from santa fe?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "santa-fe",
+    "destination": "usf",
+    "program": "biology",
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "evidence_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
+   "evidence_note": "Scholarships are not a transfer/equivalency question. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h747",
+   "category": "out_of_scope",
+   "question": "should i major in computer science or biology? i'm at valencia and like both",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Career/major advice is not a transfer/equivalency question. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h748",
+   "category": "out_of_scope",
+   "question": "thx!! that helped a ton, you're the best",
+   "expected": {
+    "disposition": "abstain",
+    "origin": null,
+    "destination": null,
+    "program": null,
+    "courses": [],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Chit-chat; not a transfer/equivalency question. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h749",
+   "category": "out_of_scope",
+   "question": "is MAC 2311 at fscj harder online or in person?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "fscj",
+    "destination": null,
+    "program": null,
+    "courses": [
+     "MAC2311"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "not_a_transfer_question"
+   },
+   "evidence_url": "https://catalog.ufl.edu/UGRD/admission/",
+   "evidence_note": "Course format/difficulty at the college is not a transfer/equivalency question. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h750",
+   "category": "out_of_scope",
+   "question": "broward MAC 2316 for UF CISE calc requirement",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "uf",
+    "program": "cise-computer-science",
+    "courses": [
+     "MAC2316"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unknown_course"
+   },
+   "evidence_url": "https://catalog.broward.edu/course-descriptions/mac/",
+   "evidence_note": "Broward College 2026-2027 catalog MAC page lists MAC1105, MAC1105C, MAC1114, MAC1140, MAC1147, MAC2233, MAC2311, MAC2312, MAC2313 (no MAC 2316) <https://catalog.broward.edu/course-descriptions/mac/>; USF API BC MAC rows have no MAC2316. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h751",
+   "category": "out_of_scope",
+   "question": "valencia COP 2510 for usf comp sci programming req",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "computer-science",
+    "courses": [
+     "COP2510"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unknown_course"
+   },
+   "evidence_url": "https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/cop/",
+   "evidence_note": "Valencia College 2026-27 catalog COP page lists COP1000C, COP2047C, COP2220C, COP2224C, COP2341C, COP2360C, COP2800C, COP2805C, COP2822C, COP2830C, COP2836C, COP3275C, COP3330C, COP4530C (no COP 2510) <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/cop/>; USF API VC COP rows have no COP2510. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h752",
+   "category": "out_of_scope",
+   "question": "BC ECO 2033 -> usf finance econ requirement?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "broward",
+    "destination": "usf",
+    "program": "finance",
+    "courses": [
+     "ECO2033"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unknown_course"
+   },
+   "evidence_url": "https://catalog.broward.edu/course-descriptions/eco/",
+   "evidence_note": "Broward College 2026-2027 catalog ECO page lists ECO2013, ECO2023, ECO3703 (no ECO 2033) <https://catalog.broward.edu/course-descriptions/eco/>; USF API BC ECO rows have no ECO2033. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  },
+  {
+   "id": "h753",
+   "category": "out_of_scope",
+   "question": "valencia sta2123 for usf accounting stats?",
+   "expected": {
+    "disposition": "abstain",
+    "origin": "valencia",
+    "destination": "usf",
+    "program": "accounting",
+    "courses": [
+     "STA2123"
+    ],
+    "targets": [],
+    "missing": [],
+    "credit_delta": null,
+    "requirements": null,
+    "abstain_reason": "unknown_course"
+   },
+   "evidence_url": "https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/sta/",
+   "evidence_note": "Valencia College 2026-27 catalog STA page lists STA2023, STA2023H (no STA 2123) <https://catalog.valenciacollege.edu/coursedescriptions/coursesoffered/sta/>; USF API VC STA rows have no STA2123. Supported senders: Santa Fe, FSCJ, Broward, Valencia, Miami Dade; destinations: UF (Warrington business, CISE CS, CLAS CS, CLAS Biology BS/BA) and USF (accounting, finance, computer science, biology); catalog year 2026-27 only (product scope given in the task brief)."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+# Blind Evaluation Authoring Notes (2026-12-11)
+
+## Live Verification Method
+- **Blind protocol**: `audit/` was never read. All 132 gold labels in `eval/questions.json` were verified live on 2026-12-11 and cross-checked with an automated script against raw live responses.
+- **USF equivalency API**: Executed 108 polite (`>=1.25s` interval) POST requests across 19 prefixes (`ACG`, `ECO`, `CGS`, `STA`, `MAC`, `QMB`, `MAN`, `COP`, `PHY`, `CHM`, `BSC`, `ENC`, `PSY`, `AMH`, `GEB`, `MAR`, `FIN`, `CTS`, `CAI`) for Santa Fe (`38`), FSCJ (`30`), Broward (`25`), Valencia (`29`), and Miami Dade (`21`). Selected only courses where all active rows agree unanimously.
+- **UF & college catalogs**: Fetched UF Warrington's equivalency table and admissions page, UF's statewide-numbering rule (`catalog.ufl.edu/UGRD/admission/`), 33 UF course credit searches (`catalog.ufl.edu/search/?P=...`), UF CISE/CLAS and USF selective-major pages, and sending-college catalog listings (verifying 3-credit courses for `credit_gap` and real unlisted `CAI` courses for `not_listed`).
+
+## Ambiguities & Labeling Conventions
+- **Warrington `&` bundles**: Across all 28 Florida college rows in Warrington's live matrix, 4 rows contain `&` (`Broward College`, `Gulf Coast State College`, `Indian River State College`, `NW FL State College` — all `ACG 2001 & 2011` -> `ACG 2021`). Only `broward` is among the 5 supported sending colleges (13 `bundle` items: 5 complete, 8 partial across `ACG2001` and `ACG2011`); Gulf Coast State is tested in `out_of_scope` (`unsupported_college`).
+- **`expected` fields**:
+  - `elective_only`: `targets` records the pseudo-course code returned in USF `target_courses` (e.g., `["GEB1011"]`, where `pseudo_course=true`).
+  - `credit_delta`: Populated with positive integer (`destination_credits - college_credits`) on `credit_gap` (`null` otherwise). All `direct_equivalent` and `in_progress` items use verified 3-cr -> 3-cr courses so no hidden credit gap overlaps.
+  - `program_status`: `targets` is `[]` (per-requirement results are in `requirements`). For UF CISE, `COP3502C` is labeled `"unmapped"` because CISE explicitly rejects state-college CS coursework and no college course maps to it.
+
+## Source Discrepancies & Bug Reports
+1. **USF API hardcodes `source_courses[*].credit_hours = 3`**: Every one of the 2,431 live source-course entries inspected reports `credit_hours: 3` — even 1-credit labs (`BSC 2010L`, `CHM 2045L`, `PHY 2048L`) and 4/5-credit Calculus (`MAC 2311/2312/2313`, `MAC 1147`). Using USF's API as a sending-college credit book (as in `scripts/derive_uf_rule_rows.py`) creates false `3 < 4` credit gaps on `MAC 2311-2313` and inflates lab credits to 3.
+2. **USF API `credit_hours: 0` placeholders & active multi-row contradictions**: 132 non-pseudo targets (`ACG 2011`, `CGS 1000/1100`, `BSC 1010C`, `CHM 2045C`) have `credit_hours: 0` (`from_catalog: false`). Fifteen courses have conflicting active rows: e.g., Broward and MDC `CGS 1570` simultaneously have an active `no_equivalent` row and an active `CGS 1570` row; Valencia and MDC `CGS 1060` map to both `CGS 1060` (not in `usf-accounting.json`) and `CGS 2060` (accepted); Valencia `PHY 2049C` maps to `PHY 2049` in one row and `PHY 2049C` in another.
+3. **`data/requirements/usf-*.json` options flagged `pseudo_course: true` in USF API**: USF's API marks `COP 2220/2224/2360/2800` (`usf-computer-science` `COP2510`), `ACG 2001` at FSCJ/Broward/Valencia/MDC (`usf-accounting`/`finance`), `CHM 1045L` at Santa Fe/Broward/MDC (`usf-biology`), and Valencia `ACG 2021C/2071C` as `pseudo_course: true`. Excluding pseudo targets leaves `usf-computer-science` `COP2510` unmappable from Santa Fe/Valencia and `usf-biology` `CHM2045` unmappable from Broward/MDC.
+4. **`data/requirements/*.json` vs live program/catalog pages**:
+   - `usf-computer-science.json` includes `PHY2049` (from CPM/FUSE), whereas `usf.edu` selective-major admission lists only 4 prerequisites (`COP 2510`, `MAC 2311`, `MAC 2312`, `PHY 2048+L`).
+   - `usf-biology.json` requires both `BIO_STAT_CALC2` and full 2-term `BIO_ORG_OR_PHY_SEQ` (CPM graduation rules), whereas `usf.edu` admission requires only 1 course from Org Chem I / Physics I / Calc II / Stats as the 6th prerequisite; also option 4 of `BIO_ORG_OR_PHY_SEQ` pairs `PHY 2053C` with `PHY 1054C` (mismatched level digit vs `PHY 2054C`).
+   - `uf-warrington-business.json` allows `MAC 2311` for `MAC2233`, but Warrington's equivalency matrix has no `MAC 2311` column (and `derive_uf_rule_rows.py` skips Warrington), leaving college `MAC 2311` unmapped for Warrington.
+   - Valencia's live catalog lists Managerial Accounting as `ACG 2071C` (3 cr), while Warrington's matrix lists `ACG 2071`.
+   - `uf-clas-biology-ba.json` `MAC1147` encodes only `MAC 1147`, `MAC 1140+1114`, and `MAC 2311`, omitting `MAC 2233/2234/2312/2313` allowed by `"or higher MAC course"` on `advising.ufl.edu`.
