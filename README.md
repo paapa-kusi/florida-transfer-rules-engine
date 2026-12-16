@@ -2,14 +2,14 @@
 
 Pick a Florida state college, a university and a major, list 1–8 courses, and get a deterministic audit in milliseconds: which university requirements your courses meet, how multi-course bundles are progressing, where credit hours fall short, and what is still needed. Every answer cites the official page it came from. The page opens already showing a real audit (FSCJ → UF Business), with no clicks.
 
-No model decides anything. A small deterministic engine (`audit/engine.js`) computes status, bundle progress and credit-hour difference from cited records. The menus are the primary path. A deliberately narrow question box (`audit/ask.js`) answers only a short question naming a supported college, a course code, UF or USF and a program, and declines everything else (grades, other years, courses in progress, other majors, admission odds, any unfamiliar word).
+No model decides anything. A small deterministic engine (`audit/engine.js`) computes status, bundle progress and credit-hour difference from cited records. There is no free-text question box: every version of it gave wrong "yes" answers in review, so it was removed.
 
 ## Try it
 
 ```sh
 open audit/index.html          # works from disk, no server
-node --test audit/engine.test.cjs audit/ask.test.cjs
-node eval/run_eval.cjs eval/questions.json --safety-gate   # --gate also requires 90% covered, which the narrow box does not meet
+node --test audit/engine.test.cjs
+python3 scripts/validate_data.py
 node audit/browser.test.cjs    # needs: npm ci --prefix .github/ci/browser --ignore-scripts
 ```
 
@@ -24,7 +24,7 @@ node audit/browser.test.cjs    # needs: npm ci --prefix .github/ci/browser --ign
 Only combinations with published backing data are offered in the menus. UCF is not offered: the only UCF data collected so far is a list of named Valencia course matches, with no program requirements, credit hours or effective dates. Measured counts (from `python3 scripts/validate_data.py`, which also fails CI if any row lacks an official `https` source URL and an observation date):
 
 <!-- counts:start -->
-Run `python3 scripts/validate_data.py` for the current numbers. At the last build: 21,896 equivalency records (including 576 statewide-numbering rule rows for UF and USF programs, and 40 UF Warrington tracking cells) across 10 college→university routes; 1,688 distinct direct course-to-course mappings; 7,518 elective-credit-only records; 11,879 explicit no-equivalent records.
+Run `python3 scripts/validate_data.py` for the current numbers. At the last build: 21,883 equivalency records (including 563 statewide-numbering rule rows for UF and USF programs, and 40 UF Warrington tracking cells) across 10 college→university routes; 7,518 elective-credit-only records; 11,879 explicit no-equivalent records. There are 1,674 distinct direct course mappings: 1,467 listed outright in the USF lookup or the UF Warrington matrix, 149 derived from the published statewide-numbering rule, and 58 that assume a "C"-suffix course matches, which the audit never counts as met.
 <!-- counts:end -->
 
 ## Where the data comes from
@@ -34,8 +34,8 @@ Run `python3 scripts/validate_data.py` for the current numbers. At the last buil
 | USF public equivalency lookup (`robots.txt` allows all; polite rate limit) | Every published college→USF record for the five colleges, including explicit "Reviewed by USF — no equivalent course" and generic elective targets | `scripts/ingest_usf.py` |
 | UF Warrington tracking-course matrix | Per-college equivalents for the UF business prerequisites, including bundles | `scripts/ingest_uf_warrington.py` |
 | UF Undergraduate Catalog, "Admission": same prefix and last three digits at a Florida public college means equivalent | Applied only to UF CISE/CLAS requirement courses the college actually offers; combined lecture+lab matches are flagged *inferred* | `scripts/derive_uf_rule_rows.py` |
-| USF selective-major page: prerequisites listed in statewide-numbering "x" notation (ACG x021, ACG x001 AND ACG x011) | The same prefix + last-three-digits rule applied to USF program prerequisites (program-scoped rows; the lookup's own row still decides how a course *posts*, e.g. Broward ACG 2001 alone posts as elective credit but counts toward the Financial Accounting prerequisite only together with ACG 2011); college "C"-suffix variants flagged *inferred* | `scripts/derive_uf_rule_rows.py` |
-| Each college's own course catalog (Broward CourseLeaf, Valencia, Santa Fe Acalog, FSCJ Coursedog, Miami Dade curricunet) | Which course codes exist, so a code that is absent from USF/UF lookups is answered "not listed" only if the college actually offers it, and "unknown course" otherwise. FSCJ's list is read from inside its catalog page in headless Chrome (its API refuses direct calls); no tokens or cookies are used | `scripts/ingest_catalog_codes.py`, `scripts/catalog_codes_browser.mjs` → `data/courses/college-catalog-codes.json` |
+| USF selective-major page: prerequisites listed in statewide-numbering "x" notation (ACG x021, ACG x001 AND ACG x011) | The same prefix + last-three-digits rule applied to the USF prerequisites written that way; codes the page names in full (CS programming courses, MAC 2230) match only themselves (program-scoped rows; the lookup's own row still decides how a course *posts*, e.g. Broward ACG 2001 alone posts as elective credit but counts toward the Financial Accounting prerequisite only together with ACG 2011); college "C"-suffix variants flagged *inferred* | `scripts/derive_uf_rule_rows.py` |
+| Each college's own course catalog (Broward CourseLeaf, Valencia, Santa Fe Acalog, FSCJ Coursedog, Miami Dade curricunet) | Which course codes exist, so the numbering rule is applied only to courses the college offers. FSCJ's list is read from inside its catalog page in headless Chrome (its API refuses direct calls); no tokens or cookies are used | `scripts/ingest_catalog_codes.py`, `scripts/catalog_codes_browser.mjs` → `data/courses/college-catalog-codes.json` |
 | UF CISE / CLAS / Warrington and FLVC Common Prerequisites pages | Required courses, minimum grades, GPA, UF/USF catalog credit hours | `data/requirements/*.json`, `data/courses/*.json` |
 
 `python3 scripts/build_audit_data.py` compiles these into `audit/data/*.js` (the bundle the page loads).
@@ -45,14 +45,16 @@ Run `python3 scripts/validate_data.py` for the current numbers. At the last buil
 - **Credit hours** are shown only when the sending course's credits were verified in the college's own catalog (`data/courses/college-credit-checks.json`: 125 of 151 checked courses verified, 26 not found). The USF lookup's credit column proved unreliable (many 4–5 credit courses listed as 3), so it is never used for a credit-gap warning.
 - **The statewide course-numbering site (SCNS) refuses automated clients (HTTP 403, even `robots.txt`).** We did not work around it; UF coverage for CS/Biology therefore rests on UF's own published rule rather than SCNS tables.
 - **Equivalency is a planning aid.** The receiving university decides credit and admission; USF calls its lookup "preliminary".
-- USF's lookup carries no effective end dates for most rows, so "expired catalog" questions are answered by abstaining (only 2026–2027 requirement data is shipped), not by guessing.
+- USF's lookup carries no effective end dates for most rows. Only 2026–2027 requirement data is shipped, and another term gets no audit.
+- Where two published records disagree about a course, the audit says to ask advising and does not count it.
+- The menus do not read grades. Check the minimum grade shown on each requirement.
 
 ## Repository map
 
 ```
-audit/      the product: index.html, engine.js, ask.js, data bundle, tests
+audit/      the product: index.html, engine.js, app.js, data bundle, tests
 data/       cited source rows (equivalency/), requirements/, courses/, presets.json
-eval/       question set, runner, gate
+eval/       question sets and recorded results for the removed question box
 scripts/    ingest, derive, build, validate
 archive/    the previous research tree (docs, benchmarks, old verifier, old UI), kept for history; tag legacy/pre-v5-2026-12-11
 ```

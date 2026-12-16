@@ -177,3 +177,10 @@ test('nothing is met on an assumed match or on records that disagree, on any rou
   }
   assert.deepEqual(bad.slice(0, 5), []);
 });
+
+test('a course that differs from UF\'s table only by the "C" suffix is not counted as met', () => {
+  const r = run('fscj__uf', 'uf__warrington-business', 'CGS1100C');
+  const card = r.requirements.find((x) => x.destination_courses.includes('CGS2531'));
+  assert.equal(card.state, 'confirm');
+  assert.equal(course(r, 'CGS1100C').outcome, 'confirm');
+});

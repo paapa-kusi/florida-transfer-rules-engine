@@ -7,8 +7,9 @@ of the course number are the same, then the course is considered equivalent."
 We apply that rule ONLY to (a) UF requirement courses in data/requirements/uf-*.json (not Warrington, which publishes its
 own per-college table) and (b) college courses that really exist in that college's published lookup (data/equivalency/usf).
 The same statewide numbering applies to USF: its selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx)
-lists prerequisites in SCNS "x" notation (e.g. "ACG x021, ACG x022, ACG x001 AND ACG x011"), so a college course with the same
-prefix and last three digits satisfies that program requirement. These rows are program-scoped: they answer "does this meet the
+lists most prerequisites in SCNS "x" notation (e.g. "ACG x021, ACG x022, ACG x001 AND ACG x011"), so a college course with the same
+prefix and last three digits satisfies that program requirement. Codes the page names in full (CS programming courses, MAC 2230)
+are marked "exact" in data/requirements and match only that code. These rows are program-scoped: they answer "does this meet the
 program prerequisite", never "how does USF's equivalency lookup post this course" (that stays the lookup's own row).
 A college "C" course (combined lecture+lab) mapping to a UF lecture+lab pair is flagged inferred.
 COP 3502C is skipped: CISE states State College CS coursework will not meet it.
@@ -90,6 +91,7 @@ def derive(dest, rule_url, rule_text, books, rows, observed):
         for r in req["requirements"]:
             for opt in r["options"]:
                 ucodes = [c["prefix"] + c["num"] for c in opt["courses"] if c["prefix"] + c["num"] not in table]
+                exact = {c["prefix"] + c["num"] for c in opt["courses"] if c.get("exact")}
                 bundle = len(ucodes) > 1 and not any(u.endswith("L") for u in ucodes)
                 canon = [c["prefix"] + c["num"] for c in r["options"][0]["courses"]]
                 for key, book in books.items():
@@ -104,6 +106,10 @@ def derive(dest, rule_url, rule_text, books, rows, observed):
                         if u in SKIP:
                             continue
                         p = parse(u)
+                        if u in exact:  # the page names this code itself: no other level digit or "C" variant
+                            if u in book:
+                                add(rows, req, key, [book[u]], [u], uf_credits, observed, inferred=False)
+                            continue
                         for c in find(book, u, p[3])[:1]:
                             add(rows, req, key, [c], [u], uf_credits, observed, inferred=False)
                         # a college "C" variant (combined lecture/lab or computer-lab section) of the same statewide-numbered

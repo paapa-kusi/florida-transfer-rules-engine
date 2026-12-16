@@ -130,11 +130,14 @@ def main():
         reqs = []
         for r in req["requirements"]:
             opts = [{"courses": [code(c) for c in o["courses"]]} for o in r["options"]]
-            cr = r.get("credits")
-            first = opts[0]["courses"]
-            if cr is None and all(c in book for c in first) and all(isinstance(book[c]["credits"], (int, float)) for c in first):
-                cr = sum(book[c]["credits"] for c in first)
-            reqs.append({k: v for k, v in {"id": r["id"], "label": r["label"], "options": opts, "credits": cr,
+            # each way of meeting a requirement is compared with the credit hours of its own destination courses;
+            # the requirement's stated hours stand in only for the first (native) option when the courses are not listed
+            for i, o in enumerate(opts):
+                if all(c in book and isinstance(book[c]["credits"], (int, float)) for c in o["courses"]):
+                    o["credits"] = sum(book[c]["credits"] for c in o["courses"])
+                elif i == 0 and r.get("credits") is not None:
+                    o["credits"] = r["credits"]
+            reqs.append({k: v for k, v in {"id": r["id"], "label": r["label"], "options": opts,
                                            "min_grade": r.get("min_grade"), "url": r.get("source_url"), "notes": r.get("notes") or None}.items() if v is not None})
         payload = {k: req.get(k) for k in ("destination", "program", "label", "college", "catalog_year", "source_url", "observed_on", "min_gpa", "notes")}
         payload["requirements"] = reqs

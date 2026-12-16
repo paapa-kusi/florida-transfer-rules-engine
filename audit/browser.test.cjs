@@ -61,6 +61,32 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   assert.equal(await page.locator('#results .req .cite').count(), await page.locator('#results .req').count());
   await page.close();
 
+  // 4a. what the review found on the page: half a bundle, disputed records, assumed matches, lecture and lab, uncited rows
+  page = await open();
+  const pick = async (origin, destination, program, ...courses) => {
+    await page.selectOption('#origin', origin);
+    await page.selectOption('#destination', destination);
+    await page.selectOption('#program', program);
+    for (const c of courses) {
+      await page.fill('#course-input', c);
+      await page.click('#add-btn');
+      await page.waitForFunction((code) => [...document.querySelectorAll('.chip-code')].some((x) => x.textContent.replace(' ', '') === code), c);
+    }
+    await page.waitForFunction((n) => document.querySelectorAll('.courses tbody tr').length === n, courses.length);
+    return { cards: await page.innerText('#results'), table: await page.innerText('.courses') };
+  };
+  let seen = await pick('broward', 'uf', 'warrington-business', 'ACG2001');
+  assert.match(seen.table, /Only with another course/);
+  assert.doesNotMatch(seen.table, /Direct equivalent/);
+  seen = await pick('broward', 'usf', 'accounting', 'CGS1570');
+  assert.match(seen.cards, /Ask advising\s*CGS 1570/);
+  assert.match(seen.table, /records disagree/);
+  seen = await pick('santa-fe', 'uf', 'cise-computer-science', 'PHY2048');
+  assert.match(seen.cards, /PHY 2048 and PHY 2048L/);
+  seen = await pick('fscj', 'uf', 'warrington-business', 'ENC1101');
+  assert.match(seen.table, /searched, checked \d{4}-\d\d-\d\d/);
+  await page.close();
+
   // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable
   page = await open();
   await page.fill('#term', 'Fall 2025');

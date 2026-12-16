@@ -10,7 +10,8 @@ COLLEGES = {"santa-fe", "fscj", "broward", "valencia", "miami-dade"}
 
 def main():
     bad, counts, pairs = [], collections.Counter(), collections.defaultdict(collections.Counter)
-    distinct = set()
+    distinct = {}
+    code = lambda c: (c["prefix"] + c["num"]).replace(" ", "")  # the same normalisation the bundle uses
     for path in sorted((ROOT / "data/equivalency").glob("*/*.jsonl")):
         for n, line in enumerate(path.read_text().splitlines(), 1):
             r = json.loads(line)
@@ -34,16 +35,20 @@ def main():
                 k = "course"
             counts[k] += 1
             if k in ("course", "tracking", "rule"):
-                distinct.add((r["origin"], r["destination"], tuple(sorted(c["prefix"] + c["num"] for c in r["source_courses"])), tuple(sorted(c["prefix"] + c["num"] for c in r["target_courses"]))))
+                key = (r["origin"], r["destination"], tuple(sorted(map(code, r["source_courses"]))), tuple(sorted(map(code, r["target_courses"]))))
+                basis = "rule_inferred" if r.get("inferred") else "rule" if k == "rule" else "listed"
+                distinct[key] = min(distinct.get(key, basis), basis)  # "listed" sorts before "rule..."
             pairs[(r["origin"], r["destination"])][k] += 1
     direct = len(distinct)  # distinct (college, source course set, destination, target course set)
-    print(json.dumps({"counts": counts, "direct_course_mappings": direct}, indent=1))
+    by_basis = collections.Counter(distinct.values())
+    print(json.dumps({"counts": counts, "direct_course_mappings": direct, "by_basis": by_basis}, indent=1))
     for key in sorted(pairs):
         print(" ", "->".join(key), dict(pairs[key]))
     if bad:
         sys.exit(f"{len(bad)} rows missing source_url/observed_on, e.g. {bad[:3]}")
-    if direct < MIN_DIRECT:
-        sys.exit(f"direct mappings {direct} < {MIN_DIRECT}")
+    cited = direct - by_basis["rule_inferred"]  # assumed "C" matches do not count toward the bar
+    if cited < MIN_DIRECT:
+        sys.exit(f"direct mappings without assumed matches {cited} < {MIN_DIRECT}")
     missing = [(o, d) for o in COLLEGES for d in ("uf", "usf") if (o, d) not in pairs]
     if missing:
         sys.exit(f"missing college/destination routes: {missing}")

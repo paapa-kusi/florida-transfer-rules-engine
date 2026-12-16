@@ -177,7 +177,8 @@
      "courses": [
       {
        "prefix": "MAC",
-       "num": "2230"
+       "num": "2230",
+       "exact": true
       }
      ]
     },

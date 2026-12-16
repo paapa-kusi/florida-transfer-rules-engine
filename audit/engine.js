@@ -3,17 +3,21 @@
  * credit-hour difference, citations) that the UI formats. Works in the browser (window.TPAEngine) and Node.
  *
  * pair  = { origin, destination, rows: [row], courses: { CODE: { n: name, c: credits } } }
- * row   = { id, src: [CODE], tgt: [CODE], sc, tc, st: 'equivalent'|'no_equivalent', kind: 'course'|'elective'|'tracking',
- *           prog: slug|null, from, to, url, obs, note }
- * req   = { destination, program, label, requirements: [{ id, label, options: [{ courses: [CODE] }], credits, min_grade, url }] }
+ * row   = { id, src: [CODE], tgt: [CODE], sc, tc, st: 'equivalent'|'no_equivalent', kind: 'course'|'elective'|'tracking'|'rule',
+ *           prog: slug|null, inf: true when a "C" course was assumed to match, from, to, url, obs, note }
+ * req   = { destination, program, label, requirements: [{ id, label, options: [{ courses: [CODE], credits }], min_grade, url }] }
  */
 (function (root) {
   'use strict';
-  const RANK = { met: 3, in_progress: 2, partial: 1, none: 0 };
-  const STATE_OF = ['none', 'partial', 'in_progress', 'met'];
+  // 'confirm' = a match exists but rests on an assumption or on records that disagree: never counted as met
+  const RANK = { met: 4, in_progress: 3, confirm: 2, partial: 1, none: 0 };
 
   const norm = (v) => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const sum = (xs) => xs.reduce((a, b) => a + (Number(b) || 0), 0);
+  const show = (code) => code.replace(/^([A-Z]+)(\d.*)$/, '$1 $2');
+  const list = (codes) => codes.map(show).join(' + ');
+  /** Statewide numbering identity: prefix and last three digits (ACG 2001 and ACG 1001 are the same course). */
+  const family = (code) => code.replace(/^([A-Z]{3})\d(\d{3}).*$/, '$1$2');
 
   function active(row, asOf) {
     return (!row.from || row.from <= asOf) && (!row.to || row.to >= asOf);
@@ -29,11 +33,55 @@
     return { state, missing };
   }
 
-  function indexByTarget(rows, program, asOf) {
+  /** UF's matrix sometimes carries a course without the "C" the college catalog has (or the reverse): an assumed match, kept as its own row. */
+  function suffixRows(rows) {
+    const listed = new Set(rows.flatMap((r) => r.src));
+    return rows.filter((r) => r.kind === 'tracking').flatMap((r) => r.src.flatMap((code) => {
+      const other = code.endsWith('C') ? code.slice(0, -1) : `${code}C`;
+      return listed.has(other) ? [] : [{ ...r, id: `${r.id}~${other}`, src: r.src.map((c) => (c === code ? other : c)), inf: true }];
+    }));
+  }
+
+  /** Why a row cannot be taken at its word, decided once for the cards, the course table and the totals. */
+  function doubts(rows, req) {
+    const published = new Map(); // code -> distinct single-course postings by the source itself
+    for (const r of rows) {
+      if (r.kind === 'rule' || r.src.length !== 1) continue;
+      const posting = r.st === 'no_equivalent' ? 'no equivalent course' : `${r.kind === 'elective' ? 'elective credit as ' : ''}${list([...r.tgt].sort())}`;
+      published.set(r.src[0], (published.get(r.src[0]) || new Set()).add(posting));
+    }
+    const counted = new Set(rows.filter((r) => r.kind === 'rule').flatMap((r) => r.src));
+    const disagree = new Map();
+    for (const [code, postings] of published) {
+      if (postings.size > 1) disagree.set(code, `The published records disagree about ${show(code)}: ${[...postings].join('; ')}.`);
+      else if (postings.has('no equivalent course') && counted.has(code)) disagree.set(code, `The published records disagree about ${show(code)}: the lookup shows no equivalent course, but the numbering rule would count it.`);
+    }
+    // the program list names two lecture courses together, yet a single posting maps one of them alone onto another course
+    const halves = new Map();
+    for (const q of req.requirements) {
+      for (const o of q.options) {
+        if (o.courses.length < 2 || o.courses.some((c) => c.endsWith('L'))) continue;
+        for (const part of o.courses) halves.set(family(part), { pair: o.courses, targets: new Set(q.options.flatMap((x) => x.courses)) });
+      }
+    }
+    const doubt = (row) => {
+      for (const c of row.src) if (disagree.has(c)) return disagree.get(c);
+      if (row.inf) return `This assumes a "C" (combined or lab section) course is the same statewide-numbered course. No official page says so for ${list(row.src)}.`;
+      if (row.kind !== 'rule' && row.kind !== 'elective' && row.src.length === 1) {
+        const half = halves.get(family(row.src[0]));
+        if (half && row.tgt.some((t) => half.targets.has(t) && family(t) !== family(row.src[0]))) {
+          return `The lookup posts ${show(row.src[0])} alone as ${list(row.tgt)}, but the program's prerequisite list names ${list(half.pair)} together.`;
+        }
+      }
+      return null;
+    };
+    return { doubt, disagree };
+  }
+
+  function indexByTarget(rows) {
     const byTarget = new Map();
     for (const row of rows) {
-      if (row.st !== 'equivalent' || row.kind === 'elective' || (row.prog && row.prog !== program)) continue;
-      if (!active(row, asOf)) continue;
+      if (row.st !== 'equivalent' || row.kind === 'elective') continue;
       for (const t of row.tgt) {
         if (!byTarget.has(t)) byTarget.set(t, []);
         byTarget.get(t).push(row);
@@ -43,23 +91,27 @@
   }
 
   /** Best way (row) to satisfy one destination course from the student's list. */
-  function bestForCourse(code, byTarget, have) {
+  function bestForCourse(code, byTarget, have, doubt) {
     let best = null;
     for (const row of byTarget.get(code) || []) {
       const cov = coverage(row, have);
-      const score = RANK[cov.state] * 100 - cov.missing.length;
-      if (!best || score > best.score) best = { row, cov, score };
+      const why = doubt(row);
+      const state = why && RANK[cov.state] > RANK.confirm ? 'confirm' : cov.state;
+      const score = RANK[state] * 100 - cov.missing.length - (why ? 0.5 : 0);
+      if (!best || score > best.score) best = { row, state, why, missing: cov.missing, score };
     }
     return best;
   }
 
-  function evaluateOption(option, byTarget, have) {
-    const parts = option.courses.map((code) => ({ code, best: bestForCourse(code, byTarget, have) }));
-    const ranks = parts.map((p) => (p.best ? RANK[p.best.cov.state] : 0));
-    const all = (min) => ranks.every((r) => r >= min);
-    const state = all(RANK.met) ? 'met' : all(RANK.in_progress) ? 'in_progress' : ranks.some((r) => r > 0) ? 'partial' : 'none';
-    return { parts, state, available: parts.every((p) => p.best), score: sum(ranks) };
+  function evaluateOption(option, byTarget, have, doubt) {
+    const parts = option.courses.map((code) => ({ code, best: bestForCourse(code, byTarget, have, doubt) }));
+    const ranks = parts.map((p) => (p.best ? RANK[p.best.state] : 0));
+    const state = ['met', 'in_progress', 'confirm'].find((s) => ranks.every((r) => r >= RANK[s])) || (ranks.some((r) => r > 0) ? 'partial' : 'none');
+    return { parts, state, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
   }
+
+  /** Furthest state first, then an option this college can complete, then the larger share done. */
+  const better = (a, b) => (RANK[a.state] - RANK[b.state] || a.available - b.available || a.share - b.share) > 0;
 
   function creditNote(rows, requiredCredits, courses) {
     const srcCodes = [...new Set(rows.flatMap((r) => r.src))];
@@ -72,38 +124,69 @@
     return { source, target, delta: target - source, courses: srcCodes, verified: true };
   }
 
-  function evaluateRequirement(req, byTarget, have, pair) {
-    const options = req.options.map((o) => evaluateOption(o, byTarget, have));
-    const best = options.reduce((a, b) => (b.score > a.score ? b : a), options[0]);
+  function evaluateRequirement(req, byTarget, have, pair, doubt) {
+    const options = req.options.map((o) => evaluateOption(o, byTarget, have, doubt));
+    const best = options.reduce((a, b) => (better(b, a) ? b : a), options[0]);
     const state = options.some((o) => o.available) ? best.state : 'unmapped';
     const parts = best.parts.map((p) => ({
-      code: p.code, state: p.best ? p.best.cov.state : 'none', row: p.best ? p.best.row : null,
-      missing: p.best ? p.best.cov.missing : [],
+      code: p.code, state: p.best ? p.best.state : 'none', row: p.best ? p.best.row : null,
+      why: p.best && p.best.state === 'confirm' ? p.best.why : null, missing: p.best ? p.best.missing : [],
     }));
     const first = parts.find((p) => p.state !== 'none') || parts[0];
     const rows = [...new Map(parts.filter((p) => p.row).map((p) => [p.row.id, p.row])).values()];
-    const complete = parts.every((p) => p.state === 'met' || p.state === 'in_progress');
+    const bundleRow = first.row && first.row.src.length > 1 && first.state !== 'none' ? first.row : null;
+    const inState = (s) => bundleRow.src.filter((c) => have.get(c) === s).length;
     return {
       id: req.id, label: req.label, state, min_grade: req.min_grade || null, url: req.url || null, notes: req.notes || null,
       destination_courses: best.parts.map((p) => p.code), parts,
-      via: first && first.state !== 'none' ? first.row : null,
+      why: state === 'confirm' ? [...new Set(parts.map((p) => p.why).filter(Boolean))].join(' ') : null,
+      via: first.state !== 'none' ? first.row : null,
       // every part still short (a lecture done but its lab missing), not only the first part touched
-      missing: [...new Set(parts.filter((p) => p.state !== 'met' && p.state !== 'in_progress').flatMap((p) => p.missing).concat(first ? first.missing : []))],
+      missing: [...new Set(parts.filter((p) => RANK[p.state] < RANK.confirm).flatMap((p) => p.missing).concat(first.missing))],
       candidates: rows,
-      credit: complete && state === 'met' ? creditNote(rows, req.credits, pair.courses) : null,
-      bundle: first && first.row && first.row.src.length > 1 ? { size: first.row.src.length, done: first.row.src.length - first.missing.length } : null,
+      credit: state === 'met' ? creditNote(rows, best.credits, pair.courses) : null,
+      bundle: bundleRow ? { size: bundleRow.src.length, done: inState('completed'), ...(inState('in_progress') ? { pending: inState('in_progress') } : {}) } : null,
     };
   }
 
-  /** Disposition of each course the student typed, against the destination (any program). */
-  function courseOutcomes(entries, rows, programs, asOf) {
+  /** The pages the course table rests on when a course appears in none of them. */
+  function searched(rows, req) {
+    const pages = new Map();
+    for (const r of rows) if (!pages.has(r.url) || pages.get(r.url) < r.obs) pages.set(r.url, r.obs);
+    return pages.size ? [...pages].map(([url, obs]) => ({ url, obs })) : [{ url: req.source_url, obs: req.observed_on }];
+  }
+
+  /** Disposition of each course the student typed: how the source posts it, kept apart from what the program list counts. */
+  function courseOutcomes(entries, rows, req, have, doubt, disagree) {
     return entries.map(({ code, status }) => {
-      const hits = rows.filter((r) => r.src.includes(code) && active(r, asOf) && (!r.prog || programs.includes(r.prog)));
-      const eq = hits.filter((r) => r.st === 'equivalent' && r.kind !== 'elective');
-      const el = hits.filter((r) => r.kind === 'elective');
-      const no = hits.filter((r) => r.st === 'no_equivalent');
-      const outcome = eq.length ? 'equivalent' : el.length ? 'elective' : no.length ? 'no_equivalent' : 'not_listed';
-      return { code, status, outcome, rows: (eq.length ? eq : el.length ? el : no).slice(0, 3) };
+      const hits = rows.filter((r) => r.src.includes(code));
+      const posted = hits.filter((r) => r.kind !== 'rule');
+      const eq = posted.filter((r) => r.st === 'equivalent' && r.kind !== 'elective');
+      const el = posted.filter((r) => r.kind === 'elective');
+      const rule = hits.filter((r) => r.kind === 'rule');
+      const complete = (r) => r.src.every((c) => have.has(c));
+      const clean = (r) => complete(r) && !doubt(r);
+      const needs = (r) => r.src.filter((c) => !have.has(c));
+      const out = (outcome, found, extra) => ({ code, status, outcome, rows: found.slice(0, 4), ...extra });
+      const pending = (r) => (r.src.length > 1 && r.src.some((c) => have.get(c) === 'in_progress') ? { note: `Counts once ${list(r.src)} are all completed.` } : {});
+      if (disagree.has(code)) return out('confirm', posted.length ? posted : rule, { why: disagree.get(code) });
+      let r = eq.find(clean);
+      if (r) return out('equivalent', [r], pending(r));
+      if (el.length) {
+        const counts = rule.find(clean);
+        const half = eq.concat(rule).find((x) => !complete(x) && !doubt(x));
+        return out('elective', el, counts ? { note: `The program's prerequisite list still counts it toward ${list(counts.tgt)}.` }
+          : half ? { note: `Counts toward the ${list(half.tgt)} prerequisite only together with ${list(needs(half))}.` } : {});
+      }
+      r = rule.find(clean);
+      if (r) return out('rule', [r], pending(r));
+      r = eq.concat(rule).find(complete);
+      if (r) return out('confirm', [r], { why: doubt(r) });
+      r = eq.concat(rule)[0];
+      if (r) return out('bundle', [r], { needs: needs(r) });
+      const none = posted.filter((x) => x.st === 'no_equivalent');
+      if (none.length) return out('no_equivalent', none);
+      return out('not_listed', [], { searched: searched(rows, req) });
     });
   }
 
@@ -111,39 +194,21 @@
     const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const asOf = input.asOf || new Date().toISOString().slice(0, 10);
     const have = new Map();
-    // UF's Warrington matrix lists some colleges' courses without the combined-section "C" the college catalog carries (FSCJ CGS 1100C, Valencia ACG 2071C): same course
-    const trackSrc = new Set(pair.rows.filter((r) => r.kind === 'tracking').flatMap((r) => r.src));
-    const anySrc = new Set(pair.rows.flatMap((r) => r.src));
-    const same = (code) => {
-      if (anySrc.has(code) || !/^[A-Z]{3}\d{4}C?$/.test(code)) return code;
-      const alt = /C$/.test(code) ? code.slice(0, -1) : code + 'C';
-      return trackSrc.has(alt) ? alt : code;
-    };
     for (const c of input.courses || []) {
-      const code = same(norm(c.code));
+      const code = norm(c.code);
       if (code && have.get(code) !== 'completed') have.set(code, c.status === 'in_progress' ? 'in_progress' : 'completed');
     }
-    // a typed grade below a requirement's minimum grade means that course does not count toward that requirement
-    const GR = { A: 4, B: 3, C: 2, D: 1 };
-    // a pass/fail or satisfactory mark (S, P, U ...) has no letter value: it cannot show a minimum letter grade was earned
-    const gv = (g) => (g ? (GR[String(g)[0]] == null ? -1 : GR[g[0]] + (g[1] === '+' ? 0.3 : g[1] === '-' ? -0.3 : 0)) : null);
-    const gradeOf = new Map();
-    for (const c of input.courses || []) if (c.grade && gv(c.grade) != null) gradeOf.set(same(norm(c.code)), gv(c.grade));
-    const haveFor = (r) => {
-      const need = r.min_grade ? gv(r.min_grade) : null;
-      if (need == null || !gradeOf.size) return have;
-      const h = new Map(have);
-      for (const [code, g] of gradeOf) if (g < need - 1e-9) h.delete(code);
-      return h;
-    };
     const entries = [...have].map(([code, status]) => ({ code, status }));
-    const byTarget = indexByTarget(pair.rows, req.program, asOf);
-    const requirements = req.requirements.map((r) => evaluateRequirement(r, byTarget, haveFor(r), pair));
+    const listed = pair.rows.filter((r) => active(r, asOf) && (!r.prog || r.prog === req.program));
+    const rows = listed.concat(suffixRows(listed));
+    const { doubt, disagree } = doubts(rows, req);
+    const byTarget = indexByTarget(rows);
+    const requirements = req.requirements.map((r) => evaluateRequirement(r, byTarget, have, pair, doubt));
     const tally = (s) => requirements.filter((r) => r.state === s).length;
     const result = {
       asOf, origin: pair.origin, destination: pair.destination, program: req.program,
-      requirements, courses: courseOutcomes(entries, pair.rows, [req.program], asOf),
-      summary: { total: requirements.length, met: tally('met'), in_progress: tally('in_progress'), partial: tally('partial'), not_started: tally('none'), unmapped: tally('unmapped') },
+      requirements, courses: courseOutcomes(entries, rows, req, have, doubt, disagree),
+      summary: { total: requirements.length, met: tally('met'), in_progress: tally('in_progress'), confirm: tally('confirm'), partial: tally('partial'), not_started: tally('none'), unmapped: tally('unmapped') },
     };
     result.next = nextStep(result);
     result.ms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
@@ -151,9 +216,7 @@
   }
 
   function nextStep(result) {
-    const todo = result.requirements.find((r) => r.state === 'partial')
-      || result.requirements.find((r) => r.state === 'none')
-      || result.requirements.find((r) => r.state === 'unmapped');
+    const todo = ['partial', 'none', 'confirm', 'unmapped'].map((s) => result.requirements.find((r) => r.state === s)).find(Boolean);
     if (!todo) return null;
     return { requirement: todo.id, state: todo.state, missing: todo.missing, candidates: todo.candidates };
   }

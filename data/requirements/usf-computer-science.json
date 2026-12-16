@@ -23,7 +23,8 @@
      "courses": [
       {
        "prefix": "COP",
-       "num": "2510"
+       "num": "2510",
+       "exact": true
       }
      ]
     },
@@ -31,7 +32,8 @@
      "courses": [
       {
        "prefix": "COP",
-       "num": "1220"
+       "num": "1220",
+       "exact": true
       }
      ]
     },
@@ -39,7 +41,8 @@
      "courses": [
       {
        "prefix": "COP",
-       "num": "2030"
+       "num": "2030",
+       "exact": true
       }
      ]
     },
@@ -47,7 +50,8 @@
      "courses": [
       {
        "prefix": "COP",
-       "num": "2224"
+       "num": "2224",
+       "exact": true
       }
      ]
     },
@@ -55,7 +59,8 @@
      "courses": [
       {
        "prefix": "COP",
-       "num": "2360"
+       "num": "2360",
+       "exact": true
       }
      ]
     },
@@ -63,7 +68,8 @@
      "courses": [
       {
        "prefix": "COP",
-       "num": "2800"
+       "num": "2800",
+       "exact": true
       }
      ]
     }

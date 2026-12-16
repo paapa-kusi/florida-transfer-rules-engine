@@ -116,7 +116,7 @@
   }
 
   /* ---- results ---- */
-  const LABEL = { met: 'Met', in_progress: 'In progress', partial: 'Partly met', none: 'Still needed', unmapped: 'No published match' };
+  const LABEL = { met: 'Met', in_progress: 'In progress', confirm: 'Ask advising', partial: 'Partly met', none: 'Still needed', unmapped: 'No published match' };
   const link = (url, text) => (url ? el('a', { href: url, rel: 'noopener noreferrer', target: '_blank', text }) : null);
   const codes = (list) => list.map(pretty).join(' + ');
 
@@ -135,48 +135,49 @@
   function bundleBlock(r) {
     if (!r.bundle) return null;
     const need = r.missing.length ? ` Still need ${codes(r.missing)}.` : '';
+    const pending = r.bundle.pending ? `, ${r.bundle.pending} in progress` : '';
     const bRow = r.via || (r.parts.find((p) => p.row) || {}).row;
     if (!bRow) return null;
-    return el('p', { class: 'bundle', text: `Bundle: ${codes(bRow.src)} count together. ${r.bundle.done} of ${r.bundle.size} complete.${need}` });
+    return el('p', { class: 'bundle', text: `Bundle: ${codes(bRow.src)} count together. ${r.bundle.done} of ${r.bundle.size} complete${pending}.${need}` });
   }
   function partsBlock(r) {
     if (r.parts.length < 2) return null;
-    const PART = { met: 'met', in_progress: 'in progress', partial: 'partly', none: 'still needed' };
+    const PART = { met: 'met', in_progress: 'in progress', confirm: 'ask advising', partial: 'partly', none: 'still needed' };
     const items = r.parts.map((p) => {
       const how = p.row && p.state !== 'none' ? ` via ${codes(p.row.src)}` : p.row ? ` (${school(state.origin)}: ${codes(p.row.src)})` : ' (no published match)';
       return el('li', { text: `${pretty(p.code)}: ${PART[p.state]}${how}` });
     });
     return el('ul', { class: 'parts' }, ...items);
   }
-  function inferredBlock(r) {
-    const rows = r.parts.map((p) => p.row).filter(Boolean);
-    if (r.state === 'none' || !rows.some((row) => row.inf)) return null;
-    return el('p', { class: 'note', text: 'A combined lecture-and-lab course is matched to UF\u2019s separate lecture and lab by the statewide numbering rule. Confirm this with advising.' });
+  function basisBlock(r) {
+    if (r.state === 'confirm') return el('p', { class: 'need', text: `Not counted as met. ${r.why}` });
+    if ((r.state !== 'met' && r.state !== 'in_progress') || !r.parts.some((p) => p.row && p.row.kind === 'rule')) return null;
+    return el('p', { class: 'note', text: 'Matched by statewide course numbering (same prefix and last three digits), not by a course-by-course posting.' });
   }
   function needBlock(r) {
-    if (r.state === 'met' || r.state === 'in_progress') return null;
+    if (r.state === 'met' || r.state === 'in_progress' || r.state === 'confirm') return null;
     if (r.state === 'unmapped') {
       return el('p', { class: 'need', text: `${school(state.origin)} has no published equivalent for this course in the ${school(state.destination)} source we checked. Ask ${school(state.destination)} advising before you register.` });
     }
-    const options = (r.candidates || []).slice(0, 4).map((row) => codes(row.src));
-    return el('p', { class: 'need', text: `${school(state.origin)} course${options.length > 1 ? 's' : ''} listed as the match: ${options.join(' or ')}.` });
+    const needed = [...new Set((r.candidates || []).map((row) => codes(row.src)))];
+    return el('p', { class: 'need', text: `${school(state.origin)} course${needed.length > 1 ? 's' : ''} listed as the match: ${needed.join(' and ')}.` });
   }
   function requirementCard(r, req) {
     const title = r.destination_courses.map(pretty).join(' + ');
     const head = el('h3', {}, el('span', { class: 'badge', 'data-state': r.state, text: LABEL[r.state] }), ' ', r.label ? `${title} \u00b7 ${r.label}` : title);
-    const via = r.via && (r.state === 'met' || r.state === 'in_progress')
-      ? el('p', { text: `Matched by your ${codes(r.parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src : [])).filter((c, i, a) => a.indexOf(c) === i))} (${school(state.destination)} ${title}).` }) : null;
+    const via = r.via && ['met', 'in_progress', 'confirm'].includes(r.state)
+      ? el('p', { text: `${r.state === 'confirm' ? 'Possible match through' : 'Matched by'} your ${codes(r.parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src : [])).filter((c, i, a) => a.indexOf(c) === i))} (${school(state.destination)} ${title}).` }) : null;
     const grade = r.min_grade ? el('p', { class: 'note', text: `Minimum grade listed: ${r.min_grade}.` }) : null;
     const notes = r.notes ? el('p', { class: 'note', text: r.notes }) : null;
     const src = r.via || (r.candidates || [])[0];
-    const cite = src ? el('p', { class: 'cite' }, link(src.url, 'Official equivalency source'), ` \u00b7 checked ${src.obs}`, r.url ? ' \u00b7 ' : null, r.url ? link(r.url, 'official requirement') : null)
+    const cite = src ? el('p', { class: 'cite' }, link(src.url, src.kind === 'rule' ? 'Statewide numbering rule' : 'Official equivalency source'), ` \u00b7 checked ${src.obs}`, r.url ? ' \u00b7 ' : null, r.url ? link(r.url, 'official requirement') : null)
       : el('p', { class: 'cite' }, link(r.url || req.source_url, 'Official requirement'), ` \u00b7 checked ${req.observed_on}`);
-    return el('li', { class: 'req', 'data-state': r.state }, head, via, partsBlock(r), bundleBlock(r), creditBlock(r), inferredBlock(r), needBlock(r), grade, notes, cite);
+    return el('li', { class: 'req', 'data-state': r.state }, head, via, partsBlock(r), bundleBlock(r), creditBlock(r), basisBlock(r), needBlock(r), grade, notes, cite);
   }
   function renderResults(result, req) {
     const s = result.summary;
     const box = $('results');
-    const top = el('h2', { text: `${s.met} of ${s.total} ${school(state.destination)} requirements met` + (s.in_progress ? `, ${s.in_progress} in progress` : '') });
+    const top = el('h2', { text: `${s.met} of ${s.total} ${school(state.destination)} requirements met` + (s.in_progress ? `, ${s.in_progress} in progress` : '') + (s.confirm ? `, ${s.confirm} to confirm with advising` : '') });
     const meta = el('p', { class: 'note', text: `${req.label} · ${school(state.origin)} → ${school(state.destination)} · computed in ${result.ms.toFixed(1)} ms from cited records · ` },
       link(req.source_url, 'official requirements'), ` \u00b7 checked ${req.observed_on}`);
     const next = result.next ? nextStepBox(result) : el('p', { class: 'next ok', text: 'All listed requirements are met or in progress. Confirm with advising before you apply.' });
@@ -191,19 +192,26 @@
   function nextStepBox(result) {
     const n = result.next;
     const r = result.requirements.find((x) => x.id === n.requirement);
-    const what = n.state === 'partial' ? `Next: finish ${codes(n.missing)} to complete ${r.destination_courses.map(pretty).join(' + ')}.`
+    const what = n.state === 'confirm' ? `Next: ask advising to confirm ${r.destination_courses.map(pretty).join(' + ')}.`
+      : n.state === 'partial' ? `Next: finish ${codes(n.missing)} to complete ${r.destination_courses.map(pretty).join(' + ')}.`
       : n.state === 'none' ? `Next: ${r.destination_courses.map(pretty).join(' + ')} — ${r.label || 'requirement'} is still needed.`
         : `Next: ${r.destination_courses.map(pretty).join(' + ')} has no published match from ${school(state.origin)}; ask advising.`;
     return el('p', { class: 'next', text: what });
   }
   function courseTable(result) {
     if (!result.courses.length) return el('p', { class: 'note', text: 'Add a course above to see how it transfers.' });
-    const OUT = { equivalent: 'Direct equivalent', elective: 'Elective credit only', no_equivalent: 'No equivalent published', not_listed: `Not in ${school(state.destination)}'s published list for this audit` };
-    const rows = result.courses.map((c) => {
+    const OUT = { equivalent: 'Direct equivalent', rule: 'Same course by statewide numbering', elective: 'Elective credit only', bundle: 'Only with another course', confirm: 'Ask advising', no_equivalent: 'No equivalent published', not_listed: `Not in ${school(state.destination)}'s published list for this audit` };
+    const countsAs = (c) => {
       const row = c.rows[0];
-      const to = row && c.outcome === 'equivalent' ? row.tgt.map(pretty).join(' + ') : row && c.outcome === 'elective' ? row.tgt.map(pretty).join(' + ') + ' (generic credit)' : '';
+      if (c.outcome === 'equivalent' || c.outcome === 'rule') return codes(row.tgt);
+      if (c.outcome === 'elective') return `${codes(row.tgt)} (generic credit)`;
+      return c.outcome === 'bundle' ? `${codes(row.tgt)}, with ${codes(c.needs)}` : '';
+    };
+    const rows = result.courses.map((c) => {
+      const cites = (c.searched || c.rows).map((row) => el('span', { class: 'row-cite' }, link(row.url, c.searched ? 'searched' : 'source'), `, checked ${row.obs}`));
+      const why = c.why || c.note;
       return el('tr', {}, el('td', { text: pretty(c.code) }), el('td', { text: c.status === 'in_progress' ? 'In progress' : 'Completed' }),
-        el('td', { text: OUT[c.outcome] }), el('td', { text: to }), el('td', {}, ...(row ? [link(row.url, 'source'), `, checked ${row.obs}`] : [])));
+        el('td', {}, OUT[c.outcome], why ? el('p', { class: 'note', text: why }) : null), el('td', { text: countsAs(c) }), el('td', {}, ...cites));
     });
     return el('details', { open: 'open', class: 'courses' }, el('summary', { text: `How each of your ${result.courses.length} course${result.courses.length === 1 ? '' : 's'} transfers` }),
       el('table', {}, el('thead', {}, el('tr', {}, ...['Course', 'Status', 'Disposition', 'Counts as', 'Cite'].map((t) => el('th', { text: t })))), el('tbody', {}, ...rows)));
