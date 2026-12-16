@@ -303,3 +303,31 @@ test('an exact published posting is preferred over an equal numbering-rule match
   const q = run('valencia__usf', 'usf__biology', 'BSC1010C').requirements.find((x) => x.id === 'BSC2010');
   assert.deepEqual([...q.destination_courses], ['BSC1010C']);
 });
+
+test('a two-course equivalency never reads as two direct equivalents', () => {
+  const r = run('broward__uf', 'uf__warrington-business', 'ACG2001', 'ACG2011');
+  for (const code of ['ACG2001', 'ACG2011']) {
+    assert.equal(course(r, code).outcome, 'together');
+    assert.equal(course(r, code).partners.length, 1);
+  }
+});
+
+test('a combined course counted for a lecture-and-lab requirement says how', () => {
+  const q = byId(run('fscj__usf', 'usf__biology', 'BSC2010C'), 'BSC2010');
+  assert.match(q.basis, /lab/i);
+  assert.match(q.basis, /statewide/i);
+});
+
+test('every program carries its published application conditions', () => {
+  for (const [key, q] of Object.entries(reqs)) assert.ok(q.apply && q.apply.length, key);
+  assert.match(reqs['usf__biology'].apply.join(' '), /3 of/);
+  assert.match(reqs['usf__computer-science'].apply.join(' '), /in progress/);
+  assert.match(reqs['uf__clas-biology-bs'].apply.join(' '), /Spring 2027/);
+});
+
+test('a code the program page names is not credited to the numbering rule', () => {
+  assert.equal(course(run('miami-dade__usf', 'usf__computer-science', 'COP2224'), 'COP2224').outcome === 'rule', false);
+  const fake = run('fscj__usf', 'usf__computer-science', 'COP2800');
+  assert.notEqual(course(fake, 'COP2800').outcome, 'rule');
+  assert.ok(byId(fake, 'COP2510').parts.every((p) => !p.row || p.row.kind !== 'rule' || p.row.exact));
+});

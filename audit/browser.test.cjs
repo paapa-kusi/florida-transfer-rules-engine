@@ -112,11 +112,22 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
     await p2.selectOption('#origin', 'broward');
     await p2.waitForFunction(() => /Could not load/.test(document.getElementById('results').textContent));
     assert.equal(await p2.locator('#results .req').count(), 0, 'no verdicts left from the previous selection');
+    await p2.fill('#course-input', 'ACG 2011');
+    await p2.click('#add-btn');
+    assert.match(await p2.innerText('#add-msg'), /did not load/, 'a failed load is not reported as a missing course');
     await p2.fill('#term', 'Fall 2025');
     await p2.waitForFunction(() => /only has 2026/.test(document.getElementById('results').textContent));
     await context.close();
   }
   fs.rmSync(broken, { recursive: true, force: true });
+
+  // 4e. the program's application conditions are on the page
+  page = await open();
+  await page.selectOption('#destination', 'usf');
+  await page.selectOption('#program', 'biology');
+  await page.waitForFunction(() => /Before you apply/.test(document.getElementById('results').textContent));
+  assert.match(await page.innerText('#results .apply'), /3 of[\s\S]*checked \d{4}-\d\d-\d\d/);
+  await page.close();
 
   // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable
   page = await open();
