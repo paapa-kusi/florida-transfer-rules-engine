@@ -225,3 +225,54 @@ test('following the recommended courses completes the requirement, on any route'
   }
   assert.deepEqual(bad.slice(0, 5), []);
 });
+
+test('options neither the USF page nor the statewide manual supports are not counted as met', () => {
+  const bio = (...c) => byId(run('broward__usf', 'usf__biology', ...c), 'CHM2045');
+  assert.equal(bio('CHM1040', 'CHM1041').state, 'confirm');
+  assert.match(bio('CHM1040', 'CHM1041').why, /lab/i);
+  assert.equal(byId(run('fscj__usf', 'usf__biology', 'BSC2010C'), 'BSC2010').state, 'confirm');
+});
+
+test('a current catalog course is matched even when an older code shares its number', () => {
+  const chem = run('miami-dade__uf', 'uf__clas-biology-bs', 'CHM1046', 'CHM1046L');
+  assert.ok(chem.courses.every((c) => c.outcome !== 'not_listed'));
+  assert.notEqual(course(run('valencia__uf', 'uf__clas-biology-bs', 'BSC1011C'), 'BSC1011C').outcome, 'not_listed');
+});
+
+test('the course table never promises what the card doubts', () => {
+  const phy = course(run('valencia__uf', 'uf__cise-computer-science', 'PHY2048'), 'PHY2048');
+  assert.ok(!phy.needs, `promises ${phy.needs}`);
+  assert.match(phy.note, /ask advising/i);
+});
+
+test('the next step names courses still in progress', () => {
+  const r = E.audit(pairs['broward__uf'], warr, { courses: [{ code: 'ACG2001', status: 'in_progress' }] });
+  assert.deepEqual([...r.next.missing], ['ACG2011']);
+  assert.deepEqual([...r.next.pending], ['ACG2001']);
+});
+
+test('a doubted posting is shown as doubted, not replaced by the numbering rule', () => {
+  assert.equal(course(run('santa-fe__usf', 'usf__accounting', 'ACG2001'), 'ACG2001').outcome, 'confirm');
+});
+
+test('what the table and the next step promise comes true, completed or in progress', () => {
+  const bad = [];
+  for (const { route, program, pair, req, r, sources } of everyOption()) {
+    for (const code of new Set(sources.flat())) {
+      for (const status of ['completed', 'in_progress']) {
+        const result = E.audit(pair, req, { courses: [{ code, status }] });
+        const c = course(result, code);
+        if (c.needs && c.toward) {
+          const after = byId(E.audit(pair, req, done(code, ...c.needs)), c.toward).state;
+          if (after !== 'met') bad.push(`${route} ${program} ${code}: table needs ${c.needs} -> ${after}`);
+        }
+        const got = byId(result, r.id);
+        if (got.state !== 'partial' || got.advise) continue;
+        const after = byId(E.audit(pair, req, done(code, ...got.missing, ...got.pending)), r.id).state;
+        const named = status === 'completed' || got.pending.includes(code);
+        if (after !== 'met' || !named) bad.push(`${route} ${program} ${r.id}: ${code} ${status} + ${got.missing} -> ${after}, pending ${got.pending}`);
+      }
+    }
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+});
