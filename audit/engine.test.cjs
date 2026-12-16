@@ -66,3 +66,111 @@ test('credit-hour comparison needs catalog-verified sending credits; otherwise n
   assert.equal(r.credit.verified, false);
   assert.equal(r.credit.delta, null);
 });
+
+const run = (route, program, ...codes) => E.audit(pairs[route], reqs[program], done(...codes));
+const course = (result, code) => result.courses.find((c) => c.code === code);
+
+test('a course that is only half of a published pair is not shown as a direct equivalent', () => {
+  const r = run('broward__uf', 'uf__warrington-business', 'ACG2001');
+  assert.equal(course(r, 'ACG2001').outcome, 'bundle');
+  assert.deepEqual([...course(r, 'ACG2001').needs], ['ACG2011']);
+});
+
+test('a bundle half in progress is not counted as complete', () => {
+  const r = E.audit(pairs['broward__uf'], warr, { courses: [{ code: 'ACG2001', status: 'completed' }, { code: 'ACG2011', status: 'in_progress' }] });
+  assert.equal(byId(r, 'ACG2021').state, 'in_progress');
+  assert.deepEqual({ ...byId(r, 'ACG2021').bundle }, { size: 2, done: 1, pending: 1 });
+});
+
+test('the lookup posting stays elective even where the program list counts the course', () => {
+  const alone = run('broward__usf', 'usf__accounting', 'ACG2001');
+  assert.equal(course(alone, 'ACG2001').outcome, 'elective');
+  assert.equal(byId(alone, 'ACG2021').state, 'partial');
+  assert.equal(course(run('broward__usf', 'usf__accounting', 'ACG2001', 'ACG2011'), 'ACG2001').outcome, 'elective');
+});
+
+test('an assumed "C" course match asks for confirmation instead of saying met', () => {
+  const r = run('valencia__usf', 'usf__accounting', 'ACG2021C');
+  assert.equal(byId(r, 'ACG2021').state, 'confirm');
+  assert.match(byId(r, 'ACG2021').why, /assum/i);
+});
+
+test('USF courses listed by exact code are not widened by the numbering rule', () => {
+  const r = run('fscj__usf', 'usf__computer-science', 'COP2220C');
+  assert.notEqual(byId(r, 'COP2510').state, 'met');
+  assert.notEqual(course(r, 'COP2220C').outcome, 'equivalent');
+  assert.notEqual(course(r, 'COP2220C').outcome, 'rule');
+});
+
+test('disagreeing published records are surfaced, not resolved', () => {
+  const r = run('broward__usf', 'usf__accounting', 'CGS1570');
+  assert.equal(byId(r, 'CGS2100').state, 'confirm');
+  assert.equal(course(r, 'CGS1570').outcome, 'confirm');
+  assert.match(course(r, 'CGS1570').why, /disagree/i);
+});
+
+test('a single posting that contradicts the program list of two courses asks for confirmation', () => {
+  assert.equal(byId(run('santa-fe__usf', 'usf__accounting', 'ACG2001'), 'ACG2021').state, 'confirm');
+  assert.equal(byId(run('santa-fe__usf', 'usf__accounting', 'ACG2001', 'ACG2011'), 'ACG2021').state, 'met');
+});
+
+test('the next step names the other half of a bundle', () => {
+  const r = run('broward__usf', 'usf__accounting', 'ACG2011');
+  assert.deepEqual([...byId(r, 'ACG2021').missing], ['ACG2001']);
+});
+
+test('credit hours compare with the courses actually matched', () => {
+  const phy = run('santa-fe__uf', 'uf__clas-computer-science', 'PHY2048', 'PHY2048L').requirements.find((x) => x.destination_courses.includes('PHY2048'));
+  assert.deepEqual([phy.credit.source, phy.credit.target, phy.credit.delta], [4, 4, 0]);
+  const calc = run('valencia__usf', 'usf__biology', 'MAC2311').requirements.find((x) => x.destination_courses.includes('MAC2311'));
+  assert.deepEqual([calc.credit.source, calc.credit.target], [4, 4]);
+});
+
+test('a course the sources do not list still says what was searched, and when', () => {
+  const r = run('fscj__uf', 'uf__warrington-business', 'ENC1101');
+  assert.equal(course(r, 'ENC1101').outcome, 'not_listed');
+  assert.ok(course(r, 'ENC1101').searched.every((s) => /^https:/.test(s.url) && /^\d{4}-\d\d-\d\d$/.test(s.obs)));
+  assert.ok(course(r, 'ENC1101').searched.length > 0);
+});
+
+const STATE_RANK = { unmapped: 0, none: 0, partial: 1, confirm: 2, in_progress: 3, met: 4 };
+const everyOption = function* () {
+  for (const [route, pair] of Object.entries(pairs)) {
+    for (const [program, req] of Object.entries(reqs)) {
+      if (!program.startsWith(route.split('__')[1] + '__')) continue;
+      for (const r of req.requirements) {
+        const sources = r.options.map((o) => [...new Set(pair.rows.filter((w) => w.st === 'equivalent' && w.kind !== 'elective'
+          && (!w.prog || w.prog === req.program) && w.tgt.some((t) => o.courses.includes(t))).flatMap((w) => w.src))]).filter((s) => s.length);
+        yield { route, program, pair, req, r, sources };
+      }
+    }
+  }
+};
+
+test('adding courses never downgrades a requirement, on any route', () => {
+  const bad = [];
+  for (const { route, program, pair, req, r, sources } of everyOption()) {
+    for (const a of sources) {
+      for (const b of sources) {
+        const before = byId(E.audit(pair, req, done(...a)), r.id).state;
+        const after = byId(E.audit(pair, req, done(...new Set([...a, ...b]))), r.id).state;
+        if (STATE_RANK[after] < STATE_RANK[before]) bad.push(`${route} ${program} ${r.id}: ${a}+${b} ${before} -> ${after}`);
+      }
+    }
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+});
+
+test('nothing is met on an assumed match or on records that disagree, on any route', () => {
+  const bad = [];
+  for (const { route, program, pair, req, r, sources } of everyOption()) {
+    for (const code of new Set(sources.flat())) {
+      const result = E.audit(pair, req, done(code));
+      const got = byId(result, r.id);
+      if (got.state !== 'met') continue;
+      if (got.parts.some((p) => p.row && p.row.inf)) bad.push(`${route} ${program} ${r.id} ${code}: inferred`);
+      if (course(result, code).outcome === 'confirm') bad.push(`${route} ${program} ${r.id} ${code}: disputed`);
+    }
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+});
