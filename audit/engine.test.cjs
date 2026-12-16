@@ -153,8 +153,11 @@ test('adding courses never downgrades a requirement, on any route', () => {
     for (const a of sources) {
       for (const b of sources) {
         const before = byId(E.audit(pair, req, done(...a)), r.id).state;
-        const after = byId(E.audit(pair, req, done(...new Set([...a, ...b]))), r.id).state;
-        if (STATE_RANK[after] < STATE_RANK[before]) bad.push(`${route} ${program} ${r.id}: ${a}+${b} ${before} -> ${after}`);
+        // all of the other option, and all but one of it
+        for (const extra of [b, ...b.map((skip) => b.filter((c) => c !== skip))]) {
+          const after = byId(E.audit(pair, req, done(...new Set([...a, ...extra]))), r.id).state;
+          if (STATE_RANK[after] < STATE_RANK[before]) bad.push(`${route} ${program} ${r.id}: ${a}+${extra} ${before} -> ${after}`);
+        }
       }
     }
   }
