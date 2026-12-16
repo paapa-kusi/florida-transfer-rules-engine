@@ -1,11 +1,22 @@
 #!/usr/bin/env python3
 """Gate: every shipped mapping row must carry an official https source URL and an observation date, and the totals
 must clear the published coverage bar. Counts come from data/ (the same rows the bundle is built from)."""
-import json, pathlib, re, sys, collections
+import collections, datetime, json, pathlib, re, sys, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MIN_DIRECT = 1500
 COLLEGES = {"santa-fe", "fscj", "broward", "valencia", "miami-dade"}
+# the only sites a mapping row may cite: the lookup USF publishes, and the universities' and colleges' own pages
+OFFICIAL_HOSTS = {"main.d15lv3xo04q0ui.amplifyapp.com", "www.usf.edu", "catalog.usf.edu", "catalog.ufl.edu", "warrington.ufl.edu",
+                  "www.advising.ufl.edu", "cise.ufl.edu", "cpm.flvc.org", "catalog.broward.edu", "catalog.sfcollege.edu",
+                  "mdc.curricunet.com", "catalog.valenciacollege.edu", "catalog.fscj.edu"}
+
+
+def real_past_date(text):
+    try:
+        return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", text)) and datetime.date.fromisoformat(text) <= datetime.date.today()
+    except ValueError:
+        return False
 
 
 def main():
@@ -16,9 +27,10 @@ def main():
         for n, line in enumerate(path.read_text().splitlines(), 1):
             r = json.loads(line)
             where = f"{path.name}:{n}"
-            if not re.match(r"^https://[^\s]+$", r.get("source_url", "")):
+            url = urllib.parse.urlsplit(r.get("source_url", ""))
+            if url.scheme != "https" or url.netloc not in OFFICIAL_HOSTS:
                 bad.append((where, "source_url"))
-            if not re.match(r"^\d{4}-\d{2}-\d{2}$", r.get("observed_on", "")):
+            if not real_past_date(r.get("observed_on", "")):
                 bad.append((where, "observed_on"))
             if r["origin"] not in COLLEGES or r["status"] not in ("equivalent", "no_equivalent", "unparsed"):
                 continue

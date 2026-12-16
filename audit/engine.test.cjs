@@ -152,11 +152,13 @@ test('adding courses never downgrades a requirement, on any route', () => {
   for (const { route, program, pair, req, r, sources } of everyOption()) {
     for (const a of sources) {
       for (const b of sources) {
-        const before = byId(E.audit(pair, req, done(...a)), r.id).state;
+        const before = byId(E.audit(pair, req, done(...a)), r.id);
         // all of the other option, and all but one of it
         for (const extra of [b, ...b.map((skip) => b.filter((c) => c !== skip))]) {
-          const after = byId(E.audit(pair, req, done(...new Set([...a, ...extra]))), r.id).state;
-          if (STATE_RANK[after] < STATE_RANK[before]) bad.push(`${route} ${program} ${r.id}: ${a}+${extra} ${before} -> ${after}`);
+          const after = byId(E.audit(pair, req, done(...new Set([...a, ...extra]))), r.id);
+          // "ask advising" with a part still uncovered is less than confirmed progress; fully covered, it is more
+          const rank = (x) => (x.state === 'confirm' && x.parts.some((p) => ['none', 'partial'].includes(p.state)) ? 0.5 : STATE_RANK[x.state]);
+          if (rank(after) < rank(before)) bad.push(`${route} ${program} ${r.id}: ${a}+${extra} ${before.state} -> ${after.state}`);
         }
       }
     }
@@ -200,7 +202,9 @@ test('placeholder zero credit hours are never compared', () => {
 test('a course the college no longer lists, or a doubtful match, is never recommended for registration', () => {
   const phy = run('fscj__uf', 'uf__cise-computer-science', 'PHY2048').requirements.find((x) => x.destination_courses.includes('PHY2048'));
   assert.match(phy.advise, /assum|no published|catalog/i);
-  assert.match(byId(run('miami-dade__usf', 'usf__biology', 'CHM1045'), 'CHM2045').advise, /disagree/);
+  const chem = byId(run('miami-dade__usf', 'usf__biology', 'CHM1045'), 'CHM2045');
+  assert.equal(chem.state, 'confirm'); // and a 'confirm' card never tells the student to register
+  assert.match(chem.why, /disagree/);
 });
 
 test('a bundle half posted under an older code counts with its other half', () => {
@@ -336,7 +340,7 @@ test('a match the audit cannot confirm is never shown as partial progress', () =
   const a = byId(run('miami-dade__usf', 'usf__biology', 'CHM1045'), 'CHM2045');
   assert.equal(a.state, 'confirm');
   assert.match(a.why, /disagree/);
-  assert.ok(a.missing.includes('CHM2045L'), 'the part with no course is still named');
+  assert.ok(a.parts.some((p) => p.code === 'CHM2045L' && p.state === 'none'), 'the part with no course is still named');
   const b = byId(run('fscj__uf', 'uf__clas-biology-ba', 'CHM1030C'), 'CHM-SEQ');
   assert.equal(b.state, 'confirm');
 });
@@ -351,7 +355,9 @@ test('partial means completed, supported coursework; anything else says so', () 
   for (const [route, pair] of Object.entries(pairs)) {
     for (const [key, q] of Object.entries(reqs)) {
       if (!key.startsWith(`${route.split('__')[1]}__`)) continue;
-      for (const code of new Set(pair.rows.flatMap((row) => row.src))) {
+      // only a course that maps to one of the program's courses can move a requirement
+      const wanted = new Set(q.requirements.flatMap((x) => x.options.flatMap((o) => o.courses)));
+      for (const code of new Set(pair.rows.filter((row) => row.tgt.some((t) => wanted.has(t))).flatMap((row) => row.src))) {
         for (const status of ['completed', 'in_progress']) {
           for (const x of E.audit(pair, q, { courses: [{ code, status }] }).requirements) {
             if (x.state !== 'partial') continue;

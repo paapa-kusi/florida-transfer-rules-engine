@@ -7,9 +7,9 @@
  "catalog_year": "2026-2027",
  "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
  "observed_on": "2026-12-11",
- "min_gpa": 2.0,
+ "min_gpa": null,
  "notes": [
-  "Selective transfer admission (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx): Lower-Level transfers must complete 3 of 6, Mid-Level 5 of 6, and Upper-Level (60+ cr) all 6 admission prerequisites with a grade of C or better. General FCS A.A. transfer admission requires a minimum 2.00 GPA (2.30-2.50 without A.A.).",
+  "Selective transfer admission (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx): Lower-Level transfers must complete 3 of 6, Mid-Level 5 of 6, and Upper-Level (60+ cr) all 6 admission prerequisites with a grade of C or better. General transfer GPA depends on level (https://www.usf.edu/admissions/transfer/admission-information/academic-requirements.aspx: 2.50 below 60 credits; 2.00 with a Florida College System AA or 2.30 without at 60 or more).",
   "Cross-checked with FloridaShines 2026-27 Common Prerequisites Manual (https://cpm.flvc.org/programs/year/2026/3459/10247, CIP 26.0101, Biology, General, 32 common prerequisite credits total) and USF 2026-2027 FUSE Graduation Path (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/biology_26_27_fuse.pdf).",
   "Note on the 6th admission prerequisite vs full 32-credit common prerequisites: https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx accepts Organic Chemistry I (CHM 2210), Physics I (PHY 2053 or PHY 2048), Calculus II (MAC 2242, MAC 2312, or MAC 2282), or Statistics (STA 2023) as the 6th admission prerequisite; CPM (https://cpm.flvc.org/programs/year/2026/3459/10247) requires both a 2nd Math/Statistics course AND a 2-semester Organic Chemistry or Physics sequence with labs before graduation (catalog allows C- for non-admission progression)."
  ],
@@ -338,6 +338,14 @@
  ],
  "apply": [
   "You do not always need all six: lower-level transfers need 3 of these 6 prerequisites with C or better, mid-level 5 of 6, and upper-level (60+ credits) all 6.",
-  "General transfer admission requires at least a 2.00 GPA (2.30 to 2.50 without an A.A.)."
+  "General USF transfer admission has its own rules: a transfer GPA of 2.50 below 60 credits, or, at 60 or more, 2.00 with a Florida College System A.A. and 2.30 without one; at least 67% of attempted credits completed; and, at 60 or more, a C or better in college English composition and math."
+ ],
+ "apply_observed_on": "2026-12-16",
+ "apply_sources": [
+  {
+   "label": "USF academic requirements",
+   "url": "https://www.usf.edu/admissions/transfer/admission-information/academic-requirements.aspx",
+   "observed_on": "2026-12-16"
+  }
  ]
 }

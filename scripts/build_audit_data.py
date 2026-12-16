@@ -148,7 +148,7 @@ def main():
                     o["credits"] = r["credits"]
             reqs.append({k: v for k, v in {"id": r["id"], "label": r["label"], "options": opts,
                                            "min_grade": r.get("min_grade"), "url": r.get("source_url"), "notes": r.get("notes") or None}.items() if v is not None})
-        payload = {k: req.get(k) for k in ("destination", "program", "label", "college", "catalog_year", "source_url", "observed_on", "min_gpa", "notes", "apply")}
+        payload = {k: req.get(k) for k in ("destination", "program", "label", "college", "catalog_year", "source_url", "observed_on", "min_gpa", "notes", "apply", "apply_sources", "apply_observed_on")}
         payload["requirements"] = reqs
         (OUT / f"req-{dest}__{prog}.js").write_text(js(f'reqs["{dest}__{prog}"]', payload))
         manifest["programs"][f"{dest}__{prog}"] = {"label": req["label"], "destination": dest, "program": prog,

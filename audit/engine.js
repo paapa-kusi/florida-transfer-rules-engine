@@ -124,11 +124,14 @@
     const state = ['met', 'in_progress', 'confirm'].find((s) => ranks.every((r) => r >= RANK[s])) || (ranks.some((r) => r > 0) ? 'partial' : 'none');
     const problems = [...new Set(parts.map(problem).filter(Boolean))];
     const posted = parts.every((p) => p.best && p.best.row.kind !== 'rule');
-    return { parts, state, problems, posted, note: option.note, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
+    // supported = a course the student has that matches without any doubt, by status
+    const supported = (status) => parts.some((p) => p.best && !p.best.why && p.best.state !== 'none' && p.best.row.src.some((c) => have.get(c) === status));
+    const solid = supported('completed') ? 2 : supported('in_progress') ? 1 : 0;
+    return { parts, state, solid, problems, posted, note: option.note, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
   }
 
-  /** Furthest state first, then an option this college can complete, without doubt, then the larger share done. */
-  const better = (a, b) => (RANK[a.state] - RANK[b.state] || a.available - b.available || !a.problems.length - !b.problems.length || a.share - b.share || a.posted - b.posted) > 0;
+  /** Furthest state first (among partial ones, confirmed coursework), then one this college can complete, without doubt, then the larger share done. */
+  const better = (a, b) => (RANK[a.state] - RANK[b.state] || (a.state === 'partial' && a.solid - b.solid) || a.available - b.available || !a.problems.length - !b.problems.length || a.share - b.share || a.posted - b.posted) > 0;
 
   function creditNote(rows, requiredCredits, courses) {
     const srcCodes = [...new Set(rows.flatMap((r) => r.src))];
@@ -144,7 +147,11 @@
   function evaluateRequirement(req, byTarget, have, pair, doubt, gone) {
     const options = req.options.map((o) => evaluateOption(o, byTarget, have, doubt, gone));
     const best = options.reduce((a, b) => (better(b, a) ? b : a), options[0]);
-    const state = options.some((o) => o.available) ? best.state : 'unmapped';
+    let state = options.some((o) => o.available) ? best.state : 'unmapped';
+    // "partly met" means confirmed coursework: a doubted match asks advising, unfinished work says it is unfinished
+    const started = state === 'partial' && best.solid === 1;
+    if (state === 'partial' && !best.solid) state = 'confirm';
+    const doubted = [...new Set(best.parts.filter((p) => p.best && p.best.why && p.best.state !== 'none').map((p) => p.best.why))];
     const parts = best.parts.map((p) => ({
       code: p.code, state: p.best ? p.best.state : 'none', row: p.best ? p.best.row : null,
       why: p.best && p.best.state === 'confirm' ? p.best.why : null, missing: p.best ? p.best.missing : [],
@@ -154,13 +161,13 @@
     const bundleRow = first.row && first.row.src.length > 1 && first.state !== 'none' ? first.row : null;
     const inState = (s) => bundleRow.src.filter((c) => have.get(c) === s).length;
     return {
-      id: req.id, label: req.label, state, min_grade: req.min_grade || null, url: req.url || null, notes: req.notes || null,
+      id: req.id, label: req.label, state, started, min_grade: req.min_grade || null, url: req.url || null, notes: req.notes || null,
       destination_courses: best.parts.map((p) => p.code), parts,
       conditions: (pair.conditions || []).filter((c) => rows.some((r) => r.src.some((code) => c.courses.includes(code)))),
       pending: [...new Set(parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src.filter((c) => have.get(c) === 'in_progress') : [])))],
       advise: (state === 'partial' || state === 'none') && best.problems.length ? best.problems.join(' ') : null,
       basis: state !== 'none' && state !== 'unmapped' && best.note ? best.note : null,
-      why: state === 'confirm' ? [...new Set(parts.map((p) => p.why).filter(Boolean))].join(' ') : null,
+      why: state === 'confirm' ? doubted.join(' ') : null,
       via: first.state !== 'none' ? first.row : null,
       // every part still short (a lecture done but its lab missing), not only the first part touched
       missing: [...new Set(parts.filter((p) => RANK[p.state] < RANK.confirm).flatMap((p) => p.missing).concat(first.missing))],

@@ -144,15 +144,17 @@
   }
   function partsBlock(r) {
     if (r.parts.length < 2) return null;
-    const PART = { met: 'met', in_progress: 'in progress', confirm: 'ask advising', partial: 'partly', none: 'still needed' };
+    const PART = { met: 'met', in_progress: 'in progress', confirm: 'ask advising', none: 'still needed' };
     const items = r.parts.map((p) => {
+      if (p.state === 'partial') return el('li', { text: `${pretty(p.code)}: needs all of ${codes(p.row.src)}` });
       const how = p.row && p.state !== 'none' ? ` via ${codes(p.row.src)}` : p.row ? ` (${school(state.origin)}: ${codes(p.row.src)})` : ' (no published match)';
       return el('li', { text: `${pretty(p.code)}: ${PART[p.state]}${how}` });
     });
     return el('ul', { class: 'parts' }, ...items);
   }
   function basisBlock(r) {
-    if (r.state === 'confirm') return el('p', { class: 'need', text: `Not counted as met. ${r.why}` });
+    const open = r.parts.length > 1 ? r.parts.filter((p) => p.state === 'none').map((p) => p.code) : [];
+    if (r.state === 'confirm') return el('p', { class: 'need', text: `Not counted as met. ${r.why}${open.length ? ` Also still needed: ${codes(open)}.` : ''}` });
     if ((r.state !== 'met' && r.state !== 'in_progress') || !r.parts.some((p) => p.row && p.row.kind === 'rule' && !p.row.exact)) return null;
     return el('p', { class: 'note', text: 'Matched by statewide course numbering (same prefix and last three digits), not by a course-by-course posting.' });
   }
@@ -168,9 +170,9 @@
   }
   function requirementCard(r, req) {
     const title = r.destination_courses.map(pretty).join(' + ');
-    const head = el('h3', {}, el('span', { class: 'badge', 'data-state': r.state, text: LABEL[r.state] }), ' ', r.label ? `${title} \u00b7 ${r.label}` : title);
+    const head = el('h3', {}, el('span', { class: 'badge', 'data-state': r.state, text: r.started ? 'In progress, not complete' : LABEL[r.state] }), ' ', r.label ? `${title} \u00b7 ${r.label}` : title);
     const via = r.via && ['met', 'in_progress', 'confirm'].includes(r.state)
-      ? el('p', { text: `${r.state === 'confirm' ? 'Possible match through' : 'Matched by'} your ${codes(r.parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src : [])).filter((c, i, a) => a.indexOf(c) === i))} (${school(state.destination)} ${title}).` }) : null;
+      ? el('p', { text: `${r.state === 'confirm' ? 'Possible match through' : 'Matched by'} your ${codes(r.parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src : [])).filter((c, i, a) => a.indexOf(c) === i && state.courses.some((x) => x.code === c)))} (${school(state.destination)} ${title}).` }) : null;
     const grade = r.min_grade ? el('p', { class: 'note', text: `Minimum grade listed: ${r.min_grade}.` }) : null;
     const notes = r.notes ? el('p', { class: 'note', text: r.notes }) : null;
     const src = r.via || (r.candidates || [])[0];
@@ -193,9 +195,10 @@
     const list = el('ol', { class: 'reqs' }, ...[...result.requirements].sort((a, b) => rank(a) - rank(b)).map((r) => requirementCard(r, req)));
     // the condition that most changes what a student needs stays visible; the rest fold so the audit stays on screen
     const [first, ...rest] = req.apply;
+    const sources = (req.apply_sources || []).map((x) => el('p', { class: 'cite' }, link(x.url, x.label), ` \u00b7 checked ${x.observed_on}`));
     const apply = el('div', { class: 'apply' },
-      el('p', {}, el('strong', { text: 'Before you apply: ' }), `${first} `, link(req.source_url, 'Program page'), ` \u00b7 checked ${req.observed_on}`),
-      rest.length ? el('details', {}, el('summary', { text: `${rest.length} more condition${rest.length === 1 ? '' : 's'} this audit does not check` }), el('ul', {}, ...rest.map((t) => el('li', { text: t })))) : null);
+      el('p', {}, el('strong', { text: 'Before you apply: ' }), `${first} `, link(req.source_url, 'Program page'), ` \u00b7 checked ${req.apply_observed_on}`),
+      rest.length ? el('details', {}, el('summary', { text: `${rest.length} more condition${rest.length === 1 ? '' : 's'} this audit does not check` }), el('ul', {}, ...rest.map((t) => el('li', { text: t }))), ...sources) : null);
     box.replaceChildren(top, meta, apply, next, list, courseTable(result));
   }
   function nextStepBox(result) {

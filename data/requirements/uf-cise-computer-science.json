@@ -133,6 +133,15 @@
  "apply": [
   "At application: 3 of the 6 critical-tracking courses with C or better, and Physics I with its lab must be among them. By matriculation: 5 of the 6, with Physics I and II and their labs complete.",
   "Combined tracking GPA of 2.5. No more than two courses may be repeated, with no more than two attempts; a withdrawal counts as an attempt.",
-  "UF says State College computer science coursework will not meet its COP 3502C requirement."
+  "UF says State College computer science coursework will not meet its COP 3502C requirement.",
+  "You must also meet UF's general transfer admission requirements, which this audit does not check. Florida state college students must earn the AA degree to be eligible."
+ ],
+ "apply_observed_on": "2026-12-16",
+ "apply_sources": [
+  {
+   "label": "UF AA degree requirement (CLAS Transfer Center)",
+   "url": "https://www.advising.ufl.edu/clas-transfer-center/prospective-students/",
+   "observed_on": "2026-12-16"
+  }
  ]
 }

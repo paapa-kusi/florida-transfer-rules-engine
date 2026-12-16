@@ -7,9 +7,9 @@
  "catalog_year": "2026-2027",
  "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
  "observed_on": "2026-12-11",
- "min_gpa": 2.5,
+ "min_gpa": null,
  "notes": [
-  "General USF transfer admission requires at least a 2.50 transferable GPA (2.00 USF/major GPA for progression); Bellini College selective-major prerequisites must be fully complete (cannot be in progress) for Mid-Level and Upper-Level transfers (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx).",
+  "General USF transfer admission GPA depends on level (https://www.usf.edu/admissions/transfer/admission-information/academic-requirements.aspx: 2.50 below 60 credits; 2.00 with a Florida College System AA or 2.30 without at 60 or more). Bellini College selective-major prerequisites must be fully complete (cannot be in progress) for Mid-Level and Upper-Level transfers (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx).",
   "COP 2510 (or approved substitute), Calculus I, and Calculus-based Physics I with lab require a minimum grade of B; Calculus II requires a minimum grade of C; maximum 2 attempts per course (withdrawals count as attempts) (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx, https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/cs_26_27_fuse.pdf).",
   "Cross-checked with FloridaShines 2026-27 Common Prerequisites Manual (https://cpm.flvc.org/programs/year/2026/3333/9848, CIP 11.0101), which also lists General Physics II with lab (PHY 2049 + PHY 2049L) and notes 6 semester hours in science courses for science majors are required in addition to Physics.",
   "Prerequisites follow the USF selective-major page exactly (programming concepts, Calculus I, calculus-based Physics I + lab, Calculus II). An earlier version added Physics II (PHY 2049) and extra programming options from FloridaShines CPM/FUSE; those are not on the USF page and were removed."
@@ -176,8 +176,16 @@
   }
  ],
  "apply": [
-  "Mid-level and upper-level transfers must have these prerequisites fully complete; they cannot be in progress.",
+  "These prerequisites are how mid-level and upper-level transfers are judged, and they must be fully complete, not in progress. Lower-level transfers are judged instead on an SAT math score of 570 or higher (or ACT math 24 or higher) and a high school GPA of 4.00 or higher.",
   "B or better in programming, Calculus I and Physics I with lab; C or better in Calculus II. At most two attempts per course, and withdrawals count.",
-  "General admission needs at least a 2.50 transferable GPA."
+  "General USF transfer admission has its own rules: a transfer GPA of 2.50 below 60 credits, or, at 60 or more, 2.00 with a Florida College System A.A. and 2.30 without one; at least 67% of attempted credits completed; and, at 60 or more, a C or better in college English composition and math."
+ ],
+ "apply_observed_on": "2026-12-16",
+ "apply_sources": [
+  {
+   "label": "USF academic requirements",
+   "url": "https://www.usf.edu/admissions/transfer/admission-information/academic-requirements.aspx",
+   "observed_on": "2026-12-16"
+  }
  ]
 }

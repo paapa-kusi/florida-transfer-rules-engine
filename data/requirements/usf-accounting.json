@@ -277,6 +277,15 @@
  ],
  "apply": [
   "Upper-level transfer only (60 or more credits): the Muma College of Business does not accept lower- or mid-level transfer students.",
-  "At least a 2.65 GPA across all seven prerequisites, a C or better in each (C- is not enough), and a 2.00 cumulative GPA."
+  "At least a 2.65 GPA across all seven prerequisites, with a C or better in each (C- is not enough).",
+  "General USF transfer admission at 60 or more credits also needs a GPA of 2.00 with a Florida College System A.A., or 2.30 without one, at least 67% of attempted credits completed, and a C or better in college English composition and math."
+ ],
+ "apply_observed_on": "2026-12-16",
+ "apply_sources": [
+  {
+   "label": "USF academic requirements",
+   "url": "https://www.usf.edu/admissions/transfer/admission-information/academic-requirements.aspx",
+   "observed_on": "2026-12-16"
+  }
  ]
 }

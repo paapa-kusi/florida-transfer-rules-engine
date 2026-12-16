@@ -149,8 +149,10 @@
  ],
  "apply": [
   "Published prerequisite GPA: at least 3.5 across all seven prerequisites, counting every attempt, and at least 3.0 at each college you attended.",
-  "BSBA majors (Finance, Information Systems, Management, Marketing) must complete all seven by the end of spring (fall admission) or summer (spring admission). BABA General Studies needs five of seven at application, including Financial Accounting and Calculus.",
-  "Florida state college students must earn the AA before attending UF. Apply with fewer than 90 transferable credit hours and no more than one junior or senior-level business course.",
+  "BSBA majors (Finance, Information Systems, Management, Marketing) must complete all seven by the end of spring (fall admission) or summer (spring admission). BABA General Studies needs five of seven completed at application, including Financial Accounting and Calculus, with the other two in progress.",
+  "Florida state college students must earn the AA before attending UF. You are not eligible with 90 or more transferable credit hours (dual enrollment and AP/IB/AICE credit earned in high school do not count toward that), or with more than one junior or senior-level business course.",
+  "You must also meet UF's general transfer admission requirements, which this audit does not check.",
   "Accounting (BSAc) transfers follow separate junior transfer standards that this audit does not cover."
- ]
+ ],
+ "apply_observed_on": "2026-12-16"
 }
