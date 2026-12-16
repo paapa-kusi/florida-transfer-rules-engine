@@ -92,7 +92,9 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   await page.selectOption('#origin', 'fscj');
   await page.selectOption('#destination', 'usf');
   await page.selectOption('#program', 'biology');
+  await page.waitForFunction(() => /Biology/.test(document.getElementById('audit-context').textContent) && /Florida State College/.test(document.getElementById('audit-context').textContent));
   await page.fill('#course-input', 'BSC 1010');
+  assert.ok((await page.locator('#suggest li').count()) > 0, 'a suggestion is showing');
   await page.press('#course-input', 'Enter');
   assert.equal(await page.locator('.chip').count(), 0, 'a partial code adds nothing');
   assert.match(await page.innerText('#add-msg'), /not in/);
