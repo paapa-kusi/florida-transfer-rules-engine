@@ -209,6 +209,7 @@
       el('table', {}, el('thead', {}, el('tr', {}, ...['Course', 'Status', 'Disposition', 'Counts as', 'Cite'].map((t) => el('th', { text: t })))), el('tbody', {}, ...rows)));
   }
 
+  const NO_CATALOG = 'This tool only has 2026\u20132027 published data, so it cannot answer for another catalog year. Ask the university advising office for that catalog.';
   let seq = 0;
   async function refresh() {
     const turn = ++seq;
@@ -221,7 +222,7 @@
     // only the 2026-2027 data ships: another term gets no audit, not a current-catalog answer
     const term = $('term').value.trim();
     if (term && !termSupported(term)) {
-      $('results').replaceChildren(el('p', { class: 'next', text: REASON.catalog_year }));
+      $('results').replaceChildren(el('p', { class: 'next', text: NO_CATALOG }));
     } else renderResults(E.audit(pair, req, { courses: state.courses }), req);
     $('foot').textContent = `${M.counts.rows.toLocaleString()} published equivalency records ingested across ${Object.keys(M.pairs).length} college→university routes (${M.counts.course} direct course matches, ${M.counts.elective} elective-credit, ${M.counts.no_equivalent} explicit no-equivalent, ${M.counts.tracking} UF tracking-course matches, ${M.counts.rule || 0} statewide-numbering rule rows). Latest record checked ${M.latest_observed_on}.`;
   }
@@ -234,55 +235,7 @@
     await refresh();
   }
 
-  const REASON = {
-    catalog_year: 'This tool only has 2026\u20132027 published data, so it cannot answer for another catalog year. Ask the university advising office for that catalog.',
-    outside_contract: 'I only answer short questions that name a supported college, a course code, UF or USF, and one program, for example \u201cDoes Broward ACG 2001 count for UF business?\u201d (for UF computer science or biology, say CISE or CLAS, BA or BS). For anything else, including grades, other years or courses still in progress, use the menus above.',
-    unknown_course: 'That course code is not in your college\u2019s published list, so I cannot say how it transfers. Check the code, or ask advising.',
-    conflicting_records: 'The published records disagree about this course, so I will not pick one. Ask advising.',
-  };
-  const SAY = {
-    equivalent: (r) => `Published as a direct equivalent: ${r.courses.map(pretty).join(' + ')} \u2192 ${r.targets.map(pretty).join(' + ')}.`,
-    elective_only: (r) => `${r.courses.map(pretty).join(' + ')} transfers only as generic elective credit (${r.targets.map(pretty).join(' + ')}), not as a specific course.`,
-    no_equivalent: (r) => `${r.courses.map(pretty).join(' + ')} is published as having no equivalent.`,
-    bundle_partial: (r) => `Not complete on its own. You still need ${r.missing.map(pretty).join(' + ')}.`,
-    bundle_complete: (r) => `Your courses together count as ${r.targets.map(pretty).join(' + ')}.`,
-    not_a_prerequisite: (r) => `${r.courses.map(pretty).join(' + ')} transfers as ${r.targets.map(pretty).join(' + ')}, but that is not a prerequisite this program lists.`,
-    credit_gap: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')}, with a ${r.credit_delta}-credit-hour shortfall.`,
-    program_status: () => 'Your audit for these courses is shown above.',
-    not_listed: () => 'The published source has no row for that course, so I cannot say how it transfers. Ask advising.',
-  };
-  const host = (url) => new URL(url).hostname;
-  async function askQuestion(text) {
-    const line = $('ask-answer');
-    const term = $('term').value.trim();
-    if (term && !termSupported(term)) { line.textContent = REASON.catalog_year; return; }
-    const r = window.TPAAsk.ask({ manifest: M, pairs: window.TPA.pairs, reqs: window.TPA.reqs, catalog: window.TPA.catalog }, text, {});
-    if (r.disposition === 'abstain') {
-      line.textContent = `${REASON[r.abstain_reason] || REASON.outside_contract} Your question did not change the audit above.`;
-      return;
-    }
-    await applyAsk(r);
-    line.replaceChildren((SAY[r.disposition] || (() => ''))(r), ' Read as completed, with no grade checked.',
-      ...r.sources.flatMap((src) => [' \u00b7 ', link(src.url, `Source: ${host(src.url)}`), `, checked ${src.observed}`]));
-  }
-  async function applyAsk(r) {
-    const courses = r.courses.slice(0, MAX).map((code) => ({ code, status: 'completed' }));
-    Object.assign(state, { origin: r.origin, destination: r.destination, program: r.program, courses });
-    syncSelectors();
-    await refresh();
-  }
-  async function preloadAll() {
-    window.TPA = window.TPA || { pairs: {}, reqs: {} };
-    await Promise.all([
-      loadScript('data/catalog.js'),
-      ...Object.keys(M.pairs).map((k) => loadScript(`data/pair-${k}.js`)),
-      ...Object.keys(M.programs).map((k) => loadScript(`data/req-${k}.js`)),
-    ]);
-  }
-
   function wire() {
-    $('ask-btn').addEventListener('click', async () => { await preloadAll(); askQuestion($('ask-input').value); });
-    $('ask-input').addEventListener('keydown', async (e) => { if (e.key === 'Enter') { await preloadAll(); askQuestion($('ask-input').value); } });
     $('presets').replaceChildren(...M.presets.map((p) => {
       const b = el('button', { type: 'button', class: 'preset', text: p.label });
       b.addEventListener('click', () => applyPreset(p));

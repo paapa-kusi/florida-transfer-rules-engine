@@ -51,33 +51,10 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   await page.locator('.chip-status').first().click();
   assert.match(await page.innerText('#results'), /In progress/);
 
-  // 4. the question box: in-contract questions are answered with a source and date; everything else is declined and changes nothing
+  // 4. there is no free-text question box, and every requirement card shows an official link and the date it was checked
   await page.close();
   page = await open();
-  const askAndRead = async (q) => {
-    await page.fill('#ask-input', q);
-    await page.click('#ask-btn');
-    await page.waitForTimeout(600);
-    return { line: await page.innerText('#ask-answer'), audit: await page.innerText('#results') };
-  };
-  let seen = await askAndRead('Does Valencia MAC 2311 count for USF computer science?');
-  assert.match(seen.line, /direct equivalent/);
-  assert.match(seen.line, /Source: [a-z0-9.]+, checked \d{4}-\d\d-\d\d/);
-  assert.equal(await page.inputValue('#destination'), 'usf');
-  assert.equal(await page.inputValue('#program'), 'computer-science');
-  assert.ok((await page.locator('#ask-answer a[href^="https://"]').count()) > 0, 'answer links its source');
-  const before = seen.audit.replace(/computed in [\d.]+ ms/, '');
-  for (const q of ['I got a c in MAC 2311 at Valencia. Does it count for USF computer science?', 'Does FSCJ ACG 2021 (accounting) count for UF business?',
-    'I am at FSCJ and finished ACG 2021. Will I get into UF?', 'Does Santa Fe CHM 2045 count for UF biology chemistry?']) {
-    seen = await askAndRead(q);
-    assert.match(seen.line, /use the menus above/, q);
-    assert.equal(seen.audit.replace(/computed in [\d.]+ ms/, ''), before, `declined question leaves the audit alone: ${q}`);
-  }
-  await page.fill('#term', 'Fall 2025');
-  seen = await askAndRead('Does Valencia MAC 2311 count for USF computer science?');
-  assert.match(seen.line, /only has 2026/);
-  await page.fill('#term', '');
-  // every requirement card shows an official link and the date it was checked
+  assert.equal(await page.locator('#ask-input, #ask-btn, textarea').count(), 0, 'no free-text question box');
   await page.selectOption('#origin', 'santa-fe');
   await page.waitForSelector('#results .req');
   for (const card of await page.locator('#results .req .cite').allInnerTexts()) assert.match(card, /checked \d{4}-\d\d-\d\d/);
