@@ -113,7 +113,12 @@
   }
 
   function evaluateOption(option, byTarget, have, doubt, gone) {
-    const parts = option.courses.map((code) => ({ code, best: bestForCourse(code, byTarget, have, doubt, gone) }));
+    const parts = option.courses.map((code) => {
+      const best = bestForCourse(code, byTarget, have, doubt, gone);
+      // an option no cited source supports outright is never more than 'confirm'
+      const capped = best && option.doubt ? { ...best, why: best.why || option.doubt, state: RANK[best.state] > RANK.confirm ? 'confirm' : best.state } : best;
+      return { code, best: capped };
+    });
     const ranks = parts.map((p) => (p.best ? RANK[p.best.state] : 0));
     const state = ['met', 'in_progress', 'confirm'].find((s) => ranks.every((r) => r >= RANK[s])) || (ranks.some((r) => r > 0) ? 'partial' : 'none');
     const problems = [...new Set(parts.map(problem).filter(Boolean))];
@@ -149,6 +154,7 @@
     return {
       id: req.id, label: req.label, state, min_grade: req.min_grade || null, url: req.url || null, notes: req.notes || null,
       destination_courses: best.parts.map((p) => p.code), parts,
+      pending: [...new Set(parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src.filter((c) => have.get(c) === 'in_progress') : [])))],
       advise: (state === 'partial' || state === 'none') && best.problems.length ? best.problems.join(' ') : null,
       why: state === 'confirm' ? [...new Set(parts.map((p) => p.why).filter(Boolean))].join(' ') : null,
       via: first.state !== 'none' ? first.row : null,
@@ -183,19 +189,33 @@
         const q = results.find((x) => x.parts.some((p) => p.row && p.state !== 'none' && p.row.src.includes(code)));
         const name = q && (q.label || list(q.destination_courses));
         if (q && (q.state === 'met' || q.state === 'in_progress')) return { note: `The program's prerequisite list counts it toward ${name}.` };
-        return q && q.state === 'partial' && q.missing.length ? { note: `Counts toward ${name} only together with ${list(q.missing)}.` } : {};
+        const doubted = doubtful();
+        if (doubted.note) return doubted;
+        return q && q.state === 'partial' && q.missing.length ? { note: `Counts toward ${name} only together with ${list(q.missing)}.`, needs: q.missing, toward: q.id } : {};
       };
+      // the table carries the same doubt as the card: it never promises what the card will not count
+      const doubtful = () => {
+        const q = results.find((x) => x.parts.some((p) => p.row && p.state !== 'none' && p.row.src.includes(code)));
+        const why = q && (q.state === 'confirm' ? q.why : q.advise);
+        return why ? { note: `Ask advising before you count on this for ${q.label || list(q.destination_courses)}. ${why}` } : {};
+      };
+      const counted = results.some((q) => (q.state === 'met' || q.state === 'in_progress') && q.parts.some((p) => p.row && p.row.src.includes(code)));
       const pending = (r) => (r.src.length > 1 && r.src.some((c) => have.get(c) === 'in_progress') ? { note: `Counts once ${list(r.src)} are all completed.` } : {});
       if (disagree.has(code)) return out('confirm', posted.length ? posted : rule, { why: disagree.get(code) });
       let r = eq.find(clean);
-      if (r) return out('equivalent', [r], pending(r));
+      if (r) return out('equivalent', [r], { ...pending(r), ...doubtful() });
       if (el.length) return out('elective', el, counts());
       r = rule.find(clean);
-      if (r) return out('rule', [r], counts());
+      if (r) {
+        const posting = eq.find((x) => complete(x) && doubt(x));
+        return posting && !counted ? out('confirm', [posting, r], { why: doubt(posting) }) : out('rule', [r], counts());
+      }
       r = eq.concat(rule).find(complete);
       if (r) return out('confirm', [r], { why: doubt(r) });
+      r = eq.concat(rule).find((x) => !doubt(x));
+      if (r && !doubtful().note) return out('bundle', [r], { needs: needs(r) });
       r = eq.concat(rule)[0];
-      if (r) return out('bundle', [r], { needs: needs(r) });
+      if (r) return out('confirm', [r], { why: doubtful().note || doubt(r) });
       const none = posted.filter((x) => x.st === 'no_equivalent');
       if (none.length) return out('no_equivalent', none);
       return out('not_listed', [], { searched: searched(rows, req) });
@@ -232,7 +252,7 @@
   function nextStep(result) {
     const todo = ['partial', 'none', 'confirm', 'unmapped'].map((s) => result.requirements.find((r) => r.state === s)).find(Boolean);
     if (!todo) return null;
-    return { requirement: todo.id, state: todo.state, advise: todo.advise, missing: todo.missing, candidates: todo.candidates };
+    return { requirement: todo.id, state: todo.state, advise: todo.advise, pending: todo.pending, missing: todo.missing, candidates: todo.candidates };
   }
 
   const api = { audit, norm, coverage, active };

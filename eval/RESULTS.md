@@ -166,4 +166,3 @@ Read this plainly: the box answered none of the 1,188 questions. The zero wrong-
 ## The question box was removed (2026-12-15)
 
 A blind review of the narrowed box (GPT-6.3 Astra, commit 7cda29f) found wrong affirmative answers from it, and showed that the scorer used here missed two kinds of wrong affirmative. So the "0 wrong yes" figures above are not reliable even for what they measured. The box, its tests, the runner (`eval/run_eval.cjs`, last present in 7cda29f) and the CI evaluation step are gone. The product is the menu audit; nothing in this file is an accuracy figure for it.
-

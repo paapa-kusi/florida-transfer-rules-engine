@@ -230,7 +230,8 @@ test('options neither the USF page nor the statewide manual supports are not cou
   const bio = (...c) => byId(run('broward__usf', 'usf__biology', ...c), 'CHM2045');
   assert.equal(bio('CHM1040', 'CHM1041').state, 'confirm');
   assert.match(bio('CHM1040', 'CHM1041').why, /lab/i);
-  assert.equal(byId(run('fscj__usf', 'usf__biology', 'BSC2010C'), 'BSC2010').state, 'confirm');
+  // a combined course is the same statewide course as its 1000-level number, which the manual does name
+  assert.equal(byId(run('fscj__usf', 'usf__biology', 'BSC2010C'), 'BSC2010').state, 'met');
 });
 
 test('a current catalog course is matched even when an older code shares its number', () => {
@@ -275,4 +276,10 @@ test('what the table and the next step promise comes true, completed or in progr
     }
   }
   assert.deepEqual(bad.slice(0, 5), []);
+});
+
+test('a requirement with a lab is only met outright by courses that include one', () => {
+  const bad = Object.values(reqs).flatMap((q) => q.requirements.filter((r) => /\blab/i.test(r.label))
+    .flatMap((r) => r.options.filter((o) => !o.doubt && !o.courses.some((c) => /[LC]$/.test(c))).map((o) => `${q.program} ${r.id} ${o.courses}`)));
+  assert.deepEqual(bad, []);
 });

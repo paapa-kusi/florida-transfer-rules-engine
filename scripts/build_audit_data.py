@@ -132,7 +132,7 @@ def main():
         book = credits.get(dest, {})
         reqs = []
         for r in req["requirements"]:
-            opts = [{"courses": [code(c) for c in o["courses"]]} for o in r["options"]]
+            opts = [{"courses": [code(c) for c in o["courses"]], **({"doubt": o["doubt"]} if "doubt" in o else {})} for o in r["options"]]
             # each way of meeting a requirement is compared with the credit hours of its own destination courses;
             # the requirement's stated hours stand in only for the first (native) option when the courses are not listed
             for i, o in enumerate(opts):

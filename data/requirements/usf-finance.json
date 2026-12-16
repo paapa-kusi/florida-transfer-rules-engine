@@ -50,7 +50,7 @@
    ],
    "min_grade": "C",
    "credits": 3,
-   "source_url": "https://cpm.flvc.org/programs/year/2026/3646/10866",
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
    "notes": "USF native course is ACG 2021 (3 cr; matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also accepts SCNS equivalents ACG x022 or ACG x001 + ACG x011; data/equivalency/usf/*.jsonl lists ACG 2011 with credits=0 (transfer placeholder)."
   },
   {
@@ -76,7 +76,7 @@
    ],
    "min_grade": "C",
    "credits": 3,
-   "source_url": "https://cpm.flvc.org/programs/year/2026/3646/10866",
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
    "notes": "USF native course is ACG 2071 (3 cr; matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also lists SCNS alternative ACG x301."
   },
   {
@@ -158,7 +158,7 @@
    ],
    "min_grade": "C",
    "credits": 3,
-   "source_url": "https://cpm.flvc.org/programs/year/2026/3646/10866",
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
    "notes": "USF selective-major page 'Computers in Business': CGS x100, CGS x530, CGS x570, CGS x531, CGS x000, MAN x812. CGS 2060 and ISM 2411 (from the FloridaShines CPM) are not on the USF page and were removed."
   },
   {
@@ -201,7 +201,7 @@
    ],
    "min_grade": "C",
    "credits": 3,
-   "source_url": "https://cpm.flvc.org/programs/year/2026/3646/10866",
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
    "notes": "USF native course MAC 2233 is 3 cr (matches data/equivalency/usf/*.jsonl). USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) also accepts MAC 2230, MAC x281 (4 cr), or MAC x311 (4 cr)."
   },
   {
@@ -219,7 +219,7 @@
    ],
    "min_grade": "C",
    "credits": 3,
-   "source_url": "https://cpm.flvc.org/programs/year/2026/3646/10866",
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
    "notes": "USF native course ECO 2023 is 3 cr (matches data/equivalency/usf/*.jsonl)."
   },
   {
@@ -237,7 +237,7 @@
    ],
    "min_grade": "C",
    "credits": 3,
-   "source_url": "https://cpm.flvc.org/programs/year/2026/3646/10866",
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
    "notes": "USF native course ECO 2013 is 3 cr (matches data/equivalency/usf/*.jsonl)."
   },
   {
@@ -271,7 +271,7 @@
    ],
    "min_grade": "C",
    "credits": 3,
-   "source_url": "https://cpm.flvc.org/programs/year/2026/3646/10866",
+   "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
    "notes": "USF native courses STA 2023, QMB 2100, and STA 2122 are 3 cr each (all match data/equivalency/usf/*.jsonl). All three are accepted on https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx; FUSE plan (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/finance_26_27_fuse.pdf) recommends STA 2023."
   }
  ]

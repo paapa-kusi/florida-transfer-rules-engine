@@ -195,6 +195,7 @@
     const r = result.requirements.find((x) => x.id === n.requirement);
     const what = n.advise ? `Next: ask advising about ${r.destination_courses.map(pretty).join(' + ')} before you register.`
       : n.state === 'confirm' ? `Next: ask advising to confirm ${r.destination_courses.map(pretty).join(' + ')}.`
+      : n.state === 'partial' && n.pending.length ? `Next: finish ${codes(n.missing)}, and complete ${codes(n.pending)} (in progress), to complete ${r.destination_courses.map(pretty).join(' + ')}.`
       : n.state === 'partial' ? `Next: finish ${codes(n.missing)} to complete ${r.destination_courses.map(pretty).join(' + ')}.`
       : n.state === 'none' ? `Next: ${r.destination_courses.map(pretty).join(' + ')} — ${r.label || 'requirement'} is still needed.`
         : `Next: ${r.destination_courses.map(pretty).join(' + ')} has no published match from ${school(state.origin)}; ask advising.`;
