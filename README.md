@@ -50,6 +50,9 @@ Run `python3 scripts/validate_data.py` for the current numbers. At the last buil
 - The menus do not read grades. Check the minimum grade shown on each requirement.
 - The audit checks course matches only. GPA, grade, attempt, credit-total, test-score and AA-degree conditions are listed under "Before you apply" and are not checked. They were read on 2026-12-16 and nothing re-checks them.
 - USF Biology: a few combined "C" courses are explained badly. For example, FSCJ `CHM 2045` alone shows `CHM 2045C` as an uncertain lab match, while entering `CHM 2045C` itself meets the requirement.
+- USF Biology and Computer Science: the "Next" line and the cards list every prerequisite as still needed, even for a lower-level applicant who needs only some or none of them. Read "Before you apply" for your level. USF's two pages also define the levels differently, so ask advising if yours is unclear.
+- The audit takes at most eight courses, so a program that needs more lecture and lab entries cannot be checked in one pass.
+- Miami Dade `ACG 2001` is printed in the 2026–2028 catalog but carries a "Historical" course-record flag; confirm it is offered before you plan on it.
 - Some notes on requirement cards use internal wording (data file paths, "an earlier version … was removed").
 - On a phone-sized screen (390px wide) the opening credit-hour warning starts below the first screen; on short laptop screens it is partly visible.
 - Colleges set their own grade conditions. Only Broward's on ACG 2001, 2011 and 2071 are recorded (`data/courses/college-conditions.json`, read as search excerpts because the catalog page refuses automated reads).

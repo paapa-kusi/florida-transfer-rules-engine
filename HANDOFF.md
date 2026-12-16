@@ -1,6 +1,6 @@
 # Handoff (Claude lead, v5) — branch `claude/v5-unified`
 
-Not merged to `main`, not deployed, not published. No credentials in this repo.
+Release branch: it ships by pull request to `main`, which deploys GitHub Pages. No credentials in this repo.
 
 ## What exists
 - **Product**: `audit/` (static page, opens file:// or any static host; served at the site root by `.github/ci/package_pages.sh`). Menu-driven audit only: FSCJ → UF Warrington on load, 5 colleges × UF/USF, 1–8 courses, presets. No free-text box and no model call.
@@ -20,11 +20,15 @@ The question sets measured the free-text box, which has been removed. They are h
 ## Open items
 1. Reviews #5 through #10 (`7cda29f`, `b3e5f3d`, `4498721`, `0ee00aa`, `040bb68`, `a0c19fc`), GPT-6.3 Astra: NO SIGN-OFF. Their blockers are fixed.
 2. Round cap (Paapa, relayed 2026-12-16): one final Astra review after the review #10 fixes, then ship, unless a remaining blocker is a wrong course match or a wrong affirmative. No further rounds.
-3. Push, merge to `main` and Pages deploy: approved by Paapa on 2026-12-15 (relayed).
+3. Final review #11 (`1db3d38`): NO SIGN-OFF, two blockers, both OTHER; no wrong course match found. One (a 90-credit warning UF does not state for state college applicants) was removed after that review, so that edit is unreviewed; the other is listed below.
+4. Push, merge to `main` and Pages deploy: approved by Paapa on 2026-12-15 (relayed).
+5. After deploy: an Astra attempt to get a wrong affirmative from the live page (coordinator, 2026-12-15).
 
 ## Known limitations
 - The audit checks course matches only. "Before you apply" restates program conditions (`apply`, `apply_sources`, read 2026-12-16); it does not check them and CI does not re-read them.
 - USF Biology: FSCJ `CHM 2045` alone shows `CHM 2045C` as an uncertain lab match, while `CHM 2045C` itself meets the requirement (review #10, minor).
+- USF Biology and Computer Science: the next step and cards list all prerequisites as still needed regardless of transfer level; only "Before you apply" states the level rules, and USF's two pages define the levels differently (review #11, not a course-match error).
+- Eight-course input limit; Miami Dade `ACG 2001` is in the catalog with a "Historical" flag (review #11, minor).
 - Some requirement-card notes use internal wording (data file paths, "an earlier version … was removed").
 - Phone layout (390x844) puts the opening credit warning below the first screen; at 1366x768 it is partly visible.
 - Credit-hour gaps only for catalog-verified sending credits. Grades are not read, and college-specific grade conditions are recorded only for Broward ACG 2001, 2011 and 2071 (from search excerpts of the catalog, which refuses automated reads).

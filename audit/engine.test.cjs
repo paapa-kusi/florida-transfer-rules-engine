@@ -383,6 +383,7 @@ test('application conditions state who each rule applies to', () => {
   for (const key of ['uf__clas-biology-ba', 'uf__clas-biology-bs', 'uf__clas-computer-science']) {
     assert.match(reqs[key].apply[0], /AA degree/, key);
     assert.match(text(key), /half/, key);
+    assert.doesNotMatch(text(key), /90 or more/, key); // UF's page does not state that limit for state college applicants
   }
   assert.match(text('uf__cise-computer-science'), /AA degree/);
   assert.match(text('uf__warrington-business'), /other two in progress/);
