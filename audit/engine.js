@@ -98,7 +98,8 @@
       const why = doubt(row);
       const state = why && RANK[cov.state] > RANK.confirm ? 'confirm' : cov.state;
       const unlisted = cov.missing.filter(gone);
-      const score = RANK[state] * 100 - cov.missing.length - (why || unlisted.length ? 10 : 0);
+      // between equal matches, the source's own posting beats the numbering rule
+      const score = RANK[state] * 100 - cov.missing.length - (why || unlisted.length ? 10 : 0) - (row.kind === 'rule' ? 0.1 : 0);
       if (!best || score > best.score) best = { row, state, why, unlisted, missing: cov.missing, score };
     }
     return best;
@@ -122,11 +123,12 @@
     const ranks = parts.map((p) => (p.best ? RANK[p.best.state] : 0));
     const state = ['met', 'in_progress', 'confirm'].find((s) => ranks.every((r) => r >= RANK[s])) || (ranks.some((r) => r > 0) ? 'partial' : 'none');
     const problems = [...new Set(parts.map(problem).filter(Boolean))];
-    return { parts, state, problems, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
+    const posted = parts.every((p) => p.best && p.best.row.kind !== 'rule');
+    return { parts, state, problems, posted, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
   }
 
   /** Furthest state first, then an option this college can complete, without doubt, then the larger share done. */
-  const better = (a, b) => (RANK[a.state] - RANK[b.state] || a.available - b.available || !a.problems.length - !b.problems.length || a.share - b.share) > 0;
+  const better = (a, b) => (RANK[a.state] - RANK[b.state] || a.available - b.available || !a.problems.length - !b.problems.length || a.share - b.share || a.posted - b.posted) > 0;
 
   function creditNote(rows, requiredCredits, courses) {
     const srcCodes = [...new Set(rows.flatMap((r) => r.src))];
@@ -154,6 +156,7 @@
     return {
       id: req.id, label: req.label, state, min_grade: req.min_grade || null, url: req.url || null, notes: req.notes || null,
       destination_courses: best.parts.map((p) => p.code), parts,
+      conditions: (pair.conditions || []).filter((c) => rows.some((r) => r.src.some((code) => c.courses.includes(code)))),
       pending: [...new Set(parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src.filter((c) => have.get(c) === 'in_progress') : [])))],
       advise: (state === 'partial' || state === 'none') && best.problems.length ? best.problems.join(' ') : null,
       why: state === 'confirm' ? [...new Set(parts.map((p) => p.why).filter(Boolean))].join(' ') : null,
@@ -252,7 +255,7 @@
   function nextStep(result) {
     const todo = ['partial', 'none', 'confirm', 'unmapped'].map((s) => result.requirements.find((r) => r.state === s)).find(Boolean);
     if (!todo) return null;
-    return { requirement: todo.id, state: todo.state, advise: todo.advise, pending: todo.pending, missing: todo.missing, candidates: todo.candidates };
+    return { requirement: todo.id, state: todo.state, advise: todo.advise, pending: todo.pending, missing: todo.missing, candidates: todo.candidates, conditions: todo.conditions };
   }
 
   const api = { audit, norm, coverage, active };

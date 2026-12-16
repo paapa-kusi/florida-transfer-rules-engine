@@ -7,7 +7,7 @@ Reads  data/equivalency/<destination>/*.jsonl   one row per published equivalenc
 Writes audit/data/manifest.js, audit/data/pair-<origin>__<destination>.js, audit/data/req-<destination>__<program>.js
 Every number in the manifest is counted from the rows actually shipped.
 """
-import json, pathlib, collections
+import json, re, pathlib, collections
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -19,7 +19,8 @@ DESTINATIONS = {"uf": "University of Florida", "usf": "University of South Flori
 
 
 def code(c):
-    return (c["prefix"] + c["num"]).upper().replace(" ", "")
+    # the same normalisation the page applies to what a student types (audit/engine.js norm)
+    return re.sub(r"[^A-Z0-9]", "", (c["prefix"] + c["num"]).upper())
 
 
 def row_kind(rec):
@@ -109,6 +110,8 @@ def main():
     manifest = {"latest_observed_on": max(r["observed_on"] for recs in raw.values() for r in recs), "colleges": COLLEGES, "destinations": DESTINATIONS,
                 "pairs": {}, "programs": {}, "counts": collections.Counter()}
     catalogs = json.loads((DATA / "courses" / "college-catalog-codes.json").read_text())["colleges"]
+    conditions = json.loads((DATA / "courses" / "college-conditions.json").read_text())
+    assert all(c["url"].startswith("https://") and c["observed_on"] and c["basis"] for c in conditions)
     for (origin, dest), recs in sorted(raw.items()):
         rows = [r for r in map(compact, recs) if r]
         used = {c for r in rows for c in r["src"]}
@@ -117,7 +120,9 @@ def main():
         (OUT / f"pair-{origin}__{dest}.js").write_text(js(f'pairs["{origin}__{dest}"]', {
             "origin": origin, "destination": dest, "rows": rows, "courses": courses,
             # codes the college's current catalog lists: only these are ever suggested for registration
-            "offered": sorted(catalogs[origin]["codes"])}))
+            "offered": sorted(catalogs[origin]["codes"]),
+            # grade conditions the college itself puts on a course, recorded only where a source was read
+            "conditions": [c for c in conditions if c["origin"] == origin]}))
         kinds = collections.Counter(r["kind"] if r["st"] == "equivalent" else "no_equivalent" for r in rows)
         manifest["pairs"][f"{origin}__{dest}"] = {"rows": len(rows), **kinds}
         manifest["counts"].update(kinds)

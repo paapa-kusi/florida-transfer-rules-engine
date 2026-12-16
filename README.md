@@ -48,6 +48,7 @@ Run `python3 scripts/validate_data.py` for the current numbers. At the last buil
 - USF's lookup carries no effective end dates for most rows. Only 2026–2027 requirement data is shipped, and another term gets no audit.
 - Where two published records disagree about a course, the audit says to ask advising and does not count it.
 - The menus do not read grades. Check the minimum grade shown on each requirement.
+- Colleges set their own grade conditions. Only Broward's on ACG 2001, 2011 and 2071 are recorded (`data/courses/college-conditions.json`, read as search excerpts because the catalog page refuses automated reads).
 
 ## Repository map
 

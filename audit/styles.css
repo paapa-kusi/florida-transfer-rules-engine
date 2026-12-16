@@ -75,3 +75,5 @@ table { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) { .req { transition: border-color .2s; } }
 .parts { margin: .4rem 0; padding-inline-start: 1.2rem; }
 .row-cite { display: block; }
+.next p { margin: .2rem 0; }
+.next .need { font-weight: 450; }

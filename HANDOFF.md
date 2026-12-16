@@ -22,4 +22,4 @@ The question sets measured the free-text box, which has been removed. They are h
 2. Push, merge to `main` and Pages deploy: approved by Paapa on 2026-12-15 (relayed), only after a zero-blocker review.
 
 ## Known limits
-Credit-hour gaps only for catalog-verified sending credits. Grades are not read. UCF is not covered. Two published records disagree for 88 course entries across the USF routes; those show "Ask advising". The phone layout puts the opening credit warning just below the first screen.
+Credit-hour gaps only for catalog-verified sending credits. Grades are not read, and college-specific grade conditions are recorded only for Broward ACG 2001, 2011 and 2071 (from search excerpts of the catalog, which refuses automated reads). UCF is not covered. Two published records disagree for 88 course entries across the USF routes; those show "Ask advising". The phone layout puts the opening credit warning just below the first screen.

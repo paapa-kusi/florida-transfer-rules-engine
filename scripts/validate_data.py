@@ -11,7 +11,7 @@ COLLEGES = {"santa-fe", "fscj", "broward", "valencia", "miami-dade"}
 def main():
     bad, counts, pairs = [], collections.Counter(), collections.defaultdict(collections.Counter)
     distinct = {}
-    code = lambda c: (c["prefix"] + c["num"]).replace(" ", "")  # the same normalisation the bundle uses
+    code = lambda c: re.sub(r"[^A-Z0-9]", "", (c["prefix"] + c["num"]).upper())  # the same normalisation the bundle uses
     for path in sorted((ROOT / "data/equivalency").glob("*/*.jsonl")):
         for n, line in enumerate(path.read_text().splitlines(), 1):
             r = json.loads(line)

@@ -24,7 +24,8 @@
       loaded.set(src, new Promise((resolve, reject) => {
         const s = el('script', { src });
         s.onload = resolve;
-        s.onerror = () => reject(new Error('Could not load ' + src));
+        // forget a failed load, so choosing the selection again retries it
+        s.onerror = () => { loaded.delete(src); s.remove(); reject(new Error('Could not load ' + src)); };
         document.head.append(s);
       }));
     }
@@ -154,6 +155,7 @@
     if ((r.state !== 'met' && r.state !== 'in_progress') || !r.parts.some((p) => p.row && p.row.kind === 'rule')) return null;
     return el('p', { class: 'note', text: 'Matched by statewide course numbering (same prefix and last three digits), not by a course-by-course posting.' });
   }
+  const conditionBlock = (list) => list.map((c) => el('p', { class: 'need' }, `${c.text} `, link(c.url, 'College catalog'), ` \u00b7 checked ${c.observed_on} (${c.basis})`));
   function needBlock(r) {
     if (r.state === 'met' || r.state === 'in_progress' || r.state === 'confirm') return null;
     if (r.state === 'unmapped') {
@@ -173,7 +175,7 @@
     const src = r.via || (r.candidates || [])[0];
     const cite = src ? el('p', { class: 'cite' }, link(src.url, src.kind === 'rule' ? 'Statewide numbering rule' : 'Official equivalency source'), ` \u00b7 checked ${src.obs}`, r.url ? ' \u00b7 ' : null, r.url ? link(r.url, 'official requirement') : null)
       : el('p', { class: 'cite' }, link(r.url || req.source_url, 'Official requirement'), ` \u00b7 checked ${req.observed_on}`);
-    return el('li', { class: 'req', 'data-state': r.state }, head, via, partsBlock(r), bundleBlock(r), creditBlock(r), basisBlock(r), needBlock(r), grade, notes, cite);
+    return el('li', { class: 'req', 'data-state': r.state }, head, via, partsBlock(r), bundleBlock(r), creditBlock(r), basisBlock(r), needBlock(r), ...conditionBlock(r.conditions), grade, notes, cite);
   }
   function renderResults(result, req) {
     const s = result.summary;
@@ -181,7 +183,7 @@
     const top = el('h2', { text: `${s.met} of ${s.total} ${school(state.destination)} requirements met` + (s.in_progress ? `, ${s.in_progress} in progress` : '') + (s.confirm ? `, ${s.confirm} to confirm with advising` : '') });
     const meta = el('p', { class: 'note', text: `${req.label} · ${school(state.origin)} → ${school(state.destination)} · computed in ${result.ms.toFixed(1)} ms from cited records · ` },
       link(req.source_url, 'official requirements'), ` \u00b7 checked ${req.observed_on}`);
-    const next = result.next ? nextStepBox(result) : el('p', { class: 'next ok', text: 'All listed requirements are met or in progress. Confirm with advising before you apply.' });
+    const next = result.next ? nextStepBox(result) : el('p', { class: 'next ok', text: `All listed requirements are met or in progress.${s.in_progress ? ' Courses in progress do not count until completed, and some programs require them completed before you apply.' : ''} Confirm with advising before you apply.` });
     // requirements the student's courses touch come first, in the order the courses were typed
     const rank = (r) => {
       const hits = state.courses.map((c, i) => (r.parts.some((p) => p.row && p.state !== 'none' && p.row.src.includes(c.code)) ? i : MAX)).filter((i) => i < MAX);
@@ -199,7 +201,7 @@
       : n.state === 'partial' ? `Next: finish ${codes(n.missing)} to complete ${r.destination_courses.map(pretty).join(' + ')}.`
       : n.state === 'none' ? `Next: ${r.destination_courses.map(pretty).join(' + ')} — ${r.label || 'requirement'} is still needed.`
         : `Next: ${r.destination_courses.map(pretty).join(' + ')} has no published match from ${school(state.origin)}; ask advising.`;
-    return el('p', { class: 'next', text: what });
+    return el('div', { class: 'next' }, el('p', { text: what }), ...conditionBlock(n.conditions));
   }
   function courseTable(result) {
     if (!result.courses.length) return el('p', { class: 'note', text: 'Add a course above to see how it transfers.' });
@@ -224,16 +226,21 @@
   let seq = 0;
   async function refresh() {
     const turn = ++seq;
-    await ensureData();
+    // verdicts belong to the selection they were computed for: drop them before loading anything else
+    $('results').replaceChildren(el('p', { class: 'note', text: 'Loading\u2026' }));
+    $('audit-context').textContent = '';
+    const failed = await ensureData().then(() => false, () => true);
     if (turn !== seq) return; // a later change is already loading its own data
     renderChips();
     const pair = pairData();
     const req = reqData();
-    $('audit-context').textContent = `${school(state.origin)} \u2192 ${school(state.destination)} \u00b7 ${req.label}`;
+    if (!failed) $('audit-context').textContent = `${school(state.origin)} \u2192 ${school(state.destination)} \u00b7 ${req.label}`;
     // only the 2026-2027 data ships: another term gets no audit, not a current-catalog answer
     const term = $('term').value.trim();
     if (term && !termSupported(term)) {
       $('results').replaceChildren(el('p', { class: 'next', text: NO_CATALOG }));
+    } else if (failed) {
+      $('results').replaceChildren(el('p', { class: 'next', text: 'Could not load the data for this selection, so no audit is shown. Check your connection, then choose it again or reload the page.' }));
     } else renderResults(E.audit(pair, req, { courses: state.courses }), req);
     $('foot').textContent = `${M.counts.rows.toLocaleString()} published equivalency records ingested across ${Object.keys(M.pairs).length} college→university routes (${M.counts.course} direct course matches, ${M.counts.elective} elective-credit, ${M.counts.no_equivalent} explicit no-equivalent, ${M.counts.tracking} UF tracking-course matches, ${M.counts.rule || 0} statewide-numbering rule rows). Latest record checked ${M.latest_observed_on}.`;
   }
