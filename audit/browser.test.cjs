@@ -87,6 +87,17 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   assert.match(seen.table, /searched, checked \d{4}-\d\d-\d\d/);
   await page.close();
 
+  // 4c. Enter adds exactly what was typed: it never swaps in a suggested course
+  page = await open();
+  await page.selectOption('#origin', 'fscj');
+  await page.selectOption('#destination', 'usf');
+  await page.selectOption('#program', 'biology');
+  await page.fill('#course-input', 'BSC 1010');
+  await page.press('#course-input', 'Enter');
+  assert.equal(await page.locator('.chip').count(), 0, 'a partial code adds nothing');
+  assert.match(await page.innerText('#add-msg'), /not in/);
+  await page.close();
+
   // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable
   page = await open();
   await page.fill('#term', 'Fall 2025');

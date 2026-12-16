@@ -184,3 +184,45 @@ test('a course that differs from UF\'s table only by the "C" suffix is not count
   assert.equal(card.state, 'confirm');
   assert.equal(course(r, 'CGS1100C').outcome, 'confirm');
 });
+
+test('a numbering-rule row only ever maps a course onto the same statewide number', () => {
+  const fam = (c) => c.replace(/^([A-Z]{3})\d(\d{3}).*$/, '$1$2');
+  const bad = Object.values(pairs).flatMap((p) => p.rows.filter((r) => r.kind === 'rule' && !r.inf
+    && !(r.src.length === 1 && r.tgt.length === 1 && fam(r.src[0]) === fam(r.tgt[0]))).map((r) => `${p.origin}: ${r.src}>${r.tgt}`));
+  assert.deepEqual(bad.slice(0, 5), []);
+});
+
+test('placeholder zero credit hours are never compared', () => {
+  const r = run('fscj__usf', 'usf__biology', 'BSC2010C', 'BSC2011C');
+  for (const q of r.requirements) assert.ok(!q.credit || q.credit.target > 0, `${q.id} ${q.credit && q.credit.target}`);
+});
+
+test('a course the college no longer lists, or a doubtful match, is never recommended for registration', () => {
+  const phy = run('fscj__uf', 'uf__cise-computer-science', 'PHY2048').requirements.find((x) => x.destination_courses.includes('PHY2048'));
+  assert.match(phy.advise, /assum|no published|catalog/i);
+  const chm = run('miami-dade__usf', 'usf__biology', 'CHM1045').requirements.find((x) => x.destination_courses.some((c) => c.startsWith('CHM1045')));
+  assert.ok(chm.advise);
+});
+
+test('a bundle half posted under an older code counts with its other half', () => {
+  const r = byId(run('broward__usf', 'usf__accounting', 'ACG2011U'), 'ACG2021');
+  assert.deepEqual([...r.missing], ['ACG2001']);
+  assert.equal(byId(run('broward__usf', 'usf__accounting', 'ACG2011U', 'ACG2001'), 'ACG2021').state, 'met');
+});
+
+test('following the recommended courses completes the requirement, on any route', () => {
+  const bad = [];
+  for (const { route, program, pair, req, r, sources } of everyOption()) {
+    const codes = [...new Set(sources.flat())];
+    const held = [[], ...codes.map((c) => [c]), ...codes.flatMap((a, i) => codes.slice(i + 1).map((b) => [a, b]))];
+    for (const have of held) {
+      const got = byId(E.audit(pair, req, done(...have)), r.id);
+      if (!['partial', 'none'].includes(got.state) || got.advise) continue;
+      const next = got.state === 'partial' ? got.missing : [...new Set(got.candidates.flatMap((w) => w.src))];
+      const after = byId(E.audit(pair, req, done(...have, ...next)), r.id).state;
+      const gone = next.filter((c) => pair.offered && !pair.offered.includes(c));
+      if (!next.length || after !== 'met' || gone.length) bad.push(`${route} ${program} ${r.id}: ${have} + ${next} -> ${after}${gone.length ? ` (not offered ${gone})` : ''}`);
+    }
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+});
