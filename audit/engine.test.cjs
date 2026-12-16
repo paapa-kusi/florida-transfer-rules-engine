@@ -283,3 +283,23 @@ test('a requirement with a lab is only met outright by courses that include one'
     .flatMap((r) => r.options.filter((o) => !o.doubt && !o.courses.some((c) => /[LC]$/.test(c))).map((o) => `${q.program} ${r.id} ${o.courses}`)));
   assert.deepEqual(bad, []);
 });
+
+test('every course code the page offers survives the input normalisation', () => {
+  const bad = Object.values(pairs).flatMap((p) => [...Object.keys(p.courses), ...p.rows.flatMap((r) => r.src)].filter((c) => E.norm(c) !== c).map((c) => `${p.origin} ${c}`));
+  assert.deepEqual([...new Set(bad)].slice(0, 5), []);
+});
+
+test('Broward accounting grade conditions travel with the courses they govern', () => {
+  const r = run('broward__uf', 'uf__warrington-business', 'ACG2001');
+  for (const id of ['ACG2021', 'ACG2071']) {
+    const notes = byId(r, id).conditions;
+    assert.ok(notes.length && notes.every((n) => /grade/i.test(n.text) && /^https:\/\/catalog\.broward\.edu/.test(n.url) && /^\d{4}-\d\d-\d\d$/.test(n.observed_on)), id);
+  }
+  assert.ok(r.next.conditions.length);
+  assert.equal(byId(run('fscj__uf', 'uf__warrington-business', 'ACG2021'), 'ACG2021').conditions.length, 0);
+});
+
+test('an exact published posting is preferred over an equal numbering-rule match', () => {
+  const q = run('valencia__usf', 'usf__biology', 'BSC1010C').requirements.find((x) => x.id === 'BSC2010');
+  assert.deepEqual([...q.destination_courses], ['BSC1010C']);
+});

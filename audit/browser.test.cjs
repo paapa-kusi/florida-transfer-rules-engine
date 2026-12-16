@@ -100,6 +100,24 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   assert.match(await page.innerText('#add-msg'), /not in/);
   await page.close();
 
+  // 4d. a selection whose data will not load shows nothing from the previous one
+  const broken = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'audit-'));
+  fs.cpSync(__dirname, broken, { recursive: true });
+  fs.rmSync(path.join(broken, 'data', 'pair-broward__uf.js'));
+  {
+    const context = await browser.newContext();
+    const p2 = await context.newPage();
+    await p2.goto('file://' + path.join(broken, 'index.html'));
+    await p2.waitForSelector('#results .req');
+    await p2.selectOption('#origin', 'broward');
+    await p2.waitForFunction(() => /Could not load/.test(document.getElementById('results').textContent));
+    assert.equal(await p2.locator('#results .req').count(), 0, 'no verdicts left from the previous selection');
+    await p2.fill('#term', 'Fall 2025');
+    await p2.waitForFunction(() => /only has 2026/.test(document.getElementById('results').textContent));
+    await context.close();
+  }
+  fs.rmSync(broken, { recursive: true, force: true });
+
   // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable
   page = await open();
   await page.fill('#term', 'Fall 2025');
