@@ -58,18 +58,19 @@
       </section>
     </div>
     <section class="panel ask" aria-labelledby="ask-h">
-      <h2 id="ask-h">Or just ask</h2>
+      <h2 id="ask-h">Check one course by name</h2>
+      <p class="note" id="ask-help">Short questions only: a college, a course code, UF or USF, and a program. The menus above are the full audit.</p>
       <div class="add-row">
-        <input id="ask-input" type="text" autocomplete="off" aria-label="Ask a transfer question in plain English" placeholder="e.g. I'm at Broward and finished ACG 2001. Does that cover UF business?" maxlength="400">
+        <input id="ask-input" type="text" autocomplete="off" aria-label="Ask about a course: college, course code, university and program" aria-describedby="ask-help" placeholder="e.g. Does Broward ACG 2001 count for UF business?" maxlength="300">
         <button type="button" id="ask-btn">Ask</button>
       </div>
       <p id="ask-answer" class="note" role="status"></p>
     </section>
     <section class="panel evidence" id="evidence" aria-labelledby="evidence-h">
-      <h2 id="evidence-h">How accurate is the question box?</h2>
-      <p>No model decides anything here. A rule-based router reads your question, and a small engine matches courses against cited records.</p>
-      <p>We measured the router on seven sets of new questions, each frozen before its first run. On the last three sets it got <strong>82&ndash;94% of answerable questions</strong> exactly right, correctly declined <strong>96&ndash;98%</strong> of unsupported ones, and gave <strong>1&ndash;2 wrong &ldquo;yes&rdquo; answers per set of about 165</strong>. Our target of no wrong &ldquo;yes&rdquo; answers has not been met. Check any answer against its cited source.</p>
-      <p>The course lists and menus above come straight from the published records, without the question box. Covered: Santa Fe, FSCJ, Broward, Valencia and Miami Dade to UF and USF. UCF and other universities are not covered.</p>
+      <h2 id="evidence-h">How far can you trust it?</h2>
+      <p>No model decides anything here. The menus are the full audit: they match your courses against cited published records, each with the date it was checked. They do not read grades, so check the minimum grade shown on each requirement.</p>
+      <p>The question box is deliberately narrow. It answers only a short question naming a college, a course code, UF or USF and a program, and declines everything else. An earlier version read plain English, and reviewers kept finding wordings that got a wrong &ldquo;yes&rdquo;. On eight sets of free-text test questions, the narrow box answered <strong>none of the 795 answerable ones</strong> and gave <strong>no wrong &ldquo;yes&rdquo;</strong>. That shows it declines free text, not how accurate it is on short questions, which we have not measured on unseen ones.</p>
+      <p>Covered: Santa Fe, FSCJ, Broward, Valencia and Miami Dade to UF and USF. UCF and other universities are not covered.</p>
     </section>
     <footer class="foot"><p id="foot"></p></footer>
   </main>

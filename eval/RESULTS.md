@@ -144,3 +144,22 @@ Review 2's fixes held (dropdowns, the first set of year traps, grades next to th
 
 Regression tests added to `audit/ask.test.cjs` (153 tests with the engine tests) and `audit/browser.test.cjs`; synthetic, not a holdout. All eight question sets score exactly as before. Each review has found a new layer of phrasings; no claim is made that the list is closed.
 
+## The question box was narrowed to a strict contract (2026-12-15)
+
+Three blind reviews each found a new layer of wordings that the phrasing rules answered wrongly, so the rules were removed rather than extended. `audit/ask.js` now answers only a short question that names one supported college, UF or USF, one supported program and an exact course code, written in words from a closed list; any other word, number or punctuation mark declines it. The menus are the primary path.
+
+Every existing set, holdout 7 included, was run once on this version with no tuning afterwards. All are development sets now.
+
+| Set | Answerable answered correctly | Correctly declined | Wrong "yes" | Wrong catalog year |
+|---|---|---|---|---|
+| questions | 0 / 101 | 31 / 31 | 0 | 0 of 7 |
+| holdout | 0 / 95 | 39 / 39 | 0 | 0 of 8 |
+| holdout2 | 0 / 89 | 40 / 40 | 0 | 0 of 8 |
+| holdout3 | 0 / 96 | 48 / 48 | 0 | 0 of 9 |
+| holdout4 | 0 / 93 | 60 / 60 | 0 | 0 of 13 |
+| holdout5 | 0 / 104 | 59 / 59 | 0 | 0 of 11 |
+| holdout6 | 0 / 107 | 57 / 57 | 0 | 0 of 10 |
+| holdout7 | 0 / 110 | 59 / 59 | 0 | 0 of 10 |
+
+Read this plainly: the box answered none of the 1,188 questions. The zero wrong-affirmative figures show only that it declines free text; they are not an accuracy result for short questions, and no unseen short-question set exists. The 90% covered gate is not met and is no longer a CI gate (CI runs `--safety-gate`); the numbers in the sections above describe the earlier router.
+

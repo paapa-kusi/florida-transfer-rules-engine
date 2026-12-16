@@ -49,10 +49,10 @@ jobs:
           node-version: '22.14.0'
       - name: Engine tests against the shipped bundle
         run: node --test audit/engine.test.cjs audit/ask.test.cjs
-      - name: Evaluation gate (shipped bundle and router)
+      - name: Evaluation safety gate (no wrong affirmative; covered accuracy is reported, not gated)
         run: |
           mkdir -p build/ci
-          node eval/run_eval.cjs eval/questions.json --gate --json build/ci/eval.json
+          node eval/run_eval.cjs eval/questions.json --safety-gate --json build/ci/eval.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:

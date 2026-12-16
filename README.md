@@ -2,14 +2,14 @@
 
 Pick a Florida state college, a university and a major, list 1–8 courses, and get a deterministic audit in milliseconds: which university requirements your courses meet, how multi-course bundles are progressing, where credit hours fall short, and what is still needed. Every answer cites the official page it came from. The page opens already showing a real audit (FSCJ → UF Business), with no clicks.
 
-No model decides anything. A small deterministic engine (`audit/engine.js`) computes status, bundle progress and credit-hour difference from cited records; a rule-based router (`audit/ask.js`) turns plain-English questions into the same audit, or into an explicit abstention (other colleges, other universities, other majors, admission odds, other catalog years).
+No model decides anything. A small deterministic engine (`audit/engine.js`) computes status, bundle progress and credit-hour difference from cited records. The menus are the primary path. A deliberately narrow question box (`audit/ask.js`) answers only a short question naming a supported college, a course code, UF or USF and a program, and declines everything else (grades, other years, courses in progress, other majors, admission odds, any unfamiliar word).
 
 ## Try it
 
 ```sh
 open audit/index.html          # works from disk, no server
 node --test audit/engine.test.cjs audit/ask.test.cjs
-node eval/run_eval.cjs eval/questions.json --gate
+node eval/run_eval.cjs eval/questions.json --safety-gate   # --gate also requires 90% covered, which the narrow box does not meet
 node audit/browser.test.cjs    # needs: npm ci --prefix .github/ci/browser --ignore-scripts
 ```
 

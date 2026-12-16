@@ -1,6 +1,6 @@
 'use strict';
 // Runs the SHIPPED bundle (audit/data/*.js) + SHIPPED router (audit/ask.js -> audit/engine.js) over a question file.
-// usage: node eval/run_eval.cjs eval/questions.json [--json out.json] [--show-fail]
+// usage: node eval/run_eval.cjs eval/questions.json [--gate] [--safety-gate] [--json out.json] [--show-fail]
 const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -86,6 +86,13 @@ const gate = [
 if (process.argv.includes('--gate')) {
   const failed = gate.filter(([ok]) => !ok).map(([, m]) => m);
   console.log(failed.length ? 'GATE FAILED:\n - ' + failed.join('\n - ') : 'GATE PASSED');
+  process.exitCode = failed.length ? 1 : 0;
+}
+// The question box is now a strict contract that declines natural phrasing, so CI gates on safety only. Covered accuracy is
+// still printed above and still fails --gate; it is not claimed.
+if (process.argv.includes('--safety-gate')) {
+  const failed = gate.filter(([ok, m]) => !ok && /zero/.test(m)).map(([, m]) => m);
+  console.log(failed.length ? 'SAFETY GATE FAILED:\n - ' + failed.join('\n - ') : 'SAFETY GATE PASSED (zero wrong affirmatives; covered accuracy not gated)');
   process.exitCode = failed.length ? 1 : 0;
 }
 const out = process.argv.indexOf('--json');

@@ -51,49 +51,37 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   await page.locator('.chip-status').first().click();
   assert.match(await page.innerText('#results'), /In progress/);
 
-  // 4. plain-English ask is answered by the same engine
-  await page.fill('#ask-input', 'I am at FSCJ and finished ACG 2021. Will I get into UF?');
-  await page.click('#ask-btn');
-  await page.waitForTimeout(800);
-  assert.match(await page.innerText('#ask-answer'), /admission/i);
+  // 4. the question box: in-contract questions are answered with a source and date; everything else is declined and changes nothing
   await page.close();
-
-  // 4a. asking about a failed or low-graded course never paints it as met
   page = await open();
   const askAndRead = async (q) => {
     await page.fill('#ask-input', q);
     await page.click('#ask-btn');
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(600);
     return { line: await page.innerText('#ask-answer'), audit: await page.innerText('#results') };
   };
-  let seen = await askAndRead('FSCJ: ACG 2021 done, failed ECO 2013, STA 2023 in progress. Where do I stand for UF business?');
-  assert.doesNotMatch(seen.audit, /Met\s*ECO 2013/);
-  assert.match(seen.audit, /In progress\s*STA 2023/);
-  seen = await askAndRead('I got a C in MAC 2311 at Valencia. Does that satisfy the Calculus I requirement for USF Computer Science?');
-  assert.match(seen.line, /below the minimum B/);
-  assert.doesNotMatch(seen.audit, /Met\s*MAC 2311/);
-  // review 2: lower-case grades, a D on both codes, and a C+/C in a bundle must not be painted as met
-  seen = await askAndRead('At FSCJ I took ACG 2021 (d) and ECO 2013 (f). Do those count as met for UF business?');
-  assert.doesNotMatch(seen.audit, /Met\s*(ACG 2021|ECO 2013)/);
-  seen = await askAndRead('I took BSC 2010 and BSC 2010L at Santa Fe and got a D. Does that count for UF biology?');
-  assert.doesNotMatch(seen.audit, /Met\s*BSC 2010/);
-  seen = await askAndRead('Broward: PHY 2048 and PHY 2048L finished with a C+. Is Physics I met for USF computer science?');
-  assert.doesNotMatch(seen.audit, /Met\s*PHY 2048/);
+  let seen = await askAndRead('Does Valencia MAC 2311 count for USF computer science?');
+  assert.match(seen.line, /direct equivalent/);
+  assert.match(seen.line, /Source: [a-z0-9.]+, checked \d{4}-\d\d-\d\d/);
   assert.equal(await page.inputValue('#destination'), 'usf');
   assert.equal(await page.inputValue('#program'), 'computer-science');
-  await page.close();
-
-  // review 3: lower-case grades, and an abstaining question about a failed course repaints the audit (the 0-click page starts with ACG 2021 met)
-  page = await open();
-  assert.match(await page.innerText('#results'), /Met\s*ACG 2021/);
-  seen = await askAndRead('I failed ACG 2021 at FSCJ. Does it count for UF business?');
-  assert.doesNotMatch(seen.audit, /Met\s*ACG 2021/);
-  for (const q of ['I took MAC 2311 at Valencia and got a c. Does that satisfy Calculus I for USF computer science?',
-    'C+ in Valencia MAC 2311: does that satisfy Calculus I for USF computer science?',
-    'USF CS requires a B in MAC 2311, and I got a C at Valencia. Is Calculus I satisfied?']) {
+  assert.ok((await page.locator('#ask-answer a[href^="https://"]').count()) > 0, 'answer links its source');
+  const before = seen.audit.replace(/computed in [\d.]+ ms/, '');
+  for (const q of ['I got a c in MAC 2311 at Valencia. Does it count for USF computer science?', 'Does FSCJ ACG 2021 (accounting) count for UF business?',
+    'I am at FSCJ and finished ACG 2021. Will I get into UF?', 'Does Santa Fe CHM 2045 count for UF biology chemistry?']) {
     seen = await askAndRead(q);
-    assert.doesNotMatch(seen.audit, /Met\s*MAC 2311/, q);
+    assert.match(seen.line, /use the menus above/, q);
+    assert.equal(seen.audit.replace(/computed in [\d.]+ ms/, ''), before, `declined question leaves the audit alone: ${q}`);
   }
+  await page.fill('#term', 'Fall 2025');
+  seen = await askAndRead('Does Valencia MAC 2311 count for USF computer science?');
+  assert.match(seen.line, /only has 2026/);
+  await page.fill('#term', '');
+  // every requirement card shows an official link and the date it was checked
+  await page.selectOption('#origin', 'santa-fe');
+  await page.waitForSelector('#results .req');
+  for (const card of await page.locator('#results .req .cite').allInnerTexts()) assert.match(card, /checked \d{4}-\d\d-\d\d/);
+  assert.equal(await page.locator('#results .req .cite').count(), await page.locator('#results .req').count());
   await page.close();
 
   // 4b. a term outside the shipped data gets no audit; a supported one does; only UF and USF are selectable

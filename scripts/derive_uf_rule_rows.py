@@ -13,7 +13,7 @@ program prerequisite", never "how does USF's equivalency lookup post this course
 A college "C" course (combined lecture+lab) mapping to a UF lecture+lab pair is flagged inferred.
 COP 3502C is skipped: CISE states State College CS coursework will not meet it.
 """
-import json, re, pathlib, datetime, glob
+import json, re, pathlib, glob
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RULE_URL = "https://catalog.ufl.edu/UGRD/admission/"
@@ -22,6 +22,8 @@ RULE_TEXT = ("UF catalog: Florida public college courses with the same prefix an
 COLLEGES = {"santa-fe": "Santa Fe College", "fscj": "Florida State College at Jacksonville", "broward": "Broward College",
             "valencia": "Valencia College", "miami-dade": "Miami Dade College"}
 SKIP = {"COP3502C"}
+# Date the two rule pages were last read by a person. Change it only after reading them again, never on a rebuild.
+RULE_OBSERVED = "2026-12-11"
 PAT = re.compile(r"^([A-Z]{3})(\d)(\d{3})([A-Z]?)$")
 
 
@@ -62,7 +64,7 @@ def find(book, uf_code, suffix_want):
 
 
 def main():
-    observed = datetime.date.today().isoformat()
+    observed = RULE_OBSERVED
     books = college_books()
     rows = {}
     for dest, url, text, out_path in DESTS:

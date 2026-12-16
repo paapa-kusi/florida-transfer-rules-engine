@@ -7,7 +7,7 @@ Reads  data/equivalency/<destination>/*.jsonl   one row per published equivalenc
 Writes audit/data/manifest.js, audit/data/pair-<origin>__<destination>.js, audit/data/req-<destination>__<program>.js
 Every number in the manifest is counted from the rows actually shipped.
 """
-import json, pathlib, collections, datetime
+import json, pathlib, collections
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -106,7 +106,7 @@ def main():
         for k, v in course_book(recs, origin).items():
             college_credits[origin].setdefault(k, v)
 
-    manifest = {"built_on": datetime.date.today().isoformat(), "colleges": COLLEGES, "destinations": DESTINATIONS,
+    manifest = {"latest_observed_on": max(r["observed_on"] for recs in raw.values() for r in recs), "colleges": COLLEGES, "destinations": DESTINATIONS,
                 "pairs": {}, "programs": {}, "counts": collections.Counter()}
     for (origin, dest), recs in sorted(raw.items()):
         rows = [r for r in map(compact, recs) if r]

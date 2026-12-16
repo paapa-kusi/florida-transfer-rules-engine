@@ -161,7 +161,7 @@
     const options = (r.candidates || []).slice(0, 4).map((row) => codes(row.src));
     return el('p', { class: 'need', text: `${school(state.origin)} course${options.length > 1 ? 's' : ''} listed as the match: ${options.join(' or ')}.` });
   }
-  function requirementCard(r) {
+  function requirementCard(r, req) {
     const title = r.destination_courses.map(pretty).join(' + ');
     const head = el('h3', {}, el('span', { class: 'badge', 'data-state': r.state, text: LABEL[r.state] }), ' ', r.label ? `${title} \u00b7 ${r.label}` : title);
     const via = r.via && (r.state === 'met' || r.state === 'in_progress')
@@ -170,7 +170,7 @@
     const notes = r.notes ? el('p', { class: 'note', text: r.notes }) : null;
     const src = r.via || (r.candidates || [])[0];
     const cite = src ? el('p', { class: 'cite' }, link(src.url, 'Official equivalency source'), ` \u00b7 checked ${src.obs}`, r.url ? ' \u00b7 ' : null, r.url ? link(r.url, 'official requirement') : null)
-      : (r.url ? el('p', { class: 'cite' }, link(r.url, 'Official requirement')) : null);
+      : el('p', { class: 'cite' }, link(r.url || req.source_url, 'Official requirement'), ` \u00b7 checked ${req.observed_on}`);
     return el('li', { class: 'req', 'data-state': r.state }, head, via, partsBlock(r), bundleBlock(r), creditBlock(r), inferredBlock(r), needBlock(r), grade, notes, cite);
   }
   function renderResults(result, req) {
@@ -178,14 +178,14 @@
     const box = $('results');
     const top = el('h2', { text: `${s.met} of ${s.total} ${school(state.destination)} requirements met` + (s.in_progress ? `, ${s.in_progress} in progress` : '') });
     const meta = el('p', { class: 'note', text: `${req.label} · ${school(state.origin)} → ${school(state.destination)} · computed in ${result.ms.toFixed(1)} ms from cited records · ` },
-      link(req.source_url, 'official requirements'));
+      link(req.source_url, 'official requirements'), ` \u00b7 checked ${req.observed_on}`);
     const next = result.next ? nextStepBox(result) : el('p', { class: 'next ok', text: 'All listed requirements are met or in progress. Confirm with advising before you apply.' });
     // requirements the student's courses touch come first, in the order the courses were typed
     const rank = (r) => {
       const hits = state.courses.map((c, i) => (r.parts.some((p) => p.row && p.state !== 'none' && p.row.src.includes(c.code)) ? i : MAX)).filter((i) => i < MAX);
       return hits.length ? Math.min(...hits) : MAX;
     };
-    const list = el('ol', { class: 'reqs' }, ...[...result.requirements].sort((a, b) => rank(a) - rank(b)).map(requirementCard));
+    const list = el('ol', { class: 'reqs' }, ...[...result.requirements].sort((a, b) => rank(a) - rank(b)).map((r) => requirementCard(r, req)));
     box.replaceChildren(top, meta, next, list, courseTable(result));
   }
   function nextStepBox(result) {
@@ -203,7 +203,7 @@
       const row = c.rows[0];
       const to = row && c.outcome === 'equivalent' ? row.tgt.map(pretty).join(' + ') : row && c.outcome === 'elective' ? row.tgt.map(pretty).join(' + ') + ' (generic credit)' : '';
       return el('tr', {}, el('td', { text: pretty(c.code) }), el('td', { text: c.status === 'in_progress' ? 'In progress' : 'Completed' }),
-        el('td', { text: OUT[c.outcome] }), el('td', { text: to }), el('td', {}, row ? link(row.url, 'source') : null));
+        el('td', { text: OUT[c.outcome] }), el('td', { text: to }), el('td', {}, ...(row ? [link(row.url, 'source'), `, checked ${row.obs}`] : [])));
     });
     return el('details', { open: 'open', class: 'courses' }, el('summary', { text: `How each of your ${result.courses.length} course${result.courses.length === 1 ? '' : 's'} transfers` }),
       el('table', {}, el('thead', {}, el('tr', {}, ...['Course', 'Status', 'Disposition', 'Counts as', 'Cite'].map((t) => el('th', { text: t })))), el('tbody', {}, ...rows)));
@@ -223,7 +223,7 @@
     if (term && !termSupported(term)) {
       $('results').replaceChildren(el('p', { class: 'next', text: REASON.catalog_year }));
     } else renderResults(E.audit(pair, req, { courses: state.courses }), req);
-    $('foot').textContent = `${M.counts.rows.toLocaleString()} published equivalency records ingested across ${Object.keys(M.pairs).length} college→university routes (${M.counts.course} direct course matches, ${M.counts.elective} elective-credit, ${M.counts.no_equivalent} explicit no-equivalent, ${M.counts.tracking} UF tracking-course matches, ${M.counts.rule || 0} statewide-numbering rule rows). Data built ${M.built_on}.`;
+    $('foot').textContent = `${M.counts.rows.toLocaleString()} published equivalency records ingested across ${Object.keys(M.pairs).length} college→university routes (${M.counts.course} direct course matches, ${M.counts.elective} elective-credit, ${M.counts.no_equivalent} explicit no-equivalent, ${M.counts.tracking} UF tracking-course matches, ${M.counts.rule || 0} statewide-numbering rule rows). Latest record checked ${M.latest_observed_on}.`;
   }
 
   const termSupported = (t) => /^\s*(?:(?:fall|autumn)\s*2026|(?:spring|summer)\s*2027|2026\s*[-\u2013\/]\s*(?:20)?27)\s*$/i.test(t);
@@ -236,48 +236,38 @@
 
   const REASON = {
     catalog_year: 'This tool only has 2026\u20132027 published data, so it cannot answer for another catalog year. Ask the university advising office for that catalog.',
-    unsupported_college: 'That sending college is not covered yet. Supported: Santa Fe, FSCJ, Broward, Valencia, Miami Dade.',
-    unsupported_destination: 'That destination is not covered. This tool covers UF and USF only.',
-    unsupported_major: 'That major has no verified requirement list here. Supported majors are listed in the Major menu.',
-    admission_decision: 'Admission, scholarships and deadlines are decided by the university; this tool only checks course transfer.',
-    unknown_course: 'That course is not in the published table, so I cannot say how it transfers. Ask advising.',
-    pass_fail_grade: 'A pass/fail, satisfactory, percentage or grade-point mark does not show the letter grade this program\u2019s minimum asks for. Ask the university whether it accepts it.',
-    not_a_transfer_question: 'I can only answer Florida college-to-university course transfer questions.',
+    outside_contract: 'I only answer short questions that name a supported college, a course code, UF or USF, and one program, for example \u201cDoes Broward ACG 2001 count for UF business?\u201d (for UF computer science or biology, say CISE or CLAS, BA or BS). For anything else, including grades, other years or courses still in progress, use the menus above.',
+    unknown_course: 'That course code is not in your college\u2019s published list, so I cannot say how it transfers. Check the code, or ask advising.',
+    conflicting_records: 'The published records disagree about this course, so I will not pick one. Ask advising.',
   };
   const SAY = {
     equivalent: (r) => `Published as a direct equivalent: ${r.courses.map(pretty).join(' + ')} \u2192 ${r.targets.map(pretty).join(' + ')}.`,
     elective_only: (r) => `${r.courses.map(pretty).join(' + ')} transfers only as generic elective credit (${r.targets.map(pretty).join(' + ')}), not as a specific course.`,
     no_equivalent: (r) => `${r.courses.map(pretty).join(' + ')} is published as having no equivalent.`,
-    bundle_partial: (r) => `This is a bundle. You still need ${r.missing.map(pretty).join(' + ')}.`,
+    bundle_partial: (r) => `Not complete on its own. You still need ${r.missing.map(pretty).join(' + ')}.`,
     bundle_complete: (r) => `Your courses together count as ${r.targets.map(pretty).join(' + ')}.`,
-    not_a_prerequisite: (r) => `${r.courses.map(pretty).join(' + ')} transfers as ${r.targets.map(pretty).join(' + ')}, but that is not ${r.named && r.named.length ? 'what the ' + r.named.join(' / ') + ' requirement asks for' : 'a prerequisite this program lists'}, so it does not meet it.`,
+    not_a_prerequisite: (r) => `${r.courses.map(pretty).join(' + ')} transfers as ${r.targets.map(pretty).join(' + ')}, but that is not a prerequisite this program lists.`,
     credit_gap: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')}, with a ${r.credit_delta}-credit-hour shortfall.`,
-    in_progress: (r) => `Counts toward ${r.targets.map(pretty).join(' + ')} once you complete it.`,
-    program_status: () => 'Your audit for this plan is shown above.',
-    below_min_grade: (r) => `Not met: your ${r.grade} in ${pretty(r.course)} is below the minimum ${r.min_grade} this program lists, even though the course itself has a published match.`,
-    not_listed: () => REASON.unknown_course,
+    program_status: () => 'Your audit for these courses is shown above.',
+    not_listed: () => 'The published source has no row for that course, so I cannot say how it transfers. Ask advising.',
   };
+  const host = (url) => new URL(url).hostname;
   async function askQuestion(text) {
-    const r = window.TPAAsk.ask({ manifest: M, pairs: window.TPA.pairs, reqs: window.TPA.reqs, catalog: window.TPA.catalog }, text, {});
     const line = $('ask-answer');
+    const term = $('term').value.trim();
+    if (term && !termSupported(term)) { line.textContent = REASON.catalog_year; return; }
+    const r = window.TPAAsk.ask({ manifest: M, pairs: window.TPA.pairs, reqs: window.TPA.reqs, catalog: window.TPA.catalog }, text, {});
     if (r.disposition === 'abstain') {
-      line.textContent = r.note === 'not_completed' ? 'A failed, withdrawn or D-grade course is not counted as completed here, so there is nothing to match. Ask advising about retaking it.' : REASON[r.abstain_reason] || 'I cannot answer that from published data.';
-      // the question named courses with a status: repaint the audit with them, so a failed course never stays shown as met
-      if (r.origin && r.destination && (r.course_statuses || []).length) await applyAsk(r, text);
+      line.textContent = `${REASON[r.abstain_reason] || REASON.outside_contract} Your question did not change the audit above.`;
       return;
     }
-    await applyAsk(r, text);
-    line.textContent = (SAY[r.disposition] || (() => ''))(r) + (r.note === 'other_not_completed' ? ` Not counted: ${r.not_counted.map(pretty).join(', ')} (failed, withdrawn, incomplete or D-grade), so this answer says nothing about it.` : '');
+    await applyAsk(r);
+    line.replaceChildren((SAY[r.disposition] || (() => ''))(r), ' Read as completed, with no grade checked.',
+      ...r.sources.flatMap((src) => [' \u00b7 ', link(src.url, `Source: ${host(src.url)}`), `, checked ${src.observed}`]));
   }
   async function applyAsk(r) {
-    const prog = r.program || (state.destination === r.destination && state.program) || Object.values(M.programs).find((p) => p.destination === r.destination).program;
-    const pair = `${r.origin}__${r.destination}`;
-    if (!M.pairs[pair]) return;
-    // carry status and grade into the audit, so a failed or in-progress course is never shown as completed
-    const typed = new Map((r.course_statuses || []).map((c) => [c.code, c]));
-    const courses = r.courses.map((code) => typed.get(code) || { code, status: 'completed' }).filter((c) => c.status !== 'not_taken').slice(0, MAX)
-      .map((c) => ({ code: c.code, status: c.status, grade: c.grade }));
-    Object.assign(state, { origin: r.origin, destination: r.destination, program: prog, courses });
+    const courses = r.courses.slice(0, MAX).map((code) => ({ code, status: 'completed' }));
+    Object.assign(state, { origin: r.origin, destination: r.destination, program: r.program, courses });
     syncSelectors();
     await refresh();
   }
