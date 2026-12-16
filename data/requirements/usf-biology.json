@@ -70,7 +70,8 @@
        "prefix": "BSC",
        "num": "2010C"
       }
-     ]
+     ],
+     "note": "USF's page names BSC x010 with BSC x010L (lecture and lab). The statewide prerequisite manual names the combined course BSC 1010C; BSC 2010C counts as the same course by statewide numbering (same prefix and last three digits)."
     },
     {
      "courses": [
@@ -78,7 +79,8 @@
        "prefix": "BSC",
        "num": "1010C"
       }
-     ]
+     ],
+     "note": "USF's page names BSC x010 with BSC x010L (lecture and lab). The statewide prerequisite manual names the combined course BSC 1010C."
     },
     {
      "courses": [
@@ -120,7 +122,8 @@
        "prefix": "BSC",
        "num": "2011C"
       }
-     ]
+     ],
+     "note": "USF's page names BSC x011 with BSC x011L (lecture and lab). The statewide prerequisite manual names the combined course BSC 1011C; BSC 2011C counts as the same course by statewide numbering (same prefix and last three digits)."
     },
     {
      "courses": [
@@ -128,7 +131,8 @@
        "prefix": "BSC",
        "num": "1011C"
       }
-     ]
+     ],
+     "note": "USF's page names BSC x011 with BSC x011L (lecture and lab). The statewide prerequisite manual names the combined course BSC 1011C."
     },
     {
      "courses": [
@@ -170,7 +174,8 @@
        "prefix": "CHM",
        "num": "2045C"
       }
-     ]
+     ],
+     "note": "USF's page names CHM x045 with CHM x045L (lecture and lab). The statewide prerequisite manual names the combined course CHM 2045C."
     },
     {
      "courses": [
@@ -178,7 +183,8 @@
        "prefix": "CHM",
        "num": "1045C"
       }
-     ]
+     ],
+     "note": "USF's page names CHM x045 with CHM x045L (lecture and lab). The statewide prerequisite manual names the combined course CHM 2045C; CHM 1045C counts as the same course by statewide numbering (same prefix and last three digits)."
     },
     {
      "courses": [
@@ -233,7 +239,8 @@
        "prefix": "CHM",
        "num": "2046C"
       }
-     ]
+     ],
+     "note": "USF's page names CHM x046 with CHM x046L (lecture and lab). The statewide prerequisite manual names the combined course CHM 2046C."
     },
     {
      "courses": [
@@ -241,7 +248,8 @@
        "prefix": "CHM",
        "num": "1046C"
       }
-     ]
+     ],
+     "note": "USF's page names CHM x046 with CHM x046L (lecture and lab). The statewide prerequisite manual names the combined course CHM 2046C; CHM 1046C counts as the same course by statewide numbering (same prefix and last three digits)."
     },
     {
      "courses": [
@@ -327,5 +335,9 @@
    "source_url": "https://cpm.flvc.org/programs/year/2026/3459/10247",
    "notes": "USF selective-major page (https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx) lists ONE sixth prerequisite: 'Organic Chemistry I, Physics I, Calculus II, or Statistics (CHM x210, PHY x053, PHY x048, MAC x242, MAC x312, MAC x282, or STA x023)'. An earlier version also required a separate organic/physics sequence taken from the FloridaShines CPM; the USF page does not, so it was removed."
   }
+ ],
+ "apply": [
+  "You do not always need all six: lower-level transfers need 3 of these 6 prerequisites with C or better, mid-level 5 of 6, and upper-level (60+ credits) all 6.",
+  "General transfer admission requires at least a 2.00 GPA (2.30 to 2.50 without an A.A.)."
  ]
 }

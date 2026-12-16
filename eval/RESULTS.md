@@ -1,5 +1,7 @@
 # Evaluation results (measured, deterministic router, no model call)
 
+> **Historical.** Everything below measured a free-text question box that was removed on 2026-12-15, together with its scorer (`eval/run_eval.cjs`, last present in commit 7cda29f). None of it is an accuracy figure for the current menu audit. See the last section.
+
 Scorer: `node eval/run_eval.cjs <file> [--gate]` against the shipped `audit/` bundle. "Covered" = questions whose gold is an answer; "abstention" = gold says the product must decline.
 
 | Set | Authored by | Status | Covered exact | Correct abstention | Wrong affirmatives |

@@ -47,7 +47,7 @@ def compact(rec):
     if not src:
         return None
     row = {"id": rec["id"], "src": src, "tgt": tgt, "st": rec["status"], "kind": row_kind(rec),
-           "tc": rec.get("target_credits"), "prog": rec.get("program"), "inf": True if rec.get("inferred") else None,
+           "tc": rec.get("target_credits"), "prog": rec.get("program"), "inf": True if rec.get("inferred") else None, "exact": True if rec.get("exact") else None,
            "from": rec.get("effective_from"), "to": rec.get("effective_to"),
            "url": rec["source_url"], "obs": rec["observed_on"]}
     note = rec.get("raw_cell") or (None if rec.get("notes", "").startswith(("Transfer from", "Reviewed by")) else rec.get("notes"))
@@ -137,7 +137,7 @@ def main():
         book = credits.get(dest, {})
         reqs = []
         for r in req["requirements"]:
-            opts = [{"courses": [code(c) for c in o["courses"]], **({"doubt": o["doubt"]} if "doubt" in o else {})} for o in r["options"]]
+            opts = [{"courses": [code(c) for c in o["courses"]], **{k: o[k] for k in ("doubt", "note") if k in o}} for o in r["options"]]
             # each way of meeting a requirement is compared with the credit hours of its own destination courses;
             # the requirement's stated hours stand in only for the first (native) option when the courses are not listed
             for i, o in enumerate(opts):
@@ -148,7 +148,7 @@ def main():
                     o["credits"] = r["credits"]
             reqs.append({k: v for k, v in {"id": r["id"], "label": r["label"], "options": opts,
                                            "min_grade": r.get("min_grade"), "url": r.get("source_url"), "notes": r.get("notes") or None}.items() if v is not None})
-        payload = {k: req.get(k) for k in ("destination", "program", "label", "college", "catalog_year", "source_url", "observed_on", "min_gpa", "notes")}
+        payload = {k: req.get(k) for k in ("destination", "program", "label", "college", "catalog_year", "source_url", "observed_on", "min_gpa", "notes", "apply")}
         payload["requirements"] = reqs
         (OUT / f"req-{dest}__{prog}.js").write_text(js(f'reqs["{dest}__{prog}"]', payload))
         manifest["programs"][f"{dest}__{prog}"] = {"label": req["label"], "destination": dest, "program": prog,

@@ -153,7 +153,8 @@
        "prefix": "PHY",
        "num": "2048C"
       }
-     ]
+     ],
+     "note": "USF's page names PHY x048 with PHY x048L (lecture and lab). The statewide prerequisite manual names the combined course PHY 2048C."
     },
     {
      "courses": [
@@ -173,5 +174,10 @@
    "source_url": "https://cpm.flvc.org/programs/year/2026/3333/9848",
    "notes": "USF PHY 2048 (3 cr) + PHY 2048L (1 cr) = 4 cr (matches data/equivalency/usf/*.jsonl). CPM (https://cpm.flvc.org/programs/year/2026/3333/9848) also accepts PHY 2048C (5 cr in CPM; listed with credits=0 in data/equivalency/usf/*.jsonl). https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx also lists SCNS equivalent PHY x045/PHY x045L. Maximum 2 attempts."
   }
+ ],
+ "apply": [
+  "Mid-level and upper-level transfers must have these prerequisites fully complete; they cannot be in progress.",
+  "B or better in programming, Calculus I and Physics I with lab; C or better in Calculus II. At most two attempts per course, and withdrawals count.",
+  "General admission needs at least a 2.50 transferable GPA."
  ]
 }

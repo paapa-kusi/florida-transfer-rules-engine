@@ -99,10 +99,10 @@ def derive(dest, rule_url, rule_text, books, rows, observed):
                         p = parse(u)
                         if u in exact:  # the page names this code itself: no other level digit or "C" variant
                             if u in book:
-                                add(rows, req, key, [book[u]], [u], uf_credits, observed, inferred=False)
+                                add(rows, req, key, [book[u]], [u], uf_credits, observed, inferred=False, exact=True, doubted="doubt" in opt)
                             continue
                         for c in find(book, u, p[3]):
-                            add(rows, req, key, [c], [u], uf_credits, observed, inferred=False)
+                            add(rows, req, key, [c], [u], uf_credits, observed, inferred=False, doubted="doubt" in opt)
                         # a college "C" variant (combined lecture/lab or computer-lab section) of the same statewide-numbered
                         # course (Valencia ACG 2021C for ACG x021): accepted when the option has no lab partner, flagged inferred
                         if p[3] == "" and u + "L" not in ucodes:
@@ -123,11 +123,13 @@ DESTS = [
 ]
 
 
-def add(rows, req, key, src, tgt, uf_credits, observed, inferred):
+def add(rows, req, key, src, tgt, uf_credits, observed, inferred, exact=False, doubted=False):
     ts = [{"prefix": t[:3], "num": t[3:]} for t in tgt]
     ss = [{"prefix": c["prefix"], "num": c["num"]} for c in src]
     rid = f"{req['destination']}-rule-{req['program']}-{key}-{'+'.join(c['prefix']+c['num'] for c in src)}->{'+'.join(tgt)}"
     tc = [uf_credits.get(t, {}).get("credits") for t in tgt]
+    if doubted and rid in rows:
+        return  # another option already supports this row outright
     rows[rid] = {
         "id": rid, "origin": key, "origin_name": COLLEGES[key], "destination": req["destination"], "program": req["program"],
         "source_courses": ss, "target_courses": ts, "status": "equivalent", "kind": "statewide-rule",
@@ -137,6 +139,7 @@ def add(rows, req, key, src, tgt, uf_credits, observed, inferred):
         "raw_cell": RULE_TEXT + (" Combined lecture/lab course matched to UF lecture + lab (inferred)." if inferred else ""),
         "effective_from": None, "effective_to": None, "source_url": RULE_URL, "observed_on": observed,
     }
+    rows[rid].update({k: True for k, v in (("exact", exact), ("doubted", doubted)) if v})
 
 
 if __name__ == "__main__":

@@ -36,8 +36,9 @@ def main():
             counts[k] += 1
             if k in ("course", "tracking", "rule"):
                 key = (r["origin"], r["destination"], tuple(sorted(map(code, r["source_courses"]))), tuple(sorted(map(code, r["target_courses"]))))
-                basis = "rule_inferred" if r.get("inferred") else "rule" if k == "rule" else "listed"
-                distinct[key] = min(distinct.get(key, basis), basis)  # "listed" sorts before "rule..."
+                # best support wins: listed by a source, named on the program page, derived by the rule; doubted and assumed do not count
+                basis = "rule_inferred" if r.get("inferred") else "rule_doubted" if r.get("doubted") else "named" if r.get("exact") else "rule" if k == "rule" else "listed"
+                distinct[key] = min(distinct.get(key, basis), basis)  # listed < named < rule < rule_doubted < rule_inferred
             pairs[(r["origin"], r["destination"])][k] += 1
     direct = len(distinct)  # distinct (college, source course set, destination, target course set)
     by_basis = collections.Counter(distinct.values())
@@ -46,9 +47,9 @@ def main():
         print(" ", "->".join(key), dict(pairs[key]))
     if bad:
         sys.exit(f"{len(bad)} rows missing source_url/observed_on, e.g. {bad[:3]}")
-    cited = direct - by_basis["rule_inferred"]  # assumed "C" matches do not count toward the bar
+    cited = direct - by_basis["rule_inferred"] - by_basis["rule_doubted"]
     if cited < MIN_DIRECT:
-        sys.exit(f"direct mappings without assumed matches {cited} < {MIN_DIRECT}")
+        sys.exit(f"direct mappings without assumed or doubted matches {cited} < {MIN_DIRECT}")
     missing = [(o, d) for o in COLLEGES for d in ("uf", "usf") if (o, d) not in pairs]
     if missing:
         sys.exit(f"missing college/destination routes: {missing}")

@@ -95,6 +95,7 @@
     if (!code) return;
     if (state.courses.length >= MAX) { msg.textContent = `You can add up to ${MAX} courses.`; return; }
     if (state.courses.some((c) => c.code === code)) { msg.textContent = `${pretty(code)} is already listed.`; return; }
+    if (!pairData()) { msg.textContent = 'The course lookup for this selection did not load, so the course cannot be checked. Choose the selection again or reload the page.'; return; }
     if (!courseOptions().some((o) => o.code === code)) {
       msg.textContent = `${pretty(code)} is not in ${school(state.origin)}'s published ${school(state.destination)} lookup. Pick a suggestion, or ask ${school(state.destination)} advising.`;
       return;
@@ -152,7 +153,7 @@
   }
   function basisBlock(r) {
     if (r.state === 'confirm') return el('p', { class: 'need', text: `Not counted as met. ${r.why}` });
-    if ((r.state !== 'met' && r.state !== 'in_progress') || !r.parts.some((p) => p.row && p.row.kind === 'rule')) return null;
+    if ((r.state !== 'met' && r.state !== 'in_progress') || !r.parts.some((p) => p.row && p.row.kind === 'rule' && !p.row.exact)) return null;
     return el('p', { class: 'note', text: 'Matched by statewide course numbering (same prefix and last three digits), not by a course-by-course posting.' });
   }
   const conditionBlock = (list) => list.map((c) => el('p', { class: 'need' }, `${c.text} `, link(c.url, 'College catalog'), ` \u00b7 checked ${c.observed_on} (${c.basis})`));
@@ -173,9 +174,9 @@
     const grade = r.min_grade ? el('p', { class: 'note', text: `Minimum grade listed: ${r.min_grade}.` }) : null;
     const notes = r.notes ? el('p', { class: 'note', text: r.notes }) : null;
     const src = r.via || (r.candidates || [])[0];
-    const cite = src ? el('p', { class: 'cite' }, link(src.url, src.kind === 'rule' ? 'Statewide numbering rule' : 'Official equivalency source'), ` \u00b7 checked ${src.obs}`, r.url ? ' \u00b7 ' : null, r.url ? link(r.url, 'official requirement') : null)
+    const cite = src ? el('p', { class: 'cite' }, link(src.url, src.exact ? 'Program page' : src.kind === 'rule' ? 'Statewide numbering rule' : 'Official equivalency source'), ` \u00b7 checked ${src.obs}`, r.url ? ' \u00b7 ' : null, r.url ? link(r.url, 'official requirement') : null)
       : el('p', { class: 'cite' }, link(r.url || req.source_url, 'Official requirement'), ` \u00b7 checked ${req.observed_on}`);
-    return el('li', { class: 'req', 'data-state': r.state }, head, via, partsBlock(r), bundleBlock(r), creditBlock(r), basisBlock(r), needBlock(r), ...conditionBlock(r.conditions), grade, notes, cite);
+    return el('li', { class: 'req', 'data-state': r.state }, head, via, partsBlock(r), bundleBlock(r), creditBlock(r), basisBlock(r), needBlock(r), r.basis ? el('p', { class: 'note', text: r.basis }) : null, ...conditionBlock(r.conditions), grade, notes, cite);
   }
   function renderResults(result, req) {
     const s = result.summary;
@@ -190,7 +191,12 @@
       return hits.length ? Math.min(...hits) : MAX;
     };
     const list = el('ol', { class: 'reqs' }, ...[...result.requirements].sort((a, b) => rank(a) - rank(b)).map((r) => requirementCard(r, req)));
-    box.replaceChildren(top, meta, next, list, courseTable(result));
+    // the condition that most changes what a student needs stays visible; the rest fold so the audit stays on screen
+    const [first, ...rest] = req.apply;
+    const apply = el('div', { class: 'apply' },
+      el('p', {}, el('strong', { text: 'Before you apply: ' }), `${first} `, link(req.source_url, 'Program page'), ` \u00b7 checked ${req.observed_on}`),
+      rest.length ? el('details', {}, el('summary', { text: `${rest.length} more condition${rest.length === 1 ? '' : 's'} this audit does not check` }), el('ul', {}, ...rest.map((t) => el('li', { text: t })))) : null);
+    box.replaceChildren(top, meta, apply, next, list, courseTable(result));
   }
   function nextStepBox(result) {
     const n = result.next;
@@ -205,10 +211,11 @@
   }
   function courseTable(result) {
     if (!result.courses.length) return el('p', { class: 'note', text: 'Add a course above to see how it transfers.' });
-    const OUT = { equivalent: 'Direct equivalent', rule: 'Same course by statewide numbering', elective: 'Elective credit only', bundle: 'Only with another course', confirm: 'Ask advising', no_equivalent: 'No equivalent published', not_listed: `Not in ${school(state.destination)}'s published list for this audit` };
+    const OUT = { equivalent: 'Direct equivalent', together: 'Joint equivalency', named: 'Named on the program page', rule: 'Same course by statewide numbering', elective: 'Elective credit only', bundle: 'Only with another course', confirm: 'Ask advising', no_equivalent: 'No equivalent published', not_listed: `Not in ${school(state.destination)}'s published list for this audit` };
     const countsAs = (c) => {
       const row = c.rows[0];
-      if (c.outcome === 'equivalent' || c.outcome === 'rule') return codes(row.tgt);
+      if (['equivalent', 'rule', 'named'].includes(c.outcome)) return codes(row.tgt);
+      if (c.outcome === 'together') return `${codes(row.tgt)}, only together with ${codes(c.partners)}`;
       if (c.outcome === 'elective') return `${codes(row.tgt)} (generic credit)`;
       return c.outcome === 'bundle' ? `${codes(row.tgt)}, with ${codes(c.needs)}` : '';
     };
@@ -224,6 +231,12 @@
 
   const NO_CATALOG = 'This tool only has 2026\u20132027 published data, so it cannot answer for another catalog year. Ask the university advising office for that catalog.';
   let seq = 0;
+  function clearEntry() {
+    $('add-msg').textContent = '';
+    $('course-input').value = '';
+    renderSuggest([]);
+  }
+
   async function refresh() {
     const turn = ++seq;
     // verdicts belong to the selection they were computed for: drop them before loading anything else
@@ -249,6 +262,7 @@
 
   async function applyPreset(p) {
     Object.assign(state, { origin: p.origin, destination: p.destination, program: p.program, courses: p.courses.map((code) => ({ code, status: 'completed' })) });
+    clearEntry();
     syncSelectors();
     await refresh();
   }
@@ -267,7 +281,7 @@
         if (id !== 'origin') state.destination = $('destination').value;
         if (id === 'program') state.program = $('program').value;
         else { state.courses = []; state.program = null; }
-        syncSelectors(); refresh();
+        clearEntry(); syncSelectors(); refresh();
       });
     }
     const input = $('course-input');

@@ -124,7 +124,7 @@
     const state = ['met', 'in_progress', 'confirm'].find((s) => ranks.every((r) => r >= RANK[s])) || (ranks.some((r) => r > 0) ? 'partial' : 'none');
     const problems = [...new Set(parts.map(problem).filter(Boolean))];
     const posted = parts.every((p) => p.best && p.best.row.kind !== 'rule');
-    return { parts, state, problems, posted, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
+    return { parts, state, problems, posted, note: option.note, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
   }
 
   /** Furthest state first, then an option this college can complete, without doubt, then the larger share done. */
@@ -159,6 +159,7 @@
       conditions: (pair.conditions || []).filter((c) => rows.some((r) => r.src.some((code) => c.courses.includes(code)))),
       pending: [...new Set(parts.flatMap((p) => (p.row && p.state !== 'none' ? p.row.src.filter((c) => have.get(c) === 'in_progress') : [])))],
       advise: (state === 'partial' || state === 'none') && best.problems.length ? best.problems.join(' ') : null,
+      basis: state !== 'none' && state !== 'unmapped' && best.note ? best.note : null,
       why: state === 'confirm' ? [...new Set(parts.map((p) => p.why).filter(Boolean))].join(' ') : null,
       via: first.state !== 'none' ? first.row : null,
       // every part still short (a lecture done but its lab missing), not only the first part touched
@@ -206,12 +207,14 @@
       const pending = (r) => (r.src.length > 1 && r.src.some((c) => have.get(c) === 'in_progress') ? { note: `Counts once ${list(r.src)} are all completed.` } : {});
       if (disagree.has(code)) return out('confirm', posted.length ? posted : rule, { why: disagree.get(code) });
       let r = eq.find(clean);
-      if (r) return out('equivalent', [r], { ...pending(r), ...doubtful() });
+      // a row that needs several courses is one joint equivalency, never a direct one for each of them
+      if (r && r.src.length > 1) return out('together', [r], { partners: r.src.filter((c) => c !== code), ...pending(r), ...doubtful() });
+      if (r) return out('equivalent', [r], doubtful());
       if (el.length) return out('elective', el, counts());
       r = rule.find(clean);
       if (r) {
         const posting = eq.find((x) => complete(x) && doubt(x));
-        return posting && !counted ? out('confirm', [posting, r], { why: doubt(posting) }) : out('rule', [r], counts());
+        return posting && !counted ? out('confirm', [posting, r], { why: doubt(posting) }) : out(r.exact ? 'named' : 'rule', [r], counts());
       }
       r = eq.concat(rule).find(complete);
       if (r) return out('confirm', [r], { why: doubt(r) });

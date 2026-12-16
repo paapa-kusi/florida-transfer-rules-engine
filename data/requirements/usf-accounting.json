@@ -274,5 +274,9 @@
    "source_url": "https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx",
    "notes": "USF native courses STA 2023, QMB 2100, and STA 2122 are 3 cr each (all match data/equivalency/usf/*.jsonl). All three are accepted on https://www.usf.edu/admissions/transfer/admission-information/major-requirements.aspx; FUSE plan (https://www.usf.edu/undergrad/transfer-student-success/documents/fuse_gradpaths_26_27/accounting_26_27_fuse.pdf) recommends STA 2023."
   }
+ ],
+ "apply": [
+  "Upper-level transfer only (60 or more credits): the Muma College of Business does not accept lower- or mid-level transfer students.",
+  "At least a 2.65 GPA across all seven prerequisites, a C or better in each (C- is not enough), and a 2.00 cumulative GPA."
  ]
 }

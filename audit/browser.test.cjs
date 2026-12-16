@@ -34,7 +34,7 @@ const chrome = process.env.CHROME_PATH || (fs.existsSync('/Applications/Google C
   // the ACG 2021 credit gap is visible on the first screen, without scrolling
   const gap = await page.locator('#results .req').first();
   assert.match(await gap.innerText(), /ACG 2021[\s\S]*Credit-hour difference/);
-  assert.ok((await gap.locator('.credit.gap').boundingBox()).y < 900, 'credit gap above the fold');
+  assert.ok((await gap.locator('.credit.gap').boundingBox()).y < 830, 'credit gap on the first screen, with room to read it');
 
   // 2. Broward bundle preset
   await page.click('button.preset >> text=Broward');

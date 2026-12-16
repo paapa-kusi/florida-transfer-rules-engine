@@ -18,8 +18,8 @@ The question sets measured the free-text box, which has been removed. They are h
 - Frozen 57-question study: done by the previous crew; summary and scores in `eval/frozen57/`, comparison in `eval/RESULTS.md` (different task, not a head-to-head).
 
 ## Open items
-1. Reviews #5 (`7cda29f`), #6 (`b3e5f3d`) and #7 (`4498721`), GPT-6.3 Astra: NO SIGN-OFF. Their findings are addressed; a fresh blind review must sign off before any push.
+1. Reviews #5 through #9 (`7cda29f`, `b3e5f3d`, `4498721`, `0ee00aa`, `040bb68`), GPT-6.3 Astra: NO SIGN-OFF. Their findings are addressed; a fresh blind review must sign off before any push.
 2. Push, merge to `main` and Pages deploy: approved by Paapa on 2026-12-15 (relayed), only after a zero-blocker review.
 
 ## Known limits
-Credit-hour gaps only for catalog-verified sending credits. Grades are not read, and college-specific grade conditions are recorded only for Broward ACG 2001, 2011 and 2071 (from search excerpts of the catalog, which refuses automated reads). UCF is not covered. Two published records disagree for 88 course entries across the USF routes; those show "Ask advising". The phone layout puts the opening credit warning just below the first screen.
+The "Before you apply" text restates the conditions recorded in `data/requirements/*.json` (`apply`), observed 2026-12-11; the audit does not check them. Credit-hour gaps only for catalog-verified sending credits. Grades are not read, and college-specific grade conditions are recorded only for Broward ACG 2001, 2011 and 2071 (from search excerpts of the catalog, which refuses automated reads). UCF is not covered. Two published records disagree for 88 course entries across the USF routes; those show "Ask advising". The phone layout puts the opening credit warning just below the first screen.
