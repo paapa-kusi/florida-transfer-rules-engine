@@ -91,41 +91,51 @@
   }
 
   /** Best way (row) to satisfy one destination course from the student's list. */
-  function bestForCourse(code, byTarget, have, doubt) {
+  function bestForCourse(code, byTarget, have, doubt, gone) {
     let best = null;
     for (const row of byTarget.get(code) || []) {
       const cov = coverage(row, have);
       const why = doubt(row);
       const state = why && RANK[cov.state] > RANK.confirm ? 'confirm' : cov.state;
-      const score = RANK[state] * 100 - cov.missing.length - (why ? 0.5 : 0);
-      if (!best || score > best.score) best = { row, state, why, missing: cov.missing, score };
+      const unlisted = cov.missing.filter(gone);
+      const score = RANK[state] * 100 - cov.missing.length - (why || unlisted.length ? 10 : 0);
+      if (!best || score > best.score) best = { row, state, why, unlisted, missing: cov.missing, score };
     }
     return best;
   }
 
-  function evaluateOption(option, byTarget, have, doubt) {
-    const parts = option.courses.map((code) => ({ code, best: bestForCourse(code, byTarget, have, doubt) }));
-    const ranks = parts.map((p) => (p.best ? RANK[p.best.state] : 0));
-    const state = ['met', 'in_progress', 'confirm'].find((s) => ranks.every((r) => r >= RANK[s])) || (ranks.some((r) => r > 0) ? 'partial' : 'none');
-    return { parts, state, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
+  /** Why taking the listed courses would not finish this part, or null when it would. */
+  function problem({ code, best }) {
+    if (!best) return `There is no published match for ${show(code)} from your college.`;
+    if (RANK[best.state] >= RANK.in_progress) return null;
+    if (best.why) return best.why;
+    return best.unlisted.length ? `${list(best.unlisted)} is not in your college's current catalog.` : null;
   }
 
-  /** Furthest state first, then an option this college can complete, then the larger share done. */
-  const better = (a, b) => (RANK[a.state] - RANK[b.state] || a.available - b.available || a.share - b.share) > 0;
+  function evaluateOption(option, byTarget, have, doubt, gone) {
+    const parts = option.courses.map((code) => ({ code, best: bestForCourse(code, byTarget, have, doubt, gone) }));
+    const ranks = parts.map((p) => (p.best ? RANK[p.best.state] : 0));
+    const state = ['met', 'in_progress', 'confirm'].find((s) => ranks.every((r) => r >= RANK[s])) || (ranks.some((r) => r > 0) ? 'partial' : 'none');
+    const problems = [...new Set(parts.map(problem).filter(Boolean))];
+    return { parts, state, problems, credits: option.credits, available: parts.every((p) => p.best), share: sum(ranks) / ranks.length };
+  }
+
+  /** Furthest state first, then an option this college can complete, without doubt, then the larger share done. */
+  const better = (a, b) => (RANK[a.state] - RANK[b.state] || a.available - b.available || !a.problems.length - !b.problems.length || a.share - b.share) > 0;
 
   function creditNote(rows, requiredCredits, courses) {
     const srcCodes = [...new Set(rows.flatMap((r) => r.src))];
     const known = srcCodes.map((c) => (courses[c] && courses[c].c != null ? courses[c].c : null));
-    const target = requiredCredits != null ? requiredCredits : (rows.every((r) => r.tc != null) ? sum(rows.map((r) => r.tc)) : null);
-    if (target == null) return null;
+    const target = requiredCredits;
+    if (target == null) return null; // the destination's hours are not verified: compare nothing
     // Sending credit hours count only when verified against the college catalog (see build_audit_data.py).
     if (known.some((c) => c == null)) return { source: null, target, delta: null, courses: srcCodes, verified: false };
     const source = sum(known);
     return { source, target, delta: target - source, courses: srcCodes, verified: true };
   }
 
-  function evaluateRequirement(req, byTarget, have, pair, doubt) {
-    const options = req.options.map((o) => evaluateOption(o, byTarget, have, doubt));
+  function evaluateRequirement(req, byTarget, have, pair, doubt, gone) {
+    const options = req.options.map((o) => evaluateOption(o, byTarget, have, doubt, gone));
     const best = options.reduce((a, b) => (better(b, a) ? b : a), options[0]);
     const state = options.some((o) => o.available) ? best.state : 'unmapped';
     const parts = best.parts.map((p) => ({
@@ -139,6 +149,7 @@
     return {
       id: req.id, label: req.label, state, min_grade: req.min_grade || null, url: req.url || null, notes: req.notes || null,
       destination_courses: best.parts.map((p) => p.code), parts,
+      advise: (state === 'partial' || state === 'none') && best.problems.length ? best.problems.join(' ') : null,
       why: state === 'confirm' ? [...new Set(parts.map((p) => p.why).filter(Boolean))].join(' ') : null,
       via: first.state !== 'none' ? first.row : null,
       // every part still short (a lecture done but its lab missing), not only the first part touched
@@ -157,7 +168,7 @@
   }
 
   /** Disposition of each course the student typed: how the source posts it, kept apart from what the program list counts. */
-  function courseOutcomes(entries, rows, req, have, doubt, disagree) {
+  function courseOutcomes(entries, rows, req, have, doubt, disagree, results) {
     return entries.map(({ code, status }) => {
       const hits = rows.filter((r) => r.src.includes(code));
       const posted = hits.filter((r) => r.kind !== 'rule');
@@ -168,18 +179,19 @@
       const clean = (r) => complete(r) && !doubt(r);
       const needs = (r) => r.src.filter((c) => !have.has(c));
       const out = (outcome, found, extra) => ({ code, status, outcome, rows: found.slice(0, 4), ...extra });
+      const counts = () => {
+        const q = results.find((x) => x.parts.some((p) => p.row && p.state !== 'none' && p.row.src.includes(code)));
+        const name = q && (q.label || list(q.destination_courses));
+        if (q && (q.state === 'met' || q.state === 'in_progress')) return { note: `The program's prerequisite list counts it toward ${name}.` };
+        return q && q.state === 'partial' && q.missing.length ? { note: `Counts toward ${name} only together with ${list(q.missing)}.` } : {};
+      };
       const pending = (r) => (r.src.length > 1 && r.src.some((c) => have.get(c) === 'in_progress') ? { note: `Counts once ${list(r.src)} are all completed.` } : {});
       if (disagree.has(code)) return out('confirm', posted.length ? posted : rule, { why: disagree.get(code) });
       let r = eq.find(clean);
       if (r) return out('equivalent', [r], pending(r));
-      if (el.length) {
-        const counts = rule.find(clean);
-        const half = eq.concat(rule).find((x) => !complete(x) && !doubt(x));
-        return out('elective', el, counts ? { note: `The program's prerequisite list still counts it toward ${list(counts.tgt)}.` }
-          : half ? { note: `Counts toward the ${list(half.tgt)} prerequisite only together with ${list(needs(half))}.` } : {});
-      }
+      if (el.length) return out('elective', el, counts());
       r = rule.find(clean);
-      if (r) return out('rule', [r], pending(r));
+      if (r) return out('rule', [r], counts());
       r = eq.concat(rule).find(complete);
       if (r) return out('confirm', [r], { why: doubt(r) });
       r = eq.concat(rule)[0];
@@ -203,11 +215,13 @@
     const rows = listed.concat(suffixRows(listed));
     const { doubt, disagree } = doubts(rows, req);
     const byTarget = indexByTarget(rows);
-    const requirements = req.requirements.map((r) => evaluateRequirement(r, byTarget, have, pair, doubt));
+    const offered = pair.offered ? new Set(pair.offered) : null;
+    const gone = (code) => Boolean(offered) && !offered.has(code);
+    const requirements = req.requirements.map((r) => evaluateRequirement(r, byTarget, have, pair, doubt, gone));
     const tally = (s) => requirements.filter((r) => r.state === s).length;
     const result = {
       asOf, origin: pair.origin, destination: pair.destination, program: req.program,
-      requirements, courses: courseOutcomes(entries, rows, req, have, doubt, disagree),
+      requirements, courses: courseOutcomes(entries, rows, req, have, doubt, disagree, requirements),
       summary: { total: requirements.length, met: tally('met'), in_progress: tally('in_progress'), confirm: tally('confirm'), partial: tally('partial'), not_started: tally('none'), unmapped: tally('unmapped') },
     };
     result.next = nextStep(result);
@@ -218,7 +232,7 @@
   function nextStep(result) {
     const todo = ['partial', 'none', 'confirm', 'unmapped'].map((s) => result.requirements.find((r) => r.state === s)).find(Boolean);
     if (!todo) return null;
-    return { requirement: todo.id, state: todo.state, missing: todo.missing, candidates: todo.candidates };
+    return { requirement: todo.id, state: todo.state, advise: todo.advise, missing: todo.missing, candidates: todo.candidates };
   }
 
   const api = { audit, norm, coverage, active };

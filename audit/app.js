@@ -159,6 +159,7 @@
     if (r.state === 'unmapped') {
       return el('p', { class: 'need', text: `${school(state.origin)} has no published equivalent for this course in the ${school(state.destination)} source we checked. Ask ${school(state.destination)} advising before you register.` });
     }
+    if (r.advise) return el('p', { class: 'need', text: `Ask advising before you register for this. ${r.advise}` });
     const needed = [...new Set((r.candidates || []).map((row) => codes(row.src)))];
     return el('p', { class: 'need', text: `${school(state.origin)} course${needed.length > 1 ? 's' : ''} listed as the match: ${needed.join(' and ')}.` });
   }
@@ -192,7 +193,8 @@
   function nextStepBox(result) {
     const n = result.next;
     const r = result.requirements.find((x) => x.id === n.requirement);
-    const what = n.state === 'confirm' ? `Next: ask advising to confirm ${r.destination_courses.map(pretty).join(' + ')}.`
+    const what = n.advise ? `Next: ask advising about ${r.destination_courses.map(pretty).join(' + ')} before you register.`
+      : n.state === 'confirm' ? `Next: ask advising to confirm ${r.destination_courses.map(pretty).join(' + ')}.`
       : n.state === 'partial' ? `Next: finish ${codes(n.missing)} to complete ${r.destination_courses.map(pretty).join(' + ')}.`
       : n.state === 'none' ? `Next: ${r.destination_courses.map(pretty).join(' + ')} — ${r.label || 'requirement'} is still needed.`
         : `Next: ${r.destination_courses.map(pretty).join(' + ')} has no published match from ${school(state.origin)}; ask advising.`;
@@ -262,7 +264,7 @@
     }
     const input = $('course-input');
     input.addEventListener('input', () => renderSuggest(suggest(input.value)));
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const first = $('suggest').querySelector('li'); addCourse(first && E.norm(input.value) !== first.dataset.code && !courseOptions().some((o) => o.code === E.norm(input.value)) ? first.dataset.code : input.value); } });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addCourse(input.value); } });
     $('suggest').addEventListener('mousedown', (e) => { const li = e.target.closest('li'); if (li) { e.preventDefault(); addCourse(li.dataset.code); } });
     $('add-btn').addEventListener('click', () => addCourse(input.value));
   }

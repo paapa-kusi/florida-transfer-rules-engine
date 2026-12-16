@@ -5,8 +5,8 @@ Not merged to `main`, not deployed, not published. No credentials in this repo.
 ## What exists
 - **Product**: `audit/` (static page, opens file:// or any static host; served at the site root by `.github/ci/package_pages.sh`). Menu-driven audit only: FSCJ → UF Warrington on load, 5 colleges × UF/USF, 1–8 courses, presets. No free-text box and no model call.
 - **Data**: `data/equivalency/**` (USF lookup ingests, UF Warrington matrix, statewide-numbering rule rows), `data/requirements/*.json` (`"exact": true` marks codes a page names in full), `data/courses/*`. Build: `python3 scripts/derive_uf_rule_rows.py && python3 scripts/build_audit_data.py`; check: `python3 scripts/validate_data.py`.
-- **How doubt is handled** (`audit/engine.js`, `doubts`): a match that assumes a "C" course, rests on records that disagree, or contradicts a two-course prerequisite shows "Ask advising" and is not counted as met.
-- **Tests**: `node --test audit/engine.test.cjs` (includes two checks across every route: adding courses never downgrades a requirement; nothing is met on an assumed or disputed match) and `node audit/browser.test.cjs` (Playwright via `.github/ci/browser`, system Chrome).
+- **How doubt is handled** (`audit/engine.js`, `doubts`): a match that assumes a "C" course, rests on records that disagree, or contradicts a two-course prerequisite shows "Ask advising" and is not counted as met. A course is suggested for registration only when the current catalog lists it and taking it would complete the requirement without doubt. Zero credit hours in the lookup mean "not recorded" and are never compared.
+- **Tests**: `node --test audit/engine.test.cjs` (includes checks across every route: adding courses never downgrades a requirement; nothing is met on an assumed or disputed match; following the suggested courses completes the requirement) and `node audit/browser.test.cjs` (Playwright via `.github/ci/browser`, system Chrome).
 
 ## Evidence (see `eval/RESULTS.md`)
 The question sets measured the free-text box, which has been removed. They are history: no set passed its gate, and no accuracy figure is claimed for the menus. The menus are checked by the tests above and by independent review.
@@ -18,7 +18,7 @@ The question sets measured the free-text box, which has been removed. They are h
 - Frozen 57-question study: done by the previous crew; summary and scores in `eval/frozen57/`, comparison in `eval/RESULTS.md` (different task, not a head-to-head).
 
 ## Open items
-1. Review #5 (GPT-6.3 Astra, on `7cda29f`): NO SIGN-OFF. Its box and menu findings are addressed; a fresh blind review must sign off before any push.
+1. Reviews #5 (`7cda29f`) and #6 (`b3e5f3d`), GPT-6.3 Astra: NO SIGN-OFF. Their findings are addressed; a fresh blind review must sign off before any push.
 2. Push, merge to `main` and Pages deploy: approved by Paapa on 2026-12-15 (relayed), only after a zero-blocker review.
 
 ## Known limits

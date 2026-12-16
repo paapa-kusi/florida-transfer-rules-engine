@@ -92,16 +92,7 @@ def derive(dest, rule_url, rule_text, books, rows, observed):
             for opt in r["options"]:
                 ucodes = [c["prefix"] + c["num"] for c in opt["courses"] if c["prefix"] + c["num"] not in table]
                 exact = {c["prefix"] + c["num"] for c in opt["courses"] if c.get("exact")}
-                bundle = len(ucodes) > 1 and not any(u.endswith("L") for u in ucodes)
-                canon = [c["prefix"] + c["num"] for c in r["options"][0]["courses"]]
                 for key, book in books.items():
-                    if bundle:
-                        # one option made of several lecture courses (ACG x001 AND ACG x011): a single bundle row onto the
-                        # requirement's canonical course; the parts alone never satisfy it (same model as Warrington's "&" cells)
-                        parts = [find(book, u, parse(u)[3])[:1] for u in ucodes]
-                        if all(parts) and not any(u in SKIP for u in ucodes):
-                            add(rows, req, key, [x[0] for x in parts], canon if len(canon) == 1 else ucodes, uf_credits, observed, inferred=False)
-                        continue
                     for u in ucodes:
                         if u in SKIP:
                             continue

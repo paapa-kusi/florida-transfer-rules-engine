@@ -108,13 +108,16 @@ def main():
 
     manifest = {"latest_observed_on": max(r["observed_on"] for recs in raw.values() for r in recs), "colleges": COLLEGES, "destinations": DESTINATIONS,
                 "pairs": {}, "programs": {}, "counts": collections.Counter()}
+    catalogs = json.loads((DATA / "courses" / "college-catalog-codes.json").read_text())["colleges"]
     for (origin, dest), recs in sorted(raw.items()):
         rows = [r for r in map(compact, recs) if r]
         used = {c for r in rows for c in r["src"]}
         # every course the college is known to offer (name, credit hours) so students can list any course
         courses = {k: v for k, v in college_credits[origin].items() if k in used or dest == "uf"}
         (OUT / f"pair-{origin}__{dest}.js").write_text(js(f'pairs["{origin}__{dest}"]', {
-            "origin": origin, "destination": dest, "rows": rows, "courses": courses}))
+            "origin": origin, "destination": dest, "rows": rows, "courses": courses,
+            # codes the college's current catalog lists: only these are ever suggested for registration
+            "offered": sorted(catalogs[origin]["codes"])}))
         kinds = collections.Counter(r["kind"] if r["st"] == "equivalent" else "no_equivalent" for r in rows)
         manifest["pairs"][f"{origin}__{dest}"] = {"rows": len(rows), **kinds}
         manifest["counts"].update(kinds)
@@ -133,7 +136,8 @@ def main():
             # each way of meeting a requirement is compared with the credit hours of its own destination courses;
             # the requirement's stated hours stand in only for the first (native) option when the courses are not listed
             for i, o in enumerate(opts):
-                if all(c in book and isinstance(book[c]["credits"], (int, float)) for c in o["courses"]):
+                # zero is the lookup's placeholder for "not recorded", never a course's credit value
+                if all(c in book and isinstance(book[c]["credits"], (int, float)) and book[c]["credits"] > 0 for c in o["courses"]):
                     o["credits"] = sum(book[c]["credits"] for c in o["courses"])
                 elif i == 0 and r.get("credits") is not None:
                     o["credits"] = r["credits"]

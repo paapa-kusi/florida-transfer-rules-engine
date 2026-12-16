@@ -200,8 +200,7 @@ test('placeholder zero credit hours are never compared', () => {
 test('a course the college no longer lists, or a doubtful match, is never recommended for registration', () => {
   const phy = run('fscj__uf', 'uf__cise-computer-science', 'PHY2048').requirements.find((x) => x.destination_courses.includes('PHY2048'));
   assert.match(phy.advise, /assum|no published|catalog/i);
-  const chm = run('miami-dade__usf', 'usf__biology', 'CHM1045').requirements.find((x) => x.destination_courses.some((c) => c.startsWith('CHM1045')));
-  assert.ok(chm.advise);
+  assert.match(byId(run('miami-dade__usf', 'usf__biology', 'CHM1045'), 'CHM2045').advise, /disagree/);
 });
 
 test('a bundle half posted under an older code counts with its other half', () => {
